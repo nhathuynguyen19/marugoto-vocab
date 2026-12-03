@@ -1820,7 +1820,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         if (oldMeaning && btn && !btn.dataset.confirmOverwrite) {
           btn.dataset.confirmOverwrite = "1";
           if (statusEl) { statusEl.textContent = "Ô nghĩa đã có “" + oldMeaning.slice(0, 30) + "” — bấm Dịch lần nữa để thay bằng nghĩa mới."; statusEl.hidden = false; }
-          setTimeout(function () { if (btn) delete btn.dataset.confirmOverwrite; }, 5000);
+          // Trạng thái chờ xác nhận KHÔNG hết hạn theo giờ (trước đây
+          // tự hủy sau 5 giây nên anh đọc cảnh báo chậm vài giây là
+          // phải bấm lại từ đầu): chỉ hủy khi anh thao tác khác (bấm
+          // ra ngoài nút, sửa ô trong hàng, đổi bài, đóng khung) — xem
+          // disarmAllTranslateConfirms — hoặc tải lại trang (trạng
+          // thái chỉ nằm trong bộ nhớ nên tải lại là mất).
           return;
         }
         if (btn) delete btn.dataset.confirmOverwrite;
@@ -1839,6 +1844,19 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           if (btn) { btn.disabled = false; btn.textContent = "Dịch"; }
           if (statusEl) { statusEl.textContent = (err && err.message) || "Không dịch được."; statusEl.hidden = false; }
         });
+      }
+      // Hủy trạng thái chờ xác nhận ghi đè của một nút Dịch (đặt ở
+      // doTranslate khi bấm lần 1 trên ô nghĩa đã có): xóa cờ và ẩn
+      // luôn dòng cảnh báo đi kèm (dòng cảnh báo chỉ đúng khi cờ còn).
+      function disarmTranslateConfirm(btn) {
+        if (!btn || !btn.dataset.confirmOverwrite) return;
+        delete btn.dataset.confirmOverwrite;
+        var st = btn.parentElement ? btn.parentElement.querySelector(".tr-status") : null;
+        if (st) st.hidden = true;
+      }
+      function disarmAllTranslateConfirms() {
+        var btns = document.querySelectorAll(".translate-btn");
+        for (var i = 0; i < btns.length; i++) disarmTranslateConfirm(btns[i]);
       }
       function updateTranslateBtn(btn, wordEl, readingEl) {
         if (!btn) return;
@@ -5126,6 +5144,10 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             if (brows[bi].dataset.wordId === id) brows[bi].parentNode.removeChild(brows[bi]);
           }
         }
+        // Xóa hàng xong thì banner báo trùng cũ ở cuối khung (nếu đang
+        // hiện) không còn đúng nữa — dọn luôn, không đợi đổi bài/tải
+        // lại trang; lần lưu sau sẽ báo lại nếu vẫn còn hàng trùng.
+        clearBulkDupBanner();
         saveProgress();
         setAddWordStatus("<b>Đã xoá từ</b> <span class=\"jp\">" + esc(item.w) + "</span>.", false);
       }
@@ -6336,6 +6358,17 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       wireKanaButtons($("newWordReading"), $("newReadingModeBtn"), $("newReadingFlipBtn"));
       attachMozcLite($("newWordText"), $("newWordReading"));
       wireSingleTranslate();
+      // Thao tác khác thì hủy trạng thái chờ xác nhận của nút Dịch:
+      // bấm ra ngoài nút Dịch (kể cả đổi bài/khóa, chuyển tab, đóng
+      // khung, bấm lưu/xoá) hoặc sửa bất kỳ ô nào. Bấm vào chính nút
+      // Dịch thì không hủy — nút tự xử lý (bấm lần 2 xác nhận) trước
+      // khi sự kiện nổi bọt lên document. Tải lại trang thì trạng thái
+      // tự mất (chỉ nằm trong bộ nhớ).
+      document.addEventListener("click", function (e) {
+        if (e.target && e.target.closest && e.target.closest(".translate-btn")) return;
+        disarmAllTranslateConfirms();
+      });
+      document.addEventListener("input", function () { disarmAllTranslateConfirms(); });
       var cancelEditBtnEl = $("cancelEditBtn");
       if (cancelEditBtnEl) cancelEditBtnEl.addEventListener("click", function () { cancelEditWord(); setAddWordStatus("Đã huỷ sửa — form đã trở về thêm từ mới.", false); });
       $("newWordCourse").addEventListener("change", renderAddForm);
@@ -6359,6 +6392,15 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var el = $("bulkStatus"); if (!el) return;
         el.className = "transfer-status" + (isErr ? " err" : "");
         el.innerHTML = html;
+      }
+      // Dọn banner báo trùng ở cuối khung thêm từ (nếu đang hiện): banner
+      // này là kết quả lần lưu trước, xóa hàng xong thì nội dung khung
+      // đã đổi nên banner cũ không còn đúng nữa; lần lưu sau sẽ báo lại
+      // nếu vẫn còn hàng trùng. Chỉ dọn banner trùng ("Trùng từ vựng"),
+      // không đụng các thông báo khác (vd "Đã lưu xong", lỗi ô trống).
+      function clearBulkDupBanner() {
+        var el = $("bulkStatus");
+        if (el && el.innerHTML.indexOf("Trùng từ vựng") >= 0) { el.innerHTML = ""; el.className = "transfer-status"; }
       }
       function bulkTarget() {
         var cs = $("bulkCourse"), ls = $("bulkLesson");
@@ -6577,6 +6619,9 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var parent = row.parentNode;
         if (parent) parent.removeChild(row);
         if (parent && !parent.querySelector(".bulk-row")) parent.appendChild(makeBulkRow(null));
+        // Như deleteWordById: xóa hàng xong thì banner báo trùng cũ ở
+        // cuối khung (nếu đang hiện) không còn đúng nữa — dọn luôn.
+        clearBulkDupBanner();
         renderAll();
         saveProgress();
       }
