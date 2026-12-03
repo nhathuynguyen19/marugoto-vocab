@@ -130,7 +130,7 @@
         line-height: 1.55;
       }
       .jp { font-family: "Klee One", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif; }
-      .wrap { max-width: none; margin: 0; padding: 10px 16px 40px; }
+      .wrap { max-width: none; margin: 0; padding: 4px 16px 40px; }
 
       header.intro { padding: 4px 2px 0; }
       header.intro h1 {
@@ -456,7 +456,13 @@
 
       /* ---------- giao diện 4 tab (mobile-first, DaisyUI + CSS dự phòng) ---------- */
       /* ---------- navbar chính: Học / Tra cứu / Dữ liệu / Tự tạo từ nằm trên navbar dính ở đầu trang ---------- */
-      .navbar { position: sticky; top: 0; z-index: 40; margin: -10px -16px 0; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
+      /* Navbar nằm NGOÀI .wrap (khung có padding ngang) và rộng đúng 100%:
+         trước đây nó nằm trong .wrap và dùng margin âm (-16px hai bên) để
+         tràn ra mép, nhưng daisyUI đặt .navbar{width:100%} nên margin âm chỉ
+         dịch cả thanh sang trái — thanh bị thụt lề, không chạm mép phải và
+         lẹm ra ngoài mép trái. width:100% + min-height:0 ở đây cũng ghi đè
+         luôn width/min-height mặc định của daisyUI. */
+      .navbar { position: sticky; top: 0; z-index: 40; width: 100%; min-height: 0; margin: 0; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
       .navbar-list { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
       .navbar-list li { flex: 1 1 0; display: flex; }
       .tab-btn { flex: 1 1 auto; appearance: none; border: 0; background: transparent; color: var(--ink-soft); font: inherit; font-size: 13.5px; font-weight: 600; padding: 9px 2px; min-height: 42px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
@@ -639,8 +645,7 @@
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <nav class="navbar" aria-label="Điều hướng chính">
+    <nav class="navbar" aria-label="Điều hướng chính">
         <ul class="navbar-list">
           <li><button type="button" class="nav-link tab-btn tab-active" data-tab="hoc" aria-current="page">Học</button></li>
           <li><button type="button" class="nav-link tab-btn" data-tab="tracuu">Tra cứu</button></li>
@@ -676,8 +681,9 @@
             <p class="transfer-status" id="backupStatus" aria-live="polite"></p>
           </div>
         </div>
-      </nav>
+    </nav>
 
+    <div class="wrap">
       <header class="intro">
         <h1>Học từ vựng Marugoto <span class="jp">まるごと</span> — A1 + A2</h1>
         <p>Học viết tay theo thứ tự nét cho 6 khóa A1-1 → A2-4: nhìn chữ viết lại hoặc nhìn nghĩa nhớ viết, đánh dấu đã thuộc / 50-50 / chưa thuộc cho từng từ.</p>
