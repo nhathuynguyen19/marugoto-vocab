@@ -4,6 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <!-- Không gửi Referer cho BẤT KỲ request nào của trang (kể cả thẻ
+         <audio>): Google TTS trả 404 khi request mang Referer từ
+         github.io / muse.ai, trả 200 khi không có Referer (đã kiểm chứng
+         bằng curl). LƯU Ý: gán `audio.referrerPolicy = "no-referrer"`
+         KHÔNG có tác dụng — HTMLMediaElement không có thuộc tính đó
+         (xem MDN: danh sách thuộc tính của HTMLMediaElement không có
+         referrerPolicy; trình duyệt cũng không nhận referrerpolicy trên
+         thẻ audio/video), nên đợt trước âm thanh vẫn lỗi dù đã gán.
+         Chỉ có <meta name="referrer"> toàn trang mới chặn được Referer
+         cho thẻ audio — Chrome và Safari đều áp dụng. Các dịch vụ khác
+         của trang (Google Sign-In, Drive API) dùng Origin / token nên
+         không bị ảnh hưởng. -->
+    <meta name="referrer" content="no-referrer" />
     <link rel="icon" href="data:," />
     <title>Học từ vựng Marugoto — A1 + A2 (dữ liệu rời)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,7 +73,7 @@
         --good: #2e7d4f;
         --good-soft: #e1efe4;
         --half: #ce8f04;
-        --half-soft: rgba(206, 143, 4, 0.15);
+        --half-soft: #fbeecd;
         --half-line: #b97e04;
         --half-ink: #96690a;
         --grid: rgba(0, 0, 0, 0.07);
@@ -108,7 +121,7 @@
           --good: #6fbf8d;
           --good-soft: #1f3226;
           --half: #e3b341;
-          --half-soft: rgba(227, 179, 65, 0.16);
+          --half-soft: #3a2f16;
           --half-line: #a8832c;
           --half-ink: #e3b341;
           --grid: rgba(0, 0, 0, 0.07);
@@ -841,7 +854,6 @@
                 <input type="range" class="vol-slider" id="volSlider" min="0" max="600" step="5" value="150" aria-label="Âm lượng tiếng viết — kéo để tăng giảm">
                 <span class="vol-val" id="volVal">150%</span>
               </span>
-              <button type="button" class="reset-btn" id="deleteWordBtn" hidden title="Xoá từ này (bấm 2 lần để xác nhận)">✕ Xoá từ này</button>
             </div>
             <div class="sheet" id="sheet">
               <div class="ghost jp" id="ghost" hidden></div>
@@ -1682,8 +1694,6 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           skipBtnEl.title = "Tự tô nốt chữ đang viết rồi sang chữ tiếp theo trong cùng từ — không chuyển sang từ vựng khác";
           skipBtnEl.setAttribute("aria-label", "Bỏ qua chữ đang viết");
         }
-        var delBtn = $("deleteWordBtn");
-        if (delBtn) { delBtn.hidden = !item; if (!delBtn.dataset.confirming) delBtn.textContent = "✕ Xoá từ này"; }
       }
 
       function fitGhost() {
@@ -2824,7 +2834,10 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           if (text === _ttsPreloadedFor && (ttsAudio.getAttribute("src") || "") === url) return;
           _ttsPreloadedFor = text;
           ttsAudio.preload = "auto";
-          ttsAudio.src = url;
+          // Đi qua setTtsSrc để nếu thẻ đang kẹt lỗi từ lần tải trước thì
+          // được gỡ lỗi trước khi gán URL mới — gán trực tiếp URL cũ sẽ
+          // không tải lại.
+          setTtsSrc(url);
           ttsAudio.load();
           // Tải trước âm thanh của cả bài vào IndexedDB (từ đang học trước,
           // rồi các từ còn lại của bài, chạy nền — xem audioPreloadLesson).
@@ -2832,8 +2845,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         } catch (e) {}
       }
       // ---------- TẢI TRƯỚC âm thanh phát âm vào IndexedDB ----------
-      // Phát trực tiếp từ Google TTS đã chạy lại nhờ referrerPolicy
-      // "no-referrer" (xem ttsAudio / listAudio bên dưới): Google trả 404
+      // Phát trực tiếp từ Google TTS chạy được nhờ <meta name="referrer"
+      // content="no-referrer"> ở <head> (xem ghi chú ở đó): Google trả 404
       // khi request mang Referer từ github.io / muse.ai, trả 200 khi không
       // có Referer — đã kiểm chứng bằng curl.
       // Nhưng CẤM đọc bytes: Google TTS không gửi Access-Control-Allow-Origin
@@ -3255,12 +3268,21 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       var ttsAudio = new Audio();
       // Google TTS trả 404 khi request mang Referer từ github.io / muse.ai —
       // không gửi Referer thì phát bình thường (đã kiểm chứng bằng curl).
+      // Việc chặn Referer thật sự do <meta name="referrer" content="no-referrer">
+      // ở <head> làm — HTMLMediaElement KHÔNG có thuộc tính referrerPolicy
+      // nên dòng gán dưới đây chỉ là phòng hờ, bản thân nó không có tác dụng.
       try { ttsAudio.referrerPolicy = "no-referrer"; } catch (e) {}
       // Ghi nhớ URL blob đang phát để thu hồi khi đổi nguồn phát (tránh rò rỉ).
       var _ttsBlobUrl = null;
       function setTtsSrc(src) {
         try { if (_ttsBlobUrl) { URL.revokeObjectURL(_ttsBlobUrl); _ttsBlobUrl = null; } } catch (e) {}
         if (src && src.indexOf("blob:") === 0) _ttsBlobUrl = src;
+        // Thẻ đang kẹt ở trạng thái lỗi (lần tải trước 404 / mất mạng):
+        // gán lại đúng URL cũ sẽ KHÔNG tải lại — phải gỡ src rồi load()
+        // để xóa trạng thái lỗi trước, lần phát sau mới tải lại được.
+        try {
+          if (ttsAudio.error || ttsAudio.networkState === 3) { ttsAudio.removeAttribute("src"); ttsAudio.load(); }
+        } catch (e) {}
         ttsAudio.src = src;
       }
       // "auto" (không phải "none"): thẻ này được nạp sẵn file phát âm của
@@ -3352,16 +3374,19 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         function failAll() {
           if (settled) return; settled = true;
           speakBtn.setAttribute("aria-pressed", "false");
+          var noJaVoice = (typeof pickJaVoice === "function") && !pickJaVoice();
           var offMsg = (navigator.onLine === false)
             ? "Không có mạng nên chưa phát được âm thanh. Cách đọc: <span class=\"jp\">" + esc(text) + "</span>"
+            : noJaVoice
+            ? "Chưa phát được tiếng — giọng trực tuyến lỗi mà máy này chưa cài giọng tiếng Nhật nên giọng dự phòng của trình duyệt cũng không đọc được. Cách đọc: <span class=\"jp\">" + esc(text) + "</span>"
             : "Chưa phát được tiếng — kiểm tra mạng và loa rồi bấm nghe lại. Cách đọc: <span class=\"jp\">" + esc(text) + "</span>";
           setSpeakStatus(offMsg, "err");
         }
         // --- Nguồn chính: giọng trực tuyến qua thẻ audio (không cần máy cài giọng Nhật) ---
         // Ưu tiên âm thanh đã tải trước trong IndexedDB (phát ngay, không cần
-        // mạng); chưa có trong bộ nhớ đệm thì phát trực tiếp từ URL — thẻ
-        // audio đã đặt referrerPolicy "no-referrer" nên Google TTS không
-        // trả 404 trên GitHub Pages; lỗi thì lùi về giọng trình duyệt.
+        // mạng); chưa có trong bộ nhớ đệm thì phát trực tiếp từ URL — trang
+        // đã chặn Referer bằng <meta name="referrer"> ở <head> nên Google TTS
+        // không trả 404 trên GitHub Pages; lỗi thì lùi về giọng trình duyệt.
         var url = ttsUrlFor(text);
         var started = false;
         var abandoned = false;   // đã lùi về giọng trình duyệt: lượt phát trực tuyến này bỏ hẳn
@@ -3438,12 +3463,18 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // tuyến trước, lùi về giọng trình duyệt) nhưng qua một thẻ audio
       // riêng, và phản hồi ngay trên chính nút vừa bấm.
       var listAudio = new Audio();
-      // Như ttsAudio: không gửi Referer để Google TTS không trả 404 trên GitHub Pages.
+      // Như ttsAudio: không gửi Referer để Google TTS không trả 404 trên GitHub Pages
+      // (việc chặn Referer do <meta name="referrer"> ở <head> làm; dòng gán dưới đây
+      // chỉ là phòng hờ vì HTMLMediaElement không có thuộc tính referrerPolicy).
       try { listAudio.referrerPolicy = "no-referrer"; } catch (e) {}
       var _listBlobUrl = null;
       function setListSrc(src) {
         try { if (_listBlobUrl) { URL.revokeObjectURL(_listBlobUrl); _listBlobUrl = null; } } catch (e) {}
         if (src && src.indexOf("blob:") === 0) _listBlobUrl = src;
+        // Như setTtsSrc: thẻ đang kẹt lỗi thì gỡ lỗi trước khi gán URL mới.
+        try {
+          if (listAudio.error || listAudio.networkState === 3) { listAudio.removeAttribute("src"); listAudio.load(); }
+        } catch (e) {}
         listAudio.src = src;
       }
       listAudio.preload = "auto";
@@ -3483,7 +3514,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         listAudio.onended = function () { done(); };
         listAudio.onerror = function () { fallback(); };
         // Ưu tiên âm thanh đã tải trước trong IndexedDB, rồi mới phát trực tiếp
-        // (thẻ audio đã đặt referrerPolicy "no-referrer").
+        // (trang đã chặn Referer bằng <meta name="referrer"> ở <head>).
         audioCacheGet(text).then(function (blob) {
           playListSrc(blob ? URL.createObjectURL(blob) : ttsUrlFor(text));
         }, function () { playListSrc(ttsUrlFor(text)); });
@@ -4109,15 +4140,6 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         saveProgress();
         setAddWordStatus("<b>Đã xoá từ</b> <span class=\"jp\">" + esc(item.w) + "</span>.", false);
       }
-      function onDeleteCurrentClick() {
-        var item = current();
-        if (!item) return;
-        var b = $("deleteWordBtn");
-        if (b) b.dataset.label = "✕ Xoá từ này";
-        deleteWordById(item.id, b);
-        if (b) { b.hidden = !current(); if (!b.dataset.confirming) b.textContent = "✕ Xoá từ này"; }
-      }
-
       // ---------- kho dữ liệu có sẵn (tab Kho dữ liệu) ----------
       // Kho đóng gói sẵn trong trang (KHO_DATA): các khóa là category,
       // mỗi bài là một file .json riêng đúng format marugoto-vocab-data.
@@ -4905,7 +4927,6 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       if (cancelEditBtnEl) cancelEditBtnEl.addEventListener("click", function () { cancelEditWord(); setAddWordStatus("Đã huỷ sửa — form đã trở về thêm từ mới.", false); });
       $("newWordCourse").addEventListener("change", renderAddForm);
       $("newWordLesson").addEventListener("change", function () { var nw = $("newWordLessonNew"); if (nw) nw.hidden = $("newWordLesson").value !== "__new__"; });
-      $("deleteWordBtn").addEventListener("click", onDeleteCurrentClick);
 
       // ---------- tạo từ theo bài: mỗi hàng là một từ ----------
       // Chọn khóa trước, chọn lại bài cũ (nạp TOÀN BỘ từ của bài đó —
