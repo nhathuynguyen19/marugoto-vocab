@@ -774,6 +774,10 @@
       .pm-translate .t-label { margin: 0 0 6px; }
       .pm-field { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
       .pm-field select, .pm-field input { display: block; width: 100%; margin-top: 3px; font: inherit; font-size: 13.5px; font-weight: 400; padding: 7px 8px; min-height: 36px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+      /* Trạng thái key dịch (chỉ "Đã lưu" / "Chưa có key", KHÔNG bao giờ
+         hiện lại key thật) + nút xoá key trong menu profile (spec 2f). */
+      .pm-field .key-state { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: var(--ink-soft); }
+      .pm-field .key-del-btn { margin-top: 4px; }
       .pm-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
       .pm-btn { width: 100%; display: flex; align-items: center; gap: 8px; justify-content: flex-start; text-align: left; }
       .pm-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
@@ -805,7 +809,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.4 3.58v2.97h3.88c2.27-2.09 3.57-5.17 3.57-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-2.97c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.07A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.32A7.2 7.2 0 0 1 4.91 12c0-.81.14-1.59.38-2.32V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.07z"/><path fill="#EA4335" d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.28 6.61l4.01 3.07C6.23 6.84 8.88 4.73 12 4.73z"/></svg>
             <span>Đăng nhập</span>
           </button>
-          <button type="button" class="profile-btn" id="profileBtn" hidden aria-haspopup="true" aria-expanded="false" aria-label="Mở menu tài khoản và đồng bộ" title="Tài khoản &amp; đồng bộ">
+          <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="true" aria-expanded="false" aria-label="Mở menu tài khoản và đồng bộ" title="Tài khoản &amp; đồng bộ">
             <img id="profileAvatar" hidden alt="" referrerpolicy="no-referrer" />
             <span id="profileInitial" hidden></span>
             <svg id="profileIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg>
@@ -840,13 +844,17 @@
                   <option value="mymemory">MyMemory (miễn phí, không cần key)</option>
                 </select>
               </label>
-              <label class="pm-field">API key Gemini
+              <div class="pm-field">API key Gemini
                 <input id="geminiKey" type="password" placeholder="Nhập key Gemini của anh…" autocomplete="off" />
-              </label>
-              <label class="pm-field">API key DeepL Free
+                <span class="key-state" id="geminiKeyState">Chưa có key</span>
+                <button type="button" class="tool-btn key-del-btn" id="geminiKeyDelete" hidden>Xoá key Gemini</button>
+              </div>
+              <div class="pm-field">API key DeepL Free
                 <input id="deeplKey" type="password" placeholder="Nhập key DeepL Free của anh…" autocomplete="off" />
-              </label>
-              <p class="t-note">Key chỉ lưu trong trình duyệt này, không đẩy lên repo, không nằm trong file JSON xuất ra. Key Gemini miễn phí lấy tại Google AI Studio; key DeepL Free lấy tại deepl.com.</p>
+                <span class="key-state" id="deeplKeyState">Chưa có key</span>
+                <button type="button" class="tool-btn key-del-btn" id="deeplKeyDelete" hidden>Xoá key DeepL</button>
+              </div>
+              <p class="t-note">Key được mã hoá (AES-GCM) rồi mới lưu trong IndexedDB của trình duyệt này — không lưu dạng text thường, không đẩy lên repo, không nằm trong file JSON xuất ra, và không hiện lại được sau khi lưu. Key Gemini miễn phí lấy tại Google AI Studio; key DeepL Free lấy tại deepl.com.</p>
               <p class="transfer-status" id="translateSettingsStatus" aria-live="polite"></p>
             </div>
             <p class="transfer-status" id="backupStatus" aria-live="polite"></p>
@@ -1015,7 +1023,7 @@
         <div class="sync-box" aria-label="Đồng bộ Google Drive">
           <p class="t-label">Đồng bộ Google Drive</p>
           <p class="t-note">Đăng nhập Google và cấp quyền Drive để lưu tiến độ vào <strong>thư mục dữ liệu riêng của ứng dụng</strong> trên Drive của bạn (app data — không hiện lẫn với file thường, ứng dụng khác không xem được). Đăng nhập, <strong>Sync ngay</strong>, tải JSON và đăng xuất nằm ở <strong>menu hồ sơ ở góc phải trên cùng</strong> của trang: chưa đăng nhập thì ở đó hiện nút “Đăng nhập”, đăng nhập rồi thì bấm biểu tượng hồ sơ để mở menu thả xuống. Khi đã đăng nhập, trang còn <strong>tự đồng bộ</strong>: đẩy lên Drive sau mỗi thay đổi vài giây, và tải về rồi gộp khi mở trang / đăng nhập — với từng từ, bản ghi nào có <strong>thời gian đánh dấu mới hơn</strong> thì bản đó thắng.</p>
-          <p class="t-note"><strong>Phiên đăng nhập giữ 7 ngày:</strong> sau khi đăng nhập, phiên được lưu vào cookie của trình duyệt (hạn 7 ngày, tự gia hạn mỗi lần bạn mở trang) nên tải lại trang hay trang cập nhật bản mới vẫn còn đăng nhập; token hết hạn thì trang tự xin token mới thầm lặng; nếu mất mạng hay Google chưa trả lời thì phiên vẫn giữ nguyên (đồng bộ tạm dừng, tự thử lại khi có mạng), chỉ khi Google từ chối dứt khoát mới cần đăng nhập lại. Bấm <strong>Đăng xuất</strong> là cookie phiên bị xoá sạch.</p>
+          <p class="t-note"><strong>Phiên đăng nhập giữ 7 ngày:</strong> sau khi đăng nhập, phiên được lưu vào cookie của trình duyệt (hạn 7 ngày, tự gia hạn mỗi lần bạn mở trang) nên tải lại trang hay trang cập nhật bản mới vẫn còn đăng nhập; token hết hạn thì bấm “Đăng nhập” trong menu hồ sơ để xin token mới; phiên vẫn giữ nguyên trong lúc chờ (đồng bộ tạm dừng), chỉ khi Google từ chối dứt khoát mới cần đăng nhập lại từ đầu. Bấm <strong>Đăng xuất</strong> là cookie phiên bị xoá sạch.</p>
           <p class="t-note"><strong>Nếu đăng nhập xong mà đồng bộ báo lỗi 403:</strong> thường do một trong hai việc phía Google — chưa tick cấp quyền Drive ở màn hình đồng ý khi đăng nhập, hoặc project Google Cloud chưa bật <strong>Google Drive API</strong> (vào console.cloud.google.com → APIs &amp; Services → Library → “Google Drive API” → Enable). Thông báo lỗi đồng bộ trong menu hồ sơ sẽ chỉ rõ nguyên nhân nào.</p>
           <p class="t-label" style="margin-top:10px;">Lưu trữ trên máy này</p>
           <p class="t-note" id="storagePersistStatus">Đang kiểm tra trạng thái lưu trữ…</p>
@@ -1672,9 +1680,9 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       }
       // ---------- Dịch nghĩa Nhật → Việt (provider chọn trong menu profile) ----------
       // Provider mặc định: Google Translate (miễn phí, không cần key).
-      // Gemini / DeepL cần API key do anh nhập trong menu profile.
-      // Key chỉ lưu trong localStorage của trình duyệt này, KHÔNG đẩy lên
-      // repo, KHÔNG nằm trong file JSON xuất ra.
+      // Gemini / DeepL cần API key do anh nhập trong menu profile — key
+      // được mã hóa (AES-GCM) rồi mới lưu vào IndexedDB, KHÔNG lưu dạng
+      // text thường, KHÔNG đẩy lên repo, KHÔNG nằm trong file JSON xuất ra.
       var LS_TR_PROVIDER = "marugoto-translate-provider";
       var LS_TR_GEMINI = "marugoto-key-gemini";
       var LS_TR_DEEPL = "marugoto-key-deepl";
@@ -1682,8 +1690,147 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function lsGet(k) { try { return window.localStorage.getItem(k) || ""; } catch (e) { return ""; } }
       function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
       function translateProvider() { var p = lsGet(LS_TR_PROVIDER); return (p === "gemini" || p === "deepl" || p === "mymemory") ? p : "google"; }
-      function translateKey(kind) { return lsGet(kind === "gemini" ? LS_TR_GEMINI : LS_TR_DEEPL); }
       function autoTranslateOn() { return lsGet(LS_AUTO_TR) === "1"; }
+      // ---------- Key dịch mã hóa (IndexedDB + WebCrypto AES-GCM) ----------
+      // Key Gemini / DeepL KHÔNG bao giờ lưu dạng text thường: mã hóa
+      // bằng AES-GCM trước khi lưu vào IndexedDB riêng ("marugoto-trkeys").
+      // Khóa mã hóa (AES-GCM 256-bit, sinh ngẫu nhiên một lần) lưu riêng
+      // ở object store "meta" dưới dạng JWK, tách khỏi giá trị đã mã hóa
+      // ở store "keys" (mỗi giá trị có IV ngẫu nhiên 12 byte riêng).
+      // Giao diện không bao giờ hiện lại key thật (chỉ "Đã lưu"), ô nhập
+      // không điền sẵn giá trị thật. Key cũ trong localStorage (nếu có)
+      // được mã hóa chuyển sang đây khi mở trang rồi xóa khỏi localStorage.
+      var TRKEY_DB = "marugoto-trkeys";
+      var TRKEY_KEYS_STORE = "keys";
+      var TRKEY_META_STORE = "meta";
+      var _trKeyDbPromise = null;
+      var _trKeyWrapPromise = null;
+      function trKeyDb() {
+        if (_trKeyDbPromise) return _trKeyDbPromise;
+        _trKeyDbPromise = new Promise(function (resolve, reject) {
+          if (!window.indexedDB || !window.crypto || !window.crypto.subtle) { reject(new Error("no-crypto")); return; }
+          var req;
+          try { req = window.indexedDB.open(TRKEY_DB, 1); } catch (e) { reject(e); return; }
+          req.onupgradeneeded = function () {
+            var db = req.result;
+            if (!db.objectStoreNames.contains(TRKEY_KEYS_STORE)) db.createObjectStore(TRKEY_KEYS_STORE);
+            if (!db.objectStoreNames.contains(TRKEY_META_STORE)) db.createObjectStore(TRKEY_META_STORE);
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error || new Error("idb-open")); };
+        });
+        return _trKeyDbPromise;
+      }
+      function trKeyB64Encode(buf) {
+        var bytes = new Uint8Array(buf), s = "";
+        for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+        return window.btoa(s);
+      }
+      function trKeyB64Decode(str) {
+        var s = window.atob(str), out = new Uint8Array(s.length);
+        for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+        return out;
+      }
+      function trKeyStoreGet(storeName, key) {
+        return trKeyDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(storeName, "readonly");
+            var rq = tx.objectStore(storeName).get(key);
+            rq.onsuccess = function () { resolve(rq.result); };
+            rq.onerror = function () { reject(rq.error || new Error("idb-get")); };
+          });
+        });
+      }
+      function trKeyStorePut(storeName, key, val) {
+        return trKeyDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(storeName, "readwrite");
+            tx.objectStore(storeName).put(val, key);
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error || new Error("idb-put")); };
+          });
+        });
+      }
+      function trKeyStoreDelete(storeName, key) {
+        return trKeyDb().then(function (db) {
+          return new Promise(function (resolve, reject) {
+            var tx = db.transaction(storeName, "readwrite");
+            tx.objectStore(storeName).delete(key);
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { reject(tx.error || new Error("idb-delete")); };
+          });
+        });
+      }
+      function trKeyGetWrap() {
+        if (_trKeyWrapPromise) return _trKeyWrapPromise;
+        _trKeyWrapPromise = trKeyStoreGet(TRKEY_META_STORE, "wrap").then(function (jwk) {
+          if (jwk) return window.crypto.subtle.importKey("jwk", jwk, { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
+          return window.crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]).then(function (key) {
+            return window.crypto.subtle.exportKey("jwk", key).then(function (jwk2) {
+              return trKeyStorePut(TRKEY_META_STORE, "wrap", jwk2).then(function () { return key; });
+            });
+          });
+        });
+        return _trKeyWrapPromise;
+      }
+      function trKeyEncrypt(plain) {
+        return trKeyGetWrap().then(function (key) {
+          var iv = window.crypto.getRandomValues(new Uint8Array(12));
+          var data = new TextEncoder().encode(plain);
+          return window.crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, data).then(function (ct) {
+            return { iv: trKeyB64Encode(iv), data: trKeyB64Encode(ct) };
+          });
+        });
+      }
+      function trKeyDecrypt(rec) {
+        if (!rec || typeof rec.iv !== "string" || typeof rec.data !== "string") return Promise.reject(new Error("bad-record"));
+        return trKeyGetWrap().then(function (key) {
+          return window.crypto.subtle.decrypt({ name: "AES-GCM", iv: trKeyB64Decode(rec.iv) }, key, trKeyB64Decode(rec.data));
+        }).then(function (pt) { return new TextDecoder().decode(pt); });
+      }
+      // Đọc key (bất đồng bộ): không có key hoặc kho mã hóa chưa dùng
+      // được thì trả "" — đường dịch báo "chưa nhập key" như trước.
+      function getTranslateKey(kind) {
+        return trKeyStoreGet(TRKEY_KEYS_STORE, kind).then(function (rec) {
+          if (!rec) return "";
+          return trKeyDecrypt(rec);
+        }).catch(function () { return ""; });
+      }
+      function hasTranslateKey(kind) {
+        return trKeyStoreGet(TRKEY_KEYS_STORE, kind).then(function (rec) { return !!rec; }).catch(function () { return false; });
+      }
+      // Lưu key (bất đồng bộ): chuỗi rỗng thì xóa key. Lỗi kho mã hóa
+      // thì reject để giao diện báo rõ (không lưu lén dạng text thường).
+      function saveTranslateKey(kind, plain) {
+        if (!plain) return trKeyDelete(kind);
+        return trKeyEncrypt(plain).then(function (rec) { return trKeyStorePut(TRKEY_KEYS_STORE, kind, rec); });
+      }
+      function trKeyDelete(kind) {
+        return trKeyStoreDelete(TRKEY_KEYS_STORE, kind);
+      }
+      // Di chuyển key cũ (text thường trong localStorage) sang kho mã hóa
+      // khi mở trang, rồi xóa khỏi localStorage. Chỉ ghi đè khi chưa có
+      // key mã hóa (key mã hóa mới hơn key text thường — code mới không
+      // bao giờ ghi localStorage); lưu mã hóa thất bại thì GIỮ key cũ
+      // trong localStorage, không xóa. Trả số key đã di chuyển.
+      function migrateLegacyTranslateKeys() {
+        var pairs = [["gemini", LS_TR_GEMINI], ["deepl", LS_TR_DEEPL]];
+        var chain = Promise.resolve(0);
+        pairs.forEach(function (pair) {
+          chain = chain.then(function (n) {
+            var old = lsGet(pair[1]);
+            if (!old) return n;
+            return hasTranslateKey(pair[0]).then(function (has) {
+              if (has) { try { window.localStorage.removeItem(pair[1]); } catch (e) {} return n; }
+              return saveTranslateKey(pair[0], old).then(function () {
+                try { window.localStorage.removeItem(pair[1]); } catch (e) {}
+                return n + 1;
+              }, function () { return n; });
+            }, function () { return n; });
+          });
+        });
+        return chain;
+      }
       // fetch có giới hạn thời gian: Google gtx thỉnh thoảng treo hàng
       // chục giây không trả gì — quá 15 giây thì ngắt và báo lỗi rõ
       // thay vì để nút Dịch quay "…" mãi không xong.
@@ -1778,14 +1925,16 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function translateJaToVi(text) {
         var p = translateProvider();
         if (p === "gemini") {
-          var gk = translateKey("gemini");
-          if (!gk) return Promise.reject(new Error("Gemini: chưa nhập API key — mở menu profile (góc phải trên cùng) để nhập key Gemini."));
-          return trGemini(text, gk);
+          return getTranslateKey("gemini").then(function (gk) {
+            if (!gk) return Promise.reject(new Error("Gemini: chưa nhập API key — mở menu profile (góc phải trên cùng) để nhập key Gemini."));
+            return trGemini(text, gk);
+          });
         }
         if (p === "deepl") {
-          var dk = translateKey("deepl");
-          if (!dk) return Promise.reject(new Error("DeepL: chưa nhập API key — mở menu profile (góc phải trên cùng) để nhập key DeepL Free."));
-          return trDeepL(text, dk);
+          return getTranslateKey("deepl").then(function (dk) {
+            if (!dk) return Promise.reject(new Error("DeepL: chưa nhập API key — mở menu profile (góc phải trên cùng) để nhập key DeepL Free."));
+            return trDeepL(text, dk);
+          });
         }
         if (p === "mymemory") return trMyMemory(text);
         return trGoogle(text);
@@ -5244,8 +5393,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // đọc chuẩn hóa + nghĩa để bắt các bản chữ đã đổi hẳn (vd ん) ->
       // 田中／田中さん, できます -> ちょっと). Còn 7 bản không khớp
       // được twin nào (道, まあまあ(な) L6 KD, 明るい, 集まります,
-      // レ－ション), 参加者, マイク) thì ở lại — dọn bằng khoPruneSevenOrphans (anh quyết 01:26
+      // レーション), 参加者, マイク) thì ở lại — dọn bằng khoPruneSevenOrphans (anh quyết 01:26
       // 04/12: dọn bằng code, không xóa tay; xem hàm dưới).
+      // Lưu ý 1c-fix (04/12): nhãn まあまあ(な) L6 KD trong bảng trên là
+      // sai — hàng thật còn sót là L6 Rikai/32 (đọc trống, nghĩa "tạm
+      // được"), dọn bằng khoPruneContentOrphan1cFix; hàng Katsudoo/39
+      // trong bảng không khớp hàng nào trong kho local thật, vô hại.
       // Dọn 7 từ sót sau đợt 2e (anh quyết 01:26 04/12 — dọn bằng code,
       // không xóa tay). 7 hàng này chỉ còn trong kho local trên máy anh
       // (Kho đã sạch 1.864 từ): cách đọc bị biến dạng nên
@@ -5295,6 +5448,64 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         // đi đâu — như khoPruneDuplicates nhưng không có bản giữ để
         // chuyển sang; các tham chiếu tới id đã xóa thì gỡ như lúc xóa
         // từ tay bằng deleteWordById).
+        removed.forEach(function (from) {
+          delete state.known[from]; delete state.half[from]; delete state.unknown[from];
+          delete state.srs[from];
+          if (state.pct) delete state.pct[from];
+          if (store.progress.marks) delete store.progress.marks[from];
+          if (store.progress.srs) delete store.progress.srs[from];
+          if (store.progress.pct) delete store.progress.pct[from];
+          Object.keys(state.positions || {}).forEach(function (pk) {
+            if (state.positions[pk] && state.positions[pk].id === from) state.positions[pk].id = null;
+          });
+          Object.keys((store.progress.positions || {})).forEach(function (pk) {
+            if (store.progress.positions[pk] && store.progress.positions[pk].id === from) store.progress.positions[pk].id = null;
+          });
+          if (state.checkpoint && state.checkpoint.id === from) state.checkpoint = null;
+          if (store.progress.checkpoints && store.progress.checkpoints.saved && store.progress.checkpoints.saved.id === from) store.progress.checkpoints.saved.id = null;
+          if (store.progress.current && store.progress.current.wordId === from) store.progress.current.wordId = null;
+          if (typeof listSelId !== "undefined" && listSelId === from) listSelId = null;
+        });
+        return removed.length;
+      }
+      // 1c-fix (04/12): dọn hàng sót まあまあ(な) ở A2-3/L6 Rikai mà
+      // bảng 7 hàng trên ghi nhầm thành L6 Katsudoo/39 (kho-merged.json
+      // có tới 3 bản まあまあ(な) ở A2-3 L6; bản trong kho local thật
+      // của người dùng là Rikai/32, đọc trống, nghĩa "tạm được"; Kho đã
+      // sạch — L6 Rikai đi thẳng từ /31 sang /33). Khớp theo NỘI DUNG
+      // là chính (khóa + bài + chữ + đọc trống + nghĩa), không phụ thuộc
+      // id; khớp id "A2-3/L6 Rikai/32" chỉ là lớp dự phòng (cùng khóa +
+      // bài + chữ, đọc/nghĩa có lệch vẫn dọn). Bản đúng まあまあ(な) ở
+      // A2-2/L4 Rikai/25 (đọc まあ) và 明るい ở L6 Rikai (id /0, đọc
+      // あかるい) không khớp nên không bị đụng. Từ tự tạo không bao giờ
+      // bị dọn. Idempotent: dọn xong lần sau trả 0.
+      var KHO_CONTENT_ORPHAN_1C_FIX = {
+        course: "A2-3", lesson: "L6 Rikai",
+        word: "まあまあ(な)", reading: "", meaning: "tạm được",
+        id: "A2-3/L6 Rikai/32"
+      };
+      function khoPruneContentOrphan1cFix() {
+        if (typeof state === "undefined" || !state || !state.known || !state.srs) return 0;
+        var o = KHO_CONTENT_ORPHAN_1C_FIX;
+        var removed = [];
+        store.courses.forEach(function (c) {
+          (c.lessons || []).forEach(function (l) {
+            var kept = [];
+            (l.words || []).forEach(function (w) {
+              if (!w || typeof w.word !== "string" || !w.word) return;
+              if (w.custom) { kept.push(w); return; }
+              if (c.code !== o.course || l.name !== o.lesson || w.word !== o.word) { kept.push(w); return; }
+              var byContent = (w.reading || "") === o.reading && (w.meaning || "") === o.meaning;
+              var byIdBackup = (typeof w.id === "string" && w.id === o.id);
+              if (byContent || byIdBackup) { removed.push(w.id); return; }
+              kept.push(w);
+            });
+            l.words = kept;
+          });
+        });
+        if (!removed.length) return 0;
+        // Xóa cả hàng lẫn tiến độ, gỡ tham chiếu như deleteWordById
+        // (giống khoPruneSevenOrphans).
         removed.forEach(function (from) {
           delete state.known[from]; delete state.half[from]; delete state.unknown[from];
           delete state.srs[from];
@@ -5594,7 +5805,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         // Dọn 7 từ sót sau đợt 2e (xem khoPruneSevenOrphans) — chỉ dọn
         // đúng 7 hàng lỗi đã biết, tiến độ của chúng xóa theo.
         var orphans = khoPruneSevenOrphans();
-        return added + pruned + updated + orphans;
+        // Dọn hàng sót 1c-fix (xem khoPruneContentOrphan1cFix) — hàng
+        // まあまあ(な) ở A2-3/L6 Rikai mà bảng 7 hàng ghi nhầm nhãn
+        // thành L6 Katsudoo/39; tiến độ của nó xóa theo.
+        var fix1c = khoPruneContentOrphan1cFix();
+        return added + pruned + updated + orphans + fix1c;
       }
       // Trạng thái mở/thu từng khóa trong tab Kho — mặc định thu lại.
       // renderKho chạy lại sau mỗi lần renderAll nên trạng thái giữ ở
@@ -5734,10 +5949,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // người học cho nút hồ sơ ở góc trang.
       // Phiên đăng nhập được giữ 7 ngày bằng cookie của trình duyệt
       // (xem mục phiên ngay dưới đây): mở lại trang là khôi phục phiên
-      // ngay, token hết hạn thì tự xin token mới thầm lặng.
+      // ngay, token hết hạn thì bấm "Đăng nhập" để xin token mới —
+      // trang KHÔNG tự mở cửa sổ đăng nhập (One Tap fix 04/12).
       var GOOGLE_CLIENT_ID = "222712631992-b6ous7soodsfb8qmhr0vthbm4ieovlo4.apps.googleusercontent.com";
       var DRIVE_FILE_NAME = "marugoto-vocab.json";
-      var driveState = { token: null, tokenExp: 0, email: "", name: "", picture: "", fileId: null, busy: false, pushTimer: null, tokenClient: null, silentAttempt: false, sessionPending: false, restoredValid: false, driveScopeOk: true };
+      var driveState = { token: null, tokenExp: 0, email: "", name: "", picture: "", fileId: null, busy: false, pushTimer: null, tokenClient: null, sessionPending: false, restoredValid: false, driveScopeOk: true };
       // ---------- phiên đăng nhập 7 ngày (cookie, hạn trượt theo lần truy cập) ----------
       // Sau khi đăng nhập, phiên được lưu vào cookie của trình duyệt:
       // token + thời hạn token + email / tên / ảnh đại diện, hạn cookie
@@ -5748,13 +5964,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       //  - cookie còn và token còn hạn → khôi phục phiên ngay (hiện hồ
       //    sơ, ẩn nút Đăng nhập) và tự đồng bộ Drive;
       //  - cookie còn nhưng token đã hết hạn (token Google chỉ sống
-      //    ~1 giờ) → giữ giao diện đã đăng nhập và xin token mới THẦM
-      //    LẶNG; xin được thì lưu cookie mới. Xin không được do mất
-      //    mạng / lỗi thoáng qua thì GIỮ NGUYÊN phiên (cookie không bị
-      //    xoá, đồng bộ tạm dừng, tự thử lại sau 60 giây và khi có
-      //    mạng lại); chỉ khi Google từ chối dứt khoát
-      //    (access_denied / invalid_grant) mới dọn phiên và hiện lại
-      //    nút Đăng nhập.
+      //    ~1 giờ) → giữ giao diện đã đăng nhập và hiện lại nút Đăng
+      //    nhập để xin token mới BẰNG TAY (One Tap fix 04/12: trang
+      //    không tự mở cửa sổ đăng nhập). Phiên 7 ngày vẫn GIỮ NGUYÊN
+      //    (cookie không bị xoá, đồng bộ tạm dừng cho tới khi đăng nhập
+      //    lại); chỉ khi Google từ chối dứt khoát (access_denied /
+      //    invalid_grant) mới dọn phiên và hiện lại nút Đăng nhập.
       // Bấm Đăng xuất là xoá sạch cookie phiên — không sót dữ liệu
       // đăng nhập nào trong trình duyệt.
       var SESSION_COOKIE_NAME = "marugoto_google_session";
@@ -5792,7 +6007,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // những lỗi này mới được dọn phiên đăng nhập. Lỗi thoáng qua
       // (mất mạng, Google chưa trả lời, cửa sổ bị đóng...) thì KHÔNG
       // được xoá cookie phiên — phiên 7 ngày vẫn còn, chỉ tạm dừng
-      // đồng bộ và thử xin token lại sau.
+      // đồng bộ cho tới khi người học bấm Đăng nhập lại.
       // callback của token client trả resp.error; error_callback trả
       // đối tượng lỗi có .type / .message — kiểm tra cả ba chỗ.
       function isDefinitiveAuthError(err) {
@@ -5802,14 +6017,10 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         return code === "access_denied" || code === "invalid_grant" || code === "unauthorized_client" ||
           msg.indexOf("access_denied") >= 0 || msg.indexOf("invalid_grant") >= 0;
       }
-      var silentRetryTimer = null;
-      function scheduleSilentRetry() {
-        if (silentRetryTimer) return;
-        silentRetryTimer = setTimeout(function () {
-          silentRetryTimer = null;
-          if (driveState.sessionPending && !driveState.token) driveSignIn(true);
-        }, 60000);
-      }
+      // One Tap fix 04/12: KHÔNG còn tự xin token (kể cả thử lại sau
+      // 60 giây) — requestAccessToken tự chạy sẽ mở cửa sổ đăng nhập
+      // Google dù người học chưa bấm gì. Phiên hết hạn thì chỉ hiện
+      // lại nút Đăng nhập để xin token mới bằng tay.
       // Khôi phục phiên từ cookie ngay khi trang tải (nếu có).
       (function restoreSessionFromCookie() {
         var s = readSessionCookie();
@@ -5824,8 +6035,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           saveSessionCookie(); // gia hạn trượt: 7 ngày tính từ lần truy cập này
         } else {
           // Cookie chưa hết 7 ngày nhưng token đã hết hạn: giữ thông
-          // tin hiển thị và chờ xin token mới thầm lặng khi trang tải
-          // xong — trong lúc chờ, giao diện vẫn hiện như đã đăng nhập.
+          // tin hiển thị, giao diện vẫn hiện như đã đăng nhập, và hiện
+          // lại nút Đăng nhập để xin token mới bằng tay (không tự xin).
           driveState.sessionPending = true;
         }
       })();
@@ -5837,27 +6048,31 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function renderDriveUI() {
         var inBtn = $("googleSignInBtn"), outBtn = $("googleSignOutBtn"), syncBtn = $("driveSyncBtn"), userEl = $("syncUser");
         var signed = !!driveState.token;
-        // sessionPending: cookie phiên còn hạn nhưng token đã hết, đang
-        // chờ xin token mới thầm lặng — giao diện vẫn hiện như đã đăng
-        // nhập (hồ sơ + tên), chỉ nút Sync là chờ có token mới bấm được.
+        // sessionPending: cookie phiên còn hạn nhưng token đã hết —
+        // giao diện vẫn hiện như đã đăng nhập (hồ sơ + tên), nút Sync
+        // chờ có token mới bấm được, nhưng nút Đăng nhập PHẢI hiện lại
+        // để xin token mới bằng tay (One Tap fix: không tự mở popup).
         var displaySigned = signed || !!driveState.sessionPending;
-        if (inBtn) inBtn.hidden = displaySigned;
+        if (inBtn) inBtn.hidden = signed;
         if (outBtn) outBtn.hidden = !displaySigned;
         if (syncBtn) syncBtn.disabled = !signed || driveState.busy;
         if (userEl) {
           userEl.hidden = !displaySigned;
-          userEl.textContent = displaySigned ? ("Đã đăng nhập: " + (driveState.name ? (driveState.name + (driveState.email ? " (" + driveState.email + ")" : "")) : (driveState.email || "Google")) + (signed ? " — tự đồng bộ đang bật." : " — đang khôi phục phiên đăng nhập…")) : "";
+          userEl.textContent = displaySigned ? ("Đã đăng nhập: " + (driveState.name ? (driveState.name + (driveState.email ? " (" + driveState.email + ")" : "")) : (driveState.email || "Google")) + (signed ? " — tự đồng bộ đang bật." : " — phiên đăng nhập đã hết hạn, bấm “Đăng nhập” để khôi phục.")) : "";
         }
-        // Ảnh hồ sơ ở góc phải trên cùng: chỉ hiện khi đã đăng nhập
-        // (chưa đăng nhập thì hiện nút “Đăng nhập” thay vào đó — hai nút
-        // không bao giờ hiện cùng lúc).
+        // Ảnh hồ sơ ở góc phải trên cùng + nút hồ sơ / cài đặt.
+        // Nút hồ sơ LUÔN hiện (kể cả chưa đăng nhập) để mở menu profile:
+        // chọn provider dịch + nhập key ngay cả khi chưa đăng nhập
+        // (spec 2f) — nút "Đăng nhập" vẫn hiện song song khi chưa đăng
+        // nhập. Chưa đăng nhập thì hiện biểu tượng người dùng chung,
+        // không hiện ảnh / chữ cái đầu.
         // Ưu tiên ảnh đại diện Google; chưa tải được ảnh thì hiện chữ
         // cái đầu của tên / email; chưa có cả hai thì hiện biểu tượng
-        // người dùng. Đăng xuất xong thì đóng menu luôn.
+        // người dùng. Đăng xuất xong thì đóng menu luôn (xem driveSignOut).
         var pBtn = $("profileBtn"), pInit = $("profileInitial"), pIcon = $("profileIcon"), pMenu = $("profileMenu");
         var pAva = $("profileAvatar"), pMenuAva = $("profileMenuAvatar");
         if (pBtn) {
-          pBtn.hidden = !displaySigned;
+          pBtn.hidden = false;
           if (displaySigned) {
             var pic = driveState.picture || "";
             var label = driveState.name || driveState.email || "";
@@ -5878,8 +6093,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           } else {
             if (pAva) { pAva.hidden = true; pAva.removeAttribute("src"); }
             if (pMenuAva) { pMenuAva.hidden = true; pMenuAva.removeAttribute("src"); }
-            if (pMenu) pMenu.hidden = true;
-            pBtn.setAttribute("aria-expanded", "false");
+            if (pInit) pInit.hidden = true;
+            if (pIcon) pIcon.style.display = "";
+            pBtn.title = "Cài đặt & tài khoản — bấm để mở menu (chọn provider dịch, nhập key)";
+            // KHÔNG đóng menu ở đây: renderDriveUI chạy cả khi phiên
+            // hết hạn lúc trang đang mở (menu có thể đang mở để nhập
+            // key) — chỉ đóng menu khi đăng xuất (driveSignOut).
           }
         }
       }
@@ -5895,10 +6114,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           // ảnh hồ sơ sau khi đăng nhập.
           scope: "openid email profile https://www.googleapis.com/auth/drive.appdata",
           callback: function (resp) {
-            var wasSilent = driveState.silentAttempt;
-            driveState.silentAttempt = false;
             if (resp && resp.access_token) {
-              if (silentRetryTimer) { clearTimeout(silentRetryTimer); silentRetryTimer = null; }
               driveState.token = resp.access_token;
               driveState.tokenExp = Date.now() + ((resp.expires_in || 3500) * 1000);
               driveState.sessionPending = false;
@@ -5920,8 +6136,6 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
               } else {
                 setDriveStatus("Đã đăng nhập nhưng <b>chưa được cấp quyền Google Drive</b> (quyền drive.appdata đã bị bỏ tick ở màn hình đồng ý) nên đồng bộ sẽ bị Drive trả lỗi 403. Bấm <b>Đăng xuất</b> rồi đăng nhập lại và tick chọn quyền truy cập dữ liệu ứng dụng trên Google Drive.", true);
               }
-            } else if (!wasSilent) {
-              setDriveStatus("Đăng nhập chưa hoàn tất — Google không cấp quyền truy cập Drive. Hãy thử lại và đồng ý cấp quyền Drive khi được hỏi.", true);
             } else if (driveState.sessionPending) {
               if (isDefinitiveAuthError(resp)) {
                 // Google từ chối dứt khoát (đã thu hồi quyền / phiên
@@ -5933,27 +6147,27 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
               } else {
                 // Lỗi thoáng qua (mất mạng, Google chưa trả lời...):
                 // GIỮ cookie phiên và giao diện đã đăng nhập, đồng bộ
-                // tạm dừng, tự xin lại sau 60 giây và khi có mạng lại.
-                scheduleSilentRetry();
+                // tạm dừng — KHÔNG tự thử lại (One Tap fix), người học
+                // bấm Đăng nhập để xin token mới.
                 renderDriveUI();
-                setDriveStatus("Đang chờ khôi phục phiên đăng nhập (mất mạng hoặc Google chưa trả lời) — tiến độ trên máy này vẫn an toàn trong IndexedDB, sẽ tự thử lại.", true);
+                setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm <b>Đăng nhập</b> để khôi phục rồi bấm “Sync ngay lên Drive”. Tiến độ trên máy này vẫn an toàn trong IndexedDB.", true);
               }
+            } else {
+              setDriveStatus("Đăng nhập chưa hoàn tất — Google không cấp quyền truy cập Drive. Hãy thử lại và đồng ý cấp quyền Drive khi được hỏi.", true);
             }
           },
           error_callback: function (err) {
-            if (driveState.silentAttempt) {
-              driveState.silentAttempt = false;
-              if (driveState.sessionPending) {
-                if (isDefinitiveAuthError(err)) {
-                  driveState.sessionPending = false;
-                  clearSessionCookie();
-                  renderDriveUI();
-                  setDriveStatus("Phiên đăng nhập Google đã hết hiệu lực — bấm <b>Đăng nhập</b> để đăng nhập lại.", true);
-                } else {
-                  scheduleSilentRetry();
-                  renderDriveUI();
-                  setDriveStatus("Đang chờ khôi phục phiên đăng nhập (mất mạng hoặc Google chưa trả lời) — tiến độ trên máy này vẫn an toàn trong IndexedDB, sẽ tự thử lại.", true);
-                }
+            if (driveState.sessionPending) {
+              if (isDefinitiveAuthError(err)) {
+                driveState.sessionPending = false;
+                clearSessionCookie();
+                renderDriveUI();
+                setDriveStatus("Phiên đăng nhập Google đã hết hiệu lực — bấm <b>Đăng nhập</b> để đăng nhập lại.", true);
+              } else {
+                // Lỗi thoáng qua: giữ phiên, không tự thử lại
+                // (One Tap fix) — người học bấm Đăng nhập để khôi phục.
+                renderDriveUI();
+                setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm <b>Đăng nhập</b> để khôi phục. Tiến độ trên máy này vẫn an toàn trong IndexedDB.", true);
               }
               return;
             }
@@ -5963,15 +6177,19 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         } catch (e) { return null; }
         return driveState.tokenClient;
       }
-      function driveSignIn(silent) {
+      // Đăng nhập Google — CHỈ chạy khi người học bấm nút Đăng nhập
+      // trong menu hồ sơ (One Tap fix 04/12: trong trang không còn lần
+      // xin token tự động nào; requestAccessToken tự chạy sẽ mở cửa sổ
+      // đăng nhập dù người học chưa bấm gì, vì GIS không có chế độ
+      // thật sự thầm lặng khi chưa có phiên / chưa cấp quyền trước đó).
+      function driveSignIn() {
         var tc = ensureTokenClient();
         if (!tc) {
-          if (!silent) setDriveStatus("Thư viện đăng nhập Google chưa tải xong (cần có mạng) — chờ vài giây rồi bấm lại.", true);
+          setDriveStatus("Thư viện đăng nhập Google chưa tải xong (cần có mạng) — chờ vài giây rồi bấm lại.", true);
           return;
         }
-        driveState.silentAttempt = !!silent;
-        try { tc.requestAccessToken({ prompt: silent ? "" : "consent" }); }
-        catch (e) { driveState.silentAttempt = false; if (!silent) setDriveStatus("Không mở được cửa sổ đăng nhập Google — kiểm tra mạng rồi thử lại.", true); }
+        try { tc.requestAccessToken({ prompt: "consent" }); }
+        catch (e) { setDriveStatus("Không mở được cửa sổ đăng nhập Google — kiểm tra mạng rồi thử lại.", true); }
       }
       function driveSignOut() {
         if (driveState.token && window.google && google.accounts && google.accounts.oauth2) {
@@ -5983,6 +6201,10 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         // thị hay thời hạn phiên nào trong trình duyệt.
         clearSessionCookie();
         renderDriveUI();
+        // Đăng xuất xong thì đóng menu luôn (renderDriveUI không đóng
+        // menu nữa để khỏi đóng nhầm lúc phiên hết hạn).
+        var pm = $("profileMenu"); if (pm) pm.hidden = true;
+        var pb = $("profileBtn"); if (pb) pb.setAttribute("aria-expanded", "false");
         setDriveStatus("Đã đăng xuất — cookie phiên đã xoá sạch, tiến độ vẫn lưu trong IndexedDB trên máy này.", false);
       }
       // Dịch lỗi Drive API sang hướng dẫn kiểm tra cụ thể: lỗi 403 sau
@@ -6021,14 +6243,15 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           if (r.status === 401) {
             // Token bị Drive từ chối (thường chỉ là hết hạn 1 giờ):
             // cookie phiên 7 ngày vẫn còn thì KHÔNG xoá — giữ phiên,
-            // xin token mới thầm lặng, lần Sync sau dùng token mới.
-            // Chỉ dọn hẳn khi không còn cookie phiên nào để khôi phục.
+            // hiện lại nút Đăng nhập để xin token mới bằng tay (One Tap
+            // fix: không tự mở cửa sổ đăng nhập), lần Sync sau dùng
+            // token mới. Chỉ dọn hẳn khi không còn cookie phiên nào để
+            // khôi phục.
             driveState.token = null; driveState.restoredValid = false;
             if (readSessionCookie()) {
               driveState.sessionPending = true;
               renderDriveUI();
-              driveSignIn(true);
-              throw new Error("Phiên đăng nhập Google đã hết hạn — đang khôi phục thầm lặng, chờ vài giây rồi bấm Sync lại.");
+              throw new Error("Phiên đăng nhập Google đã hết hạn — bấm <b>Đăng nhập</b> để khôi phục rồi bấm Sync lại.");
             }
             driveState.sessionPending = false;
             clearSessionCookie();
@@ -6176,13 +6399,14 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function scheduleDrivePush() {
         if (!driveState.token) return;
         if (driveState.tokenExp && Date.now() > driveState.tokenExp) {
-          // Token hết hạn giữa chừng: còn cookie phiên thì xin token
-          // mới thầm lặng để phiên 7 ngày tiếp tục, thay vì văng ra.
+          // Token hết hạn giữa chừng: còn cookie phiên thì giữ phiên
+          // 7 ngày và hiện lại nút Đăng nhập để xin token mới bằng tay
+          // (One Tap fix: không tự mở cửa sổ đăng nhập), thay vì văng ra.
           driveState.token = null;
           if (readSessionCookie()) {
             driveState.sessionPending = true;
             renderDriveUI();
-            driveSignIn(true);
+            setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm <b>Đăng nhập</b> để khôi phục rồi đồng bộ lại.", true);
           } else {
             renderDriveUI();
           }
@@ -6259,7 +6483,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       }
       // ---------- nút đồng bộ Drive + sao lưu ----------
       var gInBtn = $("googleSignInBtn");
-      if (gInBtn) gInBtn.addEventListener("click", function () { driveSignIn(false); });
+      if (gInBtn) gInBtn.addEventListener("click", function () { driveSignIn(); });
       var gOutBtn = $("googleSignOutBtn");
       if (gOutBtn) gOutBtn.addEventListener("click", driveSignOut);
       var gSyncBtn = $("driveSyncBtn");
@@ -6272,9 +6496,21 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       });
       renderDriveUI();
       // ---------- cài đặt dịch trong menu profile ----------
-      function setTranslateSettingsStatus(html) {
+      function setTranslateSettingsStatus(html, isErr) {
         var el = $("translateSettingsStatus"); if (!el) return;
+        el.className = "transfer-status" + (isErr ? " err" : "");
         el.innerHTML = html;
+      }
+      // Trạng thái "Đã lưu / Chưa có key" của từng key (chỉ trạng thái,
+      // KHÔNG bao giờ hiện lại key thật; ô nhập luôn trống).
+      function refreshTranslateKeyState() {
+        [["gemini", "geminiKeyState", "geminiKeyDelete"], ["deepl", "deeplKeyState", "deeplKeyDelete"]].forEach(function (t) {
+          var st = $(t[1]), del = $(t[2]);
+          hasTranslateKey(t[0]).then(function (has) {
+            if (st) st.textContent = has ? "Đã lưu" : "Chưa có key";
+            if (del) del.hidden = !has;
+          });
+        });
       }
       function initTranslateSettings() {
         var sel = $("translateProvider");
@@ -6285,16 +6521,44 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             setTranslateSettingsStatus("Đã chọn nhà cung cấp dịch: <b>" + esc(sel.options[sel.selectedIndex].textContent) + "</b>.");
           });
         }
-        var gk = $("geminiKey");
-        if (gk) {
-          gk.value = translateKey("gemini");
-          gk.addEventListener("change", function () { lsSet(LS_TR_GEMINI, gk.value.trim()); setTranslateSettingsStatus(gk.value.trim() ? "Đã lưu API key Gemini trên trình duyệt này." : "Đã xoá API key Gemini."); });
+        function wireKey(kind, inputId, delId, label) {
+          var inp = $(inputId);
+          if (inp) {
+            // Ô nhập KHÔNG bao giờ điền sẵn key thật (kể cả đã lưu):
+            // gõ key mới rồi rời ô thì lưu mã hóa đè lên key cũ, xong
+            // xóa trắng ô ngay để key không nằm lại trong DOM.
+            inp.value = "";
+            inp.addEventListener("change", function () {
+              var v = inp.value.trim();
+              if (!v) return;
+              saveTranslateKey(kind, v).then(function () {
+                inp.value = "";
+                setTranslateSettingsStatus("Đã lưu API key " + label + " (mã hóa) trên trình duyệt này.");
+                refreshTranslateKeyState();
+              }, function () {
+                setTranslateSettingsStatus("Chưa lưu được API key " + label + " — trình duyệt không cho dùng kho mã hóa (IndexedDB/WebCrypto), thử tải lại trang rồi nhập lại.", true);
+              });
+            });
+          }
+          var del = $(delId);
+          if (del) del.addEventListener("click", function () {
+            if (inp) inp.value = "";
+            trKeyDelete(kind).then(function () {
+              setTranslateSettingsStatus("Đã xoá API key " + label + ".");
+              refreshTranslateKeyState();
+            }, function () {
+              setTranslateSettingsStatus("Chưa xoá được API key " + label + " — thử tải lại trang rồi bấm lại.", true);
+            });
+          });
         }
-        var dk = $("deeplKey");
-        if (dk) {
-          dk.value = translateKey("deepl");
-          dk.addEventListener("change", function () { lsSet(LS_TR_DEEPL, dk.value.trim()); setTranslateSettingsStatus(dk.value.trim() ? "Đã lưu API key DeepL trên trình duyệt này." : "Đã xoá API key DeepL."); });
-        }
+        wireKey("gemini", "geminiKey", "geminiKeyDelete", "Gemini");
+        wireKey("deepl", "deeplKey", "deeplKeyDelete", "DeepL");
+        refreshTranslateKeyState();
+        // Di chuyển key cũ (text thường trong localStorage) sang kho mã
+        // hóa, rồi xóa khỏi localStorage; xong thì cập nhật trạng thái.
+        migrateLegacyTranslateKeys().then(function (n) {
+          if (n) refreshTranslateKeyState();
+        });
       }
       initTranslateSettings();
       // ---------- menu hồ sơ thả xuống (góc phải trên cùng) ----------
@@ -6302,6 +6566,10 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function closeProfileMenu() {
         if (profileMenuEl) profileMenuEl.hidden = true;
         if (profileBtnEl) profileBtnEl.setAttribute("aria-expanded", "false");
+        // Key đang gõ dở mà chưa lưu thì xóa khỏi ô (không để key nằm
+        // lại trong DOM sau khi đóng menu; key đã lưu thì ô vốn trống).
+        var gk = $("geminiKey"); if (gk) gk.value = "";
+        var dk = $("deeplKey"); if (dk) dk.value = "";
       }
       if (profileBtnEl && profileMenuEl) {
         profileBtnEl.addEventListener("click", function (e) {
@@ -6318,25 +6586,28 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       }
       // Mở trang: ưu tiên phiên cookie 7 ngày — token khôi phục còn
       // hạn thì tự đồng bộ Drive ngay, không cần xin token mới. Cookie
-      // còn nhưng token hết hạn (sessionPending) thì xin token mới
-      // THẦM LẶNG; chưa có cookie thì cũng thử đăng nhập thầm lặng
-      // (chỉ thành công khi người học đã cấp quyền trước đó và còn
-      // phiên Google). Xin thầm lặng thất bại khi đang khôi phục
-      // phiên thì phiên VẪN GIỮ (cookie không bị xoá, chỉ tạm dừng
-      // đồng bộ và tự thử lại sau / khi có mạng); chỉ khi Google từ
-      // chối dứt khoát mới dọn phiên và hiện lại nút Đăng nhập (xem
-      // callback và error_callback ở token client).
+      // còn nhưng token hết hạn (sessionPending) thì KHÔNG tự xin token
+      // mới (One Tap fix 04/12: requestAccessToken tự chạy sẽ mở cửa sổ
+      // đăng nhập Google dù người học chưa bấm gì — đây chính là popup
+      // tự hiện khi mở trang / chuyển tab) — chỉ hiện lại nút Đăng nhập
+      // để người học bấm khi muốn khôi phục phiên. Chưa có cookie thì
+      // không làm gì: đăng nhập chỉ bắt đầu khi bấm nút Đăng nhập.
       window.addEventListener("load", function () {
         setTimeout(function () {
           if (driveState.restoredValid && driveState.token) { pullMergePush(); return; }
-          if (!driveState.token) driveSignIn(true);
+          if (driveState.sessionPending) {
+            renderDriveUI();
+            setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm <b>Đăng nhập</b> trong menu hồ sơ để khôi phục.", true);
+          }
         }, 1200);
       });
-      // Có mạng trở lại sau lúc mất mạng: thử xin token mới thầm lặng
-      // để khôi phục phiên đang chờ (sessionPending), thay vì để người
-      // học phải đăng nhập lại bằng tay.
+      // Có mạng trở lại sau lúc mất mạng: chỉ cập nhật giao diện và
+      // nhắc đăng nhập lại — KHÔNG tự xin token (One Tap fix).
       window.addEventListener("online", function () {
-        if (driveState.sessionPending && !driveState.token) driveSignIn(true);
+        if (driveState.sessionPending && !driveState.token) {
+          renderDriveUI();
+          setDriveStatus("Đã có mạng trở lại — bấm <b>Đăng nhập</b> để khôi phục phiên rồi bấm “Sync ngay lên Drive”.", true);
+        }
       });
       var dz = $("dropZone");
       if (dz) {
