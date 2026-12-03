@@ -1000,6 +1000,7 @@
       </section>
 
       <section class="add-box" aria-label="Từ đã tạo">
+        <input type="search" id="customSearchBox" class="search-box" placeholder="Lọc từ đã tạo… gõ chữ, cách đọc, romaji hoặc nghĩa" autocomplete="off" />
         <div id="customList"></div>
       </section>
       </div>
@@ -3821,6 +3822,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function renderCheckpoint() { /* Tính năng mốc đã bỏ — hàm giữ rỗng. */ }
       window.addEventListener("pagehide", function () { saveProgress(); });
       $("searchBox").addEventListener("input", renderList);
+      $("customSearchBox").addEventListener("input", renderCustomList);
       document.addEventListener("keydown", function (e) {
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
         if (e.key === "ArrowRight") $("nextBtn").click();
@@ -3893,8 +3895,29 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         box.innerHTML = "";
         var customs = ALL.filter(function (x) { return x.custom; });
         if (!customs.length) return;
-        var h = document.createElement("p"); h.className = "t-label"; h.textContent = "Từ tự tạo (" + customs.length + ")"; box.appendChild(h);
-        customs.forEach(function (x) {
+        // Lọc từ đã tạo theo ô tìm kiếm phía trên danh sách: khớp chữ,
+        // cách đọc, nghĩa, khóa/bài, hoặc romaji (dùng chung bộ nhớ đệm
+        // romajiCache với Tra cứu — không chuyển đổi lại ở đây).
+        var qEl = $("customSearchBox");
+        var q = qEl ? qEl.value.trim().toLowerCase() : "";
+        var qr = normalizeRomajiForMatch(q);
+        var qIsRomaji = qr && /[a-z]/.test(qr);
+        var shown = customs.filter(function (x) {
+          if (!q) return true;
+          return x.w.toLowerCase().indexOf(q) >= 0 ||
+                 x.r.toLowerCase().indexOf(q) >= 0 ||
+                 x.m.toLowerCase().indexOf(q) >= 0 ||
+                 (x.course + " / " + x.sec).toLowerCase().indexOf(q) >= 0 ||
+                 (qIsRomaji && romajiCache[x.id] && romajiCache[x.id].indexOf(qr) >= 0);
+        });
+        var h = document.createElement("p"); h.className = "t-label";
+        h.textContent = q ? ("Từ tự tạo (" + shown.length + " / " + customs.length + ")") : ("Từ tự tạo (" + customs.length + ")");
+        box.appendChild(h);
+        if (!shown.length) {
+          var em = document.createElement("p"); em.className = "t-note"; em.textContent = "Không có từ nào khớp."; box.appendChild(em);
+          return;
+        }
+        shown.forEach(function (x) {
           var row = document.createElement("div"); row.className = "custom-item";
           var w = document.createElement("span"); w.className = "jp"; w.textContent = x.w; row.appendChild(w);
           var r = document.createElement("span"); r.className = "jp"; r.textContent = x.r; row.appendChild(r);
