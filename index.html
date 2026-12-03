@@ -601,6 +601,11 @@
       .bulk-row .br-state { font-size: 12px; color: var(--good); font-weight: 600; white-space: nowrap; }
       .bulk-row.dup .br-state { color: var(--accent); white-space: normal; max-width: 220px; }
       .bulk-row.dup input { border-color: var(--accent); }
+      .kana-wrap { display: flex; gap: 4px; align-items: stretch; min-width: 0; }
+      .kana-wrap input { flex: 1 1 auto; min-width: 0; width: auto; }
+      .kana-mode-btn, .kana-flip-btn { flex: none; font: inherit; font-size: 13px; padding: 0 7px; min-height: 42px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; }
+      .kana-mode-btn { min-width: 44px; }
+      .kana-flip-btn { min-width: 32px; }
       @media (max-width: 560px) {
         .bulk-row { grid-template-columns: 1fr 1fr; }
         .bulk-row .br-meaning { grid-column: 1 / -1; }
@@ -908,7 +913,7 @@
         <div class="sync-box" aria-label="Đồng bộ Google Drive">
           <p class="t-label">Đồng bộ Google Drive</p>
           <p class="t-note">Đăng nhập Google và cấp quyền Drive để lưu tiến độ vào <strong>thư mục dữ liệu riêng của ứng dụng</strong> trên Drive của bạn (app data — không hiện lẫn với file thường, ứng dụng khác không xem được). Đăng nhập, <strong>Sync ngay</strong>, tải JSON và đăng xuất nằm ở <strong>menu hồ sơ ở góc phải trên cùng</strong> của trang: chưa đăng nhập thì ở đó hiện nút “Đăng nhập”, đăng nhập rồi thì bấm biểu tượng hồ sơ để mở menu thả xuống. Khi đã đăng nhập, trang còn <strong>tự đồng bộ</strong>: đẩy lên Drive sau mỗi thay đổi vài giây, và tải về rồi gộp khi mở trang / đăng nhập — với từng từ, bản ghi nào có <strong>thời gian đánh dấu mới hơn</strong> thì bản đó thắng.</p>
-          <p class="t-note"><strong>Phiên đăng nhập giữ 7 ngày:</strong> sau khi đăng nhập, phiên được lưu vào cookie của trình duyệt (hạn 7 ngày, tự gia hạn mỗi lần bạn mở trang) nên tải lại trang hay trang cập nhật bản mới vẫn còn đăng nhập; token hết hạn thì trang tự xin token mới thầm lặng, chỉ khi xin không được mới cần đăng nhập lại. Bấm <strong>Đăng xuất</strong> là cookie phiên bị xoá sạch.</p>
+          <p class="t-note"><strong>Phiên đăng nhập giữ 7 ngày:</strong> sau khi đăng nhập, phiên được lưu vào cookie của trình duyệt (hạn 7 ngày, tự gia hạn mỗi lần bạn mở trang) nên tải lại trang hay trang cập nhật bản mới vẫn còn đăng nhập; token hết hạn thì trang tự xin token mới thầm lặng; nếu mất mạng hay Google chưa trả lời thì phiên vẫn giữ nguyên (đồng bộ tạm dừng, tự thử lại khi có mạng), chỉ khi Google từ chối dứt khoát mới cần đăng nhập lại. Bấm <strong>Đăng xuất</strong> là cookie phiên bị xoá sạch.</p>
           <p class="t-note"><strong>Nếu đăng nhập xong mà đồng bộ báo lỗi 403:</strong> thường do một trong hai việc phía Google — chưa tick cấp quyền Drive ở màn hình đồng ý khi đăng nhập, hoặc project Google Cloud chưa bật <strong>Google Drive API</strong> (vào console.cloud.google.com → APIs &amp; Services → Library → “Google Drive API” → Enable). Thông báo lỗi đồng bộ trong menu hồ sơ sẽ chỉ rõ nguyên nhân nào.</p>
           <p class="t-label" style="margin-top:10px;">Lưu trữ trên máy này</p>
           <p class="t-note" id="storagePersistStatus">Đang kiểm tra trạng thái lưu trữ…</p>
@@ -987,9 +992,9 @@
           <div><label for="newWordCourse">Khóa</label><select id="newWordCourse"></select></div>
           <div><label for="newWordLesson">Bài</label><select id="newWordLesson"></select></div>
           <div><label for="newWordSource">Nguồn</label><select id="newWordSource"><option value="tu-tao" selected>Tự tạo</option><option value="tu-vung-chinh">Từ vựng chính</option><option value="bai-tap">Bài tập</option><option value="bai-hoc">Bài học</option><option value="kanji">Kanji</option></select></div>
-          <div><label for="newWordText">Từ (kanji / kana)</label><input id="newWordText" type="text" placeholder="Nhập từ tiếng Nhật…" autocomplete="off" /></div>
+          <div><label for="newWordText">Từ (kanji / kana)</label><span class="kana-wrap"><input id="newWordText" type="text" placeholder="Nhập từ tiếng Nhật… (gõ romaji tự chuyển kana)" autocomplete="off" /><button type="button" class="kana-mode-btn" id="newWordModeBtn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" id="newWordFlipBtn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span></div>
           <div class="full" id="newLessonWrap"><label for="newWordLessonNew">Tên bài mới (chỉ khi chọn “Tạo bài mới…”)</label><input id="newWordLessonNew" type="text" placeholder="Ví dụ: L9 Katsudoo" autocomplete="off" /></div>
-          <div><label for="newWordReading">Cách đọc</label><input id="newWordReading" type="text" placeholder="Nhập cách đọc (hiragana)…" autocomplete="off" /></div>
+          <div><label for="newWordReading">Cách đọc</label><span class="kana-wrap"><input id="newWordReading" type="text" placeholder="Nhập cách đọc (gõ romaji tự chuyển kana)…" autocomplete="off" /><button type="button" class="kana-mode-btn" id="newReadingModeBtn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" id="newReadingFlipBtn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span></div>
           <div class="full"><label for="newWordMeaning">Nghĩa tiếng Việt</label><input id="newWordMeaning" type="text" placeholder="Nhập nghĩa tiếng Việt…" autocomplete="off" /></div>
         </div>
         <div class="transfer-row" style="margin-top:8px;">
@@ -1149,6 +1154,172 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           .replace(/[ōô]/g, "o").replace(/[ūû]/g, "u").replace(/[ēê]/g, "e").replace(/[āâ]/g, "a").replace(/[īî]/g, "i")
           .replace(/ou/g, "o").replace(/oo/g, "o").replace(/uu/g, "u").replace(/ee/g, "e").replace(/aa/g, "a").replace(/ii/g, "i")
           .replace(/\s+/g, "");
+      }
+      // ---------- gõ romaji tự chuyển sang kana (IME) ----------
+      // Gõ romaji trong ô chữ / ô cách đọc thì chuyển ngay thành kana,
+      // không cần bàn phím tiếng Nhật riêng; gõ kana trực tiếp thì để
+      // nguyên, ô nghĩa tiếng Việt không đụng. Chiều ngược của
+      // kanaToRomaji (Hepburn): âm đôi (kya, sha...), sokuon
+      // (kippu → きっぷ), ん (konnichiha → こんにちは), trường âm
+      // viết dạng ou/uu (toukyou → とうきょう).
+      // Chữ "n" cuối đoạn gõ giữ lại dạng Latin để chờ phân biệt
+      // (konnichiha: gõ "konn" chưa vội thành こんん) — lúc rời ô
+      // (blur) hoặc lúc lưu mới chốt thành ん.
+      var ROMAJI_HIRA_4 = { "tchi":"っち","tcha":"っちゃ","tchu":"っちゅ","tcho":"っちょ" };
+      var ROMAJI_HIRA_3 = { "kya":"きゃ","kyu":"きゅ","kyo":"きょ","sha":"しゃ","shu":"しゅ","sho":"しょ","cha":"ちゃ","chu":"ちゅ","cho":"ちょ","nya":"にゃ","nyu":"にゅ","nyo":"にょ","hya":"ひゃ","hyu":"ひゅ","hyo":"ひょ","mya":"みゃ","myu":"みゅ","myo":"みょ","rya":"りゃ","ryu":"りゅ","ryo":"りょ","gya":"ぎゃ","gyu":"ぎゅ","gyo":"ぎょ","bya":"びゃ","byu":"びゅ","byo":"びょ","pya":"ぴゃ","pyu":"ぴゅ","pyo":"ぴょ","shi":"し","chi":"ち","tsu":"つ" };
+      var ROMAJI_HIRA_2 = { "ka":"か","ki":"き","ku":"く","ke":"け","ko":"こ","sa":"さ","si":"し","su":"す","se":"せ","so":"そ","ta":"た","ti":"ち","tu":"つ","te":"て","to":"と","na":"な","ni":"に","nu":"ぬ","ne":"ね","no":"の","ha":"は","hi":"ひ","fu":"ふ","hu":"ふ","he":"へ","ho":"ほ","ma":"ま","mi":"み","mu":"む","me":"め","mo":"も","ya":"や","yu":"ゆ","yo":"よ","ra":"ら","ri":"り","ru":"る","re":"れ","ro":"ろ","wa":"わ","wo":"を","ga":"が","gi":"ぎ","gu":"ぐ","ge":"げ","go":"ご","za":"ざ","ji":"じ","zi":"じ","zu":"ず","ze":"ぜ","zo":"ぞ","da":"だ","di":"ぢ","du":"づ","de":"で","do":"ど","ja":"じゃ","ju":"じゅ","jo":"じょ","ba":"ば","bi":"び","bu":"ぶ","be":"べ","bo":"ぼ","pa":"ぱ","pi":"ぴ","pu":"ぷ","pe":"ぺ","po":"ぽ","vu":"ゔ" };
+      var ROMAJI_HIRA_1 = { "a":"あ","i":"い","u":"う","e":"え","o":"お","ō":"おう","ū":"うう","ē":"えい","ā":"ああ","ī":"いい" };
+      function romajiToHiragana(text, final) {
+        var s = String(text || "").toLowerCase();
+        var out = "";
+        var i = 0;
+        function isVowel(ch) { return ch === "a" || ch === "i" || ch === "u" || ch === "e" || ch === "o"; }
+        function isConsonant(ch) { return ch >= "a" && ch <= "z" && !isVowel(ch); }
+        while (i < s.length) {
+          var ch = s[i];
+          // Sokuon: phụ âm đôi (trừ n) → っ, vd kippu → きっぷ.
+          if (isConsonant(ch) && ch !== "n" && s[i + 1] === ch) { out += "っ"; i++; continue; }
+          if (ch === "n") {
+            var nx = s[i + 1];
+            if (nx === "'" || nx === "’") { out += "ん"; i += 2; continue; }
+            if (!nx || (!isVowel(nx) && nx !== "y")) {
+              // "n" đứng cuối hoặc trước phụ âm → ん; nhưng khi đang
+              // gõ (chưa chốt) thì "n" cuối đoạn giữ lại để chờ chữ
+              // sau phân biệt (konnichiha, onna...).
+              if (!final && !nx) { out += "n"; i++; continue; }
+              // "nn" cuối đoạn đã chốt: chữ n trước nó đã thành ん
+              // rồi nên không thêm ん nữa (gõ "konn" ra こん, không
+              // phải こんん; "onna" thì n thứ hai đi với "na" → な).
+              if (final && !nx && s[i - 1] === "n") { i++; continue; }
+              out += "ん"; i++; continue;
+            }
+            // n + nguyên âm / y → na, ni, nya...: rơi xuống khớp dài.
+          }
+          var m4 = s.slice(i, i + 4);
+          if (ROMAJI_HIRA_4[m4]) { out += ROMAJI_HIRA_4[m4]; i += 4; continue; }
+          var m3 = s.slice(i, i + 3);
+          if (ROMAJI_HIRA_3[m3]) { out += ROMAJI_HIRA_3[m3]; i += 3; continue; }
+          var m2 = s.slice(i, i + 2);
+          if (ROMAJI_HIRA_2[m2]) { out += ROMAJI_HIRA_2[m2]; i += 2; continue; }
+          var m1 = s[i];
+          if (ROMAJI_HIRA_1[m1]) { out += ROMAJI_HIRA_1[m1]; i++; continue; }
+          out += ch; i++; // ký tự lạ (dấu cách...) thì giữ nguyên
+        }
+        return out;
+      }
+      // Đổi hiragana ↔ katakana theo từng ký tự (dịch mã 0x60): trường
+      // âm ー, kanji, chữ Latin giữ nguyên. Dùng cho chế độ gõ カナ và
+      // nút lật chữ đã gõ.
+      function hiraToKata(s) {
+        return String(s || "").replace(/[ぁ-ゖ]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) + 0x60); });
+      }
+      function kataToHira(s) {
+        return String(s || "").replace(/[ァ-ヶ]/g, function (ch) {
+          if (ch === "ー") return ch;
+          return String.fromCharCode(ch.charCodeAt(0) - 0x60);
+        });
+      }
+      // Nguyên âm của từng kana — dùng để gộp trường âm ở chế độ カナ.
+      // Ghi cả hiragana lẫn katakana vì ở chế độ カナ, chữ đã có trong
+      // ô là katakana (ký tự đứng ngay trước đoạn romaji vừa gõ cũng
+      // có thể là katakana).
+      var KANA_VOWEL = { "あ":"a","い":"i","う":"u","え":"e","お":"o","ぁ":"a","ぃ":"i","ぅ":"u","ぇ":"e","ぉ":"o","か":"a","き":"i","く":"u","け":"e","こ":"o","さ":"a","し":"i","す":"u","せ":"e","そ":"o","た":"a","ち":"i","つ":"u","て":"e","と":"o","な":"a","に":"i","ぬ":"u","ね":"e","の":"o","は":"a","ひ":"i","ふ":"u","へ":"e","ほ":"o","ま":"a","み":"i","む":"u","め":"e","も":"o","や":"a","ゆ":"u","よ":"o","ゃ":"a","ゅ":"u","ょ":"o","ら":"a","り":"i","る":"u","れ":"e","ろ":"o","わ":"a","を":"o","ゐ":"i","ゑ":"e","が":"a","ぎ":"i","ぐ":"u","げ":"e","ご":"o","ざ":"a","じ":"i","ず":"u","ぜ":"e","ぞ":"o","だ":"a","ぢ":"i","づ":"u","で":"e","ど":"o","ば":"a","び":"i","ぶ":"u","べ":"e","ぼ":"o","ぱ":"a","ぴ":"i","ぷ":"u","ぺ":"e","ぽ":"o","ゔ":"u","ア":"a","イ":"i","ウ":"u","エ":"e","オ":"o","ァ":"a","ィ":"i","ゥ":"u","ェ":"e","ォ":"o","カ":"a","キ":"i","ク":"u","ケ":"e","コ":"o","サ":"a","シ":"i","ス":"u","セ":"e","ソ":"o","タ":"a","チ":"i","ツ":"u","テ":"e","ト":"o","ナ":"a","ニ":"i","ヌ":"u","ネ":"e","ノ":"o","ハ":"a","ヒ":"i","フ":"u","ヘ":"e","ホ":"o","マ":"a","ミ":"i","ム":"u","メ":"e","モ":"o","ヤ":"a","ユ":"u","ヨ":"o","ャ":"a","ュ":"u","ョ":"o","ラ":"a","リ":"i","ル":"u","レ":"e","ロ":"o","ワ":"a","ヲ":"o","ヰ":"i","ヱ":"e","ガ":"a","ギ":"i","グ":"u","ゲ":"e","ゴ":"o","ザ":"a","ジ":"i","ズ":"u","ゼ":"e","ゾ":"o","ダ":"a","ヂ":"i","ヅ":"u","デ":"e","ド":"o","バ":"a","ビ":"i","ブ":"u","ベ":"e","ボ":"o","パ":"a","ピ":"i","プ":"u","ペ":"e","ポ":"o","ヴ":"u" };
+      // Gộp nguyên âm dài thành ー (chỉ dùng ở chế độ カナ — từ mượn
+      // viết trường âm bằng ー: konpyuuta → コンピュータ, koohii →
+      // コーヒー). Một nguyên âm đứng ngay sau kana cùng nguyên âm thì
+      // thành ー, kể cả sau âm đôi (ぴゅ + う → ぴゅー). Chế độ ひら
+      // không gộp (すう, とうきょう giữ nguyên dạng kana đôi).
+      function collapseKataLongVowels(s) {
+        var out = "";
+        for (var i = 0; i < s.length; i++) {
+          var ch = s[i];
+          var v = KANA_VOWEL[ch];
+          if (v && out.length) {
+            var pv = KANA_VOWEL[out[out.length - 1]];
+            if (pv && pv === v) { out += "ー"; continue; }
+          }
+          out += ch;
+        }
+        return out;
+      }
+      // Chuyển một đoạn romaji thành kana, có tính chế độ ひら/カナ và
+      // chữ kana đứng ngay trước đoạn (prevChar) để gộp trường âm ở
+      // ranh giới (gõ từng chữ: "konpyu" rồi "u" → ぴゅー).
+      function convertRomajiRun(run, final, kata, prevChar) {
+        var conv = romajiToHiragana(run, !!final);
+        if (kata) conv = hiraToKata(collapseKataLongVowels((prevChar || "") + conv).slice(prevChar ? 1 : 0));
+        return conv;
+      }
+      function flipKanaField(el) {
+        if (!el) return;
+        var v = el.value, out = "";
+        for (var i = 0; i < v.length; i++) {
+          var c = v.charCodeAt(i);
+          if (c >= 0x3041 && c <= 0x3096) out += String.fromCharCode(c + 0x60);
+          else if (c >= 0x30A1 && c <= 0x30F6 && v[i] !== "ー") out += String.fromCharCode(c - 0x60);
+          else out += v[i];
+        }
+        el.value = out;
+      }
+      function isRomajiChar(ch) {
+        return /[a-zA-Z'’ōŌūŪēĒāĀīĪ]/.test(ch);
+      }
+      function kanaModeOf(el) { return (el && el.dataset && el.dataset.kanaMode === "kata") ? "kata" : "hira"; }
+      // Chuyển đoạn romaji quanh vị trí con trỏ thành kana ngay khi gõ.
+      // Chỉ đoạn chữ Latin quanh con trỏ được chuyển — kana / kanji đã
+      // có trong ô giữ nguyên, nên từ lẫn lộn gõ được từng phần (gõ
+      // "taberu" ở chế độ ひら, chuyển sang カナ rồi gõ "satsu" tiếp
+      // thành たべるサツ).
+      function romajiImeConvert(el, final) {
+        if (!el) return;
+        var v = el.value;
+        var caret = (typeof el.selectionStart === "number") ? el.selectionStart : v.length;
+        var start = caret;
+        while (start > 0 && isRomajiChar(v.charAt(start - 1))) start--;
+        var end = caret;
+        while (end < v.length && isRomajiChar(v.charAt(end))) end++;
+        if (start === end) return;
+        var run = v.slice(start, end);
+        var conv = convertRomajiRun(run, !!final, kanaModeOf(el) === "kata", start > 0 ? v.charAt(start - 1) : "");
+        if (conv === run) return;
+        el.value = v.slice(0, start) + conv + v.slice(end);
+        var nc = start + conv.length;
+        try { el.setSelectionRange(nc, nc); } catch (e) {}
+      }
+      function finalizeRomajiInput(el) {
+        if (!el) return;
+        // Chốt đoạn romaji còn dở ở cuối ô (đặc biệt "n" cuối chờ phân
+        // biệt) thành kana khi rời ô / lúc lưu.
+        var v = el.value;
+        var m = v.match(/[a-zA-Z'’ōŌūŪēĒāĀīĪ]+$/);
+        if (!m) return;
+        var run = m[0];
+        var prevCh = (v.length - run.length > 0) ? v.charAt(v.length - run.length - 1) : "";
+        var conv = convertRomajiRun(run, true, kanaModeOf(el) === "kata", prevCh);
+        if (conv !== run) el.value = v.slice(0, v.length - run.length) + conv;
+      }
+      function attachRomajiIme(el) {
+        if (!el || el.dataset.romajiIme) return;
+        el.dataset.romajiIme = "1";
+        el.addEventListener("input", function () { romajiImeConvert(el, false); });
+        el.addEventListener("blur", function () { finalizeRomajiInput(el); });
+      }
+      // Nút chuyển chế độ gõ romaji (ひら / カナ) và nút lật chữ đã gõ
+      // (ひら ↔ カナ) đặt cạnh từng ô nhập kana. Chế độ chỉ ảnh hưởng
+      // phần romaji gõ SAU khi chuyển — chữ đã có trong ô giữ nguyên.
+      function wireKanaButtons(inputEl, modeBtn, flipBtn) {
+        if (!inputEl) return;
+        if (modeBtn) modeBtn.addEventListener("click", function () {
+          var next = kanaModeOf(inputEl) === "kata" ? "hira" : "kata";
+          inputEl.dataset.kanaMode = next;
+          modeBtn.textContent = (next === "kata") ? "カナ" : "ひら";
+          modeBtn.title = (next === "kata") ? "Đang gõ romaji → katakana — bấm để đổi sang hiragana" : "Đang gõ romaji → hiragana — bấm để đổi sang katakana";
+          inputEl.focus();
+        });
+        if (flipBtn) flipBtn.addEventListener("click", function () {
+          flipKanaField(inputEl);
+          inputEl.focus();
+        });
       }
       function rebuildAll() {
         ALL = []; byId = {}; byLegacy = {}; romajiCache = {};
@@ -4179,6 +4350,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         if (t) t.value = ""; if (r) r.value = ""; if (m) m.value = "";
       }
       function onAddWordClick() {
+        finalizeRomajiInput($("newWordText"));
+        finalizeRomajiInput($("newWordReading"));
         var course = $("newWordCourse").value;
         var lessonSel = $("newWordLesson").value;
         var lessonNew = ($("newWordLessonNew").value || "").trim();
@@ -4472,8 +4645,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       //    sơ, ẩn nút Đăng nhập) và tự đồng bộ Drive;
       //  - cookie còn nhưng token đã hết hạn (token Google chỉ sống
       //    ~1 giờ) → giữ giao diện đã đăng nhập và xin token mới THẦM
-      //    LẶNG; xin được thì lưu cookie mới, xin không được mới hiện
-      //    lại nút Đăng nhập.
+      //    LẶNG; xin được thì lưu cookie mới. Xin không được do mất
+      //    mạng / lỗi thoáng qua thì GIỮ NGUYÊN phiên (cookie không bị
+      //    xoá, đồng bộ tạm dừng, tự thử lại sau 60 giây và khi có
+      //    mạng lại); chỉ khi Google từ chối dứt khoát
+      //    (access_denied / invalid_grant) mới dọn phiên và hiện lại
+      //    nút Đăng nhập.
       // Bấm Đăng xuất là xoá sạch cookie phiên — không sót dữ liệu
       // đăng nhập nào trong trình duyệt.
       var SESSION_COOKIE_NAME = "marugoto_google_session";
@@ -4506,6 +4683,28 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           document.cookie = SESSION_COOKIE_NAME + "=" + sessionCookieAttrs("Thu, 01 Jan 1970 00:00:00 GMT");
           document.cookie = SESSION_COOKIE_NAME + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
         } catch (e) {}
+      }
+      // Lỗi xác thực DỨT KHOÁT (Google từ chối cấp token mới): chỉ
+      // những lỗi này mới được dọn phiên đăng nhập. Lỗi thoáng qua
+      // (mất mạng, Google chưa trả lời, cửa sổ bị đóng...) thì KHÔNG
+      // được xoá cookie phiên — phiên 7 ngày vẫn còn, chỉ tạm dừng
+      // đồng bộ và thử xin token lại sau.
+      // callback của token client trả resp.error; error_callback trả
+      // đối tượng lỗi có .type / .message — kiểm tra cả ba chỗ.
+      function isDefinitiveAuthError(err) {
+        if (!err) return false;
+        var code = String(err.error || err.type || "").toLowerCase();
+        var msg = String(err.message || "").toLowerCase();
+        return code === "access_denied" || code === "invalid_grant" || code === "unauthorized_client" ||
+          msg.indexOf("access_denied") >= 0 || msg.indexOf("invalid_grant") >= 0;
+      }
+      var silentRetryTimer = null;
+      function scheduleSilentRetry() {
+        if (silentRetryTimer) return;
+        silentRetryTimer = setTimeout(function () {
+          silentRetryTimer = null;
+          if (driveState.sessionPending && !driveState.token) driveSignIn(true);
+        }, 60000);
       }
       // Khôi phục phiên từ cookie ngay khi trang tải (nếu có).
       (function restoreSessionFromCookie() {
@@ -4595,6 +4794,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             var wasSilent = driveState.silentAttempt;
             driveState.silentAttempt = false;
             if (resp && resp.access_token) {
+              if (silentRetryTimer) { clearTimeout(silentRetryTimer); silentRetryTimer = null; }
               driveState.token = resp.access_token;
               driveState.tokenExp = Date.now() + ((resp.expires_in || 3500) * 1000);
               driveState.sessionPending = false;
@@ -4619,20 +4819,37 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             } else if (!wasSilent) {
               setDriveStatus("Đăng nhập chưa hoàn tất — Google không cấp quyền truy cập Drive. Hãy thử lại và đồng ý cấp quyền Drive khi được hỏi.", true);
             } else if (driveState.sessionPending) {
-              // Xin token thầm lặng để khôi phục phiên thất bại: dọn
-              // phiên hẳn, hiện lại nút Đăng nhập.
-              driveState.sessionPending = false;
-              clearSessionCookie();
-              renderDriveUI();
-            }
-          },
-          error_callback: function () {
-            if (driveState.silentAttempt) {
-              driveState.silentAttempt = false;
-              if (driveState.sessionPending) {
+              if (isDefinitiveAuthError(resp)) {
+                // Google từ chối dứt khoát (đã thu hồi quyền / phiên
+                // Google hết): dọn phiên hẳn, hiện lại nút Đăng nhập.
                 driveState.sessionPending = false;
                 clearSessionCookie();
                 renderDriveUI();
+                setDriveStatus("Phiên đăng nhập Google đã hết hiệu lực — bấm <b>Đăng nhập</b> để đăng nhập lại.", true);
+              } else {
+                // Lỗi thoáng qua (mất mạng, Google chưa trả lời...):
+                // GIỮ cookie phiên và giao diện đã đăng nhập, đồng bộ
+                // tạm dừng, tự xin lại sau 60 giây và khi có mạng lại.
+                scheduleSilentRetry();
+                renderDriveUI();
+                setDriveStatus("Đang chờ khôi phục phiên đăng nhập (mất mạng hoặc Google chưa trả lời) — tiến độ trên máy này vẫn an toàn trong IndexedDB, sẽ tự thử lại.", true);
+              }
+            }
+          },
+          error_callback: function (err) {
+            if (driveState.silentAttempt) {
+              driveState.silentAttempt = false;
+              if (driveState.sessionPending) {
+                if (isDefinitiveAuthError(err)) {
+                  driveState.sessionPending = false;
+                  clearSessionCookie();
+                  renderDriveUI();
+                  setDriveStatus("Phiên đăng nhập Google đã hết hiệu lực — bấm <b>Đăng nhập</b> để đăng nhập lại.", true);
+                } else {
+                  scheduleSilentRetry();
+                  renderDriveUI();
+                  setDriveStatus("Đang chờ khôi phục phiên đăng nhập (mất mạng hoặc Google chưa trả lời) — tiến độ trên máy này vẫn an toàn trong IndexedDB, sẽ tự thử lại.", true);
+                }
               }
               return;
             }
@@ -4698,7 +4915,18 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         opts.headers["Authorization"] = "Bearer " + driveState.token;
         return fetch(path, opts).then(function (r) {
           if (r.status === 401) {
-            driveState.token = null; driveState.sessionPending = false; driveState.restoredValid = false;
+            // Token bị Drive từ chối (thường chỉ là hết hạn 1 giờ):
+            // cookie phiên 7 ngày vẫn còn thì KHÔNG xoá — giữ phiên,
+            // xin token mới thầm lặng, lần Sync sau dùng token mới.
+            // Chỉ dọn hẳn khi không còn cookie phiên nào để khôi phục.
+            driveState.token = null; driveState.restoredValid = false;
+            if (readSessionCookie()) {
+              driveState.sessionPending = true;
+              renderDriveUI();
+              driveSignIn(true);
+              throw new Error("Phiên đăng nhập Google đã hết hạn — đang khôi phục thầm lặng, chờ vài giây rồi bấm Sync lại.");
+            }
+            driveState.sessionPending = false;
             clearSessionCookie();
             renderDriveUI();
             throw new Error("Phiên đăng nhập Google đã hết hạn — bấm đăng nhập lại rồi Sync.");
@@ -4960,13 +5188,21 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // THẦM LẶNG; chưa có cookie thì cũng thử đăng nhập thầm lặng
       // (chỉ thành công khi người học đã cấp quyền trước đó và còn
       // phiên Google). Xin thầm lặng thất bại khi đang khôi phục
-      // phiên thì phiên bị dọn sạch và nút Đăng nhập hiện lại (xem
-      // error_callback ở token client).
+      // phiên thì phiên VẪN GIỮ (cookie không bị xoá, chỉ tạm dừng
+      // đồng bộ và tự thử lại sau / khi có mạng); chỉ khi Google từ
+      // chối dứt khoát mới dọn phiên và hiện lại nút Đăng nhập (xem
+      // callback và error_callback ở token client).
       window.addEventListener("load", function () {
         setTimeout(function () {
           if (driveState.restoredValid && driveState.token) { pullMergePush(); return; }
           if (!driveState.token) driveSignIn(true);
         }, 1200);
+      });
+      // Có mạng trở lại sau lúc mất mạng: thử xin token mới thầm lặng
+      // để khôi phục phiên đang chờ (sessionPending), thay vì để người
+      // học phải đăng nhập lại bằng tay.
+      window.addEventListener("online", function () {
+        if (driveState.sessionPending && !driveState.token) driveSignIn(true);
       });
       var dz = $("dropZone");
       if (dz) {
@@ -5055,6 +5291,10 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         copyTextToClipboard(ta.value, "<b>Đã sao chép nội dung trong ô</b> — dán vào một file .json để lưu / nhập lại ở trang khác.");
       });
       $("addWordBtn").addEventListener("click", onAddWordClick);
+      attachRomajiIme($("newWordText"));
+      attachRomajiIme($("newWordReading"));
+      wireKanaButtons($("newWordText"), $("newWordModeBtn"), $("newWordFlipBtn"));
+      wireKanaButtons($("newWordReading"), $("newReadingModeBtn"), $("newReadingFlipBtn"));
       var cancelEditBtnEl = $("cancelEditBtn");
       if (cancelEditBtnEl) cancelEditBtnEl.addEventListener("click", function () { cancelEditWord(); setAddWordStatus("Đã huỷ sửa — form đã trở về thêm từ mới.", false); });
       $("newWordCourse").addEventListener("change", renderAddForm);
@@ -5066,8 +5306,9 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // xoá tiếp) hoặc tạo bài mới. Mỗi hàng gồm
       // chữ / cách đọc / nghĩa: bấm Enter là TỰ LƯU từ của hàng đó và
       // xuống hàng mới; rời khỏi hàng (change) cũng tự lưu; quay lại sửa
-      // hàng nào thì từ đó tự cập nhật. Được để trống 2 trong 3 ô — ô chữ
-      // trống thì lấy cách đọc, rồi nghĩa, làm chữ hiển thị. Nút "Lưu &
+      // hàng nào thì từ đó tự cập nhật. Mỗi ô lưu đúng nội dung của ô
+      // đó — ô chữ trống thì KHÔNG lưu (không lấy cách đọc hay nghĩa
+      // làm chữ). Nút "Lưu &
       // thoát" ở dưới cùng bên phải: lưu nốt mọi hàng rồi về tab Học.
       // Trùng từ: kiểm tra TOÀN CỤC (mọi khóa) — trùng hoàn toàn chữ
       // (kanji/kana) hoặc trùng hoàn toàn cách đọc thì báo trùng ngay
@@ -5100,6 +5341,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         rowEl.classList.toggle("dup", !!isDup);
       }
       function saveBulkRow(rowEl) {
+        finalizeRomajiInput(rowEl.querySelector(".br-word"));
+        finalizeRomajiInput(rowEl.querySelector(".br-reading"));
         var w = rowEl.querySelector(".br-word").value.trim();
         var r = rowEl.querySelector(".br-reading").value.trim();
         var m = rowEl.querySelector(".br-meaning").value.trim();
@@ -5108,15 +5351,21 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         if (!t.course || !courseOf(t.course)) { setBulkStatus("Chưa chọn khóa.", true); return false; }
         if (!t.lesson) { setBulkStatus("Chưa chọn bài — nếu tạo bài mới thì gõ tên bài, dạng <b>L? Katsudoo / Rikai</b>.", true); return false; }
         if (t.isNew && !/^L\d+\s+(Katsudoo|Rikai)$/.test(t.lesson)) { setBulkStatus("Tên bài mới chưa đúng dạng — gõ theo dạng <b>L? Katsudoo / Rikai</b>, ví dụ L9 Katsudoo.", true); return false; }
-        var wtext = w || r || m;
-        // Kiểm tra chữ Nhật: ô chữ phải là chữ Nhật, ô cách đọc phải
-        // là kana. Hàng chỉ có nghĩa tiếng Việt (wtext lấy từ ô nghĩa)
-        // thì không có gì để phát âm — không lưu, báo lỗi ngay trên
-        // hàng để sửa lại.
+        // Mỗi ô lưu đúng nội dung của ô đó, không tự điền chéo: ô chữ
+        // chỉ lấy từ ô chữ, ô cách đọc chỉ lấy từ ô cách đọc, ô nghĩa
+        // chỉ lấy từ ô nghĩa. Ô chữ trống thì KHÔNG lưu (dù ô cách
+        // đọc có hiragana cũng không được đẩy sang làm ô chữ).
+        var wtext = w;
+        if (!wtext) {
+          rowEl.classList.add("err-row");
+          setBulkRowState(rowEl, "✗ Chưa nhập chữ ở ô chữ (kanji / kana) — hàng chưa lưu", false);
+          setBulkStatus("Một hàng chưa lưu: <b>ô chữ đang trống</b> — gõ chữ tiếng Nhật (kanji / kana) vào ô chữ rồi lưu; cách đọc không tự chuyển thành ô chữ.", true);
+          return false;
+        }
         if (!isJapaneseWordText(wtext)) {
           rowEl.classList.add("err-row");
-          setBulkRowState(rowEl, "✗ Cần chữ tiếng Nhật ở ô chữ (kanji / kana) hoặc ô cách đọc (kana) — hàng chưa lưu", false);
-          setBulkStatus("Một hàng chưa lưu: ô chữ phải là <b>chữ tiếng Nhật</b> và ô cách đọc phải là <b>hiragana / katakana</b> — hàng chỉ có nghĩa tiếng Việt thì từ không phát âm được.", true);
+          setBulkRowState(rowEl, "✗ Ô chữ phải là chữ tiếng Nhật (kanji / kana) — hàng chưa lưu", false);
+          setBulkStatus("Một hàng chưa lưu: ô chữ phải là <b>chữ tiếng Nhật</b> và ô cách đọc phải là <b>hiragana / katakana</b>.", true);
           return false;
         }
         if (r && !isKanaReadingText(r)) {
@@ -5158,11 +5407,14 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function makeBulkRow(wordObj) {
         var row = document.createElement("div");
         row.className = "bulk-row";
-        row.innerHTML = '<input type="text" class="br-word" placeholder="Chữ (kanji / kana)" autocomplete="off" />' +
-          '<input type="text" class="br-reading" placeholder="Cách đọc (hiragana)" autocomplete="off" />' +
+        row.innerHTML = '<span class="kana-wrap"><input type="text" class="br-word" placeholder="Chữ (kanji / kana) — gõ romaji tự chuyển kana" autocomplete="off" /><button type="button" class="kana-mode-btn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span>' +
+          '<span class="kana-wrap"><input type="text" class="br-reading" placeholder="Cách đọc (hiragana) — gõ romaji tự chuyển kana" autocomplete="off" /><button type="button" class="kana-mode-btn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span>' +
           '<input type="text" class="br-meaning" placeholder="Nghĩa tiếng Việt" autocomplete="off" />' +
           '<span class="br-state" aria-live="polite"></span>' +
           '<button type="button" class="wact danger br-del" title="Xoá hàng này và từ đã lưu của hàng (bấm 2 lần để xác nhận)">✕</button>';
+        var kWraps = row.querySelectorAll(".kana-wrap");
+        if (kWraps[0]) { attachRomajiIme(kWraps[0].querySelector(".br-word")); wireKanaButtons(kWraps[0].querySelector(".br-word"), kWraps[0].querySelector(".kana-mode-btn"), kWraps[0].querySelector(".kana-flip-btn")); }
+        if (kWraps[1]) { attachRomajiIme(kWraps[1].querySelector(".br-reading")); wireKanaButtons(kWraps[1].querySelector(".br-reading"), kWraps[1].querySelector(".kana-mode-btn"), kWraps[1].querySelector(".kana-flip-btn")); }
         if (wordObj) {
           row.dataset.wordId = wordObj.id;
           row.querySelector(".br-word").value = wordObj.word;
