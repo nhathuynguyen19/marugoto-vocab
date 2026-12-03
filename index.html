@@ -950,10 +950,12 @@
           <div><label for="bulkLesson">Bài</label><select id="bulkLesson"></select></div>
           <div class="full" id="bulkLessonWrap"><label for="bulkLessonNew">Tên bài mới (chỉ khi chọn “Tạo bài mới…”)</label><input id="bulkLessonNew" type="text" placeholder="Ví dụ: L9 Katsudoo" autocomplete="off" /></div>
         </div>
+        <div class="transfer-row" style="margin:8px 0;">
+          <button type="button" class="tool-btn" id="bulkAddRowBtn">+ Thêm hàng</button>
+        </div>
         <div id="bulkRows"></div>
         <p class="transfer-status" id="bulkStatus" aria-live="polite"></p>
         <div class="transfer-row" style="margin-top:8px; justify-content:flex-end;">
-          <button type="button" class="tool-btn" id="bulkAddRowBtn">+ Thêm hàng</button>
           <button type="button" class="tool-btn" id="bulkSaveBtn">Lưu &amp; thoát</button>
         </div>
         <div class="danger-zone">
@@ -1377,7 +1379,6 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           try { window.localStorage.setItem(STORAGE_KEY, snapshot); } catch (e) { /* IndexedDB đã nhận */ }
           updateSaveStatus(store.savedAt);
           if (typeof scheduleDrivePush === "function") scheduleDrivePush();
-          if (typeof maybeAutoBackup === "function") maybeAutoBackup();
         } catch (e) {
           storageOK = false;
           updateSaveStatus(0);
@@ -1450,27 +1451,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           el.textContent = "Dữ liệu lưu trong IndexedDB trên máy này.";
         }
       }
-      // ----- Sao lưu JSON tự động (lưới an toàn cuối cùng) -----
-      // Tối đa 1 lần tự tải trong mỗi lần mở trang, khi số từ đã đánh dấu
-      // tăng đáng kể so với lần sao lưu trước; nút tải thủ công ở tab
-      // Dữ liệu luôn sẵn sàng. Thông tin lần sao lưu gần nhất lưu trong
-      // IndexedDB (khóa riêng backupMeta).
-      var autoBackupDoneThisSession = false;
-      function maybeAutoBackup() {
-        if (autoBackupDoneThisSession) return;
-        var marked = Object.keys(state.srs || {}).length;
-        if (marked < 10) return;
-        idbGet("backupMeta").then(function (meta) {
-          var lastCount = (meta && typeof meta.count === "number") ? meta.count : 0;
-          if (marked - lastCount < 20 && lastCount > 0) return;
-          if (lastCount === 0 && marked < 10) return;
-          autoBackupDoneThisSession = true;
-          downloadBackupFile();
-          idbSet("backupMeta", { at: Date.now(), count: marked }).catch(function () {});
-          var bs = document.getElementById("backupStatus");
-          if (bs) bs.innerHTML = "<b>Đã tự tải file sao lưu</b> — trang vừa tải xuống một bản JSON kèm tiến độ (" + marked + " từ đã đánh dấu) làm lưới an toàn.";
-        }).catch(function () {});
-      }
+      // ----- Sao lưu JSON thủ công (nút “Tải JSON (sao lưu tiến độ)” ở menu hồ sơ) -----
+      // Không còn tự tải file: trước đây trang tự tải một bản JSON mỗi khi
+      // số từ đã đánh dấu tăng thêm 20, gây cửa sổ tải file bất ngờ dù
+      // người dùng không bấm gì. Nay file JSON chỉ tải khi người dùng bấm
+      // nút — dữ liệu vẫn an toàn trong IndexedDB + đồng bộ Drive.
       function downloadBackupFile() {
         if (typeof downloadBlob !== "function" || typeof exportJsonText !== "function") return;
         var d = new Date();
@@ -4792,8 +4777,6 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       var bkBtn = $("backupNowBtn");
       if (bkBtn) bkBtn.addEventListener("click", function () {
         downloadBackupFile();
-        var marked = Object.keys(state.srs || {}).length;
-        idbSet("backupMeta", { at: Date.now(), count: marked }).catch(function () {});
         var bs = $("backupStatus");
         if (bs) bs.innerHTML = "<b>Đã tải file sao lưu JSON</b> — kèm toàn bộ từ vựng và tiến độ SM-2 hiện tại. Nếu trình duyệt không hiện file tải về, dùng nút “Xuất kèm tiến độ (.json)” ở dưới — cùng một nội dung.";
       });
