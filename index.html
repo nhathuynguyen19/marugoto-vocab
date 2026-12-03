@@ -1442,6 +1442,33 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var k = kataToHira(String(s || ""));
         try { return normalizeRomajiForMatch(kanaToRomaji(k)); } catch (e) { return k; }
       }
+      // Dạng từ điển suy ra từ thân masu (bỏ ます): たべ → たべる (ichidan),
+      // かき → かく (godan), み → みる (ichidan -iru). Thân tận cùng bằng
+      // kana hàng e thì chỉ có dạng +る; hàng i thì thử cả dạng godan
+      // (i→u) lẫn dạng +る.
+      function mozcMasuDictForms(stem) {
+        var forms = [];
+        var last = stem.charAt(stem.length - 1);
+        if ("ぺべけげせぜてでねめれへえ".indexOf(last) >= 0) { forms.push(stem + "る"); return forms; }
+        var I_TO_U = { "き":"く","ぎ":"ぐ","し":"す","ち":"つ","に":"ぬ","ひ":"ふ","び":"ぶ","み":"む","り":"る","い":"う" };
+        if (I_TO_U[last]) { forms.push(stem.slice(0, -1) + I_TO_U[last]); forms.push(stem + "る"); }
+        return forms;
+      }
+      // Dạng kanji masu suy ra từ dạng kanji từ điển + cách đọc từ điển
+      // + thân masu đang gõ (thân cho biết động từ là ichidan hay godan:
+      // 食べる→食べます, 走る→走ります; する→します, くる→きます là ngoại lệ).
+      function mozcMasuKanji(w, r, stem) {
+        if (r === "する") return "します";
+        if (r === "くる") return "きます";
+        if (r === stem + "る") {
+          if (w.charAt(w.length - 1) === "る") return w.slice(0, -1) + "ます";
+          return null;
+        }
+        var U_TO_I = { "う":"い","く":"き","ぐ":"ぎ","す":"し","つ":"ち","ぬ":"に","ふ":"ひ","ぶ":"び","む":"み","る":"り" };
+        var lastW = w.charAt(w.length - 1);
+        if (U_TO_I[lastW]) return w.slice(0, -1) + U_TO_I[lastW] + "ます";
+        return null;
+      }
       function mozcCandidates(query) {
         var q = mozcMatchKey(query);
         if (!q) return [];
@@ -1464,6 +1491,34 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
               if (wK && wK.indexOf(q) === 0) push(w, r, m, 2);
             }
           }
+        }
+        // Dạng masu: kana tận cùng bằng ます thì tra cả dạng từ điển
+        // (たべます → たべる → 食べる) và đưa cả dạng kanji masu (食べます)
+        // vào dropdown — không thì chỉ còn ứng viên katakana タベマス,
+        // bấm Enter sẽ lưu sai thành katakana. Đặt trước hai lần scan
+        // thường để dạng masu được điểm -1 (lên đầu) và không bị bản
+        // khớp đúng sau đó ghi đè điểm.
+        var qHira = kataToHira(query);
+        if (/ます$/.test(qHira)) {
+          var stem = qHira.slice(0, -2);
+          var forms = mozcMasuDictForms(stem);
+          if (qHira === "きます") forms.unshift("くる");
+          if (qHira === "します") forms.unshift("する");
+          forms.forEach(function (df) {
+            var dfK = mozcMatchKey(df);
+            function scanMasu(list, getW, getR, getM) {
+              for (var i = 0; i < list.length; i++) {
+                var it = list[i];
+                var w = getW(it), r = getR(it) || w, m = getM(it);
+                if (mozcMatchKey(r) !== dfK) continue;
+                var masuW = mozcMasuKanji(w, r, stem);
+                if (masuW && masuW !== w) push(masuW, qHira, m, -1);
+                push(w, r, m, 0);
+              }
+            }
+            scanMasu(ALL, function (it) { return it.w; }, function (it) { return it.r; }, function (it) { return it.m; });
+            scanMasu(MOZC_COMMON, function (it) { return it[0]; }, function (it) { return it[1]; }, function (it) { return it[2]; });
+          });
         }
         scan(ALL, function (it) { return it.w; }, function (it) { return it.r; }, function (it) { return it.m; });
         scan(MOZC_COMMON, function (it) { return it[0]; }, function (it) { return it[1]; }, function (it) { return it[2]; });
@@ -1629,9 +1684,19 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function translateProvider() { var p = lsGet(LS_TR_PROVIDER); return (p === "gemini" || p === "deepl" || p === "mymemory") ? p : "google"; }
       function translateKey(kind) { return lsGet(kind === "gemini" ? LS_TR_GEMINI : LS_TR_DEEPL); }
       function autoTranslateOn() { return lsGet(LS_AUTO_TR) === "1"; }
+      // fetch có giới hạn thời gian: Google gtx thỉnh thoảng treo hàng
+      // chục giây không trả gì — quá 15 giây thì ngắt và báo lỗi rõ
+      // thay vì để nút Dịch quay "…" mãi không xong.
+      function fetchTimeout(url, opts, ms) {
+        if (typeof AbortController === "undefined") return fetch(url, opts);
+        var ctl = new AbortController();
+        var t = setTimeout(function () { ctl.abort(); }, ms || 15000);
+        var o = Object.assign({}, opts, { signal: ctl.signal });
+        return fetch(url, o).then(function (res) { clearTimeout(t); return res; }, function (err) { clearTimeout(t); throw err; });
+      }
       function trGoogle(text) {
         var q = encodeURIComponent(text);
-        return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=vi&dt=t&q=" + q)
+        return fetchTimeout("https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=vi&dt=t&q=" + q)
           .then(function (res) { if (!res.ok) throw new Error("Google Translate: lỗi HTTP " + res.status + "."); return res.json(); })
           .then(function (data) {
             var out = parseGoogleTranslate(data);
@@ -1639,13 +1704,14 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             return out;
           })
           .catch(function (err) {
+            if (err && err.name === "AbortError") throw new Error("Google Translate: hết thời gian chờ (15 giây) — mạng chậm hoặc máy chủ không trả lời, thử lại hoặc đổi provider khác.");
             if (err && /^Google Translate:/.test(err.message || "")) throw err;
             throw new Error("Google Translate: mất mạng hoặc bị chặn — kiểm tra mạng rồi bấm lại.");
           });
       }
       function trMyMemory(text) {
         var q = encodeURIComponent(text);
-        return fetch("https://api.mymemory.translated.net/get?q=" + q + "&langpair=ja%7Cvi")
+        return fetchTimeout("https://api.mymemory.translated.net/get?q=" + q + "&langpair=ja%7Cvi")
           .then(function (res) { if (!res.ok) throw new Error("MyMemory: lỗi HTTP " + res.status + "."); return res.json(); })
           .then(function (data) {
             var out = parseMyMemory(data);
@@ -1653,14 +1719,15 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             return out;
           })
           .catch(function (err) {
+            if (err && err.name === "AbortError") throw new Error("MyMemory: hết thời gian chờ (15 giây) — mạng chậm hoặc máy chủ không trả lời, thử lại hoặc đổi provider khác.");
             if (err && /^MyMemory:/.test(err.message || "")) throw err;
             throw new Error("MyMemory: mất mạng hoặc không tới được máy chủ — kiểm tra mạng rồi bấm lại.");
           });
       }
       function trGemini(text, key) {
-        return fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(key), {
+        return fetchTimeout("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(key), {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: "Dịch từ/cụm tiếng Nhật sau sang tiếng Việt. Chỉ trả về nghĩa tiếng Việt, không giải thích thêm, không thêm dấu ngoặc kép: \"" + text + "\"" }] }] })
+          body: JSON.stringify({ contents: [{ parts: [{ text: "Dịch từ/cụm tiếng Nhật sau sang tiếng Việt. Chỉ trả về NGHĨA NGẮN kiểu từ điển (1-3 từ, ví dụ 食べる thì trả về 'ăn'), không đặt câu, không giải thích thêm, không thêm dấu ngoặc kép: \"" + text + "\"" }] }] })
         }).then(function (res) {
           if (res.status === 400) throw new Error("Gemini: key không đúng (400) — kiểm tra lại API key trong menu profile.");
           if (res.status === 429) throw new Error("Gemini: hết quota (429) — thử lại sau hoặc đổi provider khác.");
@@ -1672,13 +1739,14 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           if (!t) throw new Error("Gemini: trả về rỗng.");
           return t;
         }).catch(function (err) {
+          if (err && err.name === "AbortError") throw new Error("Gemini: hết thời gian chờ (15 giây) — mạng chậm hoặc máy chủ không trả lời, thử lại hoặc đổi provider khác.");
           if (err && /^Gemini:/.test(err.message || "")) throw err;
           throw new Error("Gemini: mất mạng hoặc không tới được máy chủ — kiểm tra mạng rồi bấm lại.");
         });
       }
       function trDeepL(text, key) {
         var body = "text=" + encodeURIComponent(text) + "&source_lang=JA&target_lang=VI";
-        return fetch("https://api-free.deepl.com/v2/translate", {
+        return fetchTimeout("https://api-free.deepl.com/v2/translate", {
           method: "POST", headers: { "Authorization": "DeepL-Auth-Key " + key, "Content-Type": "application/x-www-form-urlencoded" }, body: body
         }).then(function (res) {
           if (res.status === 403) throw new Error("DeepL: key không đúng hoặc hết quota (403) — kiểm tra lại API key trong menu profile.");
@@ -1690,6 +1758,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           if (!t) throw new Error("DeepL: trả về rỗng.");
           return t;
         }).catch(function (err) {
+          if (err && err.name === "AbortError") throw new Error("DeepL: hết thời gian chờ (15 giây) — mạng chậm hoặc máy chủ không trả lời, thử lại hoặc đổi provider khác.");
           if (err && /^DeepL:/.test(err.message || "")) throw err;
           throw new Error("DeepL: mất mạng hoặc không tới được máy chủ — kiểm tra mạng rồi bấm lại.");
         });
@@ -1744,9 +1813,21 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function doTranslate(wordEl, readingEl, meaningEl, btn, statusEl) {
         var src = ((wordEl && wordEl.value) || "").trim() || ((readingEl && readingEl.value) || "").trim();
         if (!src) { if (statusEl) { statusEl.textContent = "Nhập chữ tiếng Nhật trước rồi bấm Dịch."; statusEl.hidden = false; } return; }
-        if (statusEl) statusEl.hidden = true;
+        // Không ghi đè nghĩa đã có sẵn một cách lặng lẽ: ô nghĩa đã có
+        // thì bấm lần 1 chỉ báo sẽ thay nghĩa cũ, bấm lần 2 mới dịch đè.
+        // (Dịch tự động chỉ gọi khi ô nghĩa đang trống nên không vướng.)
+        var oldMeaning = (meaningEl && (meaningEl.value || "").trim()) || "";
+        if (oldMeaning && btn && !btn.dataset.confirmOverwrite) {
+          btn.dataset.confirmOverwrite = "1";
+          if (statusEl) { statusEl.textContent = "Ô nghĩa đã có “" + oldMeaning.slice(0, 30) + "” — bấm Dịch lần nữa để thay bằng nghĩa mới."; statusEl.hidden = false; }
+          setTimeout(function () { if (btn) delete btn.dataset.confirmOverwrite; }, 5000);
+          return;
+        }
+        if (btn) delete btn.dataset.confirmOverwrite;
+        if (statusEl) { statusEl.textContent = "Đang dịch…"; statusEl.hidden = false; }
         if (btn) { btn.disabled = true; btn.textContent = "…"; }
         translateJaToVi(src).then(function (vi) {
+          if (statusEl) statusEl.hidden = true;
           if (meaningEl) {
             meaningEl.value = vi;
             // Điền xong thì kích hoạt lưu như người dùng vừa gõ (hàng
@@ -5035,6 +5116,16 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         state.reviewOnly = false;
         buildDeck();
         renderAll();
+        // Hàng đã lưu của từ này trong khung thêm từ theo bài (nếu đang
+        // hiện) phải biến mất ngay: renderBulkForm chỉ dựng lại hàng khi
+        // đổi khóa/bài nên phải gỡ trực tiếp, không đợi tải lại trang.
+        var box = $("bulkRows");
+        if (box) {
+          var brows = box.querySelectorAll(".bulk-row[data-word-id]");
+          for (var bi = 0; bi < brows.length; bi++) {
+            if (brows[bi].dataset.wordId === id) brows[bi].parentNode.removeChild(brows[bi]);
+          }
+        }
         saveProgress();
         setAddWordStatus("<b>Đã xoá từ</b> <span class=\"jp\">" + esc(item.w) + "</span>.", false);
       }
