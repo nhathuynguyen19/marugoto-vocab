@@ -495,9 +495,13 @@
       .danger-zone { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 10px; }
       .bulk-row.err-row .br-state { color: var(--accent); font-weight: 600; }
       .kho-course { margin-top: 16px; }
-      .kho-course-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-      .kho-course-head h3 { font-size: 15px; margin: 0; }
-      .kho-course-head .spacer, .kho-file .spacer { flex: 1; }
+      .kho-course-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: 100%; padding: 8px 4px; font: inherit; text-align: left; background: none; border: 0; border-bottom: 1.5px solid var(--line); color: var(--ink); cursor: pointer; }
+      .kho-course-toggle:hover { background: var(--accent-soft); }
+      .kho-chevron { flex: none; width: 18px; text-align: center; font-size: 15px; color: var(--accent); }
+      .kho-course-name { font-size: 15px; font-weight: 700; }
+      .kho-course-toggle .kf-meta { margin-left: auto; }
+      .kho-lessons { padding-left: 26px; }
+      .kho-file .spacer { flex: 1; }
       .kho-file { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-top: 1px dashed var(--line); padding: 8px 0; font-size: 13.5px; }
       .kho-file .kf-name { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
       .kho-file .kf-meta { color: var(--ink-soft); font-size: 12.5px; }
@@ -601,14 +605,30 @@
       .bulk-row .br-state { font-size: 12px; color: var(--good); font-weight: 600; white-space: nowrap; }
       .bulk-row.dup .br-state { color: var(--accent); white-space: normal; max-width: 220px; }
       .bulk-row.dup input { border-color: var(--accent); }
-      .kana-wrap { display: flex; gap: 4px; align-items: stretch; min-width: 0; }
+      .kana-wrap { display: flex; gap: 4px; align-items: stretch; min-width: 0; position: relative; }
       .kana-wrap input { flex: 1 1 auto; min-width: 0; width: auto; }
       .kana-mode-btn, .kana-flip-btn { flex: none; font: inherit; font-size: 13px; padding: 0 7px; min-height: 42px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; }
       .kana-mode-btn { min-width: 44px; }
       .kana-flip-btn { min-width: 32px; }
+      /* Mozc Lite: cửa sổ sổ xuống gợi ý kanji / katakana dưới ô chữ. */
+      .mozc-drop { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 60; background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); max-height: 240px; overflow-y: auto; font-size: 14px; }
+      .mozc-drop[hidden] { display: none; }
+      .mozc-item { padding: 8px 10px; cursor: pointer; line-height: 1.5; }
+      .mozc-item.sel { background: var(--accent-soft); }
+      .mozc-item .mozc-w { font-weight: 700; }
+      .mozc-item .mozc-rd { color: var(--accent); margin-left: 6px; }
+      .mozc-item .mozc-mn { color: var(--ink-soft); font-size: 12.5px; margin-left: 6px; }
+      /* Nút Dịch nghĩa cạnh ô nghĩa tiếng Việt. */
+      .meaning-wrap { display: flex; gap: 4px; align-items: stretch; min-width: 0; }
+      .meaning-wrap input { flex: 1 1 auto; min-width: 0; width: auto; }
+      .translate-btn { flex: none; font: inherit; font-size: 13px; font-weight: 700; padding: 0 10px; min-height: 42px; border: 1.5px solid var(--accent); border-radius: 10px; background: var(--accent-soft); color: var(--accent); cursor: pointer; }
+      .translate-btn[hidden] { display: none; }
+      .translate-btn:disabled { opacity: .6; cursor: wait; }
+      .tr-status { flex: none; align-self: center; font-size: 12px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+      .tr-status[hidden] { display: none; }
       @media (max-width: 560px) {
         .bulk-row { grid-template-columns: 1fr 1fr; }
-        .bulk-row .br-meaning { grid-column: 1 / -1; }
+        .bulk-row .meaning-wrap { grid-column: 1 / -1; }
         .bulk-row.dup .br-state { max-width: none; }
       }
 
@@ -961,7 +981,7 @@
       <div class="panel" id="panel-tutao" hidden>
       <section class="add-box" aria-label="Tạo từ mới theo bài">
         <h2>Tạo từ mới theo bài</h2>
-        <p>Chọn <strong>khóa</strong> trước, rồi <strong>chọn lại bài cũ</strong> để xem và sửa tiếp toàn bộ từ của bài đó (cả từ đã nhập từ file lẫn từ tự tạo), hoặc chọn <strong>“＋ Tạo bài mới…”</strong> rồi gõ tên bài mới. Hàng nhập từ mới luôn nằm ở <strong>trên cùng</strong>, ngay dưới ô chọn khóa / bài. Mỗi hàng là một từ: chữ (kanji / kana), cách đọc, nghĩa — gõ xong bấm <strong>Enter</strong> là từ đó tự lưu và có ngay hàng trống mới ở trên cùng để gõ tiếp; có thể để trống 2 trong 3 ô. Quay lại sửa hàng nào thì từ đó tự cập nhật. Hàng nào <strong>trùng hoàn toàn</strong> chữ hoặc cách đọc với một từ đã có ở bất kỳ khóa nào sẽ được báo trùng. Xong thì bấm <strong>Lưu &amp; thoát</strong> ở góc dưới phải — thoát cũng tự lưu nốt hàng đang gõ. <strong>Ô chữ phải là chữ tiếng Nhật</strong> (kanji / hiragana / katakana) và <strong>ô cách đọc phải là hiragana / katakana</strong> — hàng gõ tiếng Việt hay romaji vào hai ô này sẽ <strong>không được lưu</strong> và có báo lỗi ngay trên hàng, vì từ không có chữ / cách đọc tiếng Nhật thì máy không phát âm được. Muốn bỏ hẳn một bài thì dùng mục <strong>“Xoá bài đang chọn”</strong> ở cuối khung này.</p>
+        <p>Chọn <strong>khóa</strong> trước, rồi <strong>chọn lại bài cũ</strong> để xem và sửa tiếp toàn bộ từ của bài đó (cả từ đã nhập từ file lẫn từ tự tạo), hoặc chọn <strong>“＋ Tạo bài mới…”</strong> rồi gõ tên bài mới. Hàng nhập từ mới luôn nằm ở <strong>trên cùng</strong>, ngay dưới ô chọn khóa / bài. Mỗi hàng là một từ: chữ (kanji / kana), cách đọc, nghĩa — gõ xong bấm <strong>Enter</strong> là từ đó tự lưu và có ngay hàng trống mới ở trên cùng để gõ tiếp; có thể để trống 2 trong 3 ô. Quay lại sửa hàng nào thì từ đó tự cập nhật. Hàng nào <strong>trùng hoàn toàn</strong> chữ hoặc cách đọc với một từ đã có ở bất kỳ khóa nào sẽ được báo trùng và <strong>không được lưu</strong> — sửa chữ / cách đọc khác đi hoặc xoá hàng. Xong thì bấm <strong>Lưu &amp; thoát</strong> ở góc dưới phải — thoát cũng tự lưu nốt hàng đang gõ. <strong>Ô chữ phải là chữ tiếng Nhật</strong> (kanji / hiragana / katakana) và <strong>ô cách đọc phải là hiragana / katakana</strong> — hàng gõ tiếng Việt hay romaji vào hai ô này sẽ <strong>không được lưu</strong> và có báo lỗi ngay trên hàng, vì từ không có chữ / cách đọc tiếng Nhật thì máy không phát âm được. Muốn bỏ hẳn một bài thì dùng mục <strong>“Xoá bài đang chọn”</strong> ở cuối khung này.</p>
         <div class="add-form">
           <div><label for="bulkCourse">Khóa</label><select id="bulkCourse"></select></div>
           <div><label for="bulkLesson">Bài</label><select id="bulkLesson"></select></div>
@@ -992,10 +1012,10 @@
           <div><label for="newWordCourse">Khóa</label><select id="newWordCourse"></select></div>
           <div><label for="newWordLesson">Bài</label><select id="newWordLesson"></select></div>
           <div><label for="newWordSource">Nguồn</label><select id="newWordSource"><option value="tu-tao" selected>Tự tạo</option><option value="tu-vung-chinh">Từ vựng chính</option><option value="bai-tap">Bài tập</option><option value="bai-hoc">Bài học</option><option value="kanji">Kanji</option></select></div>
-          <div><label for="newWordText">Từ (kanji / kana)</label><span class="kana-wrap"><input id="newWordText" type="text" placeholder="Nhập từ tiếng Nhật… (gõ romaji tự chuyển kana)" autocomplete="off" /><button type="button" class="kana-mode-btn" id="newWordModeBtn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" id="newWordFlipBtn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span></div>
+          <div><label for="newWordText">Từ (kanji / kana)</label><span class="kana-wrap"><input id="newWordText" type="text" placeholder="Nhập từ tiếng Nhật… (gõ romaji, chọn kanji ở danh sách sổ xuống)" autocomplete="off" /></span></div>
           <div class="full" id="newLessonWrap"><label for="newWordLessonNew">Tên bài mới (chỉ khi chọn “Tạo bài mới…”)</label><input id="newWordLessonNew" type="text" placeholder="Ví dụ: L9 Katsudoo" autocomplete="off" /></div>
           <div><label for="newWordReading">Cách đọc</label><span class="kana-wrap"><input id="newWordReading" type="text" placeholder="Nhập cách đọc (gõ romaji tự chuyển kana)…" autocomplete="off" /><button type="button" class="kana-mode-btn" id="newReadingModeBtn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" id="newReadingFlipBtn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span></div>
-          <div class="full"><label for="newWordMeaning">Nghĩa tiếng Việt</label><input id="newWordMeaning" type="text" placeholder="Nhập nghĩa tiếng Việt…" autocomplete="off" /></div>
+          <div class="full"><label for="newWordMeaning">Nghĩa tiếng Việt</label><span class="meaning-wrap"><input id="newWordMeaning" type="text" placeholder="Nhập nghĩa tiếng Việt… (hoặc bấm Dịch)" autocomplete="off" /><button type="button" class="translate-btn" id="newWordTranslateBtn" hidden title="Dịch nghĩa từ tiếng Nhật sang tiếng Việt">Dịch</button><span class="tr-status" id="newWordTrStatus" hidden></span></span></div>
         </div>
         <div class="transfer-row" style="margin-top:8px;">
           <button type="button" class="tool-btn" id="addWordBtn">Thêm từ này</button>
@@ -1013,12 +1033,8 @@
       <div class="panel" id="panel-kho" hidden>
       <section class="data-box kho-box" aria-label="Kho dữ liệu có sẵn">
         <h2>Kho dữ liệu có sẵn</h2>
-        <p>Kho chứa sẵn từ vựng đóng gói theo từng <strong>khóa</strong> (category), mỗi <strong>bài là một file .json riêng</strong> đúng format <code>marugoto-vocab-data</code> của trang. Mỗi file có đủ nút <strong>Nhập bài này</strong>, <strong>Sao chép nội dung</strong> và <strong>Tải file về</strong>.</p>
-        <p><strong>Nhập từ kho rất an toàn:</strong> chỉ <strong>thêm mới</strong> những từ trang chưa có — từ nào đã có (trùng mã từ, hoặc trùng cả chữ + cách đọc + nghĩa) sẽ <strong>bỏ qua, không ghi đè</strong>, và <strong>tiến độ học của các từ đã có không bị đụng tới</strong>. Nhập bao nhiêu lần cũng không sinh từ trùng.</p>
+        <p>Kho chứa sẵn từ vựng đóng gói theo từng <strong>khóa</strong> (category), mỗi <strong>bài là một file .json riêng</strong> đúng format <code>marugoto-vocab-data</code> của trang. Từ trong Kho <strong>tự vào bộ học khi mở trang</strong> — không cần bấm nhập. Bấm vào tên khóa để mở ra xem các bài; mỗi bài chỉ có nút <strong>Tải file về</strong>.</p>
         <p class="t-note" id="khoSummary">Đang đọc kho…</p>
-        <div class="transfer-row">
-          <button type="button" class="tool-btn" id="khoImportAllBtn">Nhập toàn bộ kho vào trang</button>
-        </div>
         <p class="transfer-status" id="khoStatus" aria-live="polite"></p>
         <div id="khoList"></div>
       </section>
@@ -1321,6 +1337,283 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           inputEl.focus();
         });
       }
+      // ---------- Mozc Lite: gợi ý kanji / katakana khi gõ ô chữ ----------
+      // Gõ romaji → hiragana trực tiếp trong ô (romajiToHiragana đã có).
+      // Cửa sổ sổ xuống liệt kê ứng cử viên phù hợp với đoạn kana đang
+      // gõ. Nguồn: từ điển sẵn của trang (ALL = 427 từ kho + từ tự tạo)
+      // + danh sách từ thông dụng nhúng sẵn MOZC_COMMON. Jisho API đã
+      // kiểm chứng 03/12: trả JSON 200 nhưng KHÔNG gửi
+      // Access-Control-Allow-Origin nên trình duyệt chặn đọc — không dùng
+      // làm nguồn phụ. Ngoại tuyến thì chỉ dùng dữ liệu sẵn, không báo lỗi.
+      var MOZC_COMMON = [
+        ["食べる","たべる","ăn"],["飲む","のむ","uống"],["行く","いく","đi"],["来る","くる","đến"],["見る","みる","xem, nhìn"],["聞く","きく","nghe, hỏi"],["話す","はなす","nói chuyện"],["読む","よむ","đọc"],["書く","かく","viết"],["買う","かう","mua"],["会う","あう","gặp"],["する","する","làm"],["なる","なる","trở thành"],["ある","ある","có (vật)"],["いる","いる","có (người, động vật)"],["できる","できる","có thể"],["知る","しる","biết"],["思う","おもう","nghĩ"],["言う","いう","nói"],["作る","つくる","làm, chế tạo"],["使う","つかう","dùng"],["住む","すむ","sống, ở"],["働く","はたらく","làm việc"],["休む","やすむ","nghỉ"],["起きる","おきる","thức dậy"],["寝る","ねる","ngủ"],["笑う","わらう","cười"],["泣く","なく","khóc"],["走る","はしる","chạy"],["歩く","あるく","đi bộ"],["止まる","とまる","dừng"],["始まる","はじまる","bắt đầu"],["終わる","おわる","kết thúc"],["開く","ひらく","mở"],["閉まる","しまる","đóng"],["教える","おしえる","dạy"],["習う","ならう","học"],["忘れる","わすれる","quên"],["覚える","おぼえる","nhớ"],["泳ぐ","およぐ","bơi"],["歌う","うたう","hát"],["踊る","おどる","nhảy múa"],["遊ぶ","あそぶ","chơi"],
+        ["猫","ねこ","mèo"],["犬","いぬ","chó"],["鳥","とり","chim"],["魚","さかな","cá"],["水","みず","nước"],["本","ほん","sách"],["学校","がっこう","trường học"],["先生","せんせい","thầy, cô"],["友達","ともだち","bạn bè"],["電車","でんしゃ","tàu điện"],["電話","でんわ","điện thoại"],["天気","てんき","thời tiết"],["今日","きょう","hôm nay"],["明日","あした","ngày mai"],["昨日","きのう","hôm qua"],["今","いま","bây giờ"],["時間","じかん","thời gian"],["お金","おかね","tiền"],["車","くるま","ô tô"],["家","いえ","nhà"],["部屋","へや","phòng"],["山","やま","núi"],["川","かわ","sông"],["空","そら","bầu trời"],["花","はな","hoa"],["雨","あめ","mưa"],["雪","ゆき","tuyết"],["春","はる","mùa xuân"],["夏","なつ","mùa hè"],["秋","あき","mùa thu"],["冬","ふゆ","mùa đông"],["朝","あさ","buổi sáng"],["夜","よる","buổi tối"],["昼","ひる","buổi trưa"],["週","しゅう","tuần"],["月","つき","mặt trăng, tháng"],["年","とし","năm"],["人","ひと","người"],["男","おとこ","đàn ông"],["女","おんな","phụ nữ"],["子供","こども","trẻ con"],["家族","かぞく","gia đình"],["父","ちち","bố"],["母","はは","mẹ"],["写真","しゃしん","ảnh"],["映画","えいが","phim"],["音楽","おんがく","âm nhạc"],["歌","うた","bài hát"],["病院","びょういん","bệnh viện"],["銀行","ぎんこう","ngân hàng"],["店","みせ","cửa hàng"],["駅","えき","nhà ga"],["道","みち","đường"],["橋","はし","cầu"],["森","もり","rừng"],["島","しま","đảo"],
+        ["大きい","おおきい","to"],["小さい","ちいさい","nhỏ"],["新しい","あたらしい","mới"],["古い","ふるい","cũ"],["高い","たかい","cao, đắt"],["安い","やすい","rẻ"],["美味しい","おいしい","ngon"],["忙しい","いそがしい","bận"],["楽しい","たのしい","vui"],["難しい","むずかしい","khó"],["易しい","やさしい","dễ"],["早い","はやい","sớm, nhanh"],["遅い","おそい","muộn, chậm"],["長い","ながい","dài"],["短い","みじかい","ngắn"],["冷たい","つめたい","lạnh (đồ vật)"],["暖かい","あたたかい","ấm"],["明るい","あかるい","sáng"],["暗い","くらい","tối"],["近い","ちかい","gần"],["遠い","とおい","xa"],["広い","ひろい","rộng"],["狭い","せまい","hẹp"],["重い","おもい","nặng"],["軽い","かるい","nhẹ"],["強い","つよい","mạnh"],["弱い","よわい","yếu"],["有名","ゆうめい","nổi tiếng"],["元気","げんき","khỏe"],["安全","あんぜん","an toàn"],["便利","べんり","tiện lợi"],["静か","しずか","yên tĩnh"],["賑やか","にぎやか","nhộn nhịp"],["綺麗","きれい","đẹp, sạch"],
+        ["コンピュータ","コンピュータ","máy tính"],["テレビ","テレビ","ti vi"],["コーヒー","コーヒー","cà phê"],["サラダ","サラダ","sa lát"],["アイスクリーム","アイスクリーム","kem"],["ケーキ","ケーキ","bánh ngọt"],["ジュース","ジュース","nước ép"],["ビール","ビール","bia"],["ホテル","ホテル","khách sạn"],["レストラン","レストラン","nhà hàng"],["タクシー","タクシー","taxi"],["バス","バス","xe buýt"],["トイレ","トイレ","nhà vệ sinh"],["カメラ","カメラ","máy ảnh"],["スマホ","スマホ","điện thoại thông minh"],["パソコン","パソコン","máy tính cá nhân"],["インターネット","インターネット","internet"],["メール","メール","thư điện tử"],["アニメ","アニメ","anime"],["マンガ","マンガ","truyện tranh"],["ゲーム","ゲーム","trò chơi"],["スポーツ","スポーツ","thể thao"],["テニス","テニス","tennis"],["サッカー","サッカー","bóng đá"],["ピアノ","ピアノ","piano"],["ギター","ギター","guitar"],["ドア","ドア","cửa"],["テーブル","テーブル","bàn"],["ベッド","ベッド","giường"],["シャツ","シャツ","áo sơ mi"],["ズボン","ズボン","quần"],["スカート","スカート","váy"],["コート","コート","áo khoác"],["バッグ","バッグ","túi xách"],["デパート","デパート","trung tâm thương mại"],["スーパー","スーパー","siêu thị"],["コンビニ","コンビニ","cửa hàng tiện lợi"],["エレベーター","エレベーター","thang máy"],["チケット","チケット","vé"],["プレゼント","プレゼント","quà"],["パーティー","パーティー","bữa tiệc"],["アルバイト","アルバイト","làm thêm"],["サラリーマン","サラリーマン","nhân viên văn phòng"],["ランチ","ランチ","bữa trưa"],["サンドイッチ","サンドイッチ","sandwich"],["ハンバーガー","ハンバーガー","hamburger"],["ピザ","ピザ","pizza"],["チョコレート","チョコレート","sô cô la"],["ミルク","ミルク","sữa"],["ワイン","ワイン","rượu vang"]
+      ];
+      // Khóa so khớp: kana → romaji rồi chuẩn hoá nguyên âm dài
+      // (コンピュータ và こんぴゅうた cùng thành "konpyuta").
+      function mozcMatchKey(s) {
+        var k = kataToHira(String(s || ""));
+        try { return normalizeRomajiForMatch(kanaToRomaji(k)); } catch (e) { return k; }
+      }
+      function mozcCandidates(query) {
+        var q = mozcMatchKey(query);
+        if (!q) return [];
+        var out = [], seen = {};
+        function push(w, r, m, score) {
+          var key = w + "\u0001" + r;
+          if (seen[key]) return;
+          seen[key] = true;
+          out.push({ w: w, r: r, m: m || "", score: score });
+        }
+        function scan(list, getW, getR, getM) {
+          for (var i = 0; i < list.length; i++) {
+            var it = list[i];
+            var w = getW(it), r = getR(it) || w, m = getM(it);
+            var rK = mozcMatchKey(r);
+            if (rK === q) { push(w, r, m, 0); continue; }
+            if (rK && rK.indexOf(q) === 0) { push(w, r, m, 1); continue; }
+            if (/^[ぁ-ゖァ-ヶー]+$/.test(w)) {
+              var wK = mozcMatchKey(w);
+              if (wK && wK.indexOf(q) === 0) push(w, r, m, 2);
+            }
+          }
+        }
+        scan(ALL, function (it) { return it.w; }, function (it) { return it.r; }, function (it) { return it.m; });
+        scan(MOZC_COMMON, function (it) { return it[0]; }, function (it) { return it[1]; }, function (it) { return it[2]; });
+        out.sort(function (a, b) { return (a.score - b.score) || (a.r.length - b.r.length) || (a.w < b.w ? -1 : (a.w > b.w ? 1 : 0)); });
+        var res = out.slice(0, 8);
+        // Katakana hợp lý cho đoạn đang gõ (chỉ khi đoạn là hiragana):
+        // こんぴゅうた → コンピュータ, てれび → テレビ.
+        if (/[ぁ-ゖ]/.test(query) && !/[ァ-ヶ]/.test(query)) {
+          var kata = collapseKataLongVowels(hiraToKata(query));
+          if (kata && kata !== query && !seen[kata + "\u0001" + kata]) res.push({ w: kata, r: kata, m: "katakana", score: 3 });
+        }
+        return res.slice(0, 9);
+      }
+      // Đoạn kana đang gõ: dãy kana dài nhất ngay trước con trỏ.
+      function mozcSegmentAtCaret(el) {
+        if (!el) return null;
+        var v = el.value;
+        var caret = (typeof el.selectionStart === "number") ? el.selectionStart : v.length;
+        var start = caret;
+        while (start > 0 && /[ぁ-ゖァ-ヶー]/.test(v.charAt(start - 1))) start--;
+        if (start === caret) return null;
+        return { start: start, end: caret, text: v.slice(start, caret) };
+      }
+      function mozcDropFor(inputEl) {
+        var wrap = inputEl ? inputEl.closest(".kana-wrap") : null;
+        if (!wrap) return null;
+        var drop = wrap.querySelector(".mozc-drop");
+        if (!drop) {
+          drop = document.createElement("div");
+          drop.className = "mozc-drop";
+          drop.hidden = true;
+          wrap.appendChild(drop);
+        }
+        return drop;
+      }
+      function mozcHide(inputEl) {
+        var drop = inputEl && inputEl._mozcDrop;
+        if (drop) { drop.hidden = true; inputEl._mozcCands = null; inputEl._mozcSel = -1; }
+      }
+      function mozcShow(inputEl, cands) {
+        var drop = mozcDropFor(inputEl);
+        if (!drop) return;
+        inputEl._mozcDrop = drop;
+        inputEl._mozcCands = cands;
+        inputEl._mozcSel = 0;
+        var html = "";
+        for (var i = 0; i < cands.length; i++) {
+          var c = cands[i];
+          html += '<div class="mozc-item' + (i === 0 ? " sel" : "") + '" data-i="' + i + '"><span class="mozc-w">' + esc(c.w) + '</span><span class="mozc-rd">' + esc(c.r) + '</span>' + (c.m ? '<span class="mozc-mn">' + esc(c.m) + '</span>' : "") + '</div>';
+        }
+        drop.innerHTML = html;
+        var items = drop.querySelectorAll(".mozc-item");
+        for (var j = 0; j < items.length; j++) {
+          (function (idx) {
+            items[idx].addEventListener("mousedown", function (ev) {
+              ev.preventDefault();
+              var c = (inputEl._mozcCands || [])[idx];
+              if (c) mozcSelect(inputEl, c);
+            });
+          })(j);
+        }
+        drop.hidden = false;
+      }
+      function mozcMoveSel(inputEl, dir) {
+        var cands = inputEl._mozcCands;
+        if (!cands || !cands.length) return;
+        var n = cands.length;
+        var sel = (((inputEl._mozcSel || 0) + dir) % n + n) % n;
+        inputEl._mozcSel = sel;
+        var drop = inputEl._mozcDrop;
+        if (!drop) return;
+        var items = drop.querySelectorAll(".mozc-item");
+        for (var i = 0; i < items.length; i++) items[i].classList.toggle("sel", i === sel);
+      }
+      function mozcFindExact(text) {
+        if (!text) return null;
+        var tK = mozcMatchKey(text);
+        var byReading = null;
+        function scan(list, getW, getR) {
+          for (var i = 0; i < list.length; i++) {
+            var w = getW(list[i]), r = getR(list[i]) || w;
+            if (w === text) return { w: w, r: r };
+            if (!byReading && mozcMatchKey(r) === tK) byReading = { w: w, r: r };
+          }
+          return null;
+        }
+        var hit = scan(ALL, function (it) { return it.w; }, function (it) { return it.r; });
+        if (hit) return hit;
+        hit = scan(MOZC_COMMON, function (it) { return it[0]; }, function (it) { return it[1]; });
+        if (hit) return hit;
+        return byReading;
+      }
+      // Tự điền cách đọc — CHỈ khi ô cách đọc đang trống (đã tự gõ rồi
+      // thì để nguyên, không đè lên). cand: mục vừa chọn ở dropdown;
+      // không có cand thì tra khớp đúng với chữ trong ô.
+      function mozcAutofillReading(wordEl, readingEl, cand) {
+        if (!readingEl) return;
+        if (((readingEl.value || "").trim())) return;
+        var r = cand ? cand.r : null;
+        if (!r) {
+          var ex = mozcFindExact((wordEl.value || "").trim());
+          if (ex) r = ex.r;
+        }
+        if (r) readingEl.value = r;
+      }
+      function mozcSelect(inputEl, cand) {
+        if (!inputEl || !cand) return;
+        var seg = mozcSegmentAtCaret(inputEl);
+        var v = inputEl.value;
+        var caret = (typeof inputEl.selectionStart === "number") ? inputEl.selectionStart : v.length;
+        var start = seg ? seg.start : caret, end = seg ? seg.end : caret;
+        inputEl.value = v.slice(0, start) + cand.w + v.slice(end);
+        var nc = start + cand.w.length;
+        try { inputEl.setSelectionRange(nc, nc); } catch (e) {}
+        mozcHide(inputEl);
+        mozcAutofillReading(inputEl, inputEl._mozcReadingEl, cand);
+        try { inputEl.focus(); } catch (e) {}
+      }
+      function attachMozcLite(wordEl, readingEl) {
+        if (!wordEl || wordEl.dataset.mozcLite) return;
+        wordEl.dataset.mozcLite = "1";
+        wordEl._mozcReadingEl = readingEl || null;
+        wordEl.addEventListener("input", function () {
+          var seg = mozcSegmentAtCaret(wordEl);
+          if (!seg || !seg.text) { mozcHide(wordEl); return; }
+          var cands = mozcCandidates(seg.text);
+          if (!cands.length) { mozcHide(wordEl); return; }
+          mozcShow(wordEl, cands);
+        });
+        wordEl.addEventListener("keydown", function (e) {
+          var drop = wordEl._mozcDrop;
+          var open = !!(drop && !drop.hidden && wordEl._mozcCands && wordEl._mozcCands.length);
+          if (!open) return;
+          if (e.key === "Tab") { e.preventDefault(); mozcMoveSel(wordEl, 1); }
+          else if (e.key === "ArrowDown") { e.preventDefault(); mozcMoveSel(wordEl, 1); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); mozcMoveSel(wordEl, -1); }
+          else if (e.key === "Enter") {
+            e.preventDefault(); e.stopPropagation();
+            var cands = wordEl._mozcCands || [];
+            var sel = cands[wordEl._mozcSel || 0] || cands[0];
+            if (sel) mozcSelect(wordEl, sel);
+          }
+          else if (e.key === "Escape") { e.preventDefault(); mozcHide(wordEl); }
+        });
+        wordEl.addEventListener("blur", function () {
+          mozcHide(wordEl);
+          // Gõ kanji trực tiếp (không qua dropdown): khớp đúng từ điển
+          // thì tự điền cách đọc — chỉ khi ô cách đọc đang trống.
+          mozcAutofillReading(wordEl, wordEl._mozcReadingEl, null);
+        });
+      }
+      // ---------- Dịch nghĩa Nhật → Việt (chỉ dịch khi bấm nút) ----------
+      // Thử Google Translate free trước (translate.googleapis.com,
+      // client=gtx); nếu lỗi (kể cả bị chặn CORS / 429) thì thử
+      // MyMemory. Cả hai đều không tới được thì báo lỗi rõ ràng.
+      function parseGoogleTranslate(data) {
+        var out = "";
+        var segs = (data && data[0]) || [];
+        for (var i = 0; i < segs.length; i++) { if (segs[i] && segs[i][0]) out += segs[i][0]; }
+        return out;
+      }
+      function parseMyMemory(data) {
+        var t = data && data.responseData && data.responseData.translatedText;
+        if (!t || /MYMEMORY WARNING/i.test(t)) return "";
+        if (data.responseStatus && data.responseStatus !== 200) return "";
+        return t;
+      }
+      function translateJaToVi(text) {
+        var q = encodeURIComponent(text);
+        return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=vi&dt=t&q=" + q)
+          .then(function (res) { if (!res.ok) throw new Error("google " + res.status); return res.json(); })
+          .then(function (data) {
+            var out = parseGoogleTranslate(data);
+            if (!out) throw new Error("google empty");
+            return out;
+          })
+          .catch(function () {
+            return fetch("https://api.mymemory.translated.net/get?q=" + q + "&langpair=ja%7Cvi")
+              .then(function (res) { if (!res.ok) throw new Error("mymemory " + res.status); return res.json(); })
+              .then(function (data) {
+                var out = parseMyMemory(data);
+                if (!out) throw new Error("mymemory empty");
+                return out;
+              });
+          });
+      }
+      function doTranslate(wordEl, readingEl, meaningEl, btn, statusEl) {
+        var src = ((wordEl && wordEl.value) || "").trim() || ((readingEl && readingEl.value) || "").trim();
+        if (!src) { if (statusEl) { statusEl.textContent = "Nhập chữ tiếng Nhật trước rồi bấm Dịch."; statusEl.hidden = false; } return; }
+        if (statusEl) statusEl.hidden = true;
+        if (btn) { btn.disabled = true; btn.textContent = "…"; }
+        translateJaToVi(src).then(function (vi) {
+          if (meaningEl) {
+            meaningEl.value = vi;
+            // Điền xong thì kích hoạt lưu như người dùng vừa gõ (hàng
+            // bulk tự lưu khi change; form thêm từ thì bấm "Thêm từ này").
+            try { meaningEl.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+          }
+          if (btn) { btn.disabled = false; btn.textContent = "✓"; setTimeout(function () { if (btn) btn.textContent = "Dịch"; }, 2000); }
+        }).catch(function () {
+          if (btn) { btn.disabled = false; btn.textContent = "Dịch"; }
+          if (statusEl) { statusEl.textContent = "Không dịch được — kiểm tra mạng rồi bấm lại."; statusEl.hidden = false; }
+        });
+      }
+      function updateTranslateBtn(btn, wordEl, readingEl) {
+        if (!btn) return;
+        var has = (((wordEl && wordEl.value) || "").trim() || ((readingEl && readingEl.value) || "").trim());
+        btn.hidden = !has;
+      }
+      function wireRowTranslate(row) {
+        if (!row) return;
+        var btn = row.querySelector(".translate-btn");
+        var statusEl = row.querySelector(".tr-status");
+        var wordEl = row.querySelector(".br-word");
+        var readingEl = row.querySelector(".br-reading");
+        var meaningEl = row.querySelector(".br-meaning");
+        if (btn) btn.addEventListener("click", function () { doTranslate(wordEl, readingEl, meaningEl, btn, statusEl); });
+        function upd() { updateTranslateBtn(btn, wordEl, readingEl); }
+        if (wordEl) { wordEl.addEventListener("input", upd); wordEl.addEventListener("change", upd); wordEl.addEventListener("blur", upd); }
+        if (readingEl) { readingEl.addEventListener("input", upd); readingEl.addEventListener("change", upd); readingEl.addEventListener("blur", upd); }
+        upd();
+      }
+      function refreshSingleTranslateBtn() {
+        updateTranslateBtn($("newWordTranslateBtn"), $("newWordText"), $("newWordReading"));
+      }
+      function wireSingleTranslate() {
+        var btn = $("newWordTranslateBtn");
+        var statusEl = $("newWordTrStatus");
+        if (btn) btn.addEventListener("click", function () { doTranslate($("newWordText"), $("newWordReading"), $("newWordMeaning"), btn, statusEl); });
+        function upd() { refreshSingleTranslateBtn(); }
+        var t = $("newWordText"), r = $("newWordReading");
+        if (t) { t.addEventListener("input", upd); t.addEventListener("change", upd); t.addEventListener("blur", upd); }
+        if (r) { r.addEventListener("input", upd); r.addEventListener("change", upd); r.addEventListener("blur", upd); }
+        upd();
+      }
       function rebuildAll() {
         ALL = []; byId = {}; byLegacy = {}; romajiCache = {};
         store.courses.forEach(function (c) {
@@ -1352,6 +1645,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function normalizeStore(obj) {
         dedupDropped = 0;
         var seenDup = {};
+        var pendingDupTransfers = [];
         var s = { format: "marugoto-vocab-data", version: 1, exportedAt: (obj.exportedAt || null), note: (typeof obj.note === "string" ? obj.note : ""), courses: [], progress: { marks: {}, srs: {}, positions: {}, current: null, checkpoints: {}, updatedAt: 0 }, customSeq: (typeof obj.customSeq === "number" ? obj.customSeq : 0), savedAt: (typeof obj.savedAt === "number" ? obj.savedAt : 0) };
         var byCode = {};
         COURSE_DEFS.forEach(function (cd) { var c = { code: cd.code, courseId: cd.courseId, name: cd.name, lessons: [] }; s.courses.push(c); byCode[cd.code] = c; });
@@ -1369,8 +1663,16 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
               if (typeof w.id !== "string" || !w.id) return;
               var src = (VALID_SOURCES.indexOf(w.source) >= 0) ? w.source : "tu-vung-chinh";
               var dk = w.word + "" + (typeof w.reading === "string" ? w.reading : "") + "" + (typeof w.meaning === "string" ? w.meaning : "");
-              if (seenDup[dk]) { dedupDropped++; return; }
-              seenDup[dk] = true;
+              if (seenDup[dk]) {
+                // Từ trùng: GIỮ từ ở vị trí sớm nhất, XÓA các bản sau.
+                // Tiến độ của bản bị xóa chuyển sang từ được giữ nếu từ
+                // được giữ chưa có tiến độ (lấy bản mới nhất theo
+                // markedAt trong các bản trùng bị xóa).
+                dedupDropped++;
+                pendingDupTransfers.push({ from: w.id, to: seenDup[dk] });
+                return;
+              }
+              seenDup[dk] = w.id;
               nl.words.push({ id: w.id, legacyId: (typeof w.legacyId === "number" ? w.legacyId : null), word: w.word, reading: (typeof w.reading === "string" ? w.reading : ""), meaning: (typeof w.meaning === "string" ? w.meaning : ""), custom: !!w.custom, source: src });
             });
             target.lessons.push(nl);
@@ -1382,6 +1684,30 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         // % thuộc trong file cũ có thể thiếu — không bắt buộc: thiếu thì
         // applyProgressToState tính lại từ mức đánh dấu + thời gian đã lưu.
         if (p.pct && typeof p.pct === "object") s.progress.pct = p.pct;
+        // Chuyển tiến độ từ các bản trùng bị loại sang từ được giữ
+        // (chỉ khi từ được giữ chưa có tiến độ ở trường đó; nhiều bản
+        // trùng thì lấy bản mới nhất theo markedAt). Không sửa thẳng
+        // object tiến độ gốc (obj.progress) nên sao chép nông trước.
+        if (pendingDupTransfers.length) {
+          s.progress.marks = Object.assign({}, s.progress.marks);
+          s.progress.srs = Object.assign({}, s.progress.srs);
+          s.progress.pct = Object.assign({}, s.progress.pct);
+          var transferByTarget = {};
+          pendingDupTransfers.forEach(function (tr) {
+            var fm = s.progress.marks[tr.from], fs = s.progress.srs[tr.from], fp = s.progress.pct[tr.from];
+            if (fm === undefined && fs === undefined && fp === undefined) return;
+            var at = (fs && typeof fs.markedAt === "number") ? fs.markedAt : 0;
+            var cur = transferByTarget[tr.to];
+            if (!cur || at > cur.at) transferByTarget[tr.to] = { at: at, marks: fm, srs: fs, pct: fp };
+          });
+          Object.keys(transferByTarget).forEach(function (to) {
+            var t = transferByTarget[to];
+            if (s.progress.marks[to] === undefined && t.marks !== undefined) s.progress.marks[to] = t.marks;
+            if (s.progress.srs[to] === undefined && t.srs !== undefined) s.progress.srs[to] = t.srs;
+            if (s.progress.pct[to] === undefined && t.pct !== undefined) s.progress.pct[to] = t.pct;
+          });
+          pendingDupTransfers.forEach(function (tr) { delete s.progress.marks[tr.from]; delete s.progress.srs[tr.from]; delete s.progress.pct[tr.from]; });
+        }
         if (typeof p.updatedAt === "number") s.progress.updatedAt = p.updatedAt;
         if (p.positions && typeof p.positions === "object") s.progress.positions = p.positions;
         if (p.current && typeof p.current === "object") s.progress.current = p.current;
@@ -1673,6 +1999,9 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             store = idbStore;
             rebuildAll();
             applyProgressToState();
+            // Bản IndexedDB mới hơn vừa thay thế store — đồng bộ Kho lại
+            // trên bản này (chỉ thêm, không xóa — xem khoAutoSync).
+            if (khoAutoSync() > 0) { rebuildAll(); saveProgress(); }
             firstDeckLoad = true;
             buildDeck();
             renderAll();
@@ -4335,6 +4664,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         $("newWordText").value = item.w;
         $("newWordReading").value = (item.r === item.w) ? "" : item.r;
         $("newWordMeaning").value = item.m;
+        refreshSingleTranslateBtn();
         var srcSel = $("newWordSource"); if (srcSel && VALID_SOURCES.indexOf(item.source) >= 0) srcSel.value = item.source;
         var ab = $("addWordBtn"); if (ab) ab.textContent = "Lưu thay đổi";
         var cb = $("cancelEditBtn"); if (cb) cb.hidden = false;
@@ -4348,6 +4678,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var cb = $("cancelEditBtn"); if (cb) cb.hidden = true;
         var t = $("newWordText"), r = $("newWordReading"), m = $("newWordMeaning");
         if (t) t.value = ""; if (r) r.value = ""; if (m) m.value = "";
+        refreshSingleTranslateBtn();
       }
       function onAddWordClick() {
         finalizeRomajiInput($("newWordText"));
@@ -4378,6 +4709,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           var oc = courseOf(oldItem.course);
           if (oc) oc.lessons.forEach(function (x) { (x.words || []).forEach(function (w) { if (w.id === editingWordId) target = w; }); });
           if (!target) { cancelEditWord(); setAddWordStatus("Không tìm thấy từ đang sửa trong dữ liệu.", true); return; }
+          var dupEdit = findBulkDuplicate(word, reading, editingWordId);
+          if (dupEdit) { setAddWordStatus("<b>Trùng từ vựng:</b> “" + esc(word) + "” trùng " + dupEdit.by + " với từ đã có ở " + esc(dupEdit.item.course) + " · " + esc(dupEdit.item.sec) + " — thay đổi không được lưu. Sửa chữ / cách đọc khác đi.", true); return; }
           if (oldItem.course !== course || oldItem.sec !== lesson) {
             // Chuyển từ sang khóa / bài mới đã chọn, giữ nguyên id và tiến độ của từ.
             if (oc) oc.lessons.forEach(function (x) { x.words = x.words.filter(function (w) { return w.id !== editingWordId; }); });
@@ -4400,6 +4733,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           setAddWordStatus("<b>Đã lưu thay đổi</b> cho từ <span class=\"jp\">" + esc(word) + "</span> (" + esc(course) + " / " + esc(lesson) + ").", false);
           return;
         }
+        var dupNew = findBulkDuplicate(word, reading, null);
+        if (dupNew) { setAddWordStatus("<b>Trùng từ vựng:</b> “" + esc(word) + "” trùng " + dupNew.by + " với từ đã có ở " + esc(dupNew.item.course) + " · " + esc(dupNew.item.sec) + " — từ trùng không được lưu. Sửa chữ / cách đọc khác đi.", true); return; }
         var c = courseOf(course);
         var l = null;
         c.lessons.forEach(function (x) { if (x.name === lesson) l = x; });
@@ -4413,6 +4748,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         for (var i = 0; i < state.deck.length; i++) { if (state.deck[i].id === id) { state.idx = i; break; } }
         state.finished = false;
         $("newWordText").value = ""; $("newWordReading").value = ""; $("newWordMeaning").value = ""; $("newWordLessonNew").value = "";
+        refreshSingleTranslateBtn();
         renderAll();
         saveProgress();
         setAddWordStatus("<b>Đã thêm từ tự tạo</b> <span class=\"jp\">" + esc(word) + "</span> vào " + esc(course) + " / " + esc(lesson) + " (nguồn: " + esc(sourceLabel(src)) + ") — đang học từ này, viết tay và đánh dấu như từ có sẵn.", false);
@@ -4470,13 +4806,17 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         };
         return JSON.stringify(obj, null, 2);
       }
+      // Khóa khớp từ: chữ + cách đọc + nghĩa (cùng khóa khớp của lúc
+      // nhập file — xem doImportJsonText). Ký tự phân tách là \u0001
+      // (String.fromCharCode(1)) để không lẫn với ký tự trong từ.
+      function khoContentKey(w) { return (w.word || "") + String.fromCharCode(1) + (w.reading || "") + String.fromCharCode(1) + (w.meaning || ""); }
       function khoExistingKeys() {
         var byIdSet = {}, dupSet = {};
         store.courses.forEach(function (c) {
           (c.lessons || []).forEach(function (l) {
             (l.words || []).forEach(function (w) {
               byIdSet[w.id] = true;
-              dupSet[w.word + "\u0001" + (w.reading || "") + "\u0001" + (w.meaning || "")] = true;
+              dupSet[khoContentKey(w)] = true;
             });
           });
         });
@@ -4484,128 +4824,119 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       }
       function khoWordMissing(w, keys) {
         if (keys.byIdSet[w.id]) return false;
-        if (keys.dupSet[w.word + "\u0001" + (w.reading || "") + "\u0001" + (w.meaning || "")]) return false;
+        if (keys.dupSet[khoContentKey(w)]) return false;
         return true;
       }
-      function khoCountMissing(lesson, keys) {
-        var miss = 0;
-        (lesson.words || []).forEach(function (w) { if (khoWordMissing(w, keys)) miss++; });
-        return miss;
-      }
-      function khoImportLesson(course, lesson, keys) {
-        var c = courseOf(course.code);
-        if (!c) { c = { code: course.code, courseId: course.courseId || "", name: course.name, lessons: [] }; store.courses.push(c); }
-        var l = null;
-        c.lessons.forEach(function (x) { if (x.name === lesson.name) l = x; });
-        if (!l) { l = { name: lesson.name, words: [] }; c.lessons.push(l); }
-        var added = 0, skipped = 0;
-        (lesson.words || []).forEach(function (w) {
-          if (!khoWordMissing(w, keys)) { skipped++; return; }
-          var src = (VALID_SOURCES.indexOf(w.source) >= 0) ? w.source : "tu-vung-chinh";
-          l.words.push({ id: w.id, legacyId: (typeof w.legacyId === "number" ? w.legacyId : null), word: w.word, reading: (typeof w.reading === "string" ? w.reading : ""), meaning: (typeof w.meaning === "string" ? w.meaning : ""), custom: !!w.custom, source: src });
-          keys.byIdSet[w.id] = true;
-          keys.dupSet[w.word + "\u0001" + (w.reading || "") + "\u0001" + (w.meaning || "")] = true;
-          added++;
+      // ---------- tự đồng bộ Kho dữ liệu vào bộ học ----------
+      // Từ trong Kho (KHO_DATA) tự vào bộ học khi mở trang — không cần
+      // bấm nhập. Quy tắc đồng bộ (anh Huy chốt 22:53–22:55, 03/12/2026):
+      //  1) CHỈ THÊM, KHÔNG BAO GIỜ XÓA: nạp từ Kho không xóa từ hay
+      //     tiến độ nào của người dùng. Xóa một từ khỏi KHO_DATA trong
+      //     bản cập nhật sau cũng KHÔNG xóa từ đó khỏi bộ học (từ đó
+      //     ở lại như từ tự thêm, giữ nguyên tiến độ). Không có cơ
+      //     chế prune theo thư viện.
+      //  2) ID ỔN ĐỊNH: id từ Kho đánh theo vị trí trong bài
+      //     ("A2-3/L5 Katsudoo/0"...). Khi thêm từ mới vào Kho thì
+      //     thêm vào CUỐI bài, không chèn giữa (chèn giữa làm lệch
+      //     id các từ sau, tiến độ đang gắn theo id). Khớp từ bằng
+      //     chữ + cách đọc + nghĩa để không nhân đôi; từ đã có thì
+      //     để nguyên cả từ lẫn tiến độ, chỉ thêm từ thật sự mới
+      //     (dạng chưa học, 0%).
+      //  3) SỬA NỘI DUNG TỪ TRONG KHO: bản cũ trong máy người dùng
+      //     vẫn còn (không tự sửa theo), bản mới được thêm vào
+      //     thành một từ riêng — vì vậy nên THÊM từ mới thay vì sửa
+      //     từ cũ trong Kho. (Từ mới giữ nguyên id Kho nếu id đó
+      //     còn trống; nếu id đã có từ khác nội dung thì thêm hậu
+      //     tố "#2", "#3"... để không đụng id — tiến độ gắn theo
+      //     id nên hai từ không được chung id.)
+      //  4) Đồng bộ Drive giữ luật cũ: từng từ, bản ghi nào có thời
+      //     gian đánh dấu mới hơn thì thắng; việc xóa trong Kho
+      //     không tạo tombstone, không lan sang Drive.
+      // Trả về số từ vừa thêm mới (0 = Kho đã đủ trong bộ học).
+      function khoAutoSync() {
+        if (typeof KHO_DATA === "undefined" || !KHO_DATA || !Array.isArray(KHO_DATA.courses)) return 0;
+        var byIdSet = {}, byContent = {};
+        store.courses.forEach(function (c) {
+          (c.lessons || []).forEach(function (l) {
+            (l.words || []).forEach(function (w) { byIdSet[w.id] = true; byContent[khoContentKey(w)] = true; });
+          });
         });
-        return { added: added, skipped: skipped };
-      }
-      function khoFinishImport(label, added, skipped) {
-        rebuildAll();
-        buildDeck();
-        renderAll();
-        saveProgress();
-        if (added > 0) {
-          setKhoStatus("<b>Đã nhập " + esc(label) + "</b>: thêm mới " + added + " từ" + (skipped ? ", bỏ qua " + skipped + " từ đã có sẵn (không ghi đè)" : "") + ". Tiến độ học của các từ đã có không thay đổi.", false);
-        } else {
-          setKhoStatus("<b>" + esc(label) + " đã có đủ trong trang</b> — " + skipped + " từ đều đã có sẵn, không thêm gì mới và không ghi đè gì.", false);
-        }
-      }
-      function khoImportOne(course, lesson) {
-        var r = khoImportLesson(course, lesson, khoExistingKeys());
-        khoFinishImport("bài " + lesson.name + " (" + course.code + ")", r.added, r.skipped);
-      }
-      function khoImportCourse(course) {
-        var keys = khoExistingKeys(), a = 0, s = 0;
-        (course.lessons || []).forEach(function (l) { var r = khoImportLesson(course, l, keys); a += r.added; s += r.skipped; });
-        khoFinishImport("khóa " + course.code, a, s);
-      }
-      function khoImportAll() {
-        var keys = khoExistingKeys(), a = 0, s = 0;
-        khoCourses().forEach(function (c) {
-          (c.lessons || []).forEach(function (l) { var r = khoImportLesson(c, l, keys); a += r.added; s += r.skipped; });
+        var added = 0;
+        KHO_DATA.courses.forEach(function (kc) {
+          if (!kc || typeof kc.code !== "string") return;
+          var tc = courseOf(kc.code);
+          if (!tc) { tc = { code: kc.code, courseId: kc.courseId || "", name: kc.name || kc.code, lessons: [] }; store.courses.push(tc); }
+          (kc.lessons || []).forEach(function (kl) {
+            if (!kl || typeof kl.name !== "string") return;
+            var tl = null;
+            (tc.lessons || []).forEach(function (x) { if (x.name === kl.name) tl = x; });
+            if (!tl) { tl = { name: kl.name, words: [] }; tc.lessons.push(tl); }
+            (kl.words || []).forEach(function (w) {
+              if (!w || typeof w.word !== "string" || !w.word) return;
+              if (byContent[khoContentKey(w)]) return; // đã có (cùng chữ + đọc + nghĩa) → để nguyên từ + tiến độ
+              var nid = w.id, n = 2;
+              while (byIdSet[nid]) { nid = w.id + "#" + n; n++; } // id Kho đã có từ khác nội dung → hậu tố, không chung id
+              tl.words.push({ id: nid, legacyId: (nid === w.id && typeof w.legacyId === "number") ? w.legacyId : null, word: w.word, reading: (typeof w.reading === "string" ? w.reading : ""), meaning: (typeof w.meaning === "string" ? w.meaning : ""), custom: !!w.custom, source: (VALID_SOURCES.indexOf(w.source) >= 0) ? w.source : "tu-vung-chinh" });
+              byIdSet[nid] = true;
+              byContent[khoContentKey(w)] = true;
+              added++;
+            });
+          });
         });
-        khoFinishImport("toàn bộ kho", a, s);
+        return added;
       }
-      function khoCopyLesson(course, lesson) {
-        var fname = khoFileName(course, lesson);
-        var text = khoLessonFileText(course, lesson);
-        function ok() { setKhoStatus("<b>Đã sao chép nội dung file " + esc(fname) + "</b> — dán vào một file .json để lưu, hoặc dán vào ô “Dán JSON để nhập” ở tab Dữ liệu để nhập lại ở trang khác.", false); }
-        function fail() { setKhoStatus("Trình duyệt không cho sao chép tự động — bấm “Tải file về” để lấy file " + esc(fname) + " thay thế.", true); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(ok, fail);
-        } else {
-          var ta = document.createElement("textarea");
-          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-          document.body.appendChild(ta); ta.select();
-          try { if (document.execCommand("copy")) ok(); else fail(); } catch (e) { fail(); }
-          document.body.removeChild(ta);
-        }
-      }
+      // Trạng thái mở/thu từng khóa trong tab Kho — mặc định thu lại.
+      // renderKho chạy lại sau mỗi lần renderAll nên trạng thái giữ ở
+      // đây, không giữ trong DOM.
+      var khoOpenState = {};
       function renderKho() {
         var box = $("khoList"); if (!box) return;
         box.innerHTML = "";
-        var keys = khoExistingKeys();
-        var totalFiles = 0, totalWords = 0, totalMissing = 0;
+        var totalFiles = 0, totalWords = 0;
         khoCourses().forEach(function (c) {
+          var lessons = c.lessons || [];
+          var cw = 0;
+          lessons.forEach(function (l) { cw += (l.words || []).length; totalFiles++; totalWords += (l.words || []).length; });
+          var open = !!khoOpenState[c.code];
           var wrap = document.createElement("div"); wrap.className = "kho-course";
-          var head = document.createElement("div"); head.className = "kho-course-head";
-          var h = document.createElement("h3"); h.textContent = c.code + " — " + c.name; head.appendChild(h);
-          var cw = 0, cm = 0;
-          (c.lessons || []).forEach(function (l) { cw += l.words.length; cm += khoCountMissing(l, keys); });
-          var meta = document.createElement("span"); meta.className = "kf-meta";
-          meta.textContent = (c.lessons || []).length + " file bài · " + cw + " từ" + (cw ? (cm ? " · còn thiếu " + cm + " từ chưa nhập" : " · đã nhập đủ") : "");
-          head.appendChild(meta);
-          var sp = document.createElement("span"); sp.className = "spacer"; head.appendChild(sp);
-          if ((c.lessons || []).length) {
-            var imp = document.createElement("button"); imp.type = "button"; imp.className = "tool-btn"; imp.textContent = "Nhập cả khóa " + c.code;
-            imp.addEventListener("click", function () { khoImportCourse(c); });
-            head.appendChild(imp);
-          }
-          wrap.appendChild(head);
-          if (!(c.lessons || []).length) {
-            var p = document.createElement("p"); p.className = "empty-note"; p.textContent = "Khóa này chưa có file bài nào trong kho."; wrap.appendChild(p);
-          }
-          (c.lessons || []).forEach(function (l) {
-            totalFiles++; totalWords += l.words.length;
-            var miss = khoCountMissing(l, keys); totalMissing += miss;
-            var row = document.createElement("div"); row.className = "kho-file";
-            var nm = document.createElement("span"); nm.className = "kf-name"; nm.textContent = khoFileName(c, l); row.appendChild(nm);
-            var mt = document.createElement("span"); mt.className = "kf-meta"; mt.textContent = l.words.length + " từ" + (miss ? " · chưa nhập " + miss + " từ" : " · đã có đủ"); row.appendChild(mt);
-            var sp2 = document.createElement("span"); sp2.className = "spacer"; row.appendChild(sp2);
-            var bImp = document.createElement("button"); bImp.type = "button"; bImp.className = "tool-btn"; bImp.textContent = "Nhập bài này";
-            bImp.title = "Chỉ thêm các từ chưa có — từ đã có sẽ bỏ qua, không ghi đè";
-            bImp.addEventListener("click", function () { khoImportOne(c, l); });
-            row.appendChild(bImp);
-            var bCopy = document.createElement("button"); bCopy.type = "button"; bCopy.className = "tool-btn"; bCopy.textContent = "Sao chép nội dung";
-            bCopy.title = "Sao chép toàn bộ nội dung JSON của file bài này";
-            bCopy.addEventListener("click", function () { khoCopyLesson(c, l); });
-            row.appendChild(bCopy);
-            var bDl = document.createElement("button"); bDl.type = "button"; bDl.className = "tool-btn"; bDl.textContent = "Tải file về";
-            bDl.title = "Tải file JSON của bài này về máy";
-            bDl.addEventListener("click", function () {
-              downloadBlob(khoLessonFileText(c, l), khoFileName(c, l), "application/json;charset=utf-8");
-              setKhoStatus("<b>Đã tải file " + esc(khoFileName(c, l)) + "</b> — " + l.words.length + " từ của bài " + esc(l.name) + " (" + esc(c.code) + "). Nếu không thấy file tải về, bấm “Sao chép nội dung” rồi dán vào một file .json.", false);
-            });
-            row.appendChild(bDl);
-            wrap.appendChild(row);
+          var head = document.createElement("button");
+          head.type = "button";
+          head.className = "kho-course-toggle";
+          head.setAttribute("aria-expanded", open ? "true" : "false");
+          var ch = document.createElement("span"); ch.className = "kho-chevron"; ch.textContent = open ? "▾" : "▸"; head.appendChild(ch);
+          var nm = document.createElement("span"); nm.className = "kho-course-name"; nm.textContent = c.code + " — " + c.name; head.appendChild(nm);
+          var meta = document.createElement("span"); meta.className = "kf-meta"; meta.textContent = lessons.length + " bài · " + cw + " từ"; head.appendChild(meta);
+          head.addEventListener("click", function () {
+            khoOpenState[c.code] = !khoOpenState[c.code];
+            renderKho();
           });
+          wrap.appendChild(head);
+          if (open) {
+            var list = document.createElement("div"); list.className = "kho-lessons";
+            if (!lessons.length) {
+              var p = document.createElement("p"); p.className = "empty-note"; p.textContent = "Khóa này chưa có bài."; list.appendChild(p);
+            }
+            lessons.forEach(function (l) {
+              var row = document.createElement("div"); row.className = "kho-file";
+              var fn = document.createElement("span"); fn.className = "kf-name"; fn.textContent = khoFileName(c, l); row.appendChild(fn);
+              var mt = document.createElement("span"); mt.className = "kf-meta"; mt.textContent = (l.words || []).length + " từ"; row.appendChild(mt);
+              var sp2 = document.createElement("span"); sp2.className = "spacer"; row.appendChild(sp2);
+              var bDl = document.createElement("button"); bDl.type = "button"; bDl.className = "tool-btn"; bDl.textContent = "Tải file về";
+              bDl.title = "Tải file JSON của bài này về máy";
+              bDl.addEventListener("click", function () {
+                downloadBlob(khoLessonFileText(c, l), khoFileName(c, l), "application/json;charset=utf-8");
+                setKhoStatus("<b>Đã tải file " + esc(khoFileName(c, l)) + "</b> — " + l.words.length + " từ của bài " + esc(l.name) + " (" + esc(c.code) + ").", false);
+              });
+              row.appendChild(bDl);
+              list.appendChild(row);
+            });
+            wrap.appendChild(list);
+          }
           box.appendChild(wrap);
         });
         var sum = $("khoSummary");
-        if (sum) sum.textContent = "Kho hiện có " + totalFiles + " file bài, " + totalWords + " từ" + (totalMissing ? " — trong đó " + totalMissing + " từ chưa có trong trang của bạn." : " — toàn bộ đã có trong trang của bạn.");
+        if (sum) sum.textContent = "Kho hiện có " + totalFiles + " file bài, " + totalWords + " từ. Từ trong Kho tự vào bộ học khi mở trang, không cần bấm nhập.";
       }
-      var khoAllBtnEl = $("khoImportAllBtn");
-      if (khoAllBtnEl) khoAllBtnEl.addEventListener("click", khoImportAll);
 
       // ---------- chuyển tab ----------
       function switchTab(name) {
@@ -5101,6 +5432,10 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // ---------- init ----------
       function renderAll() { renderCourses(); renderChips(); renderProgress(); renderCheckpoint(); renderCard(); renderList(); renderAddForm(); renderCustomList(); if (typeof renderBulkForm === "function") renderBulkForm(); if (typeof renderKho === "function") renderKho(); updateEmptyState(); }
       loadProgress();
+      // Tự đồng bộ Kho vào bộ học ngay khi mở trang (chỉ thêm, không
+      // xóa, không ghi đè — xem khoAutoSync). Chạy trước buildDeck() /
+      // renderAll() cuối file để bộ học đã có đủ từ Kho.
+      if (khoAutoSync() > 0) { rebuildAll(); applyProgressToState(); saveProgress(); }
       initStorage();
       $("modeLook").setAttribute("aria-pressed", state.mode === "look" ? "true" : "false");
       $("modeRecall").setAttribute("aria-pressed", state.mode === "recall" ? "true" : "false");
@@ -5293,8 +5628,9 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       $("addWordBtn").addEventListener("click", onAddWordClick);
       attachRomajiIme($("newWordText"));
       attachRomajiIme($("newWordReading"));
-      wireKanaButtons($("newWordText"), $("newWordModeBtn"), $("newWordFlipBtn"));
       wireKanaButtons($("newWordReading"), $("newReadingModeBtn"), $("newReadingFlipBtn"));
+      attachMozcLite($("newWordText"), $("newWordReading"));
+      wireSingleTranslate();
       var cancelEditBtnEl = $("cancelEditBtn");
       if (cancelEditBtnEl) cancelEditBtnEl.addEventListener("click", function () { cancelEditWord(); setAddWordStatus("Đã huỷ sửa — form đã trở về thêm từ mới.", false); });
       $("newWordCourse").addEventListener("change", renderAddForm);
@@ -5312,7 +5648,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // thoát" ở dưới cùng bên phải: lưu nốt mọi hàng rồi về tab Học.
       // Trùng từ: kiểm tra TOÀN CỤC (mọi khóa) — trùng hoàn toàn chữ
       // (kanji/kana) hoặc trùng hoàn toàn cách đọc thì báo trùng ngay
-      // trên hàng đó và ở dòng trạng thái (vẫn lưu, kèm cảnh báo).
+      // trên hàng đó và ở dòng trạng thái, và KHÔNG LƯU từ trùng.
       var bulkKey = null;
       function setBulkStatus(html, isErr) {
         var el = $("bulkStatus"); if (!el) return;
@@ -5343,6 +5679,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function saveBulkRow(rowEl) {
         finalizeRomajiInput(rowEl.querySelector(".br-word"));
         finalizeRomajiInput(rowEl.querySelector(".br-reading"));
+        delete rowEl.dataset.dupFail;
         var w = rowEl.querySelector(".br-word").value.trim();
         var r = rowEl.querySelector(".br-reading").value.trim();
         var m = rowEl.querySelector(".br-meaning").value.trim();
@@ -5377,6 +5714,17 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         rowEl.classList.remove("err-row");
         var existingId = rowEl.dataset.wordId || null;
         var dup = findBulkDuplicate(wtext, r, existingId);
+        if (dup) {
+          // Từ trùng: báo rõ VÀ KHÔNG LƯU (không đẩy vào store, không
+          // saveProgress) — hàng ở trạng thái lỗi cho tới khi sửa chữ /
+          // cách đọc khác đi hoặc xoá hàng.
+          rowEl.classList.add("err-row");
+          rowEl.dataset.dupFail = "1";
+          setBulkRowState(rowEl, "✗ Trùng " + dup.by + " với “" + dup.item.w + "” (" + dup.item.course + " · " + dup.item.sec + ") — chưa lưu", true);
+          setBulkStatus("<b>Trùng từ vựng:</b> “" + esc(wtext) + "” trùng " + dup.by + " với từ đã có ở " + esc(dup.item.course) + " · " + esc(dup.item.sec) + " — từ trùng không được lưu. Sửa chữ / cách đọc khác đi, hoặc xoá hàng này.", true);
+          return false;
+        }
+        delete rowEl.dataset.dupFail;
         var c = courseOf(t.course);
         var l = null;
         c.lessons.forEach(function (x) { if (x.name === t.lesson) l = x; });
@@ -5394,12 +5742,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           rowEl.dataset.wordId = nid;
         }
         rebuildAll();
-        if (dup) {
-          setBulkRowState(rowEl, "⚠ Trùng " + dup.by + " với “" + dup.item.w + "” (" + dup.item.course + " · " + dup.item.sec + ")", true);
-          setBulkStatus("<b>Trùng từ vựng:</b> “" + esc(wtext) + "” trùng " + dup.by + " với từ đã có ở " + esc(dup.item.course) + " · " + esc(dup.item.sec) + " — từ vẫn được lưu vào bài đang chọn.", true);
-        } else {
-          setBulkRowState(rowEl, "✓ Đã lưu", false);
-        }
+        setBulkRowState(rowEl, "✓ Đã lưu", false);
         renderAll();
         saveProgress();
         return true;
@@ -5407,13 +5750,13 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function makeBulkRow(wordObj) {
         var row = document.createElement("div");
         row.className = "bulk-row";
-        row.innerHTML = '<span class="kana-wrap"><input type="text" class="br-word" placeholder="Chữ (kanji / kana) — gõ romaji tự chuyển kana" autocomplete="off" /><button type="button" class="kana-mode-btn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span>' +
+        row.innerHTML = '<span class="kana-wrap"><input type="text" class="br-word" placeholder="Chữ (kanji / kana) — gõ romaji, chọn kanji ở danh sách sổ xuống" autocomplete="off" /></span>' +
           '<span class="kana-wrap"><input type="text" class="br-reading" placeholder="Cách đọc (hiragana) — gõ romaji tự chuyển kana" autocomplete="off" /><button type="button" class="kana-mode-btn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span>' +
-          '<input type="text" class="br-meaning" placeholder="Nghĩa tiếng Việt" autocomplete="off" />' +
+          '<span class="meaning-wrap"><input type="text" class="br-meaning" placeholder="Nghĩa tiếng Việt" autocomplete="off" /><button type="button" class="translate-btn" hidden title="Dịch nghĩa từ tiếng Nhật sang tiếng Việt">Dịch</button><span class="tr-status" hidden></span></span>' +
           '<span class="br-state" aria-live="polite"></span>' +
           '<button type="button" class="wact danger br-del" title="Xoá hàng này và từ đã lưu của hàng (bấm 2 lần để xác nhận)">✕</button>';
         var kWraps = row.querySelectorAll(".kana-wrap");
-        if (kWraps[0]) { attachRomajiIme(kWraps[0].querySelector(".br-word")); wireKanaButtons(kWraps[0].querySelector(".br-word"), kWraps[0].querySelector(".kana-mode-btn"), kWraps[0].querySelector(".kana-flip-btn")); }
+        if (kWraps[0]) { attachRomajiIme(kWraps[0].querySelector(".br-word")); attachMozcLite(kWraps[0].querySelector(".br-word"), kWraps[1] ? kWraps[1].querySelector(".br-reading") : null); }
         if (kWraps[1]) { attachRomajiIme(kWraps[1].querySelector(".br-reading")); wireKanaButtons(kWraps[1].querySelector(".br-reading"), kWraps[1].querySelector(".kana-mode-btn"), kWraps[1].querySelector(".kana-flip-btn")); }
         if (wordObj) {
           row.dataset.wordId = wordObj.id;
@@ -5422,6 +5765,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           row.querySelector(".br-meaning").value = wordObj.meaning || "";
           setBulkRowState(row, "✓ Đã lưu", false);
         }
+        wireRowTranslate(row);
         row.addEventListener("keydown", function (e) {
           if (e.key === "Enter") {
             e.preventDefault();
@@ -5585,11 +5929,16 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       if (bulkSaveBtnEl) bulkSaveBtnEl.addEventListener("click", function () {
         // Thoát cũng tự lưu: lưu nốt mọi hàng còn chữ trước khi rời tab.
         var rows = document.querySelectorAll(".bulk-row");
-        var failRows = 0;
-        for (var bi = 0; bi < rows.length; bi++) { if (!saveBulkRow(rows[bi])) failRows++; }
+        var failRows = 0, dupRows = 0;
+        for (var bi = 0; bi < rows.length; bi++) { if (!saveBulkRow(rows[bi])) { failRows++; if (rows[bi].dataset.dupFail) dupRows++; } }
         var t = bulkTarget();
         if (failRows) {
-          setBulkStatus("<b>Còn " + failRows + " hàng chưa lưu được</b> — xem dòng báo lỗi ngay trên từng hàng (thường là ô chữ / cách đọc chưa phải tiếng Nhật). Các hàng còn lại đã lưu xong.", true);
+          // Từ chối thoát khi còn hàng chưa lưu (kể cả hàng trùng):
+          // chỉ lưu các hàng không trùng, hàng trùng phải sửa hoặc xoá.
+          var failMsg = "<b>Còn " + failRows + " hàng chưa lưu được</b>";
+          if (dupRows) failMsg += " — trong đó <b>" + dupRows + " hàng trùng</b> từ đã có (trùng chữ hoặc cách đọc), không được lưu";
+          failMsg += ". Xem dòng báo lỗi ngay trên từng hàng" + (dupRows ? " — hàng trùng thì sửa chữ / cách đọc khác đi hoặc xoá hàng" : " (thường là ô chữ / cách đọc chưa phải tiếng Nhật)") + ". Các hàng còn lại đã lưu xong.";
+          setBulkStatus(failMsg, true);
           return;
         }
         setBulkStatus("<b>Đã lưu xong</b> — các từ đã lưu tự động theo từng hàng.", false);
