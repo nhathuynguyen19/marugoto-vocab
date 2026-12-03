@@ -5223,7 +5223,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       //  4) Đồng bộ Drive giữ luật cũ: từng từ, bản ghi nào có thời
       //     gian đánh dấu mới hơn thì thắng; việc xóa trong Kho
       //     không tạo tombstone, không lan sang Drive.
-      // Trả về số từ vừa thêm mới + dọn trùng + cập nhật nội dung
+      // Trả về số từ vừa thêm mới + dọn trùng + cập nhật nội dung + dọn 7 từ sót
       // (0 = Kho đã đủ trong bộ học, không có gì để làm).
       // Dọn các bản trùng mà Kho đã xóa khỏi máy người dùng — chạy cùng
       // khoAutoSync mỗi lần mở trang. Chỉ dọn từ KHÔNG phải từ tự tạo mà
@@ -5244,8 +5244,77 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // đọc chuẩn hóa + nghĩa để bắt các bản chữ đã đổi hẳn (vd ん) ->
       // 田中／田中さん, できます -> ちょっと). Còn 7 bản không khớp
       // được twin nào (道, まあまあ(な) L6 KD, 明るい, 集まります,
-      // レ－ション), 参加者, マイク) thì ở lại, cần xóa tay trong bulk
-      // editor — không làm tombstone ở vòng này.
+      // レ－ション), 参加者, マイク) thì ở lại — dọn bằng khoPruneSevenOrphans (anh quyết 01:26
+      // 04/12: dọn bằng code, không xóa tay; xem hàm dưới).
+      // Dọn 7 từ sót sau đợt 2e (anh quyết 01:26 04/12 — dọn bằng code,
+      // không xóa tay). 7 hàng này chỉ còn trong kho local trên máy anh
+      // (Kho đã sạch 1.864 từ): cách đọc bị biến dạng nên
+      // khoPruneDuplicates không nhận ra (không khớp twin nào). Khớp đúng
+      // cả 3 — id + chữ + cách đọc biến dạng đã biết — rồi mới xóa; tiến
+      // độ của 7 hàng lỗi này xóa theo chúng (anh đã đồng ý). Bản đúng
+      // trong Kho có id khác nên không bị đụng. Idempotent: dọn xong thì
+      // lần sau không còn gì để làm nên trả về 0.
+      // Lưu ý về chữ của hàng #5 (A2-3/L8 Rikai/28): bản ghi trong spec
+      // chép là "レ－ション)" với － (U+FF0D) nhưng dữ liệu thật trong
+      // kho local (staging-elem2.json + kho-merged.json — nguồn của
+      // KHO_DATA lúc nạp) là "レーション)" với ー (U+30FC). So sánh chữ
+      // chuẩn hóa － thành ー ở cả hai đầu để cả hai cách viết đều khớp;
+      // id + cách đọc vẫn khớp đúng tuyệt đối nên không thể xóa nhầm.
+      var KHO_SEVEN_ORPHANS = [
+        { id: "A2-3/L5 Rikai/88", word: "道", reading: "みちもっていきます" },
+        { id: "A2-3/L6 Katsudoo/39", word: "まあまあ(な)", reading: "" },
+        { id: "A2-3/L6 Rikai/52", word: "明るい", reading: "あかるい、あかるいー" },
+        { id: "A2-3/L7 Rikai/61", word: "集まります", reading: "あつまりますー" },
+        { id: "A2-3/L8 Rikai/28", word: "レーション)", reading: "ション" },
+        { id: "A2-3/L8 Rikai/30", word: "参加者", reading: "さんかしゃジェイポップコンサート" },
+        { id: "A2-3/L8 Rikai/36", word: "マイク", reading: "マイクむずかしい" }
+      ];
+      function khoPruneSevenOrphans() {
+        if (typeof state === "undefined" || !state || !state.known || !state.srs) return 0;
+        function normDash(s) { return (s || "").replace(/\uFF0D/g, "\u30FC"); }
+        var byKey = {};
+        KHO_SEVEN_ORPHANS.forEach(function (o) {
+          byKey[o.id + String.fromCharCode(1) + normDash(o.word) + String.fromCharCode(1) + o.reading] = true;
+        });
+        var removed = [];
+        store.courses.forEach(function (c) {
+          (c.lessons || []).forEach(function (l) {
+            var kept = [];
+            (l.words || []).forEach(function (w) {
+              if (!w || typeof w.word !== "string" || !w.word) return;
+              if (w.custom) { kept.push(w); return; }
+              var key = (typeof w.id === "string" ? w.id : "") + String.fromCharCode(1) + normDash(w.word) + String.fromCharCode(1) + (w.reading || "");
+              if (byKey[key]) { removed.push(w.id); return; }
+              kept.push(w);
+            });
+            l.words = kept;
+          });
+        });
+        if (!removed.length) return 0;
+        // Xóa cả hàng lẫn tiến độ của 7 hàng lỗi (không chuyển tiến độ
+        // đi đâu — như khoPruneDuplicates nhưng không có bản giữ để
+        // chuyển sang; các tham chiếu tới id đã xóa thì gỡ như lúc xóa
+        // từ tay bằng deleteWordById).
+        removed.forEach(function (from) {
+          delete state.known[from]; delete state.half[from]; delete state.unknown[from];
+          delete state.srs[from];
+          if (state.pct) delete state.pct[from];
+          if (store.progress.marks) delete store.progress.marks[from];
+          if (store.progress.srs) delete store.progress.srs[from];
+          if (store.progress.pct) delete store.progress.pct[from];
+          Object.keys(state.positions || {}).forEach(function (pk) {
+            if (state.positions[pk] && state.positions[pk].id === from) state.positions[pk].id = null;
+          });
+          Object.keys((store.progress.positions || {})).forEach(function (pk) {
+            if (store.progress.positions[pk] && store.progress.positions[pk].id === from) store.progress.positions[pk].id = null;
+          });
+          if (state.checkpoint && state.checkpoint.id === from) state.checkpoint = null;
+          if (store.progress.checkpoints && store.progress.checkpoints.saved && store.progress.checkpoints.saved.id === from) store.progress.checkpoints.saved.id = null;
+          if (store.progress.current && store.progress.current.wordId === from) store.progress.current.wordId = null;
+          if (typeof listSelId !== "undefined" && listSelId === from) listSelId = null;
+        });
+        return removed.length;
+      }
       function khoPruneDuplicates() {
         if (typeof KHO_DATA === "undefined" || !KHO_DATA || !Array.isArray(KHO_DATA.courses)) return 0;
         if (typeof state === "undefined" || !state || !state.known || !state.srs) return 0;
@@ -5522,7 +5591,10 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         // Dọn các bản trùng mà Kho đã xóa (xem khoPruneDuplicates) — để
         // máy người dùng cũng sạch như Kho, không chỉ dừng ở "chỉ thêm".
         var pruned = khoPruneDuplicates();
-        return added + pruned + updated;
+        // Dọn 7 từ sót sau đợt 2e (xem khoPruneSevenOrphans) — chỉ dọn
+        // đúng 7 hàng lỗi đã biết, tiến độ của chúng xóa theo.
+        var orphans = khoPruneSevenOrphans();
+        return added + pruned + updated + orphans;
       }
       // Trạng thái mở/thu từng khóa trong tab Kho — mặc định thu lại.
       // renderKho chạy lại sau mỗi lần renderAll nên trạng thái giữ ở
