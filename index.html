@@ -797,7 +797,7 @@
         </div>
         <div class="bar" aria-hidden="true"><div class="fill-known" id="barKnown"></div><div class="fill-half" id="barHalf"></div><div class="fill-unknown" id="barUnknown"></div></div>
         <div class="progress-sub">
-          <button type="button" class="review-btn" id="reviewBtn" hidden>Ôn lại các từ đến hạn (SM-2) — chọn phần bài để ôn</button>
+          <button type="button" class="review-btn" id="reviewBtn" hidden>Ôn lại các từ đến hạn — chọn phần bài để ôn</button>
         </div>
       </section>
 
@@ -806,7 +806,7 @@
           <h2>Ôn lại — chọn phần bài</h2>
           <button type="button" class="reset-btn" id="reviewPickerClose">Đóng</button>
         </div>
-        <p class="rp-note">Bấm vào một phần để bắt đầu ôn: chỉ gồm các từ <b>đã đến hạn ôn</b> của phần đó theo thuật toán <b>SM-2</b> (lặp lại ngắt quãng) — mỗi từ có ngày hẹn ôn riêng dựa trên số lần bạn đã nhớ được nó, nhớ càng nhiều lần thì hẹn càng xa. Các từ trong lượt ôn được <b>xáo trộn ngẫu nhiên</b>. Từ chưa đến hạn không xuất hiện trong lúc ôn — thoát chế độ ôn mới viết lại được các từ đó.</p>
+        <p class="rp-note">Bấm vào một phần để bắt đầu ôn: gồm các từ <b>đến hạn ôn</b> của phần đó — từ <b>chưa thuộc</b> và từ <b>50-50 chưa từng thuộc lần nào</b> luôn đến hạn, còn từ đã thuộc (kể cả 50-50 đã từng thuộc) thì ôn theo lịch <b>SM-2</b> (lặp lại ngắt quãng): mỗi từ có ngày hẹn ôn riêng dựa trên số lần bạn đã nhớ được nó, nhớ càng nhiều lần thì hẹn càng xa. Các từ trong lượt ôn được <b>xáo trộn ngẫu nhiên</b>. Từ chưa đến hạn không xuất hiện trong lúc ôn — thoát chế độ ôn mới viết lại được các từ đó.</p>
         <div id="reviewPickerList"></div>
       </section>
 
@@ -887,7 +887,7 @@
         <div class="done-msg" id="doneMsg" hidden>
           <p class="big">Đã đi hết lượt này rồi</p>
           <p id="doneDetail"></p>
-          <button type="button" class="review-btn" id="doneReviewBtn" hidden>Ôn lại các từ đến hạn (SM-2) — chọn phần bài để ôn</button>
+          <button type="button" class="review-btn" id="doneReviewBtn" hidden>Ôn lại các từ đến hạn — chọn phần bài để ôn</button>
           <button type="button" class="nav-btn" id="restartBtn" style="width:100%; margin-top:10px;">Học lại từ đầu lượt này</button>
         </div>
       </section>
@@ -1182,9 +1182,9 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // giữ nguyên mức đã đánh dấu, gán lịch ôn khởi điểm theo mức để
       // không từ nào bị mất tiến độ khi chuyển sang thuật toán mới.
       function defaultSrsFor(level, now) {
-        if (level === "known") return { level: "known", markedAt: now, reps: 1, ef: 2.5, interval: 6, dueAt: now + 6 * 86400000 };
-        if (level === "half") return { level: "half", markedAt: now, reps: 1, ef: 2.5, interval: 1, dueAt: now + 1 * 86400000 };
-        return { level: "unknown", markedAt: now, reps: 0, ef: 2.5, interval: 1, dueAt: now };
+        if (level === "known") return { level: "known", markedAt: now, reps: 1, ef: 2.5, interval: 6, dueAt: now + 6 * 86400000, everKnown: true };
+        if (level === "half") return { level: "half", markedAt: now, reps: 1, ef: 2.5, interval: 1, dueAt: now + 1 * 86400000, everKnown: false };
+        return { level: "unknown", markedAt: now, reps: 0, ef: 2.5, interval: 1, dueAt: now, everKnown: false };
       }
       function validSrsEntry(e, level) {
         if (!e || typeof e !== "object") return null;
@@ -1196,7 +1196,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           reps: (typeof e.reps === "number" && e.reps >= 0) ? Math.floor(e.reps) : 0,
           ef: (typeof e.ef === "number" && e.ef >= 1.3) ? e.ef : 2.5,
           interval: (typeof e.interval === "number" && e.interval >= 1) ? e.interval : 1,
-          dueAt: (typeof e.dueAt === "number" && e.dueAt > 0) ? e.dueAt : Date.now()
+          dueAt: (typeof e.dueAt === "number" && e.dueAt > 0) ? e.dueAt : Date.now(),
+          // everKnown: bản ghi cũ chưa có trường này — suy ra từ mức đã lưu:
+          // đang thuộc thì true; 50-50 / chưa thuộc thì false (reps không
+          // chứng minh được đã từng thuộc, vì chấm 50-50 cũng tăng reps).
+          everKnown: (typeof e.everKnown === "boolean") ? e.everKnown : (lv === "known")
         };
       }
       function applyProgressToState() {
@@ -1517,11 +1521,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function buildDeck() {
         var pool;
         if (state.reviewOnly) {
-          // Ôn lại theo SM-2: CHỈ các từ ĐÃ ĐẾN HẠN ÔN (dueAt <= hiện
-          // tại) của đúng phần đã chọn (một bài / cả một khóa / mọi
-          // khóa) — từ chưa đến hạn, kể cả đã thuộc hay mới đánh 50-50
-          // hôm qua, không lọt vào lượt ôn. Thứ tự trong lượt ôn được
-          // XÁO TRỘN NGẪU NHIÊN mỗi lần bắt đầu ôn.
+          // Ôn lại: các từ ĐẾN HẠN ÔN (xem isDue) của đúng phần đã chọn
+          // (một bài / cả một khóa / mọi khóa) — gồm từ đã đến hạn theo
+          // lịch SM-2, từ chưa thuộc (luôn đến hạn) và từ 50-50 chưa
+          // từng thuộc lần nào (luôn đến hạn). Từ 50-50 đã từng thuộc
+          // rồi thì ôn theo lịch SM-2 như từ đã thuộc. Thứ tự trong lượt
+          // ôn được XÁO TRỘN NGẪU NHIÊN mỗi lần bắt đầu ôn.
           var sc = state.reviewScope || { course: null, lesson: "all" };
           var nowR = Date.now();
           pool = ALL.filter(function (x) {
@@ -1768,11 +1773,24 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           var grow = Math.min(1.6, Math.max(1.2, ef * 0.6));
           interval = Math.max(2, Math.round((prev.interval || 1) * grow)); reps = prev.reps + 1;
         }
-        return { level: level, markedAt: now, reps: reps, ef: ef, interval: interval, dueAt: now + interval * DAY_MS };
+        // everKnown: đã từng thuộc lần nào chưa — đặt true khi chấm thuộc,
+        // giữ nguyên sau đó (không bị luật decay hay chấm 50 / chưa thuộc xoá).
+        return { level: level, markedAt: now, reps: reps, ef: ef, interval: interval, dueAt: now + interval * DAY_MS, everKnown: (level === "known") || !!(prev && prev.everKnown) };
       }
-      function isDue(id, now) {
+      // everKnown: từ này đã từng được chấm thuộc lần nào chưa (xem sm2Apply).
+      function everKnown(id) {
         var e = state.srs[id];
-        if (!e) return !!(state.unknown[id] || state.half[id]);
+        return !!(e && e.everKnown);
+      }
+      // Từ nào được ôn lại: (a) đã đến hạn theo lịch SM-2; (b) 50-50 mà
+      // chưa từng thuộc lần nào — luôn đến hạn; (c) chưa thuộc — luôn
+      // đến hạn, không chờ lịch. Từ 50-50 đã từng thuộc rồi thì ôn theo
+      // lịch SM-2 như từ đã thuộc.
+      function isDue(id, now) {
+        if (state.unknown[id]) return true;
+        if (state.half[id] && !everKnown(id)) return true;
+        var e = state.srs[id];
+        if (!e) return false;
         return e.dueAt <= (now || Date.now());
       }
       function dueCountTotal() {
@@ -3540,10 +3558,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       }
       // ---------- ôn lại theo phần bài ----------
       // Bấm "Ôn" KHÔNG vào ôn ngay: mở bộ chọn để chọn rõ PHẦN BÀI
-      // (một bài / cả một khóa / mọi khóa). Lượt ôn chỉ gồm các từ
-      // thuộc 50-50 và chưa thuộc của phần đó, đi từ từ đầu tiên của
-      // phần theo đúng thứ tự; từ đã thuộc không xuất hiện — thoát
-      // chế độ ôn mới viết lại được các từ đã thuộc.
+      // (một bài / cả một khóa / mọi khóa). Lượt ôn gồm các từ đến hạn
+      // của phần đó (xem isDue): từ chưa thuộc và từ 50-50 chưa từng
+      // thuộc lần nào luôn đến hạn, còn từ đã thuộc (kể cả 50-50 đã
+      // từng thuộc) thì ôn theo lịch SM-2; thứ tự trong lượt ôn được
+      // xáo trộn ngẫu nhiên.
       function reviewCountFor(courseCode, lessonName) {
         var n = 0, now = Date.now();
         for (var i = 0; i < ALL.length; i++) {
@@ -3566,7 +3585,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var total = reviewCountFor(null, "all");
         if (total === 0) {
           var p0 = document.createElement("p"); p0.className = "rp-empty";
-          p0.textContent = "Hiện chưa có từ nào đến hạn ôn theo SM-2. Mỗi từ bạn đánh dấu đều có ngày hẹn ôn riêng — nhớ càng nhiều lần, hẹn càng xa. Quay lại vào ngày hẹn để ôn đúng lúc sắp quên.";
+          p0.textContent = "Hiện chưa có từ nào đến hạn ôn. Từ chưa thuộc và từ 50-50 chưa từng thuộc lần nào luôn đến hạn; từ đã thuộc thì ôn theo lịch SM-2 — mỗi từ có ngày hẹn ôn riêng, nhớ càng nhiều lần, hẹn càng xa. Quay lại vào ngày hẹn để ôn đúng lúc sắp quên.";
           list.appendChild(p0);
           return;
         }
