@@ -627,6 +627,12 @@
       }
       .profile-btn[hidden] { display: none; }
       .profile-btn svg { width: 21px; height: 21px; }
+      .profile-btn img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px; display: block; }
+      .profile-btn img[hidden] { display: none; }
+      .pm-head { display: flex; align-items: center; gap: 10px; }
+      .pm-head img { width: 38px; height: 38px; border-radius: 999px; object-fit: cover; flex: 0 0 auto; border: 1.5px solid var(--accent); }
+      .pm-head img[hidden] { display: none; }
+      .pm-head .sync-user { flex: 1 1 auto; min-width: 0; }
       .profile-menu {
         position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
         width: min(302px, calc(100vw - 20px));
@@ -658,11 +664,15 @@
             <span>Đăng nhập</span>
           </button>
           <button type="button" class="profile-btn" id="profileBtn" hidden aria-haspopup="true" aria-expanded="false" aria-label="Mở menu tài khoản và đồng bộ" title="Tài khoản &amp; đồng bộ">
+            <img id="profileAvatar" hidden alt="" referrerpolicy="no-referrer" />
             <span id="profileInitial" hidden></span>
             <svg id="profileIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg>
           </button>
           <div class="profile-menu" id="profileMenu" hidden role="menu" aria-label="Menu tài khoản và đồng bộ">
-            <p class="sync-user" id="syncUser" hidden></p>
+            <div class="pm-head">
+              <img id="profileMenuAvatar" hidden alt="" referrerpolicy="no-referrer" />
+              <p class="sync-user" id="syncUser" hidden></p>
+            </div>
             <p class="transfer-status" id="driveStatus" aria-live="polite">Chưa đăng nhập — tiến độ hiện chỉ lưu trên máy này (IndexedDB).</p>
             <div class="pm-actions">
               <button type="button" class="tool-btn pm-btn" id="driveSyncBtn" disabled>
@@ -840,13 +850,22 @@
           <p class="t-label" style="margin-top:10px;">Lưu trữ trên máy này</p>
           <p class="t-note" id="storagePersistStatus">Đang kiểm tra trạng thái lưu trữ…</p>
         </div>
-        <p>Nhập dữ liệu <strong>chỉ bằng file .json</strong> (format <code>marugoto-vocab-data</code>): bấm vào ô bên dưới để chọn file, hoặc kéo thả file từ thư mục trên máy vào ô đó. Nhập file mới sẽ thay thế dữ liệu hiện tại.</p>
+        <p>Nhập dữ liệu (format <code>marugoto-vocab-data</code>) bằng <strong>file .json</strong> — bấm vào ô bên dưới để chọn file, hoặc kéo thả file từ thư mục trên máy vào ô đó — hoặc <strong>dán thẳng nội dung JSON</strong> vào ô “Dán JSON để nhập” ngay phía dưới. Nhập dữ liệu mới sẽ thay thế dữ liệu hiện tại.</p>
         <div class="dropzone" id="dropZone" role="button" tabindex="0" aria-label="Chọn hoặc kéo thả file dữ liệu JSON">
           <p class="dz-title">Kéo thả file .json vào đây</p>
           <p class="dz-sub">hoặc bấm vào đây để chọn file từ máy</p>
         </div>
         <input type="file" id="importFile" accept=".json,application/json" hidden />
         <p class="transfer-status" id="importStatus" aria-live="polite"></p>
+        <p class="t-label">Dán JSON để nhập</p>
+        <p class="t-note">Đã bấm <strong>“Sao chép dữ liệu”</strong> ở trang / máy khác thì dán nội dung đã chép vào ô này rồi bấm <strong>“Nhập từ JSON đã dán”</strong> — không cần lưu thành file. Nút <strong>“Dán từ clipboard”</strong> sẽ tự lấy nội dung đang có trong clipboard (trình duyệt có thể hỏi quyền đọc clipboard; nếu không được, bấm vào ô rồi dán thủ công bằng Ctrl+V).</p>
+        <textarea class="transfer-code" id="pasteJsonText" rows="6" placeholder="Dán nội dung JSON (format marugoto-vocab-data) vào đây…" aria-label="Ô dán nội dung JSON để nhập dữ liệu"></textarea>
+        <div class="transfer-row">
+          <button type="button" class="tool-btn" id="pasteFromClipboardBtn">Dán từ clipboard</button>
+          <button type="button" class="tool-btn" id="importPastedJsonBtn">Nhập từ JSON đã dán</button>
+          <button type="button" class="tool-btn" id="clearPastedJsonBtn">Xoá ô dán</button>
+        </div>
+        <p class="transfer-status" id="pasteJsonStatus" aria-live="polite"></p>
         <p class="t-label">Xuất dữ liệu</p>
         <div class="transfer-row">
           <button type="button" class="tool-btn" id="downloadDataBtn">Xuất kèm tiến độ (.json)</button>
@@ -861,13 +880,6 @@
             <button type="button" class="tool-btn" id="copyExportTextBtn">Sao chép nội dung trong ô</button>
           </div>
         </div>
-        <p class="t-label">Nhập mã tiến độ cũ (MARUGOTO1)</p>
-        <p class="t-note">Mã tiến độ A2-3 cũ vẫn nhập được — trang tự đổi từng id trong mã sang từ hiện tại theo <strong>legacyId</strong>. Mã trống thì trang báo là mã trống, không báo lỗi.</p>
-        <textarea class="transfer-code" id="marugotoCode" rows="2" placeholder="Dán mã MARUGOTO1… (để trống rồi bấm “Nhập mã” cũng được)" aria-label="Mã tiến độ MARUGOTO1"></textarea>
-        <div class="transfer-row">
-          <button type="button" class="tool-btn" id="importCodeBtn">Nhập mã</button>
-        </div>
-        <p class="transfer-status" id="transferStatus" aria-live="polite"></p>
         <p class="t-label">Xoá tiến độ / xoá dữ liệu</p>
         <p class="t-note"><strong>Xoá tiến độ</strong> chỉ xoá các đánh dấu đã thuộc / 50-50 / chưa thuộc và vị trí đang học — dữ liệu từ vựng vẫn giữ nguyên. <strong>Xoá dữ liệu</strong> xoá toàn bộ từ vựng đã nhập kèm tiến độ của nó, trang trở về trống như lúc đầu. Cả hai đều phải bấm 2 lần để xác nhận.</p>
         <div class="transfer-row">
@@ -3258,153 +3270,6 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // Mốc lưu kèm trong cùng dữ liệu tiến độ ở localStorage (trường
       // "checkpoint"), nên tắt trang mở lại vẫn còn nguyên.
       function renderCheckpoint() { /* Tính năng mốc đã bỏ — hàm giữ rỗng. */ }
-      // ---------- chuyển / khôi phục tiến độ bằng mã ----------
-      // localStorage bị tách theo từng địa chỉ trang: bản xem trong Space và
-      // link chia sẻ bên ngoài là HAI kho lưu khác nhau, trang không tự đọc
-      // được kho của nhau. Mã tiến độ là cầu nối thủ công: tạo mã ở nơi còn
-      // tiến độ, dán vào nơi bị trống để khôi phục. Mã dùng ĐÚNG định dạng
-      // dữ liệu đã lưu trong localStorage (cùng khóa, cùng trường) nên dữ
-      // liệu cũ ở link bên ngoài vẫn đọc được nguyên vẹn sau bản này.
-      function progressSnapshot() {
-        var cur = current();
-        var positions = {};
-        Object.keys(state.positions).forEach(function (k) { positions[k] = state.positions[k]; });
-        positions[filterKey()] = { id: cur ? cur.id : null, idx: state.idx };
-        return {
-          v: 1,
-          known: idsOf(state.known),
-          half: idsOf(state.half),
-          unknown: idsOf(state.unknown),
-          lesson: state.lesson,
-          course: state.course,
-          mode: state.mode,
-          writeMode: (typeof writeMode !== "undefined" && writeMode) ? writeMode : "guide",
-          idx: state.idx,
-          currentId: cur ? cur.id : null,
-          positions: positions,
-          checkpoint: state.checkpoint,
-          savedAt: Date.now()
-        };
-      }
-      function decodeProgressCode(str) {
-        var s = String(str || "").replace(/\s+/g, "");
-        if (s.indexOf("MARUGOTO1.") === 0) s = s.slice("MARUGOTO1.".length);
-        if (!s) return null;
-        return JSON.parse(decodeURIComponent(escape(atob(s))));
-      }
-      function setTransferStatus(html, isErr) {
-        var el = $("transferStatus");
-        if (!el) return;
-        el.className = "transfer-status" + (isErr ? " err" : "");
-        el.innerHTML = html;
-      }
-      // ---------- đổi mã MARUGOTO1 sang từ hiện tại ----------
-      // Mã chứa id số (legacyId) — đổi qua byLegacy trong tầng dữ liệu ở trên
-      // (hàm resolveWordId). Id nào không khớp với dữ liệu đang có thì bỏ qua
-      // và báo rõ số id không khớp, không tự bịa từ.
-      $("importCodeBtn").addEventListener("click", function () {
-        var raw = ($("marugotoCode").value || "").trim();
-        if (!raw) {
-          setTransferStatus("<b>Mã đang trống</b> — chưa có gì để khôi phục. Dán mã MARUGOTO1 vào ô rồi bấm “Nhập mã”.", false);
-          return;
-        }
-        var d = null;
-        try { d = decodeProgressCode(raw); }
-        catch (e) { d = null; }
-        if (!d || typeof d !== "object" ||
-            (!Array.isArray(d.known) && !Array.isArray(d.half) && !Array.isArray(d.unknown))) {
-          setTransferStatus("Mã chưa đúng — hãy dán nguyên vẹn mã MARUGOTO1 đã tạo ở trang cũ, đừng sửa hay cắt bớt mã.", true);
-          return;
-        }
-        // Gộp mã vào tiến độ hiện tại: mức cao hơn thắng khi một từ xuất hiện ở 2 mức.
-        var rank = {};
-        var unmatched = 0, total = 0;
-        [["unknown", 0], ["half", 1], ["known", 2]].forEach(function (pair) {
-          (Array.isArray(d[pair[0]]) ? d[pair[0]] : []).forEach(function (v) {
-            total++;
-            var wid = resolveWordId(v);
-            if (!wid) { unmatched++; return; }
-            if (!(wid in rank) || pair[1] > rank[wid]) rank[wid] = pair[1];
-          });
-        });
-        var imported = 0;
-        Object.keys(rank).forEach(function (wid) {
-          delete state.known[wid]; delete state.half[wid]; delete state.unknown[wid];
-          var lvImp = rank[wid] === 2 ? "known" : (rank[wid] === 1 ? "half" : "unknown");
-          if (rank[wid] === 2) state.known[wid] = true;
-          else if (rank[wid] === 1) state.half[wid] = true;
-          else state.unknown[wid] = true;
-          if (!state.srs[wid]) state.srs[wid] = defaultSrsFor(lvImp, Date.now());
-          else state.srs[wid].level = lvImp;
-          imported++;
-        });
-        if (d.positions && typeof d.positions === "object") {
-          Object.keys(d.positions).forEach(function (k) {
-            var p = d.positions[k];
-            if (p && typeof p === "object") {
-              state.positions[normalizePositionKey(k)] = {
-                id: resolveWordId(p.id),
-                idx: (typeof p.idx === "number" && p.idx >= 0) ? Math.floor(p.idx) : 0
-              };
-            }
-          });
-        }
-        if (d.checkpoint && typeof d.checkpoint === "object") {
-          var cwid = resolveWordId(d.checkpoint.id);
-          var cit = cwid ? byId[cwid] : null;
-          if (cit) {
-            state.checkpoint = {
-              id: cit.id, course: cit.course, lesson: cit.sec,
-              idx: (typeof d.checkpoint.idx === "number" && d.checkpoint.idx >= 0) ? Math.floor(d.checkpoint.idx) : 0,
-              deckLen: 0,
-              savedAt: (typeof d.checkpoint.savedAt === "number") ? d.checkpoint.savedAt : 0
-            };
-          }
-        }
-        var curWid = resolveWordId(d.currentId);
-        var curIt = curWid ? byId[curWid] : null;
-        if (typeof d.lesson === "string" && d.lesson) {
-          // Mã cũ chỉ ghi tên bài, mặc định thuộc khóa A2-3.
-          if (d.lesson === "all") { state.course = "A2-3"; state.lesson = "all"; }
-          else if (lessonExists("A2-3", d.lesson)) { state.course = "A2-3"; state.lesson = d.lesson; }
-        }
-        if (curIt) { state.course = curIt.course; state.lesson = curIt.sec; }
-        if (d.mode === "look" || d.mode === "recall") {
-          state.mode = d.mode;
-          $("modeLook").setAttribute("aria-pressed", state.mode === "look" ? "true" : "false");
-          $("modeRecall").setAttribute("aria-pressed", state.mode === "recall" ? "true" : "false");
-        }
-        if ((d.writeMode === "guide" || d.writeMode === "free") &&
-            (typeof writeMode !== "undefined") && writeMode !== d.writeMode) {
-          setWriteMode(d.writeMode, true);
-        }
-        state.reviewOnly = false;
-        buildDeck();
-        if (curIt) {
-          for (var i = 0; i < state.deck.length; i++) {
-            if (state.deck[i].id === curIt.id) { state.idx = i; break; }
-          }
-        }
-        renderAll();
-        saveProgress();
-        var msg = "";
-        if (imported > 0) {
-          msg = "<b>Đã khôi phục " + imported + " từ</b> từ mã MARUGOTO1 — " +
-            countObj(state.known) + " từ đã thuộc, " + countObj(state.half) + " từ thuộc 50-50, " +
-            countObj(state.unknown) + " từ chưa thuộc (trong mã có " + total + " lượt đánh dấu).";
-          if (curIt) msg += " Đang ở bài " + curIt.sec + ", từ <span class=\"jp\">" + esc(curIt.w) + "</span>.";
-        } else if (total > 0) {
-          msg = "Mã đọc được, nhưng " + total + " từ đã đánh dấu trong mã không khớp với dữ liệu đang có trên trang này" +
-            (ALL.length === 0 ? " (trang đang trống — hãy dán dữ liệu JSON trước)" : "") +
-            ". Tiến độ hiện tại ở đây vẫn giữ nguyên.";
-          setTransferStatus(msg, true);
-          return;
-        } else {
-          msg = "<b>Đã nhập mã</b> — mã này là tiến độ trống: nơi tạo mã chưa đánh dấu từ nào nên không có từ nào để khôi phục. Tiến độ hiện tại ở đây vẫn giữ nguyên.";
-        }
-        if (unmatched > 0) msg += " (" + unmatched + " id trong mã không khớp với dữ liệu hiện tại nên đã bỏ qua.)";
-        setTransferStatus(msg, false);
-      });
       window.addEventListener("pagehide", function () { saveProgress(); });
       $("searchBox").addEventListener("input", renderList);
       document.addEventListener("keydown", function (e) {
@@ -3611,7 +3476,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function onCopyDataClick() {
         var text = exportJsonText();
         showExportText(text);
-        copyTextToClipboard(text, "<b>Đã sao chép dữ liệu</b> — " + countStats().words + " từ, kèm tiến độ và vị trí học. Dán nội dung đã chép vào một file .json (để nhập lại ở trang khác) hoặc dán thẳng vào ô nhập mã ở trang đích nếu trang đó nhận mã.");
+        copyTextToClipboard(text, "<b>Đã sao chép dữ liệu</b> — " + countStats().words + " từ, kèm tiến độ và vị trí học. Dán nội dung đã chép vào một file .json, hoặc dán thẳng vào ô “Dán JSON để nhập” ở tab Dữ liệu của trang đích để nhập lại ngay.");
       }
       function onCopyDataNoProgressClick() {
         var text = exportJsonText(false);
@@ -3786,14 +3651,16 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
 
       // ---------- đồng bộ Google Drive (app data) ----------
       // Đăng nhập bằng Google Identity Services (GIS) với OAuth Client
-      // ID của chính người học; chỉ xin quyền drive.appdata — trang chỉ
-      // thấy / ghi được file trong thư mục dữ liệu riêng của ứng dụng
-      // trên Drive của người học, không đụng tới file Drive thường.
+      // ID của chính người học; xin quyền drive.appdata (trang chỉ thấy /
+      // ghi được file trong thư mục dữ liệu riêng của ứng dụng trên Drive
+      // của người học, không đụng tới file Drive thường) cộng openid /
+      // email / profile chỉ để lấy tên, email và ảnh đại diện của chính
+      // người học cho nút hồ sơ ở góc trang.
       // Access token chỉ giữ trong bộ nhớ của lần mở trang này (không
       // lưu xuống máy); hết hạn thì bấm Sync / đăng nhập lại.
       var GOOGLE_CLIENT_ID = "222712631992-b6ous7soodsfb8qmhr0vthbm4ieovlo4.apps.googleusercontent.com";
       var DRIVE_FILE_NAME = "marugoto-vocab.json";
-      var driveState = { token: null, tokenExp: 0, email: "", fileId: null, busy: false, pushTimer: null, tokenClient: null, silentAttempt: false };
+      var driveState = { token: null, tokenExp: 0, email: "", name: "", picture: "", fileId: null, busy: false, pushTimer: null, tokenClient: null, silentAttempt: false };
       function setDriveStatus(html, isErr) {
         var el = $("driveStatus"); if (!el) return;
         el.className = "transfer-status" + (isErr ? " err" : "");
@@ -3807,20 +3674,38 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         if (syncBtn) syncBtn.disabled = !signed || driveState.busy;
         if (userEl) {
           userEl.hidden = !signed;
-          userEl.textContent = signed ? ("Đã đăng nhập: " + (driveState.email || "Google") + " — tự đồng bộ đang bật.") : "";
+          userEl.textContent = signed ? ("Đã đăng nhập: " + (driveState.name ? (driveState.name + (driveState.email ? " (" + driveState.email + ")" : "")) : (driveState.email || "Google")) + " — tự đồng bộ đang bật.") : "";
         }
-        // Biểu tượng hồ sơ ở góc phải trên cùng: chỉ hiện khi đã đăng
-        // nhập (chưa đăng nhập thì hiện nút “Đăng nhập” thay vào đó);
-        // có email thì hiện chữ cái đầu của email, chưa có thì hiện
-        // biểu tượng người dùng. Đăng xuất xong thì đóng menu luôn.
+        // Ảnh hồ sơ ở góc phải trên cùng: chỉ hiện khi đã đăng nhập
+        // (chưa đăng nhập thì hiện nút “Đăng nhập” thay vào đó — hai nút
+        // không bao giờ hiện cùng lúc vì cùng đọc driveState.token).
+        // Ưu tiên ảnh đại diện Google; chưa tải được ảnh thì hiện chữ
+        // cái đầu của tên / email; chưa có cả hai thì hiện biểu tượng
+        // người dùng. Đăng xuất xong thì đóng menu luôn.
         var pBtn = $("profileBtn"), pInit = $("profileInitial"), pIcon = $("profileIcon"), pMenu = $("profileMenu");
+        var pAva = $("profileAvatar"), pMenuAva = $("profileMenuAvatar");
         if (pBtn) {
           pBtn.hidden = !signed;
           if (signed) {
-            var em = driveState.email || "";
-            if (pInit) { pInit.textContent = em ? em.charAt(0).toUpperCase() : ""; pInit.hidden = !em; }
-            if (pIcon) pIcon.style.display = em ? "none" : "";
+            var pic = driveState.picture || "";
+            var label = driveState.name || driveState.email || "";
+            if (pAva) {
+              if (pic && pAva.getAttribute("src") !== pic) pAva.src = pic;
+              pAva.hidden = !pic;
+              // Ảnh lỗi (hết hạn / bị chặn) thì tự rơi xuống chữ cái đầu.
+              pAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
+            }
+            if (pMenuAva) {
+              if (pic && pMenuAva.getAttribute("src") !== pic) pMenuAva.src = pic;
+              pMenuAva.hidden = !pic;
+              pMenuAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
+            }
+            if (pInit) { pInit.textContent = label ? label.charAt(0).toUpperCase() : ""; pInit.hidden = !!pic || !label; }
+            if (pIcon) pIcon.style.display = (!pic && !label) ? "" : "none";
+            pBtn.title = label ? ("Tài khoản: " + label + " — bấm để mở menu đồng bộ") : "Tài khoản & đồng bộ";
           } else {
+            if (pAva) { pAva.hidden = true; pAva.removeAttribute("src"); }
+            if (pMenuAva) { pMenuAva.hidden = true; pMenuAva.removeAttribute("src"); }
             if (pMenu) pMenu.hidden = true;
             pBtn.setAttribute("aria-expanded", "false");
           }
@@ -3832,7 +3717,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         try {
         driveState.tokenClient = google.accounts.oauth2.initTokenClient({
           client_id: GOOGLE_CLIENT_ID,
-          scope: "https://www.googleapis.com/auth/drive.appdata",
+          // Cần thêm openid/email/profile thì endpoint userinfo mới trả
+          // tên, email và ẢNH ĐẠI DIỆN; chỉ xin drive.appdata như trước
+          // khiến userinfo bị Google từ chối và trang không hiện được
+          // ảnh hồ sơ sau khi đăng nhập.
+          scope: "openid email profile https://www.googleapis.com/auth/drive.appdata",
           callback: function (resp) {
             var wasSilent = driveState.silentAttempt;
             driveState.silentAttempt = false;
@@ -3868,7 +3757,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         if (driveState.token && window.google && google.accounts && google.accounts.oauth2) {
           try { google.accounts.oauth2.revoke(driveState.token, function () {}); } catch (e) {}
         }
-        driveState.token = null; driveState.email = ""; driveState.fileId = null; driveState.tokenExp = 0;
+        driveState.token = null; driveState.email = ""; driveState.name = ""; driveState.picture = ""; driveState.fileId = null; driveState.tokenExp = 0;
         renderDriveUI();
         setDriveStatus("Đã đăng xuất — tiến độ vẫn lưu trong IndexedDB trên máy này.", false);
       }
@@ -3883,8 +3772,23 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         });
       }
       function fetchDriveUserInfo() {
-        driveFetch("https://www.googleapis.com/oauth2/v3/userinfo").then(function (r) { return r.json(); }).then(function (j) {
-          if (j && j.email) { driveState.email = j.email; renderDriveUI(); }
+        // KHÔNG dùng driveFetch ở đây: driveFetch coi mọi lỗi 401 là
+        // “phiên hết hạn” và xoá token — nếu userinfo lỗi (thiếu quyền
+        // profile, mạng chập chờn...) thì ngay sau khi đăng nhập thành
+        // công, token bị xoá oan, ảnh hồ sơ biến mất và nút “Đăng nhập”
+        // hiện lại như chưa từng đăng nhập. Lấy thông tin hồ sơ là việc
+        // phụ: lỗi thì bỏ qua lặng lẽ, giữ nguyên phiên đăng nhập.
+        var tok = driveState.token;
+        if (!tok) return;
+        fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { "Authorization": "Bearer " + tok } }).then(function (r) {
+          if (!r.ok) throw new Error("userinfo " + r.status);
+          return r.json();
+        }).then(function (j) {
+          if (!j || driveState.token !== tok) return;
+          if (j.email) driveState.email = j.email;
+          if (j.name) driveState.name = j.name;
+          if (j.picture) driveState.picture = j.picture;
+          renderDriveUI();
         }).catch(function () {});
       }
       function driveFindFile() {
@@ -4136,6 +4040,53 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       });
       $("downloadDataNoProgressBtn").addEventListener("click", onDownloadDataNoProgressClick);
       $("importFile").addEventListener("change", onImportFileChange);
+      // ---------- dán JSON để nhập (đi cặp với nút “Sao chép dữ liệu”) ----------
+      function setPasteJsonStatus(html, isErr) {
+        var el = $("pasteJsonStatus"); if (!el) return;
+        el.className = "transfer-status" + (isErr ? " err" : "");
+        el.innerHTML = html;
+      }
+      var pasteJsonBtnEl = $("importPastedJsonBtn");
+      if (pasteJsonBtnEl) pasteJsonBtnEl.addEventListener("click", function () {
+        var ta = $("pasteJsonText");
+        var text = ta ? (ta.value || "").trim() : "";
+        if (!text) {
+          setPasteJsonStatus("<b>Ô dán đang trống</b> — dán nội dung JSON đã sao chép vào ô rồi bấm “Nhập từ JSON đã dán”.", true);
+          if (ta) ta.focus();
+          return;
+        }
+        // doImportJsonText tự báo kết quả chi tiết ở dòng trạng thái nhập phía trên.
+        if (doImportJsonText(text)) {
+          setPasteJsonStatus("<b>Đã nhập xong từ JSON đã dán</b> — trang đã chuyển sang tab Học.", false);
+          if (ta) ta.value = "";
+          switchTab("hoc");
+        } else {
+          setPasteJsonStatus("JSON đã dán chưa nhập được — xem lý do ở dòng trạng thái ngay dưới ô kéo thả file phía trên.", true);
+        }
+      });
+      var pasteClipBtnEl = $("pasteFromClipboardBtn");
+      if (pasteClipBtnEl) pasteClipBtnEl.addEventListener("click", function () {
+        var ta = $("pasteJsonText");
+        function fallbackPaste() {
+          if (ta) { ta.focus(); setPasteJsonStatus("Trình duyệt không cho đọc clipboard tự động — ô dán đã được chọn, bấm <b>Ctrl+V</b> để dán rồi bấm “Nhập từ JSON đã dán”.", false); }
+        }
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then(function (t) {
+            if (t && t.trim()) {
+              if (ta) ta.value = t;
+              setPasteJsonStatus("<b>Đã dán từ clipboard</b> — kiểm tra lại rồi bấm “Nhập từ JSON đã dán”.", false);
+            } else {
+              setPasteJsonStatus("Clipboard đang trống — hãy sao chép dữ liệu JSON trước rồi bấm lại.", true);
+            }
+          }, fallbackPaste);
+        } else fallbackPaste();
+      });
+      var clearPasteBtnEl = $("clearPastedJsonBtn");
+      if (clearPasteBtnEl) clearPasteBtnEl.addEventListener("click", function () {
+        var ta = $("pasteJsonText");
+        if (ta) { ta.value = ""; ta.focus(); }
+        setPasteJsonStatus("", false);
+      });
       $("downloadDataBtn").addEventListener("click", onDownloadDataClick);
       var copyDataBtnEl = $("copyDataBtn");
       if (copyDataBtnEl) copyDataBtnEl.addEventListener("click", onCopyDataClick);
