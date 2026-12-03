@@ -3121,14 +3121,30 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         } else {
           // Kéo nhanh / trượt ra ngoài khung rồi quay lại: con trỏ đã vượt
           // khỏi cửa sổ tiến độ nên chiếu cửa sổ không bám được nữa — thử
-          // chiếu lên TOÀN BỘ nét; chỉ nhận khi con trỏ đang ở GẦN đường
-          // nét PHÍA TRƯỚC tiến độ hiện tại (dist ≤ 0.22, frac > prog)
-          // và chỉ nhảy tối đa 0.35 mỗi sự kiện — đủ bắt kịp cú kéo nhanh
+          // chiếu lên TOÀN BỘ nét.
+          // (1) Con trỏ đang nằm NGAY TRÊN đường nét phía trước tiến độ
+          // (dist ≤ 0.10): bắt kịp luôn tới vị trí con trỏ, KHÔNG giới
+          // hạn +0.35. Giới hạn +0.35 ở nhánh (2) tạo ra "vùng chết":
+          // một khi con trỏ đã vượt quá prog+0.35 (kéo nhanh một nhịp,
+          // hoặc ra ngoài ô rồi quay lại ở đoạn xa hơn trên nét dài) thì
+          // cả hai nhánh đều từ chối, prog không bao giờ tiến lên được
+          // nữa dù người học cứ kéo tiếp về phía trước — nét chết hẳn,
+          // chỉ có kéo NGƯỢC lại mới cứu được. Nhánh cửa sổ ở trên vẫn
+          // là đường chính cho nét vẽ tốc độ thường (an toàn với nét tự
+          // giao nhau); nhánh này chỉ chạy khi con trỏ đã ở ngay trên
+          // nét, mà lúc đó con trỏ đang ở trên nét là bằng chứng rõ nhất
+          // người học đang tracing đúng nét đó.
+          // (2) Con trỏ ở GẦN nét phía trước (dist ≤ 0.22, frac > prog)
+          // thì nhảy tối đa 0.35 mỗi sự kiện — đủ bắt kịp cú kéo nhanh
           // hay lần quay lại sau khi ra ngoài, nhưng không nhảy đoạn ở
           // nét tự giao nhau (đoạn vòng quay lại thường xa hơn 0.35 về
           // frac so với vị trí đang viết).
           var prFull = projectOnMedian(p, med, 0, 1);
-          if (prFull.dist <= 0.22 && prFull.frac > G.prog && prFull.frac <= G.prog + 0.35) {
+          if (prFull.dist <= 0.10 && prFull.frac > G.prog) {
+            G.prog = prFull.frac;
+            G.devSum += prFull.dist; G.devN++;
+            if (G.engaged) paperOn(brushSpeedNow(e), Math.hypot(p.x - med[0].x, p.y - med[0].y) <= 0.18);
+          } else if (prFull.dist <= 0.22 && prFull.frac > G.prog && prFull.frac <= G.prog + 0.35) {
             G.prog = Math.min(prFull.frac, G.prog + 0.35);
             G.devSum += prFull.dist; G.devN++;
             if (G.engaged) paperOn(brushSpeedNow(e), Math.hypot(p.x - med[0].x, p.y - med[0].y) <= 0.18);
