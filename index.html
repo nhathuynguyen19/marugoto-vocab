@@ -239,6 +239,18 @@
         background: var(--accent-soft); border-radius: 999px; padding: 3px 10px;
       }
       .card-meta .counter { font-size: 12.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      /* Biểu tượng trạng thái của từ đang học, ở góc trái trên của thẻ
+         (không che nút ? và nút loa ở góc phải): xanh ✓ = thuộc, cam ◐ =
+         50-50, đỏ ✗ = chưa thuộc, xám ○ = chưa đánh dấu. */
+      .card-state-icon {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto;
+        font-size: 15px; font-weight: 800; line-height: 1;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-soft);
+      }
+      .card-state-icon.st-known { border-color: var(--good); background: var(--good-soft); color: var(--good); }
+      .card-state-icon.st-half { border-color: var(--half-line); background: var(--half-soft); color: var(--half-ink); }
+      .card-state-icon.st-unknown { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
       .prompt { text-align: center; padding: 4px 4px 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
       .prompt .word { font-size: clamp(36px, 9vw, 58px); font-weight: 800; line-height: 1.1; letter-spacing: 0.02em; overflow-wrap: anywhere; }
       .prompt .meaning-prompt { font-size: clamp(22px, 6vw, 32px); font-weight: 600; line-height: 1.25; }
@@ -394,7 +406,7 @@
       .wchip {
         appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
         border-radius: 10px; padding: 9px 13px; min-height: 42px; cursor: pointer;
-        font-size: 18.5px; line-height: 1.25;
+        font-size: 18.5px; line-height: 1.25; position: relative;
       }
       .wchip.is-known { border-color: var(--good); background: var(--good-soft); }
       .wchip.is-unknown { border-color: var(--accent); background: var(--accent-soft); }
@@ -402,6 +414,18 @@
       .wchip .halfmark { font-size: 12px; margin-left: 5px; color: var(--half-ink); font-family: "Be Vietnam Pro", sans-serif; font-weight: 700; }
       .wchip .tick { font-size: 12px; margin-left: 5px; color: var(--good); font-family: "Be Vietnam Pro", sans-serif; font-weight: 700; }
       .wchip .cross { font-size: 12px; margin-left: 5px; color: var(--accent); font-family: "Be Vietnam Pro", sans-serif; font-weight: 700; }
+      /* Bong bóng % thuộc ở góc phải trên mỗi chip từ (Tra cứu): số % lấy
+         từ state.pct đã tính sẵn — màu theo trạng thái (xanh = thuộc,
+         cam = 50-50, đỏ = chưa thuộc, xám = chưa đánh dấu). */
+      .wchip .pct-bubble {
+        position: absolute; top: -8px; right: -8px; min-width: 32px; text-align: center;
+        font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 5px; border-radius: 999px;
+        font-family: "Be Vietnam Pro", sans-serif; border: 1.5px solid var(--line);
+        background: var(--surface); color: var(--ink-soft); pointer-events: none;
+      }
+      .wchip .pct-bubble.pct-known { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+      .wchip .pct-bubble.pct-half { background: var(--half-soft); border-color: var(--half-line); color: var(--half-ink); }
+      .wchip .pct-bubble.pct-unknown { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
       .wchip.sel { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
       /* Khung chi tiết của MỘT từ được chọn trong Tra cứu: chiếm trọn một
          hàng ngay dưới từ đó — danh sách bình thường chỉ có chip từ cho
@@ -780,6 +804,7 @@
 
       <section class="card" aria-label="Thẻ học từ">
         <div class="card-meta">
+          <span class="card-state-icon" id="cardStateIcon" title="Chưa đánh dấu" aria-label="Trạng thái của từ này: Chưa đánh dấu">○</span>
           <span class="sec-tag" id="secTag">—</span>
           <span class="counter" id="counter">—</span>
           <button type="button" class="help-btn" id="helpBtn" aria-expanded="false" aria-controls="helpPop" title="Hướng dẫn viết theo thứ tự nét" aria-label="Hướng dẫn viết theo thứ tự nét">?</button>
@@ -919,7 +944,7 @@
       <div class="panel" id="panel-tutao" hidden>
       <section class="add-box" aria-label="Tạo từ mới theo bài">
         <h2>Tạo từ mới theo bài</h2>
-        <p>Chọn <strong>khóa</strong> trước, rồi <strong>chọn lại bài cũ</strong> để xem và sửa tiếp toàn bộ từ của bài đó (cả từ đã nhập từ file lẫn từ tự tạo), hoặc chọn <strong>“＋ Tạo bài mới…”</strong> rồi gõ tên bài mới. Mỗi hàng là một từ: chữ (kanji / kana), cách đọc, nghĩa — gõ xong bấm <strong>Enter</strong> là từ đó tự lưu và xuống hàng mới; có thể để trống 2 trong 3 ô. Quay lại sửa hàng nào thì từ đó tự cập nhật. Hàng nào <strong>trùng hoàn toàn</strong> chữ hoặc cách đọc với một từ đã có ở bất kỳ khóa nào sẽ được báo trùng. Xong thì bấm <strong>Lưu &amp; thoát</strong> ở góc dưới phải — thoát cũng tự lưu nốt hàng đang gõ. <strong>Ô chữ phải là chữ tiếng Nhật</strong> (kanji / hiragana / katakana) và <strong>ô cách đọc phải là hiragana / katakana</strong> — hàng gõ tiếng Việt hay romaji vào hai ô này sẽ <strong>không được lưu</strong> và có báo lỗi ngay trên hàng, vì từ không có chữ / cách đọc tiếng Nhật thì máy không phát âm được. Muốn bỏ hẳn một bài thì dùng mục <strong>“Xoá bài đang chọn”</strong> ở cuối khung này.</p>
+        <p>Chọn <strong>khóa</strong> trước, rồi <strong>chọn lại bài cũ</strong> để xem và sửa tiếp toàn bộ từ của bài đó (cả từ đã nhập từ file lẫn từ tự tạo), hoặc chọn <strong>“＋ Tạo bài mới…”</strong> rồi gõ tên bài mới. Hàng nhập từ mới luôn nằm ở <strong>trên cùng</strong>, ngay dưới ô chọn khóa / bài. Mỗi hàng là một từ: chữ (kanji / kana), cách đọc, nghĩa — gõ xong bấm <strong>Enter</strong> là từ đó tự lưu và có ngay hàng trống mới ở trên cùng để gõ tiếp; có thể để trống 2 trong 3 ô. Quay lại sửa hàng nào thì từ đó tự cập nhật. Hàng nào <strong>trùng hoàn toàn</strong> chữ hoặc cách đọc với một từ đã có ở bất kỳ khóa nào sẽ được báo trùng. Xong thì bấm <strong>Lưu &amp; thoát</strong> ở góc dưới phải — thoát cũng tự lưu nốt hàng đang gõ. <strong>Ô chữ phải là chữ tiếng Nhật</strong> (kanji / hiragana / katakana) và <strong>ô cách đọc phải là hiragana / katakana</strong> — hàng gõ tiếng Việt hay romaji vào hai ô này sẽ <strong>không được lưu</strong> và có báo lỗi ngay trên hàng, vì từ không có chữ / cách đọc tiếng Nhật thì máy không phát âm được. Muốn bỏ hẳn một bài thì dùng mục <strong>“Xoá bài đang chọn”</strong> ở cuối khung này.</p>
         <div class="add-form">
           <div><label for="bulkCourse">Khóa</label><select id="bulkCourse"></select></div>
           <div><label for="bulkLesson">Bài</label><select id="bulkLesson"></select></div>
@@ -1099,6 +1124,9 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var p = obj.progress || {};
         if (p.marks && typeof p.marks === "object") s.progress.marks = p.marks;
         if (p.srs && typeof p.srs === "object") s.progress.srs = p.srs;
+        // % thuộc trong file cũ có thể thiếu — không bắt buộc: thiếu thì
+        // applyProgressToState tính lại từ mức đánh dấu + thời gian đã lưu.
+        if (p.pct && typeof p.pct === "object") s.progress.pct = p.pct;
         if (typeof p.updatedAt === "number") s.progress.updatedAt = p.updatedAt;
         if (p.positions && typeof p.positions === "object") s.progress.positions = p.positions;
         if (p.current && typeof p.current === "object") s.progress.current = p.current;
@@ -1121,6 +1149,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var srsOut = {};
         Object.keys(state.srs || {}).forEach(function (id) { if (byId[id] && marks[id]) srsOut[id] = state.srs[id]; });
         store.progress.srs = srsOut;
+        // % thuộc đã tính sẵn (state.pct) — ghi kèm vào tiến độ để file xuất /
+        // sao lưu có đủ; từ đã xoá thì không ghi.
+        var pctOut = {};
+        Object.keys(state.pct || {}).forEach(function (id) { if (byId[id]) pctOut[id] = state.pct[id]; });
+        store.progress.pct = pctOut;
         store.progress.updatedAt = Date.now();
         store.progress.positions = state.positions;
         store.progress.current = cur ? { course: cur.course, lesson: state.reviewOnly ? cur.sec : state.lesson, idx: state.idx, wordId: cur.id } : (store.progress.current || null);
@@ -1211,6 +1244,10 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         if (typeof p.soundVol === "number" && isFinite(p.soundVol)) soundVol = Math.max(0, Math.min(6, p.soundVol));
         if (!courseOf(state.course)) state.course = "A2-3";
         if (state.lesson !== "all" && !lessonExists(state.course, state.lesson)) state.lesson = "all";
+        // Tính % thuộc theo SM-2 cho mọi từ (kèm luật decay lật thành chưa
+        // thuộc khi % ≤ 10%) — chạy một lần khi nạp tiến độ, kết quả cache
+        // trong state.pct để mọi chỗ hiển thị chỉ việc đọc.
+        if (typeof recomputeMastery === "function") recomputeMastery();
       }
       // ---------- state ----------
       var state = {
@@ -1264,10 +1301,13 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         if (_idbPromise) return _idbPromise;
         _idbPromise = new Promise(function (resolve, reject) {
           if (!window.indexedDB) { reject(new Error("no-idb")); return; }
-          var req = window.indexedDB.open(IDB_NAME, 1);
+          var req = window.indexedDB.open(IDB_NAME, 2);
           req.onupgradeneeded = function () {
             var db = req.result;
             if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+            // Kho âm thanh phát âm: blob MP3 theo đúng chữ đọc (kana) của từ.
+            // Nâng cấp 1 → 2 chỉ thêm kho mới, dữ liệu cũ trong "kv" giữ nguyên.
+            if (!db.objectStoreNames.contains("audio")) db.createObjectStore("audio");
           };
           req.onsuccess = function () { resolve(req.result); };
           req.onerror = function () { reject(req.error || new Error("idb-open")); };
@@ -1293,6 +1333,33 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             tx.onerror = function () { reject(tx.error); };
           });
         });
+      }
+      // ----- Kho âm thanh phát âm (object store "audio", khóa = chữ đọc kana) -----
+      // Hai hàm này KHÔNG bao giờ reject: lỗi IndexedDB chỉ trả null/false để
+      // đường phát trực tiếp / giọng trình duyệt vẫn chạy bình thường.
+      function idbAudioGet(text) {
+        return idbOpen().then(function (db) {
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction("audio", "readonly");
+              var rq = tx.objectStore("audio").get(text);
+              rq.onsuccess = function () { resolve(rq.result || null); };
+              rq.onerror = function () { resolve(null); };
+            } catch (e) { resolve(null); }
+          });
+        }).catch(function () { return null; });
+      }
+      function idbAudioPut(text, blob) {
+        return idbOpen().then(function (db) {
+          return new Promise(function (resolve) {
+            try {
+              var tx = db.transaction("audio", "readwrite");
+              tx.objectStore("audio").put(blob, text);
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
+        }).catch(function () { return false; });
       }
       function saveProgress() {
         if (window.__skipProgressSave) return;
@@ -1555,11 +1622,32 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         return false;
       }
 
+      // Biểu tượng trạng thái của từ đang học (góc trái trên thẻ học): đọc
+      // đúng trạng thái đã lưu của từ hiện tại, đổi ngay khi đánh dấu thuộc /
+      // 50 / chưa thuộc hay khi chuyển từ khác (renderCard gọi hàm này mỗi
+      // lần vẽ lại thẻ); từ thuộc decay xuống ≤10% thì recomputeMastery đã
+      // lật thành chưa thuộc trước đó nên biểu tượng lật theo.
+      function updateCardStateIcon(item) {
+        var el = $("cardStateIcon");
+        if (!el) return;
+        if (!item) { el.style.display = "none"; return; }
+        el.style.display = "";
+        var cls = "card-state-icon", sym = "○", label = "Chưa đánh dấu";
+        if (state.known[item.id]) { cls += " st-known"; sym = "✓"; label = "Đã thuộc"; }
+        else if (state.half[item.id]) { cls += " st-half"; sym = "◐"; label = "Thuộc 50-50"; }
+        else if (state.unknown[item.id]) { cls += " st-unknown"; sym = "✗"; label = "Chưa thuộc"; }
+        el.className = cls;
+        el.textContent = sym;
+        var pctTxt = state.known[item.id] ? " — " + ((state.pct && typeof state.pct[item.id] === "number") ? state.pct[item.id] : 100) + "%" : "";
+        el.title = label + pctTxt;
+        el.setAttribute("aria-label", "Trạng thái của từ này: " + label + pctTxt);
+      }
       function renderCard() {
         var item = current();
         var has = !!item && !state.finished;
         studyArea.style.display = has ? "" : "none";
         doneMsg.hidden = has;
+        updateCardStateIcon(has ? item : null);
         if (!has) {
           var d = $("doneDetail");
           if (ALL.length === 0) {
@@ -1697,6 +1785,52 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         for (var i = 0; i < ALL.length; i++) if (isDue(ALL[i].id, now)) n++;
         return n;
       }
+      // ---------- % thuộc theo SM-2 + luật decay ----------
+      // % của mỗi từ được tính MỘT lần khi mở trang (và mỗi lần đổi đánh dấu),
+      // lưu vào state.pct để mọi chỗ hiển thị chỉ việc đọc — không tính lại
+      // mỗi lần vẽ (427+ từ, một vòng O(n) duy nhất, kết quả được cache).
+      // - Thuộc: % = số ngày còn lại tới hạn ôn / khoảng ôn (ngày) × 100;
+      //   mới đánh dấu = 100%, còn nửa khoảng ôn = 50%. % ≤ 10% thì từ đó
+      //   coi như đã quên: lật thành chưa thuộc và đặt lại lịch SM-2 như
+      //   khi chấm chưa thuộc (reps về 0, ôn lại sau 1 ngày).
+      // - 50-50: 50%. Chưa thuộc / chưa đánh dấu: 0%.
+      // % cũng được ghi vào store.progress.pct (xem syncProgressToStore) để
+      // file xuất / sao lưu có kèm; khi nhập file cũ thiếu trường % thì
+      // normalizeStore vẫn nhập bình thường, % được tính lại từ mức đánh
+      // dấu + thời gian đã lưu (xem applyProgressToState).
+      function masteryPctFor(id, now) {
+        if (state.known[id]) {
+          var e = state.srs[id];
+          if (!e || !e.interval || e.interval < 1) return 100;
+          var remain = e.dueAt - now;
+          if (remain <= 0) return 0;
+          var pct = Math.round(remain / (e.interval * DAY_MS) * 100);
+          return Math.max(0, Math.min(100, pct));
+        }
+        if (state.half[id]) return 50;
+        return 0;
+      }
+      function recomputeMastery() {
+        var now = Date.now();
+        var flipped = 0;
+        state.pct = {};
+        for (var i = 0; i < ALL.length; i++) {
+          var id = ALL[i].id;
+          var pct = masteryPctFor(id, now);
+          if (state.known[id] && pct <= 10) {
+            // Đã quên gần hết: lật thành chưa thuộc, đặt lại lịch SM-2.
+            delete state.known[id];
+            state.unknown[id] = true;
+            state.srs[id] = sm2Apply("unknown", state.srs[id] || null, now);
+            pct = 0;
+            flipped++;
+          }
+          state.pct[id] = pct;
+        }
+        // Có từ bị lật thì tiến độ đã đổi — báo cho initStorage ghi lại.
+        if (flipped) srsNeedsPersist = true;
+        return flipped;
+      }
       function shuffleInPlace(arr) {
         for (var i = arr.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
@@ -1721,6 +1855,9 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         else if (level === "half") state.half[item.id] = true;
         else state.unknown[item.id] = true;
         state.srs[item.id] = sm2Apply(level, state.srs[item.id] || null, Date.now());
+        // Đánh dấu đổi thì % thuộc tính lại ngay (kèm luật decay) để thẻ học
+        // và Tra cứu hiện đúng trạng thái mới của từ này.
+        if (typeof recomputeMastery === "function") recomputeMastery();
         if (state.reviewOnly && level === "known") {
           // Đang ôn mà chấm "Đã thuộc": bỏ từ này khỏi lượt ôn NGAY —
           // trong chế độ ôn không mở lại từ đã thuộc (kể cả bấm Từ trước),
@@ -1806,7 +1943,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function buildWordDetail(x) {
         var d = document.createElement("div");
         d.className = "word-detail";
-        var status = state.known[x.id] ? "Đã thuộc ✓"
+        var pctX = (state.pct && typeof state.pct[x.id] === "number") ? state.pct[x.id] : 0;
+        var status = state.known[x.id] ? "Đã thuộc ✓ " + pctX + "%"
           : state.unknown[x.id] ? "Chưa thuộc ✗"
           : state.half[x.id] ? "Thuộc 50-50 (½)" : "Chưa đánh dấu";
         var top = document.createElement("div"); top.className = "wd-top";
@@ -1895,6 +2033,14 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
               if (state.known[x.id]) { var t = document.createElement("span"); t.className = "tick"; t.textContent = "✓"; b.appendChild(t); }
               if (state.unknown[x.id]) { var t2 = document.createElement("span"); t2.className = "cross"; t2.textContent = "✗"; b.appendChild(t2); }
               if (state.half[x.id]) { var t3 = document.createElement("span"); t3.className = "halfmark"; t3.textContent = "½"; b.appendChild(t3); }
+              // Bong bóng % thuộc ở góc phải trên của chip — đọc từ state.pct
+              // đã tính sẵn khi mở trang / đổi đánh dấu, không tính lại ở đây.
+              var pctV = (state.pct && typeof state.pct[x.id] === "number") ? state.pct[x.id] : 0;
+              var pb = document.createElement("span");
+              pb.className = "pct-bubble" + (state.known[x.id] ? " pct-known" : state.half[x.id] ? " pct-half" : state.unknown[x.id] ? " pct-unknown" : " pct-none");
+              pb.textContent = pctV + "%";
+              pb.title = "Mức thuộc theo SM-2: " + pctV + "%" + (state.known[x.id] ? " — giảm dần tới hạn ôn, ≤10% thì thành chưa thuộc" : "");
+              b.appendChild(pb);
               b.title = "Bấm để xem nhanh cách đọc, nghĩa và các nút học / sửa / xoá của từ này";
               if (x.id === listSelId) b.classList.add("sel");
               b.setAttribute("aria-expanded", x.id === listSelId ? "true" : "false");
@@ -2016,7 +2162,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           }
         }
         ctx.strokeStyle = INK;
-        ctx.lineWidth = Math.max(1.8, W / 380);
+        // Nét viết tự do DÀY và mềm: trước đây chỉ ~1,8px (theo chiều rộng
+        // canvas / 380) nên nét nhỏ, mảnh và gãy ở đoạn cong. Nay dày gấp
+        // đôi (~3,5px trở lên), kết hợp đầu nét / nối nét tròn (lineCap /
+        // lineJoin round đã bật ở trên) và đường cong bậc hai qua điểm giữa
+        // trong drawStroke — nét cong nhìn mềm, liền mạch như bút lông.
+        ctx.lineWidth = Math.max(3.5, W / 200);
         // Nét viết bị CẮT gọn trong các ô: kéo ra ngoài ô thì phần ngoài ô
         // không hiện mực, kể cả độ dày nét chạm mép ô.
         if (G && G.cells && G.cells.length && G.rects && G.rects.length) {
@@ -2690,7 +2841,103 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           ttsAudio.preload = "auto";
           ttsAudio.src = url;
           ttsAudio.load();
+          // Tải trước âm thanh của cả bài vào IndexedDB (từ đang học trước,
+          // rồi các từ còn lại của bài, chạy nền — xem audioPreloadLesson).
+          if (typeof audioPreloadLesson === "function") audioPreloadLesson(item);
         } catch (e) {}
+      }
+      // ---------- TẢI TRƯỚC âm thanh phát âm vào IndexedDB ----------
+      // Phát trực tiếp từ Google TTS đã chạy lại nhờ referrerPolicy
+      // "no-referrer" (xem ttsAudio / listAudio bên dưới): Google trả 404
+      // khi request mang Referer từ github.io / muse.ai, trả 200 khi không
+      // có Referer — đã kiểm chứng bằng curl.
+      // Nhưng CẤM đọc bytes: Google TTS không gửi Access-Control-Allow-Origin
+      // nên fetch() từ trình duyệt bị chặn CORS (đã kiểm chứng bằng curl -I
+      // với translate.google.com và translate.googleapis.com); các nguồn TTS
+      // công khai khác thử qua cũng vậy (Baidu fanyi gettts, Google speech-api
+      // đều không có ACAO; StreamElements 401; Reverso 403; Youdao lỗi).
+      // Vì vậy kho IndexedDB này chỉ đầy được khi nào có nguồn TTS cho phép
+      // CORS — code vẫn thử fetch một lần mỗi phiên rồi ghi nhớ nếu bị chặn,
+      // để sau này chỉ cần đổi nguồn là bộ nhớ đệm chạy ngay; còn hiện tại
+      // phát trực tiếp (đã sửa Referer) + giọng trình duyệt vẫn là đường chính.
+      var _audioFetchDead = false;   // phiên này đã thử fetch TTS và bị chặn (CORS) — không thử lại từng từ
+      var _audioPreloadKey = "";     // khóa bài đang tải trước (khóa/bài) — tránh chạy trùng
+      var _audioPreloadQueue = [];
+      var _audioPreloadRunning = 0;
+      var AUDIO_PRELOAD_CONCURRENCY = 2;   // tối đa 2 lượt tải cùng lúc, không chặn giao diện
+      var AUDIO_PRELOAD_MAX_PER_LESSON = 40;
+      function audioCacheGet(text) {
+        if (!text) return Promise.resolve(null);
+        try { return idbAudioGet(text); } catch (e) { return Promise.resolve(null); }
+      }
+      function audioFetchBlob(text) {
+        var url = ttsUrlFor(text);
+        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 8000);
+        var opts = { referrerPolicy: "no-referrer" };
+        if (ctrl) opts.signal = ctrl.signal;
+        return fetch(url, opts).then(function (res) {
+          clearTimeout(timer);
+          if (!res.ok) return null;
+          var ct = "";
+          try { ct = res.headers.get("content-type") || ""; } catch (e) {}
+          if (ct && ct.indexOf("audio") < 0 && ct.indexOf("mpeg") < 0 && ct.indexOf("mp3") < 0) return null;
+          return res.blob();
+        }).catch(function () {
+          clearTimeout(timer);
+          // Trình duyệt chặn đọc bytes cross-origin (không có CORS) — ghi nhớ
+          // cho cả phiên để không thử fetch từng từ nữa; phát trực tiếp vẫn chạy.
+          _audioFetchDead = true;
+          return null;
+        });
+      }
+      function audioPreloadOne(text) {
+        if (!text) return Promise.resolve(null);
+        return audioCacheGet(text).then(function (blob) {
+          if (blob) return blob;
+          if (_audioFetchDead) return null;
+          if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
+          return audioFetchBlob(text).then(function (b) {
+            if (!b) return null;
+            return idbAudioPut(text, b).then(function () { return b; }, function () { return b; });
+          });
+        });
+      }
+      function audioPreloadPump() {
+        while (_audioPreloadRunning < AUDIO_PRELOAD_CONCURRENCY && _audioPreloadQueue.length) {
+          var text = _audioPreloadQueue.shift();
+          _audioPreloadRunning++;
+          audioPreloadOne(text).then(function () {
+            _audioPreloadRunning--;
+            audioPreloadPump();
+          }, function () {
+            _audioPreloadRunning--;
+            audioPreloadPump();
+          });
+        }
+      }
+      function audioPreloadLesson(item) {
+        if (!item || _audioFetchDead) return;
+        if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+        var key = item.course + "/" + item.sec;
+        if (key === _audioPreloadKey) return;
+        _audioPreloadKey = key;
+        var seen = {};
+        var list = [];
+        // Từ đang học tải trước, rồi tới các từ còn lại của bài.
+        var first = "";
+        try { first = (typeof speakTextFor === "function") ? speakTextFor(item) : ""; } catch (e) { first = ""; }
+        if (first) { seen[first] = true; list.push(first); }
+        for (var i = 0; i < ALL.length && list.length < AUDIO_PRELOAD_MAX_PER_LESSON; i++) {
+          var w = ALL[i];
+          if (w.course !== item.course || w.sec !== item.sec) continue;
+          var t = japaneseOnlyText(w.r || w.w);
+          if (!t || seen[t]) continue;
+          seen[t] = true;
+          list.push(t);
+        }
+        _audioPreloadQueue = list;
+        audioPreloadPump();
       }
       var _lastMoveT = 0, _lastMoveX = 0, _lastMoveY = 0, _brushSpeed = 0;
       function brushSpeedNow(e) {
@@ -2856,7 +3103,22 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           // lên kiểu "viết nhanh" ngay lúc mới chạm chấm.
           if (G.engaged) paperOn(brushSpeedNow(e), Math.hypot(p.x - med[0].x, p.y - med[0].y) <= 0.18);
         } else {
-          G.stray = (G.stray || 0) + 1;
+          // Kéo nhanh / trượt ra ngoài khung rồi quay lại: con trỏ đã vượt
+          // khỏi cửa sổ tiến độ nên chiếu cửa sổ không bám được nữa — thử
+          // chiếu lên TOÀN BỘ nét; chỉ nhận khi con trỏ đang ở GẦN đường
+          // nét PHÍA TRƯỚC tiến độ hiện tại (dist ≤ 0.22, frac > prog)
+          // và chỉ nhảy tối đa 0.35 mỗi sự kiện — đủ bắt kịp cú kéo nhanh
+          // hay lần quay lại sau khi ra ngoài, nhưng không nhảy đoạn ở
+          // nét tự giao nhau (đoạn vòng quay lại thường xa hơn 0.35 về
+          // frac so với vị trí đang viết).
+          var prFull = projectOnMedian(p, med, 0, 1);
+          if (prFull.dist <= 0.22 && prFull.frac > G.prog && prFull.frac <= G.prog + 0.35) {
+            G.prog = Math.min(prFull.frac, G.prog + 0.35);
+            G.devSum += prFull.dist; G.devN++;
+            if (G.engaged) paperOn(brushSpeedNow(e), Math.hypot(p.x - med[0].x, p.y - med[0].y) <= 0.18);
+          } else {
+            G.stray = (G.stray || 0) + 1;
+          }
         }
         if (G.prog >= 0.985) completeDragStroke();
       }
@@ -3006,6 +3268,16 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       var speakBubbleText = $("speakBubbleText");
       var speakCollapseTimer = null;
       var ttsAudio = new Audio();
+      // Google TTS trả 404 khi request mang Referer từ github.io / muse.ai —
+      // không gửi Referer thì phát bình thường (đã kiểm chứng bằng curl).
+      try { ttsAudio.referrerPolicy = "no-referrer"; } catch (e) {}
+      // Ghi nhớ URL blob đang phát để thu hồi khi đổi nguồn phát (tránh rò rỉ).
+      var _ttsBlobUrl = null;
+      function setTtsSrc(src) {
+        try { if (_ttsBlobUrl) { URL.revokeObjectURL(_ttsBlobUrl); _ttsBlobUrl = null; } } catch (e) {}
+        if (src && src.indexOf("blob:") === 0) _ttsBlobUrl = src;
+        ttsAudio.src = src;
+      }
       // "auto" (không phải "none"): thẻ này được nạp sẵn file phát âm của
       // từ đang học ngay khi từ hiện ra (xem preloadSpeechFor) để lúc cần
       // phát là phát ngay, không phải chờ tải dữ liệu âm thanh nữa.
@@ -3065,7 +3337,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         window.speechSynthesis.onvoiceschanged = function () { pickJaVoice(); };
       }
       function stopSpeaking() {
-        try { ttsAudio.pause(); ttsAudio.removeAttribute("src"); ttsAudio.load(); } catch (e) {}
+        try { ttsAudio.pause(); ttsAudio.removeAttribute("src"); ttsAudio.load(); if (_ttsBlobUrl) { URL.revokeObjectURL(_ttsBlobUrl); _ttsBlobUrl = null; } } catch (e) {}
         if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
         if (speakBtn) { speakBtn.setAttribute("aria-pressed", "false"); speakBtn.classList.remove("open"); }
         var _sbt2 = $("speakBubbleText"); if (_sbt2) _sbt2.textContent = "";
@@ -3101,8 +3373,13 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           setSpeakStatus(offMsg, "err");
         }
         // --- Nguồn chính: giọng trực tuyến qua thẻ audio (không cần máy cài giọng Nhật) ---
+        // Ưu tiên âm thanh đã tải trước trong IndexedDB (phát ngay, không cần
+        // mạng); chưa có trong bộ nhớ đệm thì phát trực tiếp từ URL — thẻ
+        // audio đã đặt referrerPolicy "no-referrer" nên Google TTS không
+        // trả 404 trên GitHub Pages; lỗi thì lùi về giọng trình duyệt.
         var url = ttsUrlFor(text);
         var started = false;
+        var abandoned = false;   // đã lùi về giọng trình duyệt: lượt phát trực tuyến này bỏ hẳn
         var watchdog = setTimeout(function () { if (!started) fallbackToSynth(); }, 5000);
         function cleanupTts() {
           clearTimeout(watchdog);
@@ -3110,6 +3387,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         }
         function fallbackToSynth() {
           if (settled || started) return;
+          abandoned = true;
           cleanupTts();
           try { ttsAudio.pause(); } catch (e) {}
           speakWithSynth(text, item, function () { settled = true; }, failAll);
@@ -3124,11 +3402,20 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           setSpeakStatus("Đã phát xong ✓", "done");
         };
         ttsAudio.onerror = function () { fallbackToSynth(); };
-        try {
-          ttsAudio.src = url;
-          var p = ttsAudio.play();
-          if (p && p.catch) p.catch(function () { fallbackToSynth(); });
-        } catch (e) { fallbackToSynth(); }
+        function playTtsSrc(src) {
+          if (abandoned || settled) return;
+          // Từ đã đổi trong lúc chờ đọc bộ nhớ đệm thì không phát từ cũ nữa.
+          if (current() !== item || state.finished) return;
+          try {
+            setTtsSrc(src);
+            var p = ttsAudio.play();
+            if (p && p.catch) p.catch(function () { fallbackToSynth(); });
+          } catch (e) { fallbackToSynth(); }
+        }
+        audioCacheGet(text).then(function (blob) {
+          if (abandoned) return;
+          playTtsSrc(blob ? URL.createObjectURL(blob) : url);
+        }, function () { if (!abandoned) playTtsSrc(url); });
       }
       function stopSynthOnly() {
         if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
@@ -3166,6 +3453,14 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // tuyến trước, lùi về giọng trình duyệt) nhưng qua một thẻ audio
       // riêng, và phản hồi ngay trên chính nút vừa bấm.
       var listAudio = new Audio();
+      // Như ttsAudio: không gửi Referer để Google TTS không trả 404 trên GitHub Pages.
+      try { listAudio.referrerPolicy = "no-referrer"; } catch (e) {}
+      var _listBlobUrl = null;
+      function setListSrc(src) {
+        try { if (_listBlobUrl) { URL.revokeObjectURL(_listBlobUrl); _listBlobUrl = null; } } catch (e) {}
+        if (src && src.indexOf("blob:") === 0) _listBlobUrl = src;
+        listAudio.src = src;
+      }
       listAudio.preload = "auto";
       listAudio.volume = 1;
       function speakItemAloud(item, btn) {
@@ -3193,13 +3488,20 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           u.onerror = function () { done("Chưa phát được"); };
           try { window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) { done("Chưa phát được"); }
         }
-        try {
-          listAudio.onended = function () { done(); };
-          listAudio.onerror = function () { fallback(); };
-          listAudio.src = ttsUrlFor(text);
-          var pr = listAudio.play();
-          if (pr && pr.catch) pr.catch(function () { fallback(); });
-        } catch (e) { fallback(); }
+        function playListSrc(src) {
+          try {
+            setListSrc(src);
+            var pr = listAudio.play();
+            if (pr && pr.catch) pr.catch(function () { fallback(); });
+          } catch (e) { fallback(); }
+        }
+        listAudio.onended = function () { done(); };
+        listAudio.onerror = function () { fallback(); };
+        // Ưu tiên âm thanh đã tải trước trong IndexedDB, rồi mới phát trực tiếp
+        // (thẻ audio đã đặt referrerPolicy "no-referrer").
+        audioCacheGet(text).then(function (blob) {
+          playListSrc(blob ? URL.createObjectURL(blob) : ttsUrlFor(text));
+        }, function () { playListSrc(ttsUrlFor(text)); });
       }
       speakBtn.addEventListener("click", speakCurrent);
 
@@ -4735,7 +5037,20 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         row.addEventListener("keydown", function (e) {
           if (e.key === "Enter") {
             e.preventDefault();
-            if (saveBulkRow(row)) focusNextBulkRow(row);
+            if (saveBulkRow(row)) {
+              // Hàng nhập mới luôn ở trên cùng: vừa lưu xong hàng trên cùng
+              // là có ngay hàng trống mới ở trên cùng để gõ tiếp, khỏi cuộn
+              // xuống cuối; hàng khác thì vẫn xuống hàng kế như trước.
+              var box = $("bulkRows");
+              if (box && box.firstElementChild === row) {
+                var fresh = makeBulkRow(null);
+                box.insertBefore(fresh, box.firstChild);
+                var finp = fresh.querySelector(".br-word");
+                if (finp) finp.focus();
+              } else {
+                focusNextBulkRow(row);
+              }
+            }
           }
         });
         row.addEventListener("change", function () { saveBulkRow(row); });
@@ -4746,8 +5061,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var nxt = row.nextElementSibling;
         while (nxt && !nxt.classList.contains("bulk-row")) nxt = nxt.nextElementSibling;
         if (!nxt) {
+          // Hết hàng phía dưới: hàng trống mới xuất hiện ở TRÊN CÙNG
+          // (cùng chỗ với ô nhập mới) để gõ tiếp mà không phải cuộn xuống.
           nxt = makeBulkRow(null);
-          $("bulkRows").appendChild(nxt);
+          var box = $("bulkRows");
+          if (box) box.insertBefore(nxt, box.firstChild);
         }
         var inp = nxt.querySelector(".br-word");
         if (inp) inp.focus();
@@ -4803,7 +5121,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
                 if (l.name === ls.value) l.words.forEach(function (w) { box.appendChild(makeBulkRow(w)); });
               });
             }
-            box.appendChild(makeBulkRow(null));
+            box.insertBefore(makeBulkRow(null), box.firstChild);
           }
         }
       }
@@ -4869,7 +5187,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       if (bulkAddRowBtnEl) bulkAddRowBtnEl.addEventListener("click", function () {
         var box = $("bulkRows"); if (!box) return;
         var row = makeBulkRow(null);
-        box.appendChild(row);
+        // Hàng mới thêm vào TRÊN CÙNG, ngay dưới ô chọn khóa / bài.
+        box.insertBefore(row, box.firstChild);
         var inp = row.querySelector(".br-word"); if (inp) inp.focus();
       });
       var bulkDelLessonBtnEl = $("bulkDeleteLessonBtn");
