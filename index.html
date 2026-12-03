@@ -199,6 +199,31 @@
       .bar .fill-known { background: var(--good); height: 100%; width: 0%; transition: width 0.3s ease; }
       .bar .fill-half { background: var(--half); height: 100%; width: 0%; transition: width 0.3s ease; }
       .bar .fill-unknown { background: var(--accent); height: 100%; width: 0%; transition: width 0.3s ease; }
+      .progress-title { font-size: 15px; font-weight: 700; margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
+      .progress-title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--accent); display: inline-block; }
+      .progress-line .st-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; line-height: 1.35; }
+      .progress-line .st-chip b { font-size: 13.5px; }
+      .progress-line .st-known b { color: var(--good); }
+      .progress-line .st-half b { color: var(--half); }
+      .progress-line .st-unknown b { color: var(--accent); }
+      .progress-line .st-due { border-color: var(--accent); background: var(--accent-soft); }
+      .progress-line .st-due .due-badge { border: 0; background: transparent; padding: 0; font-size: 12.5px; }
+      /* Lưới thanh tiến độ: thanh tổng + từng khóa, 2 thanh một hàng */
+      .bars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+      .course-bar { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; }
+      .course-bar-total { border-color: var(--accent); background: var(--accent-soft); }
+      .course-bar.is-empty { opacity: 0.8; }
+      .course-bar.is-empty .cb-nums { font-style: italic; }
+      .cb-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; }
+      .cb-name { font-weight: 700; }
+      .course-bar-total .cb-name { color: var(--accent); }
+      .cb-total { color: var(--ink-soft); font-size: 12px; font-weight: 500; white-space: nowrap; }
+      .cb-bar { height: 9px; margin-top: 7px; }
+      .cb-nums { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; font-size: 12px; color: var(--ink-soft); }
+      .cb-nums b { color: var(--ink); }
+      .cb-k b { color: var(--good); }
+      .cb-h b { color: var(--half); }
+      .cb-u b { color: var(--accent); }
       .bar-legend { display: flex; flex-wrap: wrap; gap: 3px 14px; margin-top: 7px; font-size: 12.5px; color: var(--ink-soft); }
       .bar-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
       .bar-legend .dot-known { background: var(--good); }
@@ -535,13 +560,13 @@
       .course-chip.sel { background: var(--ink); color: var(--bg); border-color: var(--ink); }
       .course-chip.sel .cc-stat { color: inherit; opacity: 0.75; }
       .course-chip.is-empty { background: var(--surface-2); color: var(--ink-soft); border-style: dashed; font-weight: 500; }
-      .progress-box { padding: 8px 12px; }
+      .progress-box { padding: 12px 14px; }
       .progress-line { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 13px; }
       .progress-line b { font-weight: 700; }
       .progress-line .muted { color: var(--ink-soft); }
       .progress-sub { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
       .progress-sub .cp-info { flex: 1 1 180px; }
-      .progress-sub .review-btn { width: auto; margin-top: 0; padding: 8px 12px; min-height: 38px; font-size: 13.5px; }
+      .progress-sub .review-btn { width: 100%; margin-top: 0; padding: 11px 14px; min-height: 46px; font-size: 15px; border-radius: 12px; box-shadow: var(--shadow); }
       .dropzone { border: 2px dashed var(--line); border-radius: 12px; padding: 20px 12px; text-align: center; cursor: pointer; background: var(--surface-2); margin-bottom: 8px; }
       .dropzone .dz-title { font-weight: 700; font-size: 15px; margin: 0; color: var(--ink); }
       .dropzone .dz-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-soft); }
@@ -642,6 +667,7 @@
         .bulk-row { grid-template-columns: 1fr 1fr; }
         .bulk-row .meaning-wrap { grid-column: 1 / -1; }
         .bulk-row.dup .br-state { max-width: none; }
+        .bars-grid { grid-template-columns: 1fr; }
       }
 
       /* ---------- ngữ pháp theo bài (tab Học) ---------- */
@@ -657,24 +683,26 @@
       .grammar-src { font-size: 12px; color: var(--ink-soft); }
       .grammar-lesson { font-size: 13px; font-weight: 700; color: var(--accent); margin: 10px 0 2px; }
       /* ---------- ôn lại theo phần bài: bộ chọn phần + thanh đang ôn ---------- */
-      .review-picker { margin-top: 10px; background: var(--surface); border: 1.5px solid var(--accent); border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow); }
+      .review-picker { margin-top: 10px; background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
       .review-picker[hidden] { display: none; }
-      .rp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-      .rp-head h2 { font-size: 15.5px; margin: 0; }
-      .rp-note { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; margin: 5px 0 4px; }
+      .rp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1.5px dashed var(--line); padding-bottom: 8px; }
+      .rp-head h2 { font-size: 16.5px; margin: 0; }
+      .rp-note { font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin: 8px 0 6px; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
       .rp-note b { color: var(--ink); }
-      .rp-group { margin-top: 10px; }
-      .rp-group-title { font-size: 13px; font-weight: 700; margin: 0 0 5px; }
+      .rp-group { margin-top: 12px; }
+      .rp-group-title { font-size: 13.5px; font-weight: 700; margin: 0 0 6px; color: var(--accent); }
       .rp-group-title .muted { color: var(--ink-soft); font-weight: 500; }
-      .rp-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+      .rp-opts { display: flex; flex-wrap: wrap; gap: 8px; }
       .rp-opt {
         appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
-        border-radius: 10px; padding: 7px 11px; min-height: 38px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+        border-radius: 12px; padding: 9px 13px; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 6px;
       }
-      .rp-opt .n { color: var(--ink-soft); font-size: 12px; font-weight: 500; margin-left: 5px; }
+      .rp-opt .n { color: var(--ink-soft); font-size: 12px; font-weight: 600; background: var(--surface-2); border-radius: 999px; padding: 2px 8px; }
       .rp-opt:hover, .rp-opt:active { border-color: var(--accent); background: var(--accent-soft); }
       .rp-opt.all-scope { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-      .rp-opt.all-scope .n { color: inherit; opacity: 0.75; }
+      .rp-opt.all-scope .n { color: inherit; opacity: 0.85; background: rgba(255,255,255,0.55); }
+      .rp-opts-top .rp-opt { flex: 1 1 100%; justify-content: center; font-size: 14.5px; min-height: 46px; }
       .rp-empty { font-size: 13px; color: var(--ink-soft); margin: 6px 0 0; }
       .review-bar {
         margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between;
@@ -853,21 +881,23 @@
       </section>
 
       <section class="progress-box" aria-label="Tiến độ học">
+        <h2 class="progress-title">Tiến độ học</h2>
         <div class="progress-line">
-          <span><b id="statKnown">0</b> đã thuộc</span>
-          <span class="muted">·</span>
-          <span><b id="statHalf">0</b> thuộc 50-50</span>
-          <span class="muted">·</span>
-          <span><b id="statUnknown">0</b> chưa thuộc</span>
-          <span class="muted">·</span>
-          <span class="muted">chưa đánh dấu <b id="legendNone">0</b></span>
-          <span class="muted">·</span>
-          <span class="muted">tổng <b id="statTotal">0</b> từ</span>
-          <span class="muted">·</span>
-          <span>đến hạn ôn <span class="due-badge" id="statDue">0 từ</span></span>
+          <span class="st-chip st-known"><b id="statKnown">0</b> đã thuộc</span>
+          <span class="st-chip st-half"><b id="statHalf">0</b> thuộc 50-50</span>
+          <span class="st-chip st-unknown"><b id="statUnknown">0</b> chưa thuộc</span>
+          <span class="st-chip st-none">chưa đánh dấu <b id="legendNone">0</b></span>
+          <span class="st-chip st-total">tổng <b id="statTotal">0</b> từ</span>
+          <span class="st-chip st-due">đến hạn ôn <span class="due-badge" id="statDue">0 từ</span></span>
           <span hidden><b id="legendKnown"></b><b id="legendHalf"></b><b id="legendUnknown"></b></span>
         </div>
-        <div class="bar" aria-hidden="true"><div class="fill-known" id="barKnown"></div><div class="fill-half" id="barHalf"></div><div class="fill-unknown" id="barUnknown"></div></div>
+        <div class="bars-grid" id="barsGrid">
+          <div class="course-bar course-bar-total">
+            <div class="cb-head"><span class="cb-name">Tổng</span><span class="cb-total" id="totalBarTotal">0 từ</span></div>
+            <div class="bar cb-bar" aria-hidden="true"><div class="fill-known" id="barKnown"></div><div class="fill-half" id="barHalf"></div><div class="fill-unknown" id="barUnknown"></div></div>
+            <div class="cb-nums" id="totalBarNums"></div>
+          </div>
+        </div>
         <div class="progress-sub">
           <button type="button" class="review-btn" id="reviewBtn" hidden>Ôn lại các từ đến hạn — chọn phần bài để ôn</button>
         </div>
@@ -2644,10 +2674,74 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         $("legendUnknown").textContent = u + " từ (" + fmtPct(u) + ")";
         $("legendNone").textContent = none + " từ (" + fmtPct(none) + ")";
         var dueEl = $("statDue"); if (dueEl) dueEl.textContent = dueCountTotal() + " từ";
+        var tbt = $("totalBarTotal"); if (tbt) tbt.textContent = ALL.length + " từ · đến hạn " + dueCountTotal();
+        var tbn = $("totalBarNums"); if (tbn) setNums(tbn, k, h, u, none);
+        renderCourseBars();
         $("reviewBtn").hidden = dueCountTotal() === 0 || state.reviewOnly;
         renderReviewBar();
         var cp = $("clearProgressBtn");
         if (cp && !cp.dataset.confirming) cp.hidden = (k + u + h) === 0;
+      }
+
+      // ---------- thanh tiến độ từng khóa ----------
+      // Mỗi khóa một thanh riêng: tỉ lệ đã thuộc / 50-50 / chưa thuộc /
+      // chưa đánh dấu + số từ đến hạn của riêng khóa đó. Cộng số liệu của
+      // mọi thanh khóa lại phải khớp đúng thanh tổng (kể cả từ tự tạo —
+      // từ tự tạo nằm trong khóa mà người dùng chọn khi tạo từ, nên nó
+      // đã được tính vào đúng khóa của nó).
+      function courseStatsFor(code) {
+        var s = { total: 0, known: 0, half: 0, unknown: 0, none: 0, due: 0 };
+        var now = Date.now();
+        for (var i = 0; i < ALL.length; i++) {
+          var x = ALL[i];
+          if (x.course !== code) continue;
+          s.total++;
+          if (state.known[x.id]) s.known++;
+          else if (state.half[x.id]) s.half++;
+          else if (state.unknown[x.id]) s.unknown++;
+          else s.none++;
+          if (isDue(x.id, now)) s.due++;
+        }
+        return s;
+      }
+      function setNums(el, k, h, u, none) {
+        el.innerHTML = "";
+        [["cb-k", "✓ ", k], ["cb-h", "½ ", h], ["cb-u", "✗ ", u], ["cb-n", "○ ", none]].forEach(function (d) {
+          var sp = document.createElement("span"); sp.className = d[0];
+          sp.appendChild(document.createTextNode(d[1]));
+          var b = document.createElement("b"); b.textContent = d[2]; sp.appendChild(b);
+          el.appendChild(sp);
+        });
+      }
+      function renderCourseBars() {
+        var grid = $("barsGrid"); if (!grid) return;
+        var old = grid.querySelectorAll(".course-bar[data-course]");
+        for (var i = 0; i < old.length; i++) grid.removeChild(old[i]);
+        store.courses.forEach(function (c) {
+          var s = courseStatsFor(c.code);
+          var card = document.createElement("div");
+          card.className = "course-bar" + (s.total === 0 ? " is-empty" : "");
+          card.setAttribute("data-course", c.code);
+          var head = document.createElement("div"); head.className = "cb-head";
+          var nm = document.createElement("span"); nm.className = "cb-name"; nm.textContent = c.code;
+          head.appendChild(nm);
+          var tt = document.createElement("span"); tt.className = "cb-total";
+          tt.textContent = s.total === 0 ? "0 từ" : (s.total + " từ · đến hạn " + s.due);
+          head.appendChild(tt);
+          card.appendChild(head);
+          var bar = document.createElement("div"); bar.className = "bar cb-bar"; bar.setAttribute("aria-hidden", "true");
+          [["fill-known", s.known], ["fill-half", s.half], ["fill-unknown", s.unknown]].forEach(function (f) {
+            var d = document.createElement("div"); d.className = f[0];
+            d.style.width = (s.total ? (f[1] / s.total * 100) : 0) + "%";
+            bar.appendChild(d);
+          });
+          card.appendChild(bar);
+          var nums = document.createElement("div"); nums.className = "cb-nums";
+          if (s.total === 0) nums.textContent = "Chưa có từ vựng nào trong khóa này";
+          else setNums(nums, s.known, s.half, s.unknown, s.none);
+          card.appendChild(nums);
+          grid.appendChild(card);
+        });
       }
 
       // ---------- word list ----------
@@ -4352,7 +4446,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           b.addEventListener("click", function () { startReview(scope); });
           return b;
         };
-        var topRow = document.createElement("div"); topRow.className = "rp-opts";
+        var topRow = document.createElement("div"); topRow.className = "rp-opts rp-opts-top";
         topRow.appendChild(mkOpt("Ôn tất cả các khóa", total, { course: null, lesson: "all" }, true));
         list.appendChild(topRow);
         store.courses.forEach(function (c) {
