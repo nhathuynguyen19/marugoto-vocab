@@ -453,8 +453,8 @@
       .wchip .tick { font-size: 12px; margin-left: 5px; color: var(--good); font-family: "Be Vietnam Pro", sans-serif; font-weight: 700; }
       .wchip .cross { font-size: 12px; margin-left: 5px; color: var(--accent); font-family: "Be Vietnam Pro", sans-serif; font-weight: 700; }
       /* Bong bóng % thuộc ở góc phải trên mỗi chip từ (Tra cứu): số % lấy
-         từ state.pct đã tính sẵn — màu theo trạng thái (xanh = thuộc,
-         cam = 50-50, đỏ = chưa thuộc, xám = chưa đánh dấu). */
+         từ state.pct đã tính sẵn — màu theo GIÁ TRỊ % (mục 2, 04/12:
+         trên 50% xanh, 1–50% vàng, 0% đỏ; từ chưa đánh dấu thì xám). */
       .wchip .pct-bubble {
         position: absolute; top: -8px; right: -8px; min-width: 32px; text-align: center;
         font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 5px; border-radius: 999px;
@@ -1719,6 +1719,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           req.onsuccess = function () { resolve(req.result); };
           req.onerror = function () { reject(req.error || new Error("idb-open")); };
         });
+        // Lỗi mở kho (mục 1, 04/12): promise bị reject thì KHÔNG cache
+        // nữa — lần gọi sau mở lại kho thay vì kẹt lỗi cả phiên (lỗi
+        // thoáng qua ở lần mở đầu làm mọi thao tác key sau đó đều hỏng
+        // cho tới khi tải lại trang, kể cả nút "Xoá key").
+        _trKeyDbPromise.catch(function () { _trKeyDbPromise = null; });
         return _trKeyDbPromise;
       }
       function trKeyB64Encode(buf) {
@@ -1771,6 +1776,9 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             });
           });
         });
+        // Như trKeyDb (mục 1, 04/12): wrap key lỗi thì không cache
+        // promise bị reject — lần gọi sau làm lại thay vì kẹt lỗi cả phiên.
+        _trKeyWrapPromise.catch(function () { _trKeyWrapPromise = null; });
         return _trKeyWrapPromise;
       }
       function trKeyEncrypt(plain) {
@@ -1806,7 +1814,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         return trKeyEncrypt(plain).then(function (rec) { return trKeyStorePut(TRKEY_KEYS_STORE, kind, rec); });
       }
       function trKeyDelete(kind) {
-        return trKeyStoreDelete(TRKEY_KEYS_STORE, kind);
+        // Thử lại một lần khi xóa lỗi (mục 1, 04/12): lỗi giao dịch
+        // thoáng qua (kho vừa mở lỗi, transaction abort) thì lần thử
+        // lại — sau khi trKeyDb đã reset cache — thường thành công.
+        return trKeyStoreDelete(TRKEY_KEYS_STORE, kind).catch(function () {
+          return trKeyStoreDelete(TRKEY_KEYS_STORE, kind);
+        });
       }
       // Di chuyển key cũ (text thường trong localStorage) sang kho mã hóa
       // khi mở trang, rồi xóa khỏi localStorage. Chỉ ghi đè khi chưa có
@@ -2821,6 +2834,16 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         }
         return 0;
       }
+      // Lớp màu cho bong bóng % (mục 2, 04/12 — anh sửa 02:08): màu theo
+      // GIÁ TRỊ % chứ không theo trạng thái đánh dấu — trên 50% xanh,
+      // 1–50% vàng, 0% đỏ; không phải số thì xám (pct-none, dùng cho từ
+      // chưa đánh dấu). Thuật toán SM-2 không đổi.
+      function pctColorClass(pct) {
+        if (typeof pct !== "number" || isNaN(pct)) return "pct-none";
+        if (pct > 50) return "pct-known";
+        if (pct >= 1) return "pct-half";
+        return "pct-unknown";
+      }
       function recomputeMastery() {
         var now = Date.now();
         var flipped = 0;
@@ -3130,7 +3153,10 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
               // đã tính sẵn khi mở trang / đổi đánh dấu, không tính lại ở đây.
               var pctV = (state.pct && typeof state.pct[x.id] === "number") ? state.pct[x.id] : 0;
               var pb = document.createElement("span");
-              pb.className = "pct-bubble" + (state.known[x.id] ? " pct-known" : state.half[x.id] ? " pct-half" : state.unknown[x.id] ? " pct-unknown" : " pct-none");
+              // Màu bong bóng theo GIÁ TRỊ % (mục 2, 04/12): từ đã đánh
+              // dấu thì pctColorClass(pctV), từ chưa đánh dấu vẫn xám.
+              var marked = !!(state.known[x.id] || state.half[x.id] || state.unknown[x.id]);
+              pb.className = "pct-bubble " + (marked ? pctColorClass(pctV) : "pct-none");
               pb.textContent = pctV + "%";
               pb.title = "Thời gian đến hạn theo SM-2: " + pctV + "%" + ((state.known[x.id] || state.half[x.id]) ? " — 50% thì sang 50-50, 0% (đến hạn) thì thành chưa thuộc" : "");
               b.appendChild(pb);
@@ -4891,7 +4917,21 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           var o = document.createElement("option"); o.value = l.name; o.textContent = l.name + " (" + l.words.length + " từ)"; ls.appendChild(o);
         });
         var o2 = document.createElement("option"); o2.value = "__new__"; o2.textContent = "＋ Tạo bài mới…"; ls.appendChild(o2);
-        ls.value = (curL === "__new__" || (curL && lessonExists(cs.value, curL))) ? curL : ((c && c.lessons.length) ? c.lessons[0].name : "__new__");
+        // Đổi khóa (mục 3, 04/12 — theo đúng mẫu renderBulkForm / spec
+        // picker-reset-course): chọn bài đầu tiên của khóa mới theo thứ
+        // tự chuẩn (L1 → L18, KD trước RK), thay vì giữ "＋ Tạo bài mới…"
+        // như lỗi cũ (curL === "__new__" thì giữ nguyên nên đổi khóa bao
+        // nhiêu lần vẫn kẹt ở "__new__"). Không đổi khóa thì giữ nguyên
+        // hành vi cũ: giữ bài đang chọn (kể cả "__new__" khi đang tạo bài
+        // mới), bài đã xóa thì về bài đầu tiên theo thứ tự chuẩn.
+        var courseChanged = (addLastCourse !== null && addLastCourse !== cs.value);
+        addLastCourse = cs.value;
+        var firstStd = bulkFirstLessonName(c);
+        if (courseChanged) {
+          ls.value = firstStd || "__new__";
+        } else {
+          ls.value = (curL === "__new__" || (curL && lessonExists(cs.value, curL))) ? curL : (firstStd || "__new__");
+        }
         var nw = $("newWordLessonNew");
         if (nw) nw.hidden = ls.value !== "__new__";
       }
@@ -6736,6 +6776,17 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // spec picker-reset-course 04/12): đổi khóa thì chọn bài đầu tiên
       // của khóa mới theo thứ tự chuẩn, thay vì giữ "＋ Tạo bài mới…".
       var bulkLastCourse = null;
+      // Khóa mà khung thêm từ (tab Học) đang hiển thị lần render trước
+      // — để renderAddForm biết người dùng vừa ĐỔI KHÓA (mục 3, 04/12,
+      // theo đúng mẫu bulkLastCourse / renderBulkForm): đổi khóa thì chọn
+      // bài đầu tiên của khóa mới theo thứ tự chuẩn, thay vì giữ
+      // "＋ Tạo bài mới…".
+      var addLastCourse = null;
+      // Bài vừa tạo trong tab Tự tạo từ (saveBulkRow tạo bài mới khi lưu
+      // từ) — để renderBulkForm chọn luôn bài đó sau khi lưu thay vì để
+      // khung chọn kẹt ở "＋ Tạo bài mới…" (mục 4, 04/12). renderBulkForm
+      // dùng xong thì đặt lại null.
+      var bulkJustCreatedLesson = null;
       function setBulkStatus(html, isErr) {
         var el = $("bulkStatus"); if (!el) return;
         el.className = "transfer-status" + (isErr ? " err" : "");
@@ -6838,7 +6889,16 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var c = courseOf(t.course);
         var l = null;
         c.lessons.forEach(function (x) { if (x.name === t.lesson) l = x; });
-        if (!l) { l = { name: t.lesson, words: [] }; c.lessons.push(l); }
+        if (!l) {
+          l = { name: t.lesson, words: [] }; c.lessons.push(l);
+          // Bài mới vừa tạo: renderBulkForm (chạy trong renderAll ở dưới)
+          // chọn luôn bài này thay vì để khung chọn kẹt ở
+          // "＋ Tạo bài mới…" (mục 4, 04/12); đồng thời xoá tên bài đã gõ
+          // để lần sau chọn "＋ Tạo bài mới…" thì ô tên trống, không còn
+          // tên cũ.
+          bulkJustCreatedLesson = t.lesson;
+          var nlEl = $("bulkLessonNew"); if (nlEl) nlEl.value = "";
+        }
         var target = null;
         if (existingId) {
           store.courses.forEach(function (cc) { cc.lessons.forEach(function (ll) { ll.words.forEach(function (x) { if (x.id === existingId) target = x; }); }); });
@@ -7024,6 +7084,14 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         } else {
           ls.value = (curL === "__new__" || (curL && lessonExists(cs.value, curL))) ? curL : (firstStd || "__new__");
         }
+        // Vừa lưu từ vào bài mới (saveBulkRow tạo bài): chọn luôn bài mới
+        // vừa tạo thay vì để khung chọn kẹt ở "＋ Tạo bài mới…" (mục 4,
+        // 04/12). Chỉ áp dụng khi bài đó thật sự tồn tại ở khóa hiện tại;
+        // dùng xong thì đặt lại null để lần render sau không ảnh hưởng.
+        if (bulkJustCreatedLesson && lessonExists(cs.value, bulkJustCreatedLesson)) {
+          ls.value = bulkJustCreatedLesson;
+        }
+        bulkJustCreatedLesson = null;
         var wrap = $("bulkLessonWrap");
         if (wrap) wrap.style.display = ls.value === "__new__" ? "" : "none";
         var key = cs.value + "/" + ls.value;
