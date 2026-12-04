@@ -16,12 +16,13 @@ Luật dedup (quyết định "xóa bản sau ở mọi bài", luật 2e):
   - Khác cách đọc -> không bao giờ dedup.
   - Thứ tự "sớm nhất": khóa A1-1 -> A1-2 -> A2-1 -> A2-2 -> A2-3 ->
     A2-4, rồi số bài L1 -> L18, Katsudoo trước Rikai, rồi chỉ số trong bài.
-  - ƯU TIÊN DỮ LIỆU ĐÃ TRIỂN KHAI: từ trong data/vocab.json hiện có
-    (đã có id ổn định UUID, đã gắn tiến độ) KHÔNG BAO GIỜ bị xóa —
-    từ staging trùng với từ đã có thì từ staging bị xóa (dù staging ở
-    khóa sớm hơn). Chỉ gán id ổn định mới cho từ staging khi merge vào
-    JSON (spec 2i §2). Trong nội bộ staging (hoặc trong nội bộ vocab),
-    giữ bản sớm nhất theo thứ tự trên.
+  - Luật TOÀN CỤC, không phân biệt base/staging: từ ở khóa sớm hơn
+    thắng từ ở khóa sau hơn khi trùng hệt nhau — kể cả khi từ bị xóa
+    là từ trong data/vocab.json hiện có (đã triển khai, đã gắn tiến
+    độ) và từ giữ là từ staging mới. Tiến độ của từ bị xóa chuyển
+    sang bản giữ qua tombstone (xem khoApplyTombstones trong
+    index.html). Chỉ gán id ổn định mới cho từ staging khi merge vào
+    JSON (spec 2i §2).
 
 Cách chạy (từ thư mục gốc của repo):
   python3 scripts/build-data.py --check
@@ -40,7 +41,7 @@ Cách chạy (từ thư mục gốc của repo):
 Kiểm chứng toàn vẹn (fail -> KHÔNG deploy, exit 1):
   1. Không mất từ nào: số từ vào = số từ ra + số từ bị xóa (từng bài).
   2. Mọi từ bị xóa đều còn một bản giữ trong bộ mới (cùng chữ + đọc
-     chuẩn hóa + nghĩa, ở vị trí sớm hơn hoặc là từ đã triển khai).
+     chuẩn hóa + nghĩa, ở vị trí sớm hơn theo thứ tự trên).
   3. Các cặp KHÁC NGHĨA của đợt 2e (danh sách KEEP) vẫn còn đủ 2 bản.
   4. Không id nào trong danh sách 208 id đã xóa ở 2e còn xuất hiện
      (theo posId) trong bộ mới.
@@ -222,7 +223,10 @@ def clean_word(w, course, lesson):
 
 def merge_vocab(base, staging_list):
     """Gộp staging vào vocab hiện có. Trả (courses_merged, stats).
-    - Từ trong base KHÔNG BAO GIỜ bị xóa (đã triển khai, đã gắn tiến độ).
+    - Bước merge này không xóa từ trong base (chỉ thêm staging vào
+      cuối bài); việc xóa bản sau do dedup_vocab làm sau đó theo luật
+      2e toàn cục — từ base ở khóa sau hơn CÓ THỂ bị xóa khi trùng hệt
+      từ staging ở khóa sớm hơn, tiến độ chuyển qua tombstone.
     - Từ staging thêm vào CUỐI bài tương ứng (bài mới thì tạo mới).
     - Ngữ pháp staging gộp riêng ở merge_grammar (không ở đây)."""
     # Deep-copy base theo đúng thứ tự key, giữ nguyên mọi trường.

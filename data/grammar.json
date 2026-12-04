@@ -1,14 +1,910 @@
 {
   "format": "marugoto-grammar-data",
   "version": 1,
-  "exportedAt": "2026-12-03T23:00:00+07:00",
-  "note": "Du lieu ngu phap RIENG, khong tron vao tu vung. Hien chi co A2-3 L5-L8: 18 diem, chuyen tu file du-lieu-ngu-phap-marugoto-2026-12-01.json (crawl Minato dung quy tac mui ten vang 2026-11-30). Moi diem: page, title, url, formula, usage, examples (cau mau lay dung tu trang bai hoc; gom ca cau co ban va hoi thoai). Phan 'Discover the rule' rieng chua tach - can crawl Minato them. Cac khoa/bai khac dang trong, cho crawl.",
+  "exportedAt": "2026-12-04T15:19:03+07:00",
+  "note": "Du lieu ngu phap RIENG, khong tron vao tu vung. Hien chi co A2-3 L5-L8: 18 diem, chuyen tu file du-lieu-ngu-phap-marugoto-2026-12-01.json (crawl Minato dung quy tac mui ten vang 2026-11-30). Moi diem: page, title, url, formula, usage, examples (cau mau lay dung tu trang bai hoc; gom ca cau co ban va hoi thoai). Phan 'Discover the rule' rieng chua tach - can crawl Minato them. Cac khoa/bai khac dang trong, cho crawl. | Build 2026-12-04T15:19:03+07:00: gộp 72 điểm ngữ pháp staging.",
   "courses": [
     {
       "code": "A1-1",
       "courseId": "KC26_MGRS_A101_EN02",
       "name": "Marugoto A1-1 (Katsudoo & Rikai)",
-      "lessons": []
+      "lessons": [
+        {
+          "name": "L1 Katsudoo",
+          "grammar": [
+            {
+              "page": "4-1",
+              "title": "4-1 — Chào hỏi theo thời điểm và hoàn cảnh",
+              "url": "https://www.marugoto-online.jp/a1/course/4-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "おはようございます (sáng) / こんにちは (ban ngày) / こんばんは (tối); khi chia tay: さようなら / じゃあ、また / おさきに しつれいします / おつかれさまでした; cảm ơn – xin lỗi: ありがとうございます / すみません / いいえ.",
+              "usage": "Chào hỏi theo thời điểm trong ngày và hoàn cảnh; cảm ơn và xin lỗi. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "おはようございます。",
+                "こんにちは。",
+                "こんばんは。",
+                "さようなら。",
+                "じゃあ、また。",
+                "おさきに しつれいします。",
+                "おつかれさまでした。",
+                "いいえ。",
+                "ありがとうございます。",
+                "すみません。",
+                "はい。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L1 Rikai",
+          "grammar": []
+        },
+        {
+          "name": "L2 Katsudoo",
+          "grammar": [
+            {
+              "page": "17-3",
+              "title": "17-3 — [Động từ thể て] + ください — nhờ vả lịch sự",
+              "url": "https://www.marugoto-online.jp/a1/course/17-3/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[Động từ thể て] + ください.",
+              "usage": "Nhờ vả lịch sự: Xin hãy… (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "きいてください",
+                "かいてください",
+                "よんでください",
+                "いってください",
+                "みてください",
+                "3ページをあけてください",
+                "ペアではなしてください",
+                "もうすこしゆっくりいってください"
+              ]
+            },
+            {
+              "page": "17-2",
+              "title": "17-2 — います / いません — có/không có (người, động vật)",
+              "url": "https://www.marugoto-online.jp/a1/course/17-2/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[người/động vật] が います / いません.",
+              "usage": "Có/không có (người, động vật). (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "キムさん、いますか。",
+                "はい、います。",
+                "いません。",
+                "いいえ、まだです。"
+              ]
+            },
+            {
+              "page": "19-1",
+              "title": "19-1 — ～って どういう いみですか — hỏi nghĩa của một từ",
+              "url": "https://www.marugoto-online.jp/a1/course/19-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[từ] って どういう いみですか.",
+              "usage": "Hỏi nghĩa của một từ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "せんせい、「きょうしつ」って どういう いみですか。"
+              ]
+            },
+            {
+              "page": "19-1",
+              "title": "19-1 — ～を はじめます / ～を おわります — bắt đầu/kết thúc (giờ học)",
+              "url": "https://www.marugoto-online.jp/a1/course/19-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[giờ học] を はじめます / おわります.",
+              "usage": "Bắt đầu/kết thúc (giờ học). (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "じゅぎょうを はじめます。",
+                "じゅぎょうを おわります。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L2 Rikai",
+          "grammar": []
+        },
+        {
+          "name": "L3 Katsudoo",
+          "grammar": [
+            {
+              "page": "30-1",
+              "title": "30-1 — わたしは [tên] です。 — Tôi là…",
+              "url": "https://www.marugoto-online.jp/a1/course/30-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "わたしは [tên] です。",
+              "usage": "Tôi là… (tự giới thiệu tên). (Mẫu câu từ tab Basic sentences, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "わたしはカーラです。"
+              ]
+            },
+            {
+              "page": "30-1",
+              "title": "30-1 — わたしは [ngôn ngữ] が できます。 — Tôi biết (nói được) tiếng…",
+              "url": "https://www.marugoto-online.jp/a1/course/30-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "わたしは [ngôn ngữ] が できます。",
+              "usage": "Tôi biết (nói được) tiếng… (Mẫu câu từ tab Basic sentences, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "わたしは にほんごが できます。",
+                "はい、できます。",
+                "はい、すこし できます。",
+                "べんきょうちゅうです。",
+                "いいえ、できません。"
+              ]
+            },
+            {
+              "page": "30-1",
+              "title": "30-1 — わたしも [nghề] です。 — Tôi cũng là…",
+              "url": "https://www.marugoto-online.jp/a1/course/30-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "わたしも [nghề] です。",
+              "usage": "Tôi cũng là… (Mẫu câu từ tab Basic sentences, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "わたしも エンジニアです。"
+              ]
+            },
+            {
+              "page": "34-2",
+              "title": "34-2 — どちらから (ですか) / [nước] です — hỏi và trả lời quê quán",
+              "url": "https://www.marugoto-online.jp/a1/course/34-2/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[người] は どちらから (ですか)。— [nước] です。",
+              "usage": "Hỏi và trả lời quê quán. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "ワンさんはどちらからですか。",
+                "中国です。"
+              ]
+            },
+            {
+              "page": "42-1",
+              "title": "42-1 — おしごとは (なんですか) / [nghề] です — hỏi và trả lời nghề nghiệp",
+              "url": "https://www.marugoto-online.jp/a1/course/42-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "おしごとは (なんですか)。— [nghề] です。",
+              "usage": "Hỏi và trả lời nghề nghiệp. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "おしごとは？",
+                "エンジニアです。",
+                "わたしはしゅふです。"
+              ]
+            },
+            {
+              "page": "33-1",
+              "title": "33-1 — はじめまして。…です。あのう、おなまえは？…ですね。どうぞ よろしく。 — khuôn mẫu tự giới thiệu lần đầu gặp",
+              "url": "https://www.marugoto-online.jp/a1/course/33-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "はじめまして。[tên] です。あのう、おなまえは？ [tên] です。[tên] さんですね。どうぞ よろしく。",
+              "usage": "Khuôn mẫu tự giới thiệu lần đầu gặp. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "はじめまして。やまだです。",
+                "あのう、おなまえは？",
+                "ワンです。",
+                "ワンさんですね。どうぞ よろしく。",
+                "どうぞ よろしく。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L3 Rikai",
+          "grammar": [
+            {
+              "page": "244-1",
+              "title": "244-1 — N1 は N2 です。/じゃないです。/ですか。 — N1 là N2",
+              "url": "https://www.marugoto-online.jp/a1/course/244-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N1 は N2 です。/じゃないです。/ですか。",
+              "usage": "Nói N1 là N2; phủ định bằng じゃないです; hỏi bằng ですか. (Trang ngữ pháp chính thức.)",
+              "examples": [
+                "わたしはカーラです。"
+              ]
+            },
+            {
+              "page": "248-1",
+              "title": "248-1 — N1 (Person) は N2 (Language) が できます。/できません。/できますか。 — Ai có thể nói được ngôn ngữ nào",
+              "url": "https://www.marugoto-online.jp/a1/course/248-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N1 (Person) は N2 (Language) が できます。/できません。/できますか。",
+              "usage": "Nói ai có thể nói được ngôn ngữ nào; phủ định できません; hỏi できますか. (Trang ngữ pháp chính thức.)",
+              "examples": [
+                "わたしは にほんごが できます。"
+              ]
+            },
+            {
+              "page": "251-1",
+              "title": "251-1 — わたし も N です。 / わたし は N (Language) も できます。 — Cũng (も)",
+              "url": "https://www.marugoto-online.jp/a1/course/251-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "わたし も N です。 / わたし は N (Language) も できます。",
+              "usage": "も = cũng (thêm vào chủ ngữ hoặc tân ngữ đã nói trước). (Trang ngữ pháp chính thức.)",
+              "examples": [
+                "わたしも エンジニアです。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L4 Katsudoo",
+          "grammar": [
+            {
+              "page": "50-1",
+              "title": "50-1 — かぞくは [A]と [B]と [C]です。 — Liệt kê thành viên gia đình",
+              "url": "https://www.marugoto-online.jp/a1/course/50-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "かぞくは [A]と [B]と [C]です。",
+              "usage": "Liệt kê thành viên gia đình. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "かぞくは ちちと ははと わたしです。"
+              ]
+            },
+            {
+              "page": "50-1",
+              "title": "50-1 — [người]は [nơi chốn]に すんでいます。 — Ai đó sống ở đâu",
+              "url": "https://www.marugoto-online.jp/a1/course/50-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[người]は [nơi chốn]に すんでいます。",
+              "usage": "Ai đó sống ở đâu. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "あねは おおさかに すんでいます。"
+              ]
+            },
+            {
+              "page": "50-1",
+              "title": "50-1 — [người]の [danh từ]は [số]さいです。 — Nói tuổi",
+              "url": "https://www.marugoto-online.jp/a1/course/50-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[người]の [danh từ]は [số]さいです。",
+              "usage": "Nói tuổi. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "あねの こどもは ２さいです。"
+              ]
+            },
+            {
+              "page": "57-1",
+              "title": "57-1 — わたしの かぞくは [số]にんです。 — Gia đình tôi có mấy người",
+              "url": "https://www.marugoto-online.jp/a1/course/57-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "わたしの かぞくは [số]にんです。",
+              "usage": "Gia đình tôi có mấy người. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "わたしの かぞくは３にんです。"
+              ]
+            },
+            {
+              "page": "62-2",
+              "title": "62-2 — この ひとは だれですか。/ おいくつですか。/ どこに すんでますか。/ おしごとは？ — Hỏi về người khác",
+              "url": "https://www.marugoto-online.jp/a1/course/62-2/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "この ひとは だれですか。/ おいくつですか。/ どこに すんでますか。/ おしごとは？",
+              "usage": "Hỏi về người khác: là ai, bao nhiêu tuổi, sống ở đâu, làm nghề gì. Hội thoại mẫu ở 64-1. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "この ひとは だれですか。/ あねです。/ おいくつですか。/ ３２さいです。/ どこに すんでますか。/ おおさかに すんでます。/ おしごとは？/ きょうしです。"
+              ]
+            },
+            {
+              "page": "68-1",
+              "title": "68-1 — Cách gọi người nhà của người khác (lịch sự) — khác với gọi người nhà của mình",
+              "url": "https://www.marugoto-online.jp/a1/course/68-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "おとうさん / おかあさん / おにいさん / おねえさん / おとうとさん / いもうとさん / ごしゅじん / おくさん / おこさん (người khác) — khác với ちち / はは / あに / あね / おとうと / いもうと / おっと / つま / こ (của mình)",
+              "usage": "Cách gọi người nhà của người khác (lịch sự) khác với gọi người nhà của mình. (Life and culture, trang 68-1.)",
+              "examples": [
+                "おとうさん — cha (người khác)",
+                "おかあさん — mẹ (người khác)",
+                "おにいさん — anh trai (người khác)",
+                "おねえさん — chị gái (người khác)",
+                "おとうとさん — em trai (người khác)",
+                "いもうとさん — em gái (người khác)",
+                "ごしゅじん — chồng (người khác)",
+                "おくさん — vợ (người khác)",
+                "おこさん — con (người khác)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L4 Rikai",
+          "grammar": [
+            {
+              "page": "265-1",
+              "title": "265-1 — N1 と N2 (と N3 …) — N1 và N2",
+              "url": "https://www.marugoto-online.jp/a1/course/265-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N1 と N2 (と N3 …)",
+              "usage": "Nối hai danh từ trở lên (A và B và…). Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            },
+            {
+              "page": "267-1",
+              "title": "267-1 — N1 (Person) は N2 (Place) に すんで います。 — Ai sống ở đâu",
+              "url": "https://www.marugoto-online.jp/a1/course/267-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N1 (Person) は N2 (Place) に すんで います。",
+              "usage": "Nói ai sống ở đâu. Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            },
+            {
+              "page": "270-1",
+              "title": "270-1 — N1 の N2 — N1 của N2",
+              "url": "https://www.marugoto-online.jp/a1/course/270-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N1 の N2",
+              "usage": "Nối hai danh từ: sở hữu/quan hệ (N1 của N2). Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            }
+          ]
+        },
+        {
+          "name": "L5 Katsudoo",
+          "grammar": [
+            {
+              "page": "69-1",
+              "title": "69-1 — [món ăn]が すきです。/ [món ăn]は すきじゃないです。 — Thích / không thích món gì",
+              "url": "https://www.marugoto-online.jp/a1/course/69-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[món ăn]が すきです。/ [món ăn]は すきじゃないです。",
+              "usage": "Thích / không thích món gì. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "にくが すきです。",
+                "やさいは すきじゃないです。"
+              ]
+            },
+            {
+              "page": "69-1",
+              "title": "69-1 — [món ăn]を たべます。/ [đồ uống]を よく のみます。 — Ăn / thường uống gì",
+              "url": "https://www.marugoto-online.jp/a1/course/69-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[món ăn]を たべます。/ [đồ uống]を よく のみます。",
+              "usage": "Ăn / thường uống gì. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "あさごはんを たべます。",
+                "コーヒーを よく のみます。"
+              ]
+            },
+            {
+              "page": "88-1",
+              "title": "88-1 — [món ăn]は あまり ～ません — Ít khi ăn/uống gì",
+              "url": "https://www.marugoto-online.jp/a1/course/88-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[món ăn]は あまり ～ません",
+              "usage": "Ít khi ăn/uống gì. (Mẫu câu từ trang bài học / kanji 卵; không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "卵は あまり たべません。",
+                "くだものは あまり たべません。"
+              ]
+            },
+            {
+              "page": "74-1",
+              "title": "74-1 — なにが すきですか。/ すきな料理はなんですか。 — Bạn thích món gì? / Món ăn yêu thích là gì?",
+              "url": "https://www.marugoto-online.jp/a1/course/74-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "なにが すきですか。/ すきな料理はなんですか。",
+              "usage": "Bạn thích món gì? / Món ăn yêu thích là gì? (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "なにが すきですか。",
+                "すきな料理はなんですか。"
+              ]
+            },
+            {
+              "page": "82-1",
+              "title": "82-1 — Mẫu mời đồ uống — Mời / từ chối đồ uống",
+              "url": "https://www.marugoto-online.jp/a1/course/82-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "コーヒー、のみますか。/ はい、おねがいします。/ はい、どうぞ。/ すみません。/ いいえ、けっこうです。",
+              "usage": "Mẫu mời đồ uống và từ chối. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "コーヒー、のみますか。",
+                "はい、おねがいします。",
+                "はい、どうぞ。",
+                "すみません。",
+                "いいえ、けっこうです。"
+              ]
+            },
+            {
+              "page": "88-1",
+              "title": "88-1 — Mẫu hỏi thói quen ăn sáng — Hỏi thói quen ăn sáng",
+              "url": "https://www.marugoto-online.jp/a1/course/88-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "いつも あさごはんを たべますか。/ なにを よく たべますか。/ たまごを よく たべます。/ なにを よく のみますか。",
+              "usage": "Mẫu hỏi thói quen ăn sáng. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "いつも あさごはんを たべますか。",
+                "なにを よく たべますか。",
+                "たまごを よく たべます。",
+                "なにを よく のみますか。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L5 Rikai",
+          "grammar": [
+            {
+              "page": "284-1",
+              "title": "284-1 — N (Food/Drink) が すき です。 / N は すき じゃないです。 — Thích đồ ăn/thức uống",
+              "url": "https://www.marugoto-online.jp/a1/course/284-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N (Food/Drink) が すき です。 / N は すき じゃないです。",
+              "usage": "Nói thích đồ ăn/thức uống; phủ định: N は すき じゃないです. Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            },
+            {
+              "page": "288-1",
+              "title": "288-1 — N を V ます。 — Tân ngữ を",
+              "url": "https://www.marugoto-online.jp/a1/course/288-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N を V ます。",
+              "usage": "を đánh dấu tân ngữ của động từ. Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            },
+            {
+              "page": "290-1",
+              "title": "290-1 — よく V ます。 / あまり V ません。 — Tần suất",
+              "url": "https://www.marugoto-online.jp/a1/course/290-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "よく V ます。 / あまり V ません。",
+              "usage": "Tần suất: よく = thường xuyên; あまり…ません = hiếm khi (luôn đi với phủ định). Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            }
+          ]
+        },
+        {
+          "name": "L6 Katsudoo",
+          "grammar": [
+            {
+              "page": "93-1",
+              "title": "93-1 — すきな [món]は [món ăn]です。 — Món yêu thích là gì",
+              "url": "https://www.marugoto-online.jp/a1/course/93-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "すきな [món]は [món ăn]です。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "すきな りょうりは カレーです。"
+              ]
+            },
+            {
+              "page": "93-1",
+              "title": "93-1 — [nơi chốn]で [món ăn]を たべます。 — Ăn gì ở đâu",
+              "url": "https://www.marugoto-online.jp/a1/course/93-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[nơi chốn]で [món ăn]を たべます。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "ラーメンやさんで ラーメンを たべます。"
+              ]
+            },
+            {
+              "page": "93-1",
+              "title": "93-1 — あの [quán]は おいしいです。 — Quán kia ngon",
+              "url": "https://www.marugoto-online.jp/a1/course/93-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "あの [quán]は おいしいです。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "あの みせは おいしいです。"
+              ]
+            },
+            {
+              "page": "111-2",
+              "title": "111-2 — [món] を [ひとつ/ふたつ/みっつ] ください。 — Gọi món theo số lượng",
+              "url": "https://www.marugoto-online.jp/a1/course/111-2/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[món] を [ひとつ/ふたつ/みっつ] ください。",
+              "usage": "Gọi món theo số lượng. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "ハンバーガーひとつください。",
+                "チーズバーガーふたつと、オレンジジュースひとつください。"
+              ]
+            },
+            {
+              "page": "103-1",
+              "title": "103-1 — きょうは どこで たべますか。/ あの みせで たべましょう。 — Rủ nhau đi ăn trưa ở đâu",
+              "url": "https://www.marugoto-online.jp/a1/course/103-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "きょうは どこで たべますか。/ あの みせで たべましょう。/ ラーメンですか。/ はい。あの みせは おいしい ですよ。/ じゃあ、そうしましょう。",
+              "usage": "Rủ nhau đi ăn trưa ở đâu. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "きょうは どこで たべますか。",
+                "あの みせで たべましょう。",
+                "ラーメンですか。",
+                "はい。あの みせは おいしい ですよ。",
+                "じゃあ、そうしましょう。"
+              ]
+            },
+            {
+              "page": "114-1",
+              "title": "114-1 — Mẫu gọi món — Gọi món ở quán",
+              "url": "https://www.marugoto-online.jp/a1/course/114-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "いらっしゃいませ。/ すみません、ハンバーガーひとつください。/ はい、ハンバーガーひとつですね。/ どうも ありがとうございます。",
+              "usage": "Mẫu gọi món ở quán. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "いらっしゃいませ。",
+                "すみません、ハンバーガーひとつください。",
+                "はい、ハンバーガーひとつですね。",
+                "どうも ありがとうございます。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L6 Rikai",
+          "grammar": [
+            {
+              "page": "307-1",
+              "title": "307-1 — すきな N1 は N2 です。 — Thứ yêu thích là gì",
+              "url": "https://www.marugoto-online.jp/a1/course/307-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "すきな N1 は N2 です。",
+              "usage": "Nói thứ yêu thích là gì (N1 là thứ được thích, N2 là tên gọi). Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            },
+            {
+              "page": "310-1",
+              "title": "310-1 — N (Place) で V ます。 — Nơi diễn ra hành động",
+              "url": "https://www.marugoto-online.jp/a1/course/310-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N (Place) で V ます。",
+              "usage": "で đánh dấu nơi diễn ra hành động. Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            },
+            {
+              "page": "312-1",
+              "title": "312-1 — N は イA－い です。 / N は イA－く ないです。 — Tính từ đuôi い",
+              "url": "https://www.marugoto-online.jp/a1/course/312-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N は イA－い です。 / N は イA－く ないです。",
+              "usage": "Tính từ đuôi い: khẳng định N は イA－い です; phủ định N は イA－く ないです. Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            }
+          ]
+        },
+        {
+          "name": "L7 Katsudoo",
+          "grammar": [
+            {
+              "page": "119-1",
+              "title": "119-1 — [nơi chốn]に [vật]が あります。 — Có vật gì ở đâu",
+              "url": "https://www.marugoto-online.jp/a1/course/119-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[nơi chốn]に [vật]が あります。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "いえに エアコンが あります。"
+              ]
+            },
+            {
+              "page": "119-1",
+              "title": "119-1 — [nơi chốn]に [người/vật sống]が います。 — Có ai/con gì ở đâu",
+              "url": "https://www.marugoto-online.jp/a1/course/119-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[nơi chốn]に [người/vật sống]が います。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "いえに ねこが います。"
+              ]
+            },
+            {
+              "page": "119-1",
+              "title": "119-1 — [vật]が [số]つ あります。 — Có mấy cái",
+              "url": "https://www.marugoto-online.jp/a1/course/119-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[vật]が [số]つ あります。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "ベッドが ２つ あります。"
+              ]
+            },
+            {
+              "page": "119-1",
+              "title": "119-1 — わたしの いえは [tính từ]です。 — Nhà tôi thì…",
+              "url": "https://www.marugoto-online.jp/a1/course/119-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "わたしの いえは [tính từ]です。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "わたしの いえは せまいです。"
+              ]
+            },
+            {
+              "page": "119-1",
+              "title": "119-1 — [người]は [người]と すんで います。 — Ai sống cùng ai",
+              "url": "https://www.marugoto-online.jp/a1/course/119-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[người]は [người]と すんで います。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "すずきさんは かぞくと すんで います。"
+              ]
+            },
+            {
+              "page": "136-1",
+              "title": "136-1 — [nơi chốn]には [vật]が [số]あります。/ [vật]も あります。/ [vật]は ありません。 — Trong nhà có…/cũng có…/không có…",
+              "url": "https://www.marugoto-online.jp/a1/course/136-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[nơi chốn]には [vật]が [số]あります。/ [vật]も あります。/ [vật]は ありません。",
+              "usage": "Trong nhà có…/cũng có…/không có… (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "わたしの いえには へやが ひとつ あります。ベッドが あります。エアコンも あります。テレビは ありません。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L7 Rikai",
+          "grammar": [
+            {
+              "page": "328-1",
+              "title": "328-1 — N1 (Place) に N2 (Inanimate) が あります。 — Có vật ở đâu",
+              "url": "https://www.marugoto-online.jp/a1/course/328-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N1 (Place) に N2 (Inanimate) が あります。",
+              "usage": "Có vật vô sinh ở đâu (N1 là nơi, N2 là vật). Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            },
+            {
+              "page": "330-1",
+              "title": "330-1 — N1 (Place) に N2 (Living) が います。 — Có người/vật sống ở đâu",
+              "url": "https://www.marugoto-online.jp/a1/course/330-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N1 (Place) に N2 (Living) が います。",
+              "usage": "Có người/động vật ở đâu (N1 là nơi, N2 là sinh vật sống). Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            },
+            {
+              "page": "334-1",
+              "title": "334-1 — N は イA－い です。 — Tính từ đuôi い (ôn lại)",
+              "url": "https://www.marugoto-online.jp/a1/course/334-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N は イA－い です。",
+              "usage": "Tính từ đuôi い (ôn lại; đã học ở L6, 312-1; cùng trang với と すんで います). Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            },
+            {
+              "page": "334-1",
+              "title": "334-1 — N1 (People) は N2 (People) と すんで います。 — Sống cùng với ai",
+              "url": "https://www.marugoto-online.jp/a1/course/334-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N1 (People) は N2 (People) と すんで います。",
+              "usage": "Nói ai sống cùng với ai. Ví dụ trong bài học chưa giữ được nguyên văn. (Trang ngữ pháp chính thức.)",
+              "examples": []
+            }
+          ]
+        },
+        {
+          "name": "L8 Katsudoo",
+          "grammar": [
+            {
+              "page": "143-1",
+              "title": "143-1 — [vật]は [nơi chốn]の [うえ/なか/した/よこ]です。 — Vật ở đâu (trên/trong/dưới/bên cạnh)",
+              "url": "https://www.marugoto-online.jp/a1/course/143-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[vật]は [nơi chốn]の [うえ/なか/した/よこ]です。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "にんぎょうは たなの うえです。"
+              ]
+            },
+            {
+              "page": "150-1",
+              "title": "150-1 — [vật]は どこですか。/ [nơi chốn]の[vị trí]に おねがいします。/ [nơi chốn]の[vị trí]ですね。 — Hỏi/nhờ đặt đồ ở đâu",
+              "url": "https://www.marugoto-online.jp/a1/course/150-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[vật]は どこですか。/ [nơi chốn]の[vị trí]に おねがいします。/ [nơi chốn]の[vị trí]ですね。",
+              "usage": "Hỏi/nhờ đặt đồ ở đâu. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "にんぎょうは どこですか。",
+                "はこのなかに おねがいします。",
+                "はこのなかですね。"
+              ]
+            },
+            {
+              "page": "164-1",
+              "title": "164-1 — ここは [phòng]です。 — Đây là phòng…",
+              "url": "https://www.marugoto-online.jp/a1/course/164-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "ここは [phòng]です。",
+              "usage": "Đây là phòng… (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "ここはだいどころです。",
+                "ここはわたしの へやです。"
+              ]
+            },
+            {
+              "page": "155-2",
+              "title": "155-2 — Mẫu chào hỏi khi đến nhà — Chào hỏi khi đến nhà / uống trà / hỏi nhà vệ sinh",
+              "url": "https://www.marugoto-online.jp/a1/course/155-2/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "ごめんください。/ いらっしゃい。/ どうぞ あがって ください。/ おじゃまします。/ いい へやですね。/ おちゃ、どうぞ。/ いただきます。/ おいしいですね。/ あのう、トイレは どこですか。/ あ、こちらへ どうぞ。",
+              "usage": "Mẫu chào hỏi khi đến nhà, khi được mời trà, và hỏi nhà vệ sinh. (Mẫu câu từ trang 155-2–155-5.)",
+              "examples": [
+                "ごめんください。",
+                "いらっしゃい。",
+                "どうぞ あがって ください。",
+                "おじゃまします。",
+                "いい へやですね。",
+                "おちゃ、どうぞ。",
+                "いただきます。",
+                "おいしいですね。",
+                "あのう、トイレは どこですか。",
+                "あ、こちらへ どうぞ。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L8 Rikai",
+          "grammar": [
+            {
+              "page": "353-1",
+              "title": "353-1 — N1 は N2 の うえ/した/なか/よこ です。 — Vị trí của vật",
+              "url": "https://www.marugoto-online.jp/a1/course/353-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N1 は N2 の うえ/した/なか/よこ です。",
+              "usage": "Nói vị trí của vật: trên/dưới/trong/bên cạnh. (Trang ngữ pháp chính thức.)",
+              "examples": [
+                "にんぎょうは たなの うえです。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L9 Katsudoo",
+          "grammar": [
+            {
+              "page": "172-1",
+              "title": "172-1 — [người]は [giờ]に おきます。 — Ai thức dậy lúc mấy giờ",
+              "url": "https://www.marugoto-online.jp/a1/course/172-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[người]は [giờ]に おきます。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "わたしは ６時に おきます。"
+              ]
+            },
+            {
+              "page": "172-1",
+              "title": "172-1 — [người]は [giờ]に ねます。 — Ai đi ngủ lúc mấy giờ",
+              "url": "https://www.marugoto-online.jp/a1/course/172-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[người]は [giờ]に ねます。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "わたしは １１時に ねます。"
+              ]
+            },
+            {
+              "page": "186-1",
+              "title": "186-1 — Mẫu hỏi về thời gian trong ngày — Hỏi về thời gian trong ngày / giờ giấc",
+              "url": "https://www.marugoto-online.jp/a1/course/186-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "なんじに おきますか。/ ６時に おきます。/ なんじに ねますか。/ １１時に ねます。/ しゅうまつは どうしますか。/ あしたは １０時に おきます。/ いま なんじですか。/ ９時です。",
+              "usage": "Mẫu hỏi về thời gian trong ngày / giờ giấc. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "なんじに おきますか。",
+                "６時に おきます。",
+                "なんじに ねますか。",
+                "１１時に ねます。",
+                "しゅうまつは どうしますか。",
+                "あしたは １０時に おきます。",
+                "いま なんじですか。",
+                "９時です。"
+              ]
+            },
+            {
+              "page": "179-2",
+              "title": "179-2 — Mẫu hỏi cuối tuần — Hỏi cuối tuần làm gì / hẹn nhau",
+              "url": "https://www.marugoto-online.jp/a1/course/179-2/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "しゅうまつは どうする？/ しゅうまつは なにか ありますか。/ いいえ、なにも ありません。/ あ、ゆうがたに えいがを みます。/ なにを みますか。/ いいですね。/ なんじに おわりますか。/ １時３０分に おわります。/ じゃあ、２時に えきで 会いましょう。",
+              "usage": "Mẫu hỏi cuối tuần làm gì và hẹn nhau. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "しゅうまつは どうする？",
+                "しゅうまつは なにか ありますか。",
+                "いいえ、なにも ありません。",
+                "あ、ゆうがたに えいがを みます。",
+                "なにを みますか。",
+                "いいですね。",
+                "なんじに おわりますか。",
+                "１時３０分に おわります。",
+                "じゃあ、２時に えきで 会いましょう。"
+              ]
+            },
+            {
+              "page": "176-2",
+              "title": "176-2 — [người]は [giờ]から [giờ]まで [việc]を します。 — Ai làm việc từ mấy giờ đến mấy giờ",
+              "url": "https://www.marugoto-online.jp/a1/course/176-2/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[người]は [giờ]から [giờ]まで [việc]を します。",
+              "usage": "Ai làm việc từ mấy giờ đến mấy giờ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "わたしは ９時から ５時まで しごとを します。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L9 Rikai",
+          "grammar": [
+            {
+              "page": "370-1",
+              "title": "370-1 — いま [Number] じ です。 / いま なんじ ですか。 — Mấy giờ rồi",
+              "url": "https://www.marugoto-online.jp/a1/course/370-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "いま [Number] じ です。 / いま なんじ ですか。",
+              "usage": "Hỏi và nói giờ hiện tại. (Trang ngữ pháp chính thức.)",
+              "examples": [
+                "いま なんじですか。９じです。"
+              ]
+            },
+            {
+              "page": "373-1",
+              "title": "373-1 — [Time] じ に V ます。 / [Time] じ ごろ V ます。 (no に with ごろ) / なんじに V ますか。 / いつ V ますか。 — Làm gì lúc mấy giờ",
+              "url": "https://www.marugoto-online.jp/a1/course/373-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[Time] じ に V ます。 / [Time] じ ごろ V ます。 (no に with ごろ) / なんじに V ますか。 / いつ V ますか。",
+              "usage": "Nói làm gì vào lúc mấy giờ; ごろ (khoảng) thì không dùng に; hỏi なんじに / いつ. (Trang ngữ pháp chính thức.)",
+              "examples": [
+                "わたしは ７じに おきます。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L10 Katsudoo",
+          "grammar": [
+            {
+              "page": "189-1",
+              "title": "189-1 — [ngày/tháng]は [ngày tháng]です。 — Ngày… là ngày…",
+              "url": "https://www.marugoto-online.jp/a1/course/189-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[ngày/tháng]は [ngày tháng]です。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "きょうは ２月１９日です。"
+              ]
+            },
+            {
+              "page": "189-1",
+              "title": "189-1 — [sự kiện]は いつですか。 — Sự kiện diễn ra khi nào?",
+              "url": "https://www.marugoto-online.jp/a1/course/189-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[sự kiện]は いつですか。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "にゅうがくしきは いつですか。"
+              ]
+            },
+            {
+              "page": "189-1",
+              "title": "189-1 — [sự kiện]は [ngày tháng]です。 — Sự kiện là vào ngày…",
+              "url": "https://www.marugoto-online.jp/a1/course/189-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[sự kiện]は [ngày tháng]です。",
+              "usage": "Nghĩa tiếng Việt suy ra từ tiếng Nhật; trang chỉ có romaji, không hiện nghĩa tiếng Anh — chưa xác minh đầy đủ. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "にゅうがくしきは ２月１９日です。"
+              ]
+            },
+            {
+              "page": "200-1",
+              "title": "200-1 — [ngày]は [lịch trình]です。 — Ngày đó làm gì",
+              "url": "https://www.marugoto-online.jp/a1/course/200-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[ngày]は [lịch trình]です。",
+              "usage": "Ngày đó làm gì. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "あしたは ９時に おきます。"
+              ]
+            },
+            {
+              "page": "204-2",
+              "title": "204-2 — Mẫu chúc mừng sinh nhật — Chúc mừng sinh nhật",
+              "url": "https://www.marugoto-online.jp/a1/course/204-2/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "あしたは ３月２日です。/ さとうさんの たんじょうびです。/ あ、さとうさん、こんにちは。/ あ、こんにちは。/ おたんじょうび おめでとうございます。/ ありがとうございます。/ いま ３時ですね。/ はい、３時です。",
+              "usage": "Mẫu chúc mừng sinh nhật. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "あしたは ３月２日です。",
+                "さとうさんの たんじょうびです。",
+                "あ、さとうさん、こんにちは。",
+                "あ、こんにちは。",
+                "おたんじょうび おめでとうございます。",
+                "ありがとうございます。",
+                "いま ３時ですね。",
+                "はい、３時です。"
+              ]
+            },
+            {
+              "page": "198-2",
+              "title": "198-2 — [ngày]は [lịch trình]です。 — Ngày đó làm gì",
+              "url": "https://www.marugoto-online.jp/a1/course/198-2/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[ngày]は [lịch trình]です。",
+              "usage": "Ngày đó làm gì. (Mẫu câu từ trang bài học, không phải trang Find the Rule chính thức.)",
+              "examples": [
+                "こんしゅうの すいようびは ９時に おきます。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L10 Rikai",
+          "grammar": [
+            {
+              "page": "391-1",
+              "title": "391-1 — N1 (Starting time) から N2 (End time) まで です。 — Từ… đến… (thời gian)",
+              "url": "https://www.marugoto-online.jp/a1/course/391-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "N1 (Starting time) から N2 (End time) まで です。",
+              "usage": "Nói thời gian bắt đầu và kết thúc của việc gì. 「から」 chỉ điểm bắt đầu, 「まで」 chỉ điểm kết thúc khi N1/N2 là từ chỉ thời gian. (Trang ngữ pháp chính thức.)",
+              "examples": [
+                "かいしゃは ９じから ５じまでです。",
+                "わたしの かいしゃは ９時から ５時半までです。",
+                "わたしは 月よう日から 金よう日まで かいしゃに いきます。",
+                "A：がっこうは なんじから なんじまでですか。B：８時半から ３時までです。"
+              ]
+            },
+            {
+              "page": "395-1",
+              "title": "395-1 — [Number] じかん V ます。 / なんじかん V ますか。 — Làm gì trong bao lâu",
+              "url": "https://www.marugoto-online.jp/a1/course/395-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "[Number] じかん V ます。 / なんじかん V ますか。",
+              "usage": "Nói làm việc gì trong bao lâu. 「時間(じかん)」 và 「分(ふん)」 chỉ khoảng thời gian; 「○○時間半」 dùng nhiều hơn 「○○時間30分」; 「ぐらい」 chỉ thời gian ước chừng. Bảng thời lượng 1–10: giờ いちじかん, にじかん, さんじかん, よじかん, ごじかん, ろくじかん, ななじかん/しちじかん, はちじかん, くじかん, じゅうじかん; phút いっぷん, にふん, さんぷん, よんぷん, ごふん, ろっぷん, ななふん, はっぷん, きゅうふん, じゅっぷん; なんじかん/なんぷん; どのくらい. (Trang ngữ pháp chính thức.)",
+              "examples": [
+                "７じかん しごとを します。",
+                "まいにち ７じかん しごとを します。",
+                "A：まいにち なんじかん テレビを みますか。B：２じかんぐらい みます。",
+                "シンさんは ３０分ぐらい うんどうを します。",
+                "まいにち １じかんはんぐらい テレビを みます。"
+              ]
+            },
+            {
+              "page": "398-1",
+              "title": "398-1 — いつ が いいですか。 / なんじ が いいですか。 / N (Word denoting time) が いいです。 / N は だめです。 / N は どうですか。 — Ngày/giờ nào thì tiện",
+              "url": "https://www.marugoto-online.jp/a1/course/398-1/?course_id=KC26_MGRS_A101_EN01",
+              "formula": "いつ が いいですか。 / なんじ が いいですか。 / N (Word denoting time) が いいです。 / N は だめです。 / N は どうですか。",
+              "usage": "Nói ngày/giờ nào thì tiện. Trang ghi chú: chỉ học ở Rikai (không có phần Commentary). (Trang ngữ pháp chính thức.)",
+              "examples": [
+                "きんようびが いいです。",
+                "A：いつが いいですか。B：土よう日が いいです。",
+                "A：らいしゅうの しょくじは いつが いいですか。B：火よう日が いいです。A：すみません。火よう日は だめです。ははと コンサートに いきます。",
+                "A：なんじが いいですか。B：６時は どうですか。A：いいですよ。"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "code": "A1-2",
