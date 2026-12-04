@@ -6509,7 +6509,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // File tiến độ v2 (id ổn định UUID). File v1 giữ nguyên trên Drive
       // làm sao lưu sau khi migrate sang v2, không xóa, không ghi lại vào.
       var DRIVE_FILE_NAME_V2 = "marugoto-vocab-v2.json";
-      var driveState = { token: null, tokenExp: 0, email: "", name: "", picture: "", fileId: null, fileIdV1: null, driveIdVersion: 0, busy: false, pushTimer: null, tokenClient: null, sessionPending: false, restoredValid: false, driveScopeOk: true };
+      var driveState = { token: null, tokenExp: 0, email: "", name: "", picture: "", fileId: null, fileIdV1: null, driveIdVersion: 0, busy: false, pushTimer: null, tokenClient: null, sessionPending: false, restoredValid: false, driveScopeOk: true, silentRefreshPending: false, silentRefreshTriedExp: 0 };
       // ---------- phiên đăng nhập 7 ngày (cookie, hạn trượt theo lần truy cập) ----------
       // Sau khi đăng nhập, phiên được lưu vào cookie của trình duyệt:
       // token + thời hạn token + email / tên / ảnh đại diện, hạn cookie
@@ -6691,6 +6691,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           scope: "openid email profile https://www.googleapis.com/auth/drive.appdata",
           callback: function (resp) {
             if (resp && resp.access_token) {
+              driveState.silentRefreshPending = false;
               driveState.token = resp.access_token;
               driveState.tokenExp = Date.now() + ((resp.expires_in || 3500) * 1000);
               driveState.sessionPending = false;
@@ -6712,6 +6713,14 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
               } else {
                 setDriveStatus("Chưa được cấp quyền Google Drive.", true);
               }
+            } else if (driveState.silentRefreshPending) {
+              // Làm mới thầm lặng thất bại (yêu cầu sáng (f)): tắt cờ,
+              // return ngay — KHÔNG chạm UI/status, KHÔNG tự thử lại.
+              // (Bẫy §3.4 spec: không có nhánh này thì nhánh cuối bên
+              // dưới sẽ hiện câu "Đăng nhập chưa hoàn tất…" dù chưa có
+              // gì hỏng, vì sessionPending đang false.)
+              driveState.silentRefreshPending = false;
+              return;
             } else if (driveState.sessionPending) {
               if (isDefinitiveAuthError(resp)) {
                 // Google từ chối dứt khoát (đã thu hồi quyền / phiên
@@ -6733,6 +6742,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             }
           },
           error_callback: function (err) {
+            if (driveState.silentRefreshPending) {
+              // Làm mới thầm lặng thất bại (yêu cầu sáng (f)): tắt cờ,
+              // return ngay — KHÔNG chạm UI/status, KHÔNG tự thử lại.
+              driveState.silentRefreshPending = false;
+              return;
+            }
             if (driveState.sessionPending) {
               if (isDefinitiveAuthError(err)) {
                 driveState.sessionPending = false;
@@ -6767,12 +6782,32 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         try { tc.requestAccessToken({ prompt: "consent" }); }
         catch (e) { setDriveStatus("Không mở được cửa sổ đăng nhập Google — kiểm tra mạng rồi thử lại.", true); }
       }
+      // Làm mới token Google thầm lặng (yêu cầu sáng (f) 04/12): chỉ thử
+      // khi người học đang dùng trang (tab hiện / cửa sổ focus) VÀ token
+      // sắp hết (còn dưới 5 phút nhưng vẫn còn hạn) VÀ chưa thử cho token
+      // này. Chế độ thầm lặng ("none") — Google cấp token qua iframe ẩn nếu phiên
+      // còn hiệu lực; nếu cần tương tác thì thất bại thầm lặng, KHÔNG mở
+      // popup nào. CẤM gọi khi tải trang, bằng timer, khi Drive 401,
+      // khi có mạng trở lại — chỉ kích hoạt từ visibilitychange + focus.
+      function trySilentTokenRefresh() {
+        if (!driveState.token) return;
+        var remaining = driveState.tokenExp - Date.now();
+        if (!(remaining > 0 && remaining < 5 * 60 * 1000)) return;
+        if (driveState.silentRefreshTriedExp === driveState.tokenExp) return;
+        var tc = ensureTokenClient();
+        if (!tc) return;
+        driveState.silentRefreshTriedExp = driveState.tokenExp;
+        driveState.silentRefreshPending = true;
+        try { tc.requestAccessToken({ prompt: "none" }); }
+        catch (e) { driveState.silentRefreshPending = false; }
+      }
       function driveSignOut() {
         if (driveState.token && window.google && google.accounts && google.accounts.oauth2) {
           try { google.accounts.oauth2.revoke(driveState.token, function () {}); } catch (e) {}
         }
         driveState.token = null; driveState.email = ""; driveState.name = ""; driveState.picture = ""; driveState.fileId = null; driveState.tokenExp = 0;
         driveState.sessionPending = false; driveState.restoredValid = false;
+        driveState.silentRefreshPending = false; driveState.silentRefreshTriedExp = 0;
         // Xoá sạch cookie phiên: không để sót token, thông tin hiển
         // thị hay thời hạn phiên nào trong trình duyệt.
         clearSessionCookie();
@@ -7366,6 +7401,13 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           setDriveStatus("Đã có mạng trở lại — bấm <b>Đăng nhập</b> để khôi phục phiên rồi bấm “Sync ngay lên Drive”.", true);
         }
       });
+      // Làm mới token thầm lặng (yêu cầu sáng (f) 04/12): CHỈ thử khi tab
+      // hiện trở lại hoặc cửa sổ được focus — KHÔNG gọi khi tải trang,
+      // không timer, không gọi khi Drive 401 hay khi có mạng trở lại.
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) trySilentTokenRefresh();
+      });
+      window.addEventListener("focus", function () { trySilentTokenRefresh(); });
       var dz = $("dropZone");
       if (dz) {
         dz.addEventListener("click", function () { $("importFile").click(); });
