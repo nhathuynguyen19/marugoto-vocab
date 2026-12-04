@@ -1378,7 +1378,21 @@
               } else if (matchedBy === "pos") report.matchedPosId++;
               else if (matchedBy === "content") report.matchedContent++;
               usedNew[nid] = true;
-              if (nid !== w.id) changed = true;
+              if (nid !== w.id) {
+                changed = true;
+                // 5d (04/12): giữ lại id gốc (id vị trí v1) vào w.posId
+                // TRƯỚC khi đổi sang UUID — khoApplyTombstones khớp
+                // tombstone theo deletedPosId qua tier 3 (w.posId), nên
+                // từ đã xóa vẫn dọn được sau migration dù nội dung đã
+                // đổi (tombstone ghi nội dung SAU khi sửa kanji/nghĩa,
+                // store cũ giữ nội dung TRƯỚC khi sửa nên khớp nội dung
+                // trượt). Không ghi đè posId đã có (giữ posId gốc nhất).
+                // An toàn: deletedPosId của mọi tombstone đều KHÔNG nằm
+                // trong posId của Kho hiện tại (đã kiểm), nên guard
+                // khoIds trong khoApplyTombstones không giữ nhầm từ đã
+                // xóa; từ giữ trong Kho thì guard theo id UUID đã giữ.
+                if (typeof w.posId !== "string" || !w.posId) w.posId = w.id;
+              }
               oldToNew[w.id] = nid;
               w.id = nid;
             });
@@ -2479,7 +2493,13 @@
                 return;
               }
               seenDup[dk] = w.id;
-              nl.words.push({ id: w.id, legacyId: (typeof w.legacyId === "number" ? w.legacyId : null), word: w.word, reading: (typeof w.reading === "string" ? w.reading : ""), meaning: (typeof w.meaning === "string" ? w.meaning : ""), custom: !!w.custom, source: src });
+              // 5d (04/12): giữ posId (id vị trí gốc, do ensureStableIds
+              // đặt lúc migration) để từ đã xóa còn khớp tombstone tier 3
+              // ở lần dọn sau nếu lần này chưa dọn được (vd tombstone
+              // chưa tải về lúc migration). Chỉ thêm key khi có giá trị.
+              var nw = { id: w.id, legacyId: (typeof w.legacyId === "number" ? w.legacyId : null), word: w.word, reading: (typeof w.reading === "string" ? w.reading : ""), meaning: (typeof w.meaning === "string" ? w.meaning : ""), custom: !!w.custom, source: src };
+              if (typeof w.posId === "string" && w.posId) nw.posId = w.posId;
+              nl.words.push(nw);
             });
             target.lessons.push(nl);
           });
