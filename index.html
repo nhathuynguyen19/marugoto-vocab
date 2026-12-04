@@ -6394,7 +6394,76 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var gk = $("geminiKey"); if (gk) gk.value = "";
         var dk = $("deeplKey"); if (dk) dk.value = "";
       }
-      function switchTab(name) {
+      // ---------- hash route cho từng tab + lưu trạng thái tab trong phiên (yêu cầu sáng (e), 04/12) ----------
+      // Hash route: hoc -> #/learn, tracuu -> #/lookup, tutao -> #/create, kho -> #/kho, profile -> #/profile.
+      // #/data (tab Dữ liệu cũ — chức năng đã dời vào Hồ sơ, đợt profile) -> #/profile. Hash rỗng/lạ -> hoc.
+      // Trạng thái tab CHỈ lưu trong phiên (in-memory, object tabState); tắt/tải lại trang thì mất.
+      // Không ghi tabState vào localStorage/IndexedDB (phần cache/lưu qua tải lại là câu hỏi chưa rõ — xem spec §5).
+      var TAB_HASHES = { hoc: "#/learn", tracuu: "#/lookup", tutao: "#/create", kho: "#/kho", profile: "#/profile" };
+      var HASH_TABS = { "#/learn": "hoc", "#/lookup": "tracuu", "#/create": "tutao", "#/kho": "kho", "#/profile": "profile", "#/data": "profile" };
+      var tabState = {};      // key: tên tab, value: trạng thái đã lưu của tab đó (chỉ trong phiên)
+      var currentTab = "hoc"; // tab đang hiện (mặc định theo HTML: nút Học active)
+      function saveTabState(tab) {
+        if (!tab) return;
+        var st = tabState[tab] || (tabState[tab] = {});
+        // Chung mọi tab: vị trí cuộn của cửa sổ.
+        try { st.scrollY = (typeof window !== "undefined" && typeof window.scrollY === "number") ? window.scrollY : 0; } catch (e) { st.scrollY = 0; }
+        if (tab === "tracuu") {
+          var sb = $("searchBox"); if (sb) st.q = sb.value || "";
+          st.selId = (typeof listSelId !== "undefined" && listSelId) ? listSelId : null;
+        } else if (tab === "tutao") {
+          var bc = $("bulkCourse"); if (bc) st.bulkCourse = bc.value || "";
+          var bl = $("bulkLesson"); if (bl) st.bulkLesson = bl.value || "";
+        } else if (tab === "kho") {
+          if (typeof khoOpenState !== "undefined" && khoOpenState) {
+            var copy = {};
+            for (var k in khoOpenState) if (Object.prototype.hasOwnProperty.call(khoOpenState, k)) copy[k] = !!khoOpenState[k];
+            st.khoOpen = copy;
+          }
+        }
+        // hoc: course/lesson/mode/deck/idx đã nằm trong `state` toàn cục — không lưu trùng, chỉ xác minh không reset.
+        // profile: chỉ vị trí cuộn.
+      }
+      function restoreTabState(tab) {
+        var st = tabState[tab]; if (!st) return;
+        if (tab === "tracuu") {
+          var sb = $("searchBox");
+          if (sb && typeof st.q === "string" && sb.value !== st.q) sb.value = st.q;
+          if (typeof renderList === "function") renderList();
+          if (st.selId && typeof byId !== "undefined" && byId && byId[st.selId] && typeof selectListWord === "function") selectListWord(st.selId);
+        } else if (tab === "tutao") {
+          var bc = $("bulkCourse"); if (bc && typeof st.bulkCourse === "string" && st.bulkCourse) bc.value = st.bulkCourse;
+          if (typeof renderBulkForm === "function") renderBulkForm();
+          var bl = $("bulkLesson"); if (bl && typeof st.bulkLesson === "string" && st.bulkLesson) bl.value = st.bulkLesson;
+        } else if (tab === "kho") {
+          if (st.khoOpen && typeof khoOpenState !== "undefined" && khoOpenState) {
+            for (var k in st.khoOpen) if (Object.prototype.hasOwnProperty.call(st.khoOpen, k)) khoOpenState[k] = !!st.khoOpen[k];
+            if (typeof renderKho === "function") renderKho();
+          }
+        }
+        if (typeof st.scrollY === "number") {
+          try { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, st.scrollY); } catch (e) {}
+        }
+      }
+      // Đọc hash trên URL rồi chuyển sang tab tương ứng (không đẩy lịch sử).
+      // Dùng chung cho: mở trang lần đầu, Back/Forward (popstate), sửa hash thủ công (hashchange).
+      function applyHashToTab() {
+        var h = "";
+        try { h = (typeof window !== "undefined" && window.location && window.location.hash) ? window.location.hash : ""; } catch (e) { h = ""; }
+        var tab = HASH_TABS[h] || "hoc";
+        if (tab === currentTab) return; // đã đúng tab rồi, không render lại thừa
+        switchTab(tab, false);
+      }
+      // Back/Forward (popstate) và sửa hash thủ công (hashchange) cùng đổi tab theo URL.
+      // pushState không bắn hashchange nên 2 listener không xử lý trùng nhau.
+      if (typeof window !== "undefined" && window.addEventListener) {
+        window.addEventListener("popstate", applyHashToTab);
+        window.addEventListener("hashchange", applyHashToTab);
+      }
+      function switchTab(name, push) {
+        var prevTab = currentTab;
+        // Lưu trạng thái tab đang rời (chỉ trong phiên) trước khi đổi.
+        saveTabState(prevTab);
         // Rời tab Hồ sơ thì xoá key đang gõ dở khỏi ô.
         var profPanel = $("panel-profile");
         if (profPanel && !profPanel.hidden && name !== "profile") clearTypedTranslateKeys();
@@ -6406,6 +6475,14 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           var on = btns[i].getAttribute("data-tab") === name;
           btns[i].classList.toggle("tab-active", on);
           if (on) btns[i].setAttribute("aria-current", "page"); else btns[i].removeAttribute("aria-current");
+        }
+        currentTab = name;
+        // Khôi phục trạng thái tab mới (chữ tìm kiếm, vị trí cuộn, ...).
+        restoreTabState(name);
+        // Chỉ bấm nút tab / bấm avatar header mới đẩy URL (push === true);
+        // không đẩy trùng khi bấm lại tab đang hiện.
+        if (push === true && prevTab !== name && TAB_HASHES[name]) {
+          try { if (typeof history !== "undefined" && history.pushState) history.pushState(null, "", TAB_HASHES[name]); } catch (e) {}
         }
         if (name === "hoc") setTimeout(function () { if (typeof sizeCanvas === "function") sizeCanvas(); }, 40);
       }
@@ -7166,7 +7243,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       renderVol();
       var tabBtns = document.querySelectorAll(".tab-btn");
       for (var ti = 0; ti < tabBtns.length; ti++) {
-        tabBtns[ti].addEventListener("click", function () { switchTab(this.getAttribute("data-tab")); });
+        tabBtns[ti].addEventListener("click", function () { switchTab(this.getAttribute("data-tab"), true); });
       }
       // ---------- nút đồng bộ Drive + sao lưu ----------
       var gInBtn = $("googleSignInBtn");
@@ -7256,7 +7333,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // driveSignIn() như nút Đăng nhập ở header (xem wiring ở trên).
       var profileBtnEl = $("profileBtn");
       if (profileBtnEl) {
-        profileBtnEl.addEventListener("click", function () { switchTab("profile"); });
+        profileBtnEl.addEventListener("click", function () { switchTab("profile", true); });
       }
       // Mở trang: ưu tiên phiên cookie 7 ngày — token khôi phục còn
       // hạn thì tự đồng bộ Drive ngay, không cần xin token mới. Cookie
@@ -7853,6 +7930,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       renderAll();
       updateSaveStatus(pendingSavedAt);
       sizeCanvas();
+      // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
+      applyHashToTab();
     </script>
   </body>
 </html>
