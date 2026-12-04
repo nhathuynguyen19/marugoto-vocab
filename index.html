@@ -6731,6 +6731,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // (kanji/kana) hoặc trùng hoàn toàn cách đọc thì báo trùng ngay
       // trên hàng đó và ở dòng trạng thái, và KHÔNG LƯU từ trùng.
       var bulkKey = null;
+      // Khóa mà khung thêm từ (tab Tự tạo từ) đang hiển thị lần render
+      // trước — để renderBulkForm biết người dùng vừa ĐỔI KHÓA (xem
+      // spec picker-reset-course 04/12): đổi khóa thì chọn bài đầu tiên
+      // của khóa mới theo thứ tự chuẩn, thay vì giữ "＋ Tạo bài mới…".
+      var bulkLastCourse = null;
       function setBulkStatus(html, isErr) {
         var el = $("bulkStatus"); if (!el) return;
         el.className = "transfer-status" + (isErr ? " err" : "");
@@ -6968,6 +6973,26 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         renderAll();
         saveProgress();
       }
+      // Bài đầu tiên của một khóa theo THỨ TỰ CHUẨN (spec
+      // picker-reset-course 04/12; giai đoạn 3 sẽ áp dụng thứ tự này
+      // khắp trang): số bài tăng dần, cùng số thì Katsudoo trước Rikai.
+      // Chỉ dùng để CHỌN bài mặc định trong khung chọn bài ở tab Tự tạo
+      // từ — KHÔNG đổi thứ tự hiển thị của các lựa chọn trong khung
+      // (việc của giai đoạn 3). Tên bài không theo dạng "L<n>
+      // Katsudoo/Rikai" (bài tự tạo) xếp sau các bài chuẩn, giữ nguyên
+      // thứ tự dữ liệu. Trả null khi khóa không có bài nào.
+      function bulkFirstLessonName(course) {
+        var lessons = (course && course.lessons) || [];
+        var best = null, bestKey = null;
+        lessons.forEach(function (l, idx) {
+          var m = /^\s*L(\d+)\s+(Katsudoo|Rikai)/i.exec(l.name || "");
+          var k = m ? [parseInt(m[1], 10), (m[2].toLowerCase() === "katsudoo" ? 0 : 1), 0] : [Infinity, 0, idx + 1];
+          if (!bestKey || k[0] < bestKey[0] || (k[0] === bestKey[0] && (k[1] < bestKey[1] || (k[1] === bestKey[1] && k[2] < bestKey[2])))) {
+            best = l.name; bestKey = k;
+          }
+        });
+        return best;
+      }
       function renderBulkForm() {
         var cs = $("bulkCourse"); if (!cs) return;
         var curC = cs.value || state.course;
@@ -6984,7 +7009,21 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           var o = document.createElement("option"); o.value = l.name; o.textContent = l.name + " (" + l.words.length + " từ)"; ls.appendChild(o);
         });
         var o2 = document.createElement("option"); o2.value = "__new__"; o2.textContent = "＋ Tạo bài mới…"; ls.appendChild(o2);
-        ls.value = (curL === "__new__" || (curL && lessonExists(cs.value, curL))) ? curL : ((c && c.lessons.length) ? c.lessons[0].name : "__new__");
+        // Đổi khóa (spec picker-reset-course 04/12): chọn bài đầu tiên
+        // của khóa mới theo thứ tự chuẩn (L1 → L18, KD trước RK), thay
+        // vì giữ "＋ Tạo bài mới…" như lỗi cũ (curL === "__new__" thì
+        // giữ nguyên nên đổi khóa bao nhiêu lần vẫn kẹt ở "__new__").
+        // Không đổi khóa thì giữ nguyên hành vi cũ: giữ bài đang chọn
+        // (kể cả "__new__" khi đang tạo bài mới), bài đã xóa thì về bài
+        // đầu tiên theo thứ tự chuẩn.
+        var courseChanged = (bulkLastCourse !== null && bulkLastCourse !== cs.value);
+        bulkLastCourse = cs.value;
+        var firstStd = bulkFirstLessonName(c);
+        if (courseChanged) {
+          ls.value = firstStd || "__new__";
+        } else {
+          ls.value = (curL === "__new__" || (curL && lessonExists(cs.value, curL))) ? curL : (firstStd || "__new__");
+        }
         var wrap = $("bulkLessonWrap");
         if (wrap) wrap.style.display = ls.value === "__new__" ? "" : "none";
         var key = cs.value + "/" + ls.value;
