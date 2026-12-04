@@ -1,0 +1,314 @@
+{
+  "format": "marugoto-grammar-data",
+  "version": 1,
+  "exportedAt": "2026-12-03T23:00:00+07:00",
+  "note": "Du lieu ngu phap RIENG, khong tron vao tu vung. Hien chi co A2-3 L5-L8: 18 diem, chuyen tu file du-lieu-ngu-phap-marugoto-2026-12-01.json (crawl Minato dung quy tac mui ten vang 2026-11-30). Moi diem: page, title, url, formula, usage, examples (cau mau lay dung tu trang bai hoc; gom ca cau co ban va hoi thoai). Phan 'Discover the rule' rieng chua tach - can crawl Minato them. Cac khoa/bai khac dang trong, cho crawl.",
+  "courses": [
+    {
+      "code": "A1-1",
+      "courseId": "KC26_MGRS_A101_EN02",
+      "name": "Marugoto A1-1 (Katsudoo & Rikai)",
+      "lessons": []
+    },
+    {
+      "code": "A1-2",
+      "courseId": "KC26_MGRS_A102_EN02",
+      "name": "Marugoto A1-2 (Katsudoo & Rikai)",
+      "lessons": []
+    },
+    {
+      "code": "A2-1",
+      "courseId": "KC26_MGRS_A201_EN02",
+      "name": "Marugoto A2-1 (Katsudoo & Rikai)",
+      "lessons": []
+    },
+    {
+      "code": "A2-2",
+      "courseId": "KC26_MGRS_A202_EN02",
+      "name": "Marugoto A2-2 (Katsudoo & Rikai)",
+      "lessons": []
+    },
+    {
+      "code": "A2-3",
+      "courseId": "KC26_MGRS_A203_EN02",
+      "name": "Marugoto A2-3 (Katsudoo & Rikai)",
+      "lessons": [
+        {
+          "name": "L5 Katsudoo",
+          "grammar": [
+            {
+              "page": "3105-1",
+              "title": "3105-1 — ～し / ～だし — liệt kê lý do",
+              "url": "https://www.marugoto-online.jp/a2/course/3105-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "イA (bỏ い) + し / ナA (だ → だし) / N (だ → だし) / V (thể plain) + し.",
+              "usage": "liệt kê 2 lý do trở lên để nêu ý kiến / cảm nhận.",
+              "examples": [
+                "海もきれいだし、食べ物もおいしいし、いいところですよ。",
+                "けしきもうつくしいし、車も少ないし、ドライブにおすすめですよ。",
+                "ダイビングのりょうきんもやすいし、きれいな魚もおおいし、いいところですよ。",
+                "しぜんもゆたかだし、人もしんせつだし。"
+              ]
+            },
+            {
+              "page": "3112-1",
+              "title": "3112-1 — V-た / V-ないほうがいい — nên / không nên",
+              "url": "https://www.marugoto-online.jp/a2/course/3112-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-たほうがいいです / V-ないほうがいいです.",
+              "usage": "khuyên ai đó nên / không nên làm gì.",
+              "examples": [
+                "5月はできれば行かないほうがいいですよ。",
+                "でも、ぼうしやサングラスを持ってったほうがいいですよ。",
+                "ダイビングのどうぐは買わないほうがいいですよ。高いですから。かりたほうがいいと思います。"
+              ]
+            },
+            {
+              "page": "3119-1",
+              "title": "3119-1 — S1 (V-る / V-ている / V-た) とき、S2",
+              "url": "https://www.marugoto-online.jp/a2/course/3119-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "S1 (V-る / V-ている / V-た) とき、S2. Thì thể hiện ở S2.",
+              "usage": "nói thời điểm diễn ra hành động ở mệnh đề sau.",
+              "examples": [
+                "行くときは、ひこうきで行きました。かえるときは、ふねに乗りました。",
+                "ながかったですが、乗ってるときは、おもしろかったですよ。",
+                "行くときも、かえるときも、ふねに乗りました。",
+                "ついたときは、ほっとしました。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L5 Rikai",
+          "grammar": [
+            {
+              "page": "3340-1",
+              "title": "3340-1 — V-た / V-ないほうがいいです",
+              "url": "https://www.marugoto-online.jp/a2/course/3340-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-た / V-ないほうがいいです (よ).",
+              "usage": "đưa lời khuyên, gợi ý cho ai đó.",
+              "examples": [
+                "5月はつゆのきせつなので、かさを持っていったほうがいいですよ。",
+                "A: ホテルははやく予約したほうがいいですか。 B: そうですね。おしょうがつはこみますから、はやく予約したほうがいいと思います。",
+                "ライブハウスには小さい子どもをつれていかないほうがいいと思います。"
+              ]
+            },
+            {
+              "page": "3344-1",
+              "title": "3344-1 — S1 (V-る / V-ている / V-た) とき、S2",
+              "url": "https://www.marugoto-online.jp/a2/course/3344-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "S1 (V-る / V-ている / V-た) とき、S2.",
+              "usage": "nói thời điểm diễn ra hành động ở mệnh đề sau.",
+              "examples": [
+                "来月沖縄に行くとき、ひこうきで行きます。",
+                "ダイビングをするとき、どうぐをかりました。",
+                "バスに乗っているとき、ガイドさんのせつめいを聞きました。",
+                "ふねはゆれました。ついたとき、ほっとしました。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L6 Katsudoo",
+          "grammar": [
+            {
+              "page": "3130-1",
+              "title": "3130-1 — Thể khả năng: N が V-(られ)ます",
+              "url": "https://www.marugoto-online.jp/a2/course/3130-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "N が V-(られ)ます. (見ます → 見られます; とります → とれます; つくります → つくれます; およぎます → およげます)",
+              "usage": "nói về việc có thể làm ở một cơ sở / địa điểm.",
+              "examples": [
+                "イルカのショーが見られますよ。",
+                "沖縄の踊りが見られますよ。",
+                "もりや川のどうぶつのしゃしんがとれますよ。",
+                "沖縄ガラスでコップがつくれますよ。"
+              ]
+            },
+            {
+              "page": "3137-1",
+              "title": "3137-1 — V-たし — liệt kê 2+ lý do cho cảm nhận / ý kiến",
+              "url": "https://www.marugoto-online.jp/a2/course/3137-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-たし. (みました → みたし; およぎました → およいだし; たべました → たべたし; つくりました → つくったし; かいました → かったし)",
+              "usage": "bày tỏ cảm nhận / ý kiến bằng 2 lý do trở lên.",
+              "examples": [
+                "イルカのショーも見たし、イルカといっしょに泳いだし、一日中楽しめました。",
+                "沖縄のおどりも見たし、めずらしいおかしも食べたし、楽しめました。",
+                "コップもつくったし、沖縄ガラスのアクセサリーも買ったし、すごく楽しかったです。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L6 Rikai",
+          "grammar": [
+            {
+              "page": "3359-1",
+              "title": "3359-1 — Potential ①: N が V-（られ）ます",
+              "url": "https://www.marugoto-online.jp/a2/course/3359-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "N が V-（られ）ます.",
+              "usage": "nói về khả năng làm một việc, tùy hoàn cảnh. Không dùng để nói về khả năng / kỹ năng của một người.",
+              "examples": [
+                "店で沖縄の音楽が聞けます。",
+                "このツアーでは沖縄ガラスでコップが作れます。",
+                "沖縄でダイビングは一年中できます。",
+                "A: 今日のツアーはどうでしたか。 B: まあまあでした。午後からすごい雨で写真がとれませんでした。"
+              ]
+            },
+            {
+              "page": "3363-1",
+              "title": "3363-1 — S (Plain form) し、___",
+              "url": "https://www.marugoto-online.jp/a2/course/3363-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "S (lý do 1, thể plain) し、S (lý do 2, thể plain) し、S3. Thể plain: V-る / V-ない (hiện tại), V-た / V-なかった (quá khứ); イA-い / イA-くない, イA-かった / イA-くなかった; ナA-だ / ナA-じゃない, ナA-だった / ナA-じゃなかった; N-だ / N-じゃない, N-だった / N-じゃなかった.",
+              "usage": "bày tỏ cảm nhận / ý kiến bằng 2 lý do trở lên.",
+              "examples": [
+                "今日のツアーはおどりも見たし、音楽も聞いたし、楽しめました。",
+                "沖縄料理はおいしいし、ヘルシーだし、妻も私も気に入りました。",
+                "A: ホテルはよかったですか。 B: へやは広くて明るかったし、海も見えたし、さいこうでした。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L7 Katsudoo",
+          "grammar": [
+            {
+              "page": "3154-1",
+              "title": "3154-1 — V-（られ）る 人 — người có thể làm…",
+              "url": "https://www.marugoto-online.jp/a2/course/3154-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-（られ）る 人. (おしえられます → おしえられる人; できます → できる人; かけます → かける人; はなせます → はなせる人)",
+              "usage": "mô tả khả năng / kỹ năng của một người.",
+              "examples": [
+                "今、日本まつりでヨサコイがおしえられる人をさがしてるんですが…。",
+                "今、日本まつりでうけつけの仕事ができる人をさがしてるんですが…。",
+                "来月の日本まつりでマンガがかける人をさがしてるんです。",
+                "今、日本語でしかいができる人をさがしてるんですが、おねがいできませんか。"
+              ]
+            },
+            {
+              "page": "3161-1",
+              "title": "3161-1 — V-た ら — điều kiện",
+              "url": "https://www.marugoto-online.jp/a2/course/3161-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-た ら. (きます → きたら; ふります → ふったら; おわります → おわったら; わかりません → わからなかったら)",
+              "usage": "nói làm gì trong điều kiện nào đó.",
+              "examples": [
+                "雨がふったら、どうしますか。",
+                "人がたくさんきたら、どうしますか。",
+                "ビデオカメラの使いかたがわからなかったら、たなかさんに聞いてください。",
+                "じゅんびがおわったら、私にれんらくしてください。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L7 Rikai",
+          "grammar": [
+            {
+              "page": "3378-1",
+              "title": "3378-1 — Potential ②: N が V-（られ）ます / N が V-（られ）る + 人",
+              "url": "https://www.marugoto-online.jp/a2/course/3378-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "N が V-（られ）ます; N が V-（られ）る 人.",
+              "usage": "nói về khả năng / kỹ năng của một người. Thể khả năng dùng が thay vì を.",
+              "examples": [
+                "A: フリオさんは日本の歌が教えられますか。 B: 日本の歌は大好きですが、教えられません。",
+                "日本のおどりがおどれる人をさがしています。",
+                "日本祭でつうやくができる人をだれかしりませんか。"
+              ]
+            },
+            {
+              "page": "3383-1",
+              "title": "3383-1 — Conditional ①: S1 たら、S2",
+              "url": "https://www.marugoto-online.jp/a2/course/3383-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "S1 たら (thể plain quá khứ + ら), S2. V-たら / V-なかったら; イA-かったら / イA-くなかったら; ナA-だったら / ナA-じゃなかったら; N-だったら / N-じゃなかったら. Lưu ý: いい → よかったら / よくなかったら.",
+              "usage": "nội dung mệnh đề đầu là giả định, mệnh đề sau là hành động đáp lại.",
+              "examples": [
+                "人がたくさん来たら、はやく受付をはじめます。",
+                "A: かいじょうにわすれものがあったら、どうしますか。 B: わすれものは全部受付に持っていってください。",
+                "かいじょうが暑かったら、エアコンをつけましょう。",
+                "あした雨だったら、イベントは中止です。",
+                "カメラの使いかたがわからなかったら、たなかさんに聞いてください。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L8 Katsudoo",
+          "grammar": [
+            {
+              "page": "3177-1",
+              "title": "3177-1 — V-る / V-て(い)るか — câu hỏi lồng",
+              "url": "https://www.marugoto-online.jp/a2/course/3177-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-る / V-て(い)るか (thể plain). (はじまりますか → はじまるか; もらえますか → もらえるか; やっていますか → やっているか)",
+              "usage": "hỏi người khác có biết thông tin mình chưa biết không.",
+              "examples": [
+                "Jポップコンサート、何時にはじまるか、しってますか。",
+                "カラオケコンテスト、どこでやってるか、しってますか。",
+                "たいこきょうしつ、何時にはじまるか、わかりますか。",
+                "アニメのうちわ、どこでもらえるか、しってますか。"
+              ]
+            },
+            {
+              "page": "3184-1",
+              "title": "3184-1 — もう V-ました / まだ V-て(い)ません",
+              "url": "https://www.marugoto-online.jp/a2/course/3184-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "もう V-ました / まだ V-て(い)ません.",
+              "usage": "nói một sự kiện có đang diễn ra không / đã xong chưa.",
+              "examples": [
+                "A: じゅうどうデモンストレーション、もうはじまりましたか。 B: いいえ、まだはじまってません。",
+                "A: じゅうどうデモンストレーション、もうはじまりましたか。 B: はい、もうはじまりました。",
+                "A: Jポップコンサート、まだやってますか。 B: まだやってますよ。",
+                "A: Jポップコンサート、まだやってますか。 B: いいえ、もうおわりました。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L8 Rikai",
+          "grammar": [
+            {
+              "page": "3398-1",
+              "title": "3398-1 — もう Vました / まだ V-ていません",
+              "url": "https://www.marugoto-online.jp/a2/course/3398-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "もう Vました / まだ V-ていません.",
+              "usage": "nói một hành động / sự kiện đã kết thúc chưa.",
+              "examples": [
+                "A: じゅんびはもう終わりましたか。 B: いいえ、まだ終わっていません。",
+                "受付のじゅんびはもうできました。",
+                "14時からのえいがはもう始まりました。つぎは16時からです。",
+                "A: カラオケコンテストの参加者はもう来ましたか。 B: いいえ、まだ来ていません。"
+              ]
+            },
+            {
+              "page": "3402-1",
+              "title": "3402-1 — まだ V1ます / V1-ています ; もう V1ません / V2ました",
+              "url": "https://www.marugoto-online.jp/a2/course/3402-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "まだ V1ます / V1-ています; もう V1ません / V2ました.",
+              "usage": "nói một hành động / sự kiện chưa kết thúc.",
+              "examples": [
+                "A: カラオケコンテスト、まださんかできますか。 B: はい、まだできますよ。",
+                "A: おかしはまだありますか。 B: いいえ、もうありません。おかしはもう全部食べました。",
+                "A: すみません。からてデモンストレーションはまだやっていますか。 B: はい、まだやっていますよ。こちらからどうぞ。",
+                "A: Ｊポップコンサートはまだやっていますか。 B: すみません、もう終わりました。"
+              ]
+            },
+            {
+              "page": "3406-1",
+              "title": "3406-1 — S〔いつ / どこ / … (Plain-form) か〕、しっていますか / わかりますか — câu hỏi lồng",
+              "url": "https://www.marugoto-online.jp/a2/course/3406-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "S [từ để hỏi (いつ / どこ / …) + (thể plain) + か]、しっていますか / わかりますか.",
+              "usage": "hỏi thông tin mình chưa biết.",
+              "examples": [
+                "A: 何時にマンガきょうしつが終わるか、知っていますか。 B: わかりません。受付で聞いてみましょう。",
+                "A: どこでカラオケコンテストをやるか、わかりますか。 B: あの大きいホールですよ。",
+                "A: たいこきょうしつはどこでやっているか、わかりますか。 B: たいこきょうしつは1かいのホールですよ。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "A2-4",
+      "courseId": "KC26_MGRS_A204_EN02",
+      "name": "Marugoto A2-4 (Katsudoo & Rikai)",
+      "lessons": []
+    }
+  ]
+}
