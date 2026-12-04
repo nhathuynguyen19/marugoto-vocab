@@ -1183,6 +1183,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // đã lưu trên máy này trong lúc chờ.
       var KHO_DATA = null;
       var GRAMMAR_DATA = null;
+      // 4b (2026-12-04): ánh xạ id đã xóa ở build -> id từ giữ
+      // (data/tombstones.json, tải TÙY CHỌN — lỗi thì rỗng, không chặn
+      // trang). khoApplyTombstones dùng để dọn bản trùng trong máy
+      // người dùng thay cho khoPruneDuplicates (đã xóa).
+      var TOMBSTONE_DATA = null;
     </script>
     <script>
       // ---------- dữ liệu rời: trang mở lên TRỐNG, không nhúng từ vựng ----------
@@ -5791,17 +5796,20 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       //     không tạo tombstone, không lan sang Drive.
       // Trả về số từ vừa thêm mới + dọn trùng + cập nhật nội dung + dọn 7 từ sót
       // (0 = Kho đã đủ trong bộ học, không có gì để làm).
-      // Dọn các bản trùng mà Kho đã xóa khỏi máy người dùng — chạy cùng
-      // khoAutoSync mỗi lần mở trang. Chỉ dọn từ KHÔNG phải từ tự tạo mà
-      // Kho không còn chứa (so theo chữ+đọc+nghĩa) nhưng lại trùng chữ+
-      // đọc với một từ Kho ở vị trí sớm hơn (giữ bản sớm nhất, xóa bản
-      // sau — quyết định của anh 23:45 03/12). Tiến độ của bản bị xóa
-      // chuyển sang từ được giữ, chỉ khi từ giữ chưa có tiến độ ở trường
-      // đó (nhiều bản trùng thì lấy bản mới nhất theo markedAt). Đã dọn
-      // xong thì lần sau không còn gì để làm nên trả về 0. Từ tự tạo
-      // không bao giờ bị dọn (chỉ kiểm tra trùng lúc tạo/sửa).
-      // Sửa vòng 2 (đợt 2e-r2, 2026-12-04 — tester mô phỏng máy đầy đủ
-      // thấy 19/208 id đã xóa còn sót): (a) nhánh triple cũ giữ lại
+      // 4b (2026-12-04): dọn các bản trùng mà Kho đã xóa khỏi máy người
+      // dùng — chạy cùng khoAutoSync mỗi lần mở trang, theo tombstone
+      // (data/tombstones.json, xem khoApplyTombstones). Chỉ dọn từ KHÔNG
+      // phải từ tự tạo mà tombstone ghi là đã xóa (khớp id/posId/nội dung
+      // cũ); từ Kho hợp lệ (id/posId còn trong KHO_DATA) không bao giờ bị
+      // dọn. Tiến độ của bản bị xóa chuyển sang từ giữ, chỉ khi từ giữ
+      // chưa có tiến độ ở trường đó (nhiều bản trùng thì lấy bản mới nhất
+      // theo markedAt). Đã dọn xong thì lần sau không còn gì để làm nên
+      // trả về 0. Từ tự tạo không bao giờ bị dọn (chỉ kiểm tra trùng lúc
+      // tạo/sửa). Trước 4b việc này do khoPruneDuplicates làm bằng cách
+      // quét nội dung lúc chạy (đã xóa); tombstone thay thế nó.
+      // Sửa vòng 2 (đợt 2e-r2, 2026-12-04 — lịch sử của khoPruneDuplicates
+      // đã xóa ở 4b; tester mô phỏng máy đầy đủ thấy 19/208 id đã xóa còn
+      // sót): (a) nhánh triple cũ giữ lại
       // bản trùng y hệt triple với từ Kho mà không kiểm tra id còn
       // trong KHO_DATA không — nay id đã bị Kho xóa thì dọn + chuyển
       // tiến độ sang từ Kho cùng triple; (b) vị trí so sánh thêm chỉ
@@ -5819,7 +5827,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // Dọn 7 từ sót sau đợt 2e (anh quyết 01:26 04/12 — dọn bằng code,
       // không xóa tay). 7 hàng này chỉ còn trong kho local trên máy anh
       // (Kho đã sạch 1.864 từ): cách đọc bị biến dạng nên
-      // khoPruneDuplicates không nhận ra (không khớp twin nào). Khớp đúng
+      // khoApplyTombstones không nhận ra (không khớp tombstone nào).
+      // Khớp đúng
       // cả 3 — id + chữ + cách đọc biến dạng đã biết — rồi mới xóa; tiến
       // độ của 7 hàng lỗi này xóa theo chúng (anh đã đồng ý). Bản đúng
       // trong Kho có id khác nên không bị đụng. Idempotent: dọn xong thì
@@ -5869,7 +5878,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         });
         if (!removed.length) return 0;
         // Xóa cả hàng lẫn tiến độ của 7 hàng lỗi (không chuyển tiến độ
-        // đi đâu — như khoPruneDuplicates nhưng không có bản giữ để
+        // đi đâu — như khoApplyTombstones nhưng không có bản giữ để
         // chuyển sang; các tham chiếu tới id đã xóa thì gỡ như lúc xóa
         // từ tay bằng deleteWordById).
         removed.forEach(function (from) {
@@ -5950,19 +5959,42 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         });
         return removed.length;
       }
-      function khoPruneDuplicates() {
+      // 4b (2026-12-04): dọn bản trùng theo tombstone (data/tombstones.json)
+      // thay cho khoPruneDuplicates (đã xóa — trình duyệt không tự dọn
+      // trùng lúc chạy nữa; dedup làm ở bước build, spec 4b).
+      // Khi build xóa 1 từ trùng, id của nó được ghi vào tombstone cùng
+      // id từ giữ; hàm này dọn bản cũ trong máy người dùng, chuyển tiến
+      // độ sang từ giữ. Tombstone gồm cả 244 từ lịch sử (2d 36 + 2e 208,
+      // tái hiện từ kho-merged.json + deleted-ids-2e.txt) và mọi từ build
+      // xóa sau này.
+      // Khớp bản cũ theo thứ tự (dừng ở khớp đầu tiên):
+      //  1) id === deletedId (UUID — từ bị build xóa sau khi đã triển khai);
+      //  2) id === deletedPosId (store v1 chưa migrate — id vẫn là id vị trí);
+      //  3) posId === deletedPosId (store v2 giữ posId);
+      //  4) cùng khóa+bài với tombstone + cùng triple (chữ + đọc + nghĩa)
+      //     với nội dung CŨ lưu trong tombstone (từ trong máy chưa migrate
+      //     có UUID mới, không còn posId — chỉ còn nội dung để nhận diện;
+      //     nghĩa trong tombstone là nghĩa CŨ lúc xóa, khác cách diễn đạt
+      //     với nghĩa mới của từ giữ nên phải khớp theo nội dung cũ, không
+      //     khớp theo từ giữ);
+      //  5) cùng khóa+bài + cùng chữ + nghĩa (dự phòng: cách đọc đã lệch);
+      //  6) cùng khóa+bài + cùng đọc chuẩn hóa + nghĩa (dự phòng: chữ đã
+      //     đổi hẳn, vd từ tách sai được sửa ở 2e).
+      // KHÔNG BAO GIỜ dọn từ có id/posId còn trong KHO_DATA (từ Kho hợp lệ).
+      // Tiến độ chuyển sang từ giữ chỉ khi từ giữ chưa có tiến độ ở trường
+      // đó (nhiều bản trùng thì lấy bản mới nhất theo markedAt) — như prune
+      // cũ. Chạy TRƯỚC vòng thêm trong khoAutoSync: xóa bản cũ rồi vòng
+      // thêm mới thêm từ giữ vào, nên dấu chuyển không bị
+      // syncProgressToStore xóa mất (từ giữ đã có trong store lúc lưu).
+      // Idempotent: dọn xong thì lần sau không còn gì để làm nên trả về 0.
+      function khoApplyTombstones() {
+        if (typeof TOMBSTONE_DATA === "undefined" || !TOMBSTONE_DATA || !Array.isArray(TOMBSTONE_DATA.entries) || !TOMBSTONE_DATA.entries.length) return 0;
         if (typeof KHO_DATA === "undefined" || !KHO_DATA || !Array.isArray(KHO_DATA.courses)) return 0;
         if (typeof state === "undefined" || !state || !state.known || !state.srs) return 0;
-        var khoTriple = {}, khoTwins = {}, khoMeaningTwins = {}, khoReadingMeaningTwins = {};
-        var khoIds = {}, khoTripleId = {};
         // Cách đọc chuẩn hóa để ghép cặp trùng: đọc trống thì lấy chữ
         // (bỏ hậu tố trong ngoặc như (します)/(な)); katakana đổi sang
-        // hiragana (イルカ = いるか). Dùng ở CẢ hai đầu — lúc lập chỉ mục
-        // Kho và lúc tìm bản trùng trong máy — để các cặp lệch đọc trống
-        // /kana (vd ドライブ(します), レンタル(します), イルカ) vẫn dọn
-        // được. Riêng Tシャツ/～円/～回 thì chữ+nghĩa giống hệt nhau nên
-        // ghép bằng khoMeaningTwins (chữ + nghĩa) làm phương án dự phòng.
-        function khoNormReading(w) {
+        // hiragana (イルカ = いるか). Như khoNormReading của prune cũ.
+        function tombNormReading(w) {
           var r = (typeof w.reading === "string" && w.reading) ? w.reading : (w.word || "");
           r = r.replace(/\([^)]*\)/g, "");
           var out = "";
@@ -5972,95 +6004,34 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           }
           return out;
         }
-        var courseIdx = {};
-        COURSE_DEFS.forEach(function (cd, i) { courseIdx[cd.code] = i; });
-        // Vị trí so sánh gồm cả chỉ số trong bài (vị trí trong mảng words)
-        // để "sớm hơn hẳn" đúng cả khi hai bản cùng bài (đợt 2e-r2:
-        // ダイナミック(な) /66 phải dọn về /45 cùng bài L6 Rikai).
-        // Chỉ số lấy từ vị trí trong mảng, KHÔNG đọc từ id nữa (id ổn
-        // định UUID không mang số thứ tự; đọc từ UUID còn ra số rác).
-        function lessonPos(course, lesson, idx) {
-          var m = /^L(\d+)\s+(Katsudoo|Rikai)$/.exec(lesson || "");
-          if (!m || courseIdx[course] === undefined) return null;
-          return [courseIdx[course], parseInt(m[1], 10), m[2] === "Rikai" ? 1 : 0, (typeof idx === "number" ? idx : 0)];
-        }
-        function cmpPos(a, b) {
-          for (var i = 0; i < 4; i++) { if (a[i] !== b[i]) return a[i] - b[i]; }
-          return 0;
-        }
+        // Id Kho hiện tại (UUID + posId) — từ có id/posId trong này thì
+        // KHÔNG BAO GIỜ là bản cũ cần dọn.
+        var khoIds = {};
         KHO_DATA.courses.forEach(function (kc) {
           (kc.lessons || []).forEach(function (kl) {
-            (kl.words || []).forEach(function (w, wi) {
-              if (!w || typeof w.word !== "string" || !w.word) return;
-              khoTriple[khoContentKey(w)] = true;
+            (kl.words || []).forEach(function (w) {
+              if (!w) return;
               if (typeof w.id === "string" && w.id) khoIds[w.id] = true;
-              // Id vị trí cũ (posId) cũng nhận diện là từ Kho — store
-              // chưa migrate (id vị trí) không bị dọn nhầm thành bản trùng.
               if (typeof w.posId === "string" && w.posId) khoIds[w.posId] = true;
-              var k = w.word + "" + khoNormReading(w);
-              var pos = lessonPos(kc.code, kl.name, wi);
-              if (!pos) return;
-              khoTripleId[khoContentKey(w)] = { id: w.id, pos: pos };
-              var tw = { course: kc.code, lesson: kl.name, pos: pos, id: w.id };
-              if (!khoTwins[k]) khoTwins[k] = [];
-              khoTwins[k].push(tw);
-              var mk = w.word + "" + (w.meaning || "");
-              if (!khoMeaningTwins[mk]) khoMeaningTwins[mk] = [];
-              khoMeaningTwins[mk].push(tw);
-              var rk = khoNormReading(w) + "" + (w.meaning || "");
-              if (!khoReadingMeaningTwins[rk]) khoReadingMeaningTwins[rk] = [];
-              khoReadingMeaningTwins[rk].push(tw);
             });
           });
         });
-        // Bản giữ: bản cùng khóa sớm nhất (nếu có), không thì bản sớm nhất
-        // toàn Kho. Chỉ dọn khi bản giữ sớm hơn hẳn từ trong máy.
-        function pickTwin(k, myCourse, myPos) {
-          var list = khoTwins[k];
-          if (!list) return null;
-          var sameCourse = null, earliest = null;
-          list.forEach(function (tw) {
-            if (!earliest || cmpPos(tw.pos, earliest.pos) < 0) earliest = tw;
-            if (tw.course === myCourse && (!sameCourse || cmpPos(tw.pos, sameCourse.pos) < 0)) sameCourse = tw;
-          });
-          var target = sameCourse || earliest;
-          if (!target || cmpPos(target.pos, myPos) >= 0) return null;
-          return target;
-        }
-        // Dự phòng: cùng chữ + cùng nghĩa (vd Tシャツ/～円/～回, đọc
-        // trống ở một bên) thì cũng là cùng một từ. Chỉ dùng khi ghép
-        // theo chữ+đọc chuẩn hóa không ra twin.
-        function pickMeaningTwin(w, myCourse, myPos) {
-          var mk = w.word + "" + (w.meaning || "");
-          var list = khoMeaningTwins[mk];
-          if (!list) return null;
-          var sameCourse = null, earliest = null;
-          list.forEach(function (tw) {
-            if (!earliest || cmpPos(tw.pos, earliest.pos) < 0) earliest = tw;
-            if (tw.course === myCourse && (!sameCourse || cmpPos(tw.pos, sameCourse.pos) < 0)) sameCourse = tw;
-          });
-          var target = sameCourse || earliest;
-          if (!target || cmpPos(target.pos, myPos) >= 0) return null;
-          return target;
-        }
-        // Dự phòng thứ ba: cùng đọc chuẩn hóa + cùng nghĩa (vd ん) ->
-        // 田中／田中さん, できます -> ちょっと — chữ đã đổi hẳn nên
-        // hai khóa trên không khớp). Chỉ dùng khi cả hai khóa trên
-        // không ra twin. Khóa này không dùng chữ nên lỏng hơn — chỉ
-        // dọn khi twin ở vị trí sớm hơn hẳn như các khóa khác.
-        function pickReadingMeaningTwin(w, myCourse, myPos) {
-          var rk = khoNormReading(w) + "" + (w.meaning || "");
-          var list = khoReadingMeaningTwins[rk];
-          if (!list) return null;
-          var sameCourse = null, earliest = null;
-          list.forEach(function (tw) {
-            if (!earliest || cmpPos(tw.pos, earliest.pos) < 0) earliest = tw;
-            if (tw.course === myCourse && (!sameCourse || cmpPos(tw.pos, sameCourse.pos) < 0)) sameCourse = tw;
-          });
-          var target = sameCourse || earliest;
-          if (!target || cmpPos(target.pos, myPos) >= 0) return null;
-          return target;
-        }
+        // Chỉ mục tombstone theo id/posId; danh sách khớp nội dung.
+        var byDeletedId = {}, byDeletedPosId = [], contentList = [];
+        TOMBSTONE_DATA.entries.forEach(function (t) {
+          if (!t || typeof t !== "object" || typeof t.keptId !== "string" || !t.keptId) return;
+          if (typeof t.deletedId === "string" && t.deletedId) byDeletedId[t.deletedId] = t;
+          if (typeof t.deletedPosId === "string" && t.deletedPosId) byDeletedPosId.push(t);
+          contentList.push(t);
+        });
+        // Chỉ mục nội dung theo (khóa + bài): khớp 4/5/6 chỉ trong bài gốc
+        // của từ đã xóa (bản cũ nằm đúng bài đó trong store).
+        var byLesson = {};
+        contentList.forEach(function (t) {
+          var lk = (t.course || "") + "" + (t.lesson || "");
+          if (!byLesson[lk]) byLesson[lk] = [];
+          byLesson[lk].push(t);
+        });
         function markLevel(id) {
           if (state.known[id]) return "known";
           if (state.half[id]) return "half";
@@ -6068,47 +6039,58 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           var pm = (store.progress.marks || {})[id];
           return (pm === "known" || pm === "half" || pm === "unknown") ? pm : null;
         }
+        function findTombstone(w, course, lesson) {
+          if (typeof w.id === "string" && w.id && byDeletedId[w.id]) return byDeletedId[w.id];
+          if (typeof w.id === "string" && w.id) {
+            for (var i = 0; i < byDeletedPosId.length; i++) {
+              if (byDeletedPosId[i].deletedPosId === w.id) return byDeletedPosId[i];
+            }
+          }
+          if (typeof w.posId === "string" && w.posId) {
+            for (var j = 0; j < byDeletedPosId.length; j++) {
+              if (byDeletedPosId[j].deletedPosId === w.posId) return byDeletedPosId[j];
+            }
+          }
+          var list = byLesson[(course || "") + "" + (lesson || "")];
+          if (!list) return null;
+          var wk = khoContentKey(w);
+          var wWord = w.word || "", wMean = w.meaning || "", wNorm = tombNormReading(w);
+          for (var k = 0; k < list.length; k++) {
+            var t = list[k];
+            if (khoContentKey(t) === wk) return t;
+          }
+          for (var m = 0; m < list.length; m++) {
+            var t2 = list[m];
+            if ((t2.word || "") === wWord && (t2.meaning || "") === wMean) return t2;
+          }
+          for (var n = 0; n < list.length; n++) {
+            var t3 = list[n];
+            if (tombNormReading(t3) === wNorm && (t3.meaning || "") === wMean) return t3;
+          }
+          return null;
+        }
         var transfers = {}; // toId -> {at, level, srs, pct}
         var pruned = 0;
         store.courses.forEach(function (c) {
           (c.lessons || []).forEach(function (l) {
             var keptWords = [];
-            (l.words || []).forEach(function (w, wi) {
+            (l.words || []).forEach(function (w) {
               if (!w || typeof w.word !== "string" || !w.word) return;
               if (w.custom) { keptWords.push(w); return; }
-              var myPos = lessonPos(c.code, l.name, wi);
-              if (!myPos) { keptWords.push(w); return; }
-              var pruneTo = null;
-              var tkey = khoContentKey(w);
-              if (khoTriple[tkey]) {
-                // Triple y hệt một từ Kho: nếu chính từ này là từ Kho
-                // (id còn trong KHO_DATA) thì giữ nguyên; nếu id đã bị
-                // Kho xóa (bản trùng bị dọn ở đợt 2e nhưng còn sót
-                // trong máy vì nhánh triple cũ giữ lại không kiểm tra
-                // id) thì dọn + chuyển tiến độ sang từ Kho cùng triple.
-                // Chỉ dọn khi từ Kho ở vị trí bằng hoặc sớm hơn (bản
-                // cùng vị trí mà khác id — vd id hậu tố "#2" — cũng
-                // là bản trùng của từ Kho đó).
-                if (typeof w.id !== "string" || !w.id) { keptWords.push(w); return; }
-                if (khoIds[w.id]) { keptWords.push(w); return; }
-                var tk = khoTripleId[tkey];
-                if (tk && cmpPos(tk.pos, myPos) <= 0) pruneTo = tk.id;
-                else { keptWords.push(w); return; }
-              } else {
-                var k = w.word + "" + khoNormReading(w);
-                var twin = pickTwin(k, c.code, myPos);
-                if (!twin) twin = pickMeaningTwin(w, c.code, myPos);
-                if (!twin) twin = pickReadingMeaningTwin(w, c.code, myPos);
-                if (!twin) { keptWords.push(w); return; }
-                pruneTo = twin.id;
-              }
+              // Từ Kho hợp lệ thì không bao giờ dọn.
+              if ((typeof w.id === "string" && w.id && khoIds[w.id]) ||
+                  (typeof w.posId === "string" && w.posId && khoIds[w.posId])) { keptWords.push(w); return; }
+              var t = findTombstone(w, c.code, l.name);
+              if (!t) { keptWords.push(w); return; }
+              // Từ giữ phải khác từ này (tránh tự chuyển sang chính mình).
+              if (t.keptId === w.id) { keptWords.push(w); return; }
               var fromSrs = state.srs[w.id] || (store.progress.srs || {})[w.id] || null;
               var fromPct = (state.pct && typeof state.pct[w.id] === "number") ? state.pct[w.id]
                 : ((store.progress.pct || {})[w.id] !== undefined ? store.progress.pct[w.id] : null);
               var at = (fromSrs && typeof fromSrs.markedAt === "number") ? fromSrs.markedAt : 0;
-              var cur = transfers[pruneTo];
-              if (!cur || at > cur.at) transfers[pruneTo] = { at: at, level: markLevel(w.id), srs: fromSrs, pct: fromPct };
-              transfers["__from__" + w.id] = pruneTo;
+              var cur = transfers[t.keptId];
+              if (!cur || at > cur.at) transfers[t.keptId] = { at: at, level: markLevel(w.id), srs: fromSrs, pct: fromPct };
+              transfers["__from__" + w.id] = t.keptId;
               pruned++;
             });
             l.words = keptWords;
@@ -6116,7 +6098,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         });
         if (!pruned) return 0;
         // Áp chuyển tiến độ (cả state đang chạy và store.progress đã lưu)
-        // rồi xóa dấu vết của các bản đã xóa.
+        // rồi xóa dấu vết của các bản đã xóa — như prune cũ.
         Object.keys(transfers).forEach(function (to) {
           if (to.indexOf("__from__") === 0) return;
           var t = transfers[to];
@@ -6165,14 +6147,22 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         // (Không cộng vào số trả về để giữ đúng quy ước đếm
         // added+pruned+updated+orphans+fix1c.)
         if (typeof ensureStableIds === "function") ensureStableIds(store);
+        // 4b: dọn bản trùng theo tombstone TRƯỚC vòng thêm (xem
+        // khoApplyTombstones): xóa bản cũ rồi vòng thêm mới thêm từ giữ
+        // vào — dấu chuyển sang từ giữ được giữ lại vì từ giữ đã có trong
+        // store lúc saveProgress chạy. Làm ngược lại (thêm trước, dọn sau
+        // — như prune cũ) thì dấu chuyển sang từ giữ chưa có trong store
+        // sẽ bị syncProgressToStore xóa mất (lọc theo byId) ở 15 trường
+        // hợp cùng triple (từ giữ có nghĩa khác cách diễn đạt với từ xóa).
+        var pruned = khoApplyTombstones();
         var byIdSet = {}, byContent = {};
         // Cập nhật nội dung tại chỗ cho từ Kho đã sửa (đợt 2e): từ
         // KHÔNG tự tạo trong máy mà trùng id với một từ Kho nhưng
         // chữ/đọc/nghĩa khác thì cập nhật nội dung theo Kho, GIỮ
         // NGUYÊN id — tiến độ không đổi. Không có bước này thì bước
         // thêm mới dưới đây sẽ thêm từ đã sửa thành một từ riêng có
-        // id hậu tố vì id cũ đã bị chiếm, còn bản lỗi cũ thì prune
-        // không tìm được twin (chữ đã đổi) nên ở lại — người dùng
+        // id hậu tố vì id cũ đã bị chiếm, còn bản lỗi cũ thì khoApplyTombstones
+        // không khớp được (chữ đã đổi) nên ở lại — người dùng
         // sẽ có cả hai. Id ổn định (UUID) không mang vị trí nên
         // khớp thẳng theo id; dự phòng khớp theo id vị trí cũ
         // (posId) cho store chưa migrate.
@@ -6229,9 +6219,6 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             });
           });
         });
-        // Dọn các bản trùng mà Kho đã xóa (xem khoPruneDuplicates) — để
-        // máy người dùng cũng sạch như Kho, không chỉ dừng ở "chỉ thêm".
-        var pruned = khoPruneDuplicates();
         // Dọn 7 từ sót sau đợt 2e (xem khoPruneSevenOrphans) — chỉ dọn
         // đúng 7 hàng lỗi đã biết, tiến độ của chúng xóa theo.
         var orphans = khoPruneSevenOrphans();
@@ -6996,20 +6983,41 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         }
         return p.catch(function () { dataLoadFailed.push(label); return null; });
       }
+      // 4b: tải TÙY CHỌN (tombstones.json) — lỗi thì trả null, KHÔNG đẩy
+      // vào dataLoadFailed (không chặn trang, không hiện lỗi).
+      function fetchOptionalJson(url) {
+        var p;
+        try {
+          p = fetchTimeout(url, {}, DATA_LOAD_TIMEOUT_MS).then(function (res) {
+            if (!res.ok) throw new Error("optional: lỗi HTTP " + res.status);
+            return res.json();
+          });
+        } catch (e) {
+          p = Promise.reject(new Error("optional: không gọi được fetch"));
+        }
+        return p.catch(function () { return null; });
+      }
+      function validateTombstones(d) {
+        return d && typeof d === "object" && d.format === "marugoto-tombstones" && Array.isArray(d.entries);
+      }
       function loadBundledData() {
         dataLoadState = "loading";
         dataLoadFailed = [];
         dataLoadShowLoading();
         return Promise.all([
           fetchBundledJson("data/vocab.json", "data/vocab.json"),
-          fetchBundledJson("data/grammar.json", "data/grammar.json")
+          fetchBundledJson("data/grammar.json", "data/grammar.json"),
+          fetchOptionalJson("data/tombstones.json")
         ]).then(function (results) {
-          var vocab = results[0], grammar = results[1];
+          var vocab = results[0], grammar = results[1], tombs = results[2];
           if (!validateBundledVocab(vocab) && dataLoadFailed.indexOf("data/vocab.json") < 0) dataLoadFailed.push("data/vocab.json");
           if (!validateBundledGrammar(grammar) && dataLoadFailed.indexOf("data/grammar.json") < 0) dataLoadFailed.push("data/grammar.json");
           if (dataLoadFailed.length) { dataLoadShowError(dataLoadFailed); return false; }
           KHO_DATA = vocab;
           GRAMMAR_DATA = grammar;
+          // 4b: tombstones về cùng lúc với Kho (trước khoAutoSync) — sai
+          // format / không tải được thì coi như rỗng, trang vẫn chạy.
+          TOMBSTONE_DATA = validateTombstones(tombs) ? tombs : { format: "marugoto-tombstones", version: 1, entries: [] };
           dataLoadHide();
           // Hotfix Part D: migration id v1 -> v2 HOÃN tới đây — lúc này
           // khoStableIdMaps() đã có Kho nên từ v1 khớp đúng UUID Kho theo

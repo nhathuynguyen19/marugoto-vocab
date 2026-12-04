@@ -1,0 +1,648 @@
+{
+  "format": "marugoto-build-report",
+  "version": 1,
+  "generatedAt": "2026-12-04T13:56:42+07:00",
+  "inputs": {
+    "vocab": "/home/hatch/workspace/marugoto-pages-deploy/data/vocab.json",
+    "grammar": "/home/hatch/workspace/marugoto-pages-deploy/data/grammar.json",
+    "staging": []
+  },
+  "status": "ok",
+  "errors": [],
+  "warnings": [],
+  "counts": {
+    "per_lesson": {
+      "A2-1/L1 Rikai": {
+        "before": 110,
+        "after": 110
+      },
+      "A2-1/L10 Rikai": {
+        "before": 54,
+        "after": 54
+      },
+      "A2-1/L2 Rikai": {
+        "before": 88,
+        "after": 88
+      },
+      "A2-1/L3 Rikai": {
+        "before": 70,
+        "after": 70
+      },
+      "A2-1/L4 Rikai": {
+        "before": 67,
+        "after": 67
+      },
+      "A2-1/L5 Rikai": {
+        "before": 52,
+        "after": 52
+      },
+      "A2-1/L6 Rikai": {
+        "before": 38,
+        "after": 38
+      },
+      "A2-1/L7 Rikai": {
+        "before": 35,
+        "after": 35
+      },
+      "A2-1/L8 Rikai": {
+        "before": 37,
+        "after": 37
+      },
+      "A2-1/L9 Rikai": {
+        "before": 45,
+        "after": 45
+      },
+      "A2-2/L1 Rikai": {
+        "before": 54,
+        "after": 54
+      },
+      "A2-2/L2 Rikai": {
+        "before": 39,
+        "after": 39
+      },
+      "A2-2/L3 Rikai": {
+        "before": 57,
+        "after": 57
+      },
+      "A2-2/L4 Rikai": {
+        "before": 30,
+        "after": 30
+      },
+      "A2-2/L5 Rikai": {
+        "before": 58,
+        "after": 58
+      },
+      "A2-2/L6 Rikai": {
+        "before": 25,
+        "after": 25
+      },
+      "A2-2/L7 Rikai": {
+        "before": 34,
+        "after": 34
+      },
+      "A2-2/L8 Rikai": {
+        "before": 31,
+        "after": 31
+      },
+      "A2-3/L1 Rikai": {
+        "before": 71,
+        "after": 71
+      },
+      "A2-3/L2 Rikai": {
+        "before": 35,
+        "after": 35
+      },
+      "A2-3/L3 Rikai": {
+        "before": 53,
+        "after": 53
+      },
+      "A2-3/L4 Rikai": {
+        "before": 68,
+        "after": 68
+      },
+      "A2-3/L5 Katsudoo": {
+        "before": 51,
+        "after": 51
+      },
+      "A2-3/L5 Rikai": {
+        "before": 70,
+        "after": 70
+      },
+      "A2-3/L6 Katsudoo": {
+        "before": 38,
+        "after": 38
+      },
+      "A2-3/L6 Rikai": {
+        "before": 53,
+        "after": 53
+      },
+      "A2-3/L7 Katsudoo": {
+        "before": 56,
+        "after": 56
+      },
+      "A2-3/L7 Rikai": {
+        "before": 69,
+        "after": 69
+      },
+      "A2-3/L8 Katsudoo": {
+        "before": 32,
+        "after": 32
+      },
+      "A2-3/L8 Rikai": {
+        "before": 30,
+        "after": 30
+      },
+      "A2-4/L1 Rikai": {
+        "before": 44,
+        "after": 44
+      },
+      "A2-4/L2 Rikai": {
+        "before": 31,
+        "after": 31
+      },
+      "A2-4/L3 Rikai": {
+        "before": 49,
+        "after": 49
+      },
+      "A2-4/L4 Rikai": {
+        "before": 47,
+        "after": 47
+      },
+      "A2-4/L5 Rikai": {
+        "before": 35,
+        "after": 35
+      },
+      "A2-4/L6 Rikai": {
+        "before": 37,
+        "after": 37
+      },
+      "A2-4/L7 Rikai": {
+        "before": 49,
+        "after": 49
+      },
+      "A2-4/L8 Rikai": {
+        "before": 22,
+        "after": 22
+      }
+    },
+    "total_before": 1864,
+    "total_staging": 0,
+    "total_in": 1864,
+    "total_after": 1864,
+    "removed": 0
+  },
+  "removed": [],
+  "needs_review": [
+    {
+      "word": "あきます",
+      "reading": "あきます",
+      "meanings": [
+        "mở",
+        "chán"
+      ],
+      "positions": [
+        {
+          "course": "A2-4",
+          "lesson": "L1 Rikai",
+          "word": "あきます",
+          "reading": "",
+          "meaning": "mở"
+        },
+        {
+          "course": "A2-4",
+          "lesson": "L6 Rikai",
+          "word": "あきます",
+          "reading": "",
+          "meaning": "chán"
+        }
+      ]
+    },
+    {
+      "word": "あげます",
+      "reading": "あげます",
+      "meanings": [
+        "đưa",
+        "nâng lên, giơ lên"
+      ],
+      "positions": [
+        {
+          "course": "A2-2",
+          "lesson": "L1 Rikai",
+          "word": "あげます",
+          "reading": "",
+          "meaning": "đưa"
+        },
+        {
+          "course": "A2-2",
+          "lesson": "L5 Rikai",
+          "word": "あげます",
+          "reading": "",
+          "meaning": "nâng lên, giơ lên"
+        }
+      ]
+    },
+    {
+      "word": "いやあ",
+      "reading": "いやあ",
+      "meanings": [
+        "Không ~!",
+        "chà…/ừm…"
+      ],
+      "positions": [
+        {
+          "course": "A2-2",
+          "lesson": "L5 Rikai",
+          "word": "いやあ",
+          "reading": "",
+          "meaning": "Không ~!"
+        },
+        {
+          "course": "A2-3",
+          "lesson": "L6 Katsudoo",
+          "word": "いやあ",
+          "reading": "",
+          "meaning": "chà…/ừm…"
+        }
+      ]
+    },
+    {
+      "word": "お茶",
+      "reading": "おちゃ",
+      "meanings": [
+        "Trà",
+        "buổi thưởng trà"
+      ],
+      "positions": [
+        {
+          "course": "A2-2",
+          "lesson": "L1 Rikai",
+          "word": "お茶",
+          "reading": "おちゃ",
+          "meaning": "Trà"
+        },
+        {
+          "course": "A2-4",
+          "lesson": "L4 Rikai",
+          "word": "お茶",
+          "reading": "おちゃ",
+          "meaning": "buổi thưởng trà"
+        }
+      ]
+    },
+    {
+      "word": "どうも",
+      "reading": "どうも",
+      "meanings": [
+        "rất nhiều",
+        "cảm ơn (ngắn gọn)"
+      ],
+      "positions": [
+        {
+          "course": "A2-1",
+          "lesson": "L6 Rikai",
+          "word": "どうも",
+          "reading": "",
+          "meaning": "rất nhiều"
+        },
+        {
+          "course": "A2-3",
+          "lesson": "L8 Katsudoo",
+          "word": "どうも",
+          "reading": "",
+          "meaning": "cảm ơn (ngắn gọn)"
+        }
+      ]
+    },
+    {
+      "word": "もう",
+      "reading": "もう",
+      "meanings": [
+        "đã ~",
+        "~ nữa"
+      ],
+      "positions": [
+        {
+          "course": "A2-1",
+          "lesson": "L8 Rikai",
+          "word": "もう",
+          "reading": "",
+          "meaning": "đã ~"
+        },
+        {
+          "course": "A2-1",
+          "lesson": "L9 Rikai",
+          "word": "もう",
+          "reading": "",
+          "meaning": "~ nữa"
+        }
+      ]
+    },
+    {
+      "word": "よく",
+      "reading": "よく",
+      "meanings": [
+        "thường xuyên, hay",
+        "làm ~ tốt"
+      ],
+      "positions": [
+        {
+          "course": "A2-1",
+          "lesson": "L2 Rikai",
+          "word": "よく",
+          "reading": "",
+          "meaning": "thường xuyên, hay"
+        },
+        {
+          "course": "A2-1",
+          "lesson": "L4 Rikai",
+          "word": "よく",
+          "reading": "",
+          "meaning": "làm ~ tốt"
+        }
+      ]
+    },
+    {
+      "word": "ゲーム",
+      "reading": "げーむ",
+      "meanings": [
+        "trò chơi",
+        "trận đấu"
+      ],
+      "positions": [
+        {
+          "course": "A2-2",
+          "lesson": "L7 Rikai",
+          "word": "ゲーム",
+          "reading": "",
+          "meaning": "trò chơi"
+        },
+        {
+          "course": "A2-4",
+          "lesson": "L8 Rikai",
+          "word": "ゲーム",
+          "reading": "",
+          "meaning": "trận đấu"
+        }
+      ]
+    },
+    {
+      "word": "コース",
+      "reading": "こーす",
+      "meanings": [
+        "khóa học",
+        "lộ trình tour"
+      ],
+      "positions": [
+        {
+          "course": "A2-2",
+          "lesson": "L4 Rikai",
+          "word": "コース",
+          "reading": "",
+          "meaning": "khóa học"
+        },
+        {
+          "course": "A2-3",
+          "lesson": "L5 Katsudoo",
+          "word": "コース",
+          "reading": "",
+          "meaning": "lộ trình tour"
+        }
+      ]
+    },
+    {
+      "word": "ボランティア",
+      "reading": "ぼらんてぃあ",
+      "meanings": [
+        "tình nguyện viên",
+        "tình nguyện"
+      ],
+      "positions": [
+        {
+          "course": "A2-3",
+          "lesson": "L7 Katsudoo",
+          "word": "ボランティア",
+          "reading": "",
+          "meaning": "tình nguyện viên"
+        },
+        {
+          "course": "A2-3",
+          "lesson": "L7 Rikai",
+          "word": "ボランティア",
+          "reading": "",
+          "meaning": "tình nguyện"
+        }
+      ]
+    },
+    {
+      "word": "上",
+      "reading": "うえ",
+      "meanings": [
+        "phía trên",
+        "lớn hơn, trên"
+      ],
+      "positions": [
+        {
+          "course": "A2-2",
+          "lesson": "L5 Rikai",
+          "word": "上",
+          "reading": "うえ",
+          "meaning": "phía trên"
+        },
+        {
+          "course": "A2-3",
+          "lesson": "L1 Rikai",
+          "word": "上",
+          "reading": "うえ",
+          "meaning": "lớn hơn, trên"
+        }
+      ]
+    },
+    {
+      "word": "下",
+      "reading": "した",
+      "meanings": [
+        "phía dưới",
+        "（～のした￢） nhỏ hơn"
+      ],
+      "positions": [
+        {
+          "course": "A2-2",
+          "lesson": "L1 Rikai",
+          "word": "下",
+          "reading": "した",
+          "meaning": "phía dưới"
+        },
+        {
+          "course": "A2-3",
+          "lesson": "L1 Rikai",
+          "word": "下",
+          "reading": "した",
+          "meaning": "（～のした￢） nhỏ hơn"
+        }
+      ]
+    },
+    {
+      "word": "早い",
+      "reading": "はやい",
+      "meanings": [
+        "sớm",
+        "（は￢やく） nhanh"
+      ],
+      "positions": [
+        {
+          "course": "A2-3",
+          "lesson": "L5 Katsudoo",
+          "word": "早い",
+          "reading": "はやい",
+          "meaning": "sớm"
+        },
+        {
+          "course": "A2-3",
+          "lesson": "L5 Rikai",
+          "word": "早い",
+          "reading": "はやい",
+          "meaning": "（は￢やく） nhanh"
+        }
+      ]
+    },
+    {
+      "word": "沖縄ガラス",
+      "reading": "おきなわがらす",
+      "meanings": [
+        "thủy tinh Okinawa",
+        "xưởng thổi thủy tinh Okinawa"
+      ],
+      "positions": [
+        {
+          "course": "A2-3",
+          "lesson": "L6 Katsudoo",
+          "word": "沖縄ガラス",
+          "reading": "おきなわガラス",
+          "meaning": "thủy tinh Okinawa"
+        },
+        {
+          "course": "A2-3",
+          "lesson": "L6 Rikai",
+          "word": "沖縄ガラス",
+          "reading": "おきなわガラス",
+          "meaning": "xưởng thổi thủy tinh Okinawa"
+        }
+      ]
+    },
+    {
+      "word": "聞きます",
+      "reading": "ききます",
+      "meanings": [
+        "nghe",
+        "hỏi"
+      ],
+      "positions": [
+        {
+          "course": "A2-3",
+          "lesson": "L6 Katsudoo",
+          "word": "聞きます",
+          "reading": "ききます",
+          "meaning": "nghe"
+        },
+        {
+          "course": "A2-3",
+          "lesson": "L7 Katsudoo",
+          "word": "聞きます",
+          "reading": "ききます",
+          "meaning": "hỏi"
+        }
+      ]
+    },
+    {
+      "word": "金",
+      "reading": "きん",
+      "meanings": [
+        "thứ Sáu",
+        "vàng"
+      ],
+      "positions": [
+        {
+          "course": "A2-3",
+          "lesson": "L8 Katsudoo",
+          "word": "金",
+          "reading": "きん",
+          "meaning": "thứ Sáu"
+        },
+        {
+          "course": "A2-4",
+          "lesson": "L3 Rikai",
+          "word": "金",
+          "reading": "きん",
+          "meaning": "vàng"
+        }
+      ]
+    },
+    {
+      "word": "高い",
+      "reading": "たかい",
+      "meanings": [
+        "cao",
+        "đắt"
+      ],
+      "positions": [
+        {
+          "course": "A2-1",
+          "lesson": "L5 Rikai",
+          "word": "高い",
+          "reading": "たかい",
+          "meaning": "cao"
+        },
+        {
+          "course": "A2-3",
+          "lesson": "L5 Katsudoo",
+          "word": "高い",
+          "reading": "たかい",
+          "meaning": "đắt"
+        }
+      ]
+    }
+  ],
+  "merge": {
+    "staging_words": 0,
+    "staging_new_uuid": 0,
+    "staging_lessons_new": 0,
+    "staging_courses_new": 0
+  },
+  "grammar_merge": {
+    "staging_points": 0,
+    "staging_points_dropped_dup": 0
+  },
+  "tombstones": {
+    "carried": 236,
+    "added": 0,
+    "chains_resolved": 0,
+    "updated": 0,
+    "total": 236
+  },
+  "checks": {
+    "total_before": 1864,
+    "total_staging": 0,
+    "total_in": 1864,
+    "total_after": 1864,
+    "removed_count": 0,
+    "kept_check": {
+      "passed": true,
+      "removed": 0,
+      "missing_keep": 0
+    },
+    "id_check": {
+      "passed": true,
+      "total_ids": 1864,
+      "dup_ids": 0,
+      "dup_pos": 0,
+      "bad_uuid": 0
+    },
+    "keep_check": {
+      "passed": true,
+      "pairs": 17,
+      "failed": []
+    },
+    "deleted_ids_check": {
+      "passed": true,
+      "checked": 208,
+      "found": 0
+    },
+    "grammar_check": {
+      "passed": true,
+      "total": 18,
+      "before": 18,
+      "dup": 0
+    }
+  },
+  "changed": false,
+  "checksums": {
+    "vocab": {
+      "md5": "1f2f1cb600b85af4e32ba97163ee4683",
+      "sha256": "d2954740b34ea0c6d4293cb3d1cdba7c701c8ed39fd4eb145ae2ea4c0078fda3"
+    },
+    "grammar": {
+      "md5": "f44f771cb75daef765a4e4961db5d3fe",
+      "sha256": "53cc389e574e6ceacacbc7023baae0acd3b78de009b7cadd17a80e8a0944287f"
+    }
+  }
+}
