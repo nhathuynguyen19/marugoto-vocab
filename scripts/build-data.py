@@ -77,14 +77,33 @@ BUILD_NS = uuid.uuid5(uuid.NAMESPACE_URL, "https://nhathuynguyen19.github.io/mar
 # Cặp KHÁC NGHĨA phải còn nguyên cả 2 bản sau dedup (đợt 2e, đã kiểm
 # chứng bằng tay). Mỗi cặp là (word, reading hiệu dụng = reading, nếu
 # trống thì lấy word).
+# Đợt sửa dữ liệu kanji + cách đọc (2026-12-04, sau audit):
+# - XÓA ("あきます", "あきます"): 2 từ あきます đã tách thành 2 kanji khác
+#   nhau (開きます "mở", 飽きます "chán") — không còn từ nào là あきます,
+#   cặp KEEP không còn gì để bảo vệ.
+# - XÓA ("上", "うえ") và ("下", "した"): auditor xếp 2 nhóm này vào 130
+#   nhóm cùng khái niệm (nghĩa "trên"/"phía trên"/"lớn hơn, trên" và
+#   "dưới"/"phía dưới"/"nhỏ hơn" là một khái niệm), anh Huy đã duyệt gộp;
+#   sau gộp mỗi nhóm chỉ còn 1 bản nên KEEP không còn ý nghĩa.
+# - ĐỔI ("あげます", "あげます") -> ("上げます", "あげます"): chữ viết đã
+#   thành kanji; 3 nghĩa phân biệt còn nguyên (đưa / nâng lên, giơ lên /
+#   tặng, cho).
+# - GIỮ ("早い", "はやい"): cặp này khớp 2 từ 早い sẵn có ở A2-3/L5 (KD +
+#   RK), KHÔNG khớp từ はやい (A1-1/L6) — sau khi はやい -> 早い vẫn còn
+#   3 bản phân biệt, check KEEP vẫn đạt; KHÔNG xóa.
+# - THÊM 6 cặp mới theo khuyến nghị keep_add của audit (nghĩa khác hẳn):
+#   (月, つき), (切ります, きります), (掛けます, かけます),
+#   (取ります, とります), (漬けます, つけます), (空きます, すきます).
 KEEP = [
-    ("あきます", "あきます"), ("いやあ", "いやあ"), ("どうも", "どうも"),
+    ("いやあ", "いやあ"), ("どうも", "どうも"),
     ("もう", "もう"), ("ゲーム", "ゲーム"), ("ボランティア", "ボランティア"),
-    ("上", "うえ"), ("下", "した"), ("早い", "はやい"),
+    ("早い", "はやい"),
     ("沖縄ガラス", "おきなわガラス"), ("聞きます", "ききます"),
     ("金", "きん"), ("高い", "たかい"),
-    ("あげます", "あげます"), ("お茶", "おちゃ"), ("よく", "よく"),
+    ("上げます", "あげます"), ("お茶", "おちゃ"), ("よく", "よく"),
     ("コース", "コース"),
+    ("月", "つき"), ("切ります", "きります"), ("掛けます", "かけます"),
+    ("取ります", "とります"), ("漬けます", "つけます"), ("空きます", "すきます"),
 ]
 
 # Thứ tự key trong JSON đầu ra — giữ đúng như file hiện có để build
