@@ -221,6 +221,29 @@
       .cb-bar { height: 9px; margin-top: 7px; }
       .cb-nums { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; font-size: 12px; color: var(--ink-soft); }
       .cb-nums b { color: var(--ink); }
+      /* ---------- thẻ tiến độ thành bộ chọn khóa + nhãn sách (04/12) ---------- */
+      /* Thẻ tiến độ bấm được: toàn bộ thẻ là nút chọn khóa (trừ nút con). */
+      .course-bar[role="button"] { cursor: pointer; }
+      .course-bar[role="button"]:hover { border-color: var(--ink-soft); }
+      .course-bar[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .course-bar.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow); }
+      /* Nhãn sách: mỗi bài một cuốn sách, chia dọc 2 nửa (trái KD xanh lá, phải RK cam). */
+      .book-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .book { position: relative; width: 62px; height: 86px; flex: 0 0 auto; }
+      .book-half { appearance: none; position: absolute; top: 0; bottom: 0; width: 50%; border: 0; padding: 0; font: inherit; color: #fff; cursor: pointer; }
+      .book-half-kd { left: 0; background: var(--good); border-radius: 6px 0 0 6px; }
+      .book-half-rk { right: 0; background: #d97b29; border-radius: 0 6px 6px 0; }
+      .book-half-single { left: 0; width: 100%; background: var(--good); border-radius: 6px; }
+      .book-half:hover { filter: brightness(1.3); }
+      .book-half:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 3; }
+      .book-half.sel { box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px var(--ink); }
+      .book-half.sel::after { content: "\2713"; position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: #fff; }
+      .book-half.is-empty { opacity: 0.45; cursor: default; }
+      .book-half.is-empty:hover { filter: none; }
+      .book-num { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 96%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4); z-index: 2; }
+      .book-cap { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); pointer-events: none; font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.92); }
+      .book-tip { display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 260px; white-space: normal; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 500; line-height: 1.4; padding: 5px 8px; border-radius: 8px; z-index: 5; pointer-events: none; }
+      .book-half:hover .book-tip, .book-half:focus .book-tip { display: block; }
       .cb-k b { color: var(--good); }
       .cb-h b { color: var(--half); }
       .cb-u b { color: var(--accent); }
@@ -849,18 +872,7 @@
         <p>Học viết tay theo thứ tự nét cho 6 khóa A1-1 → A2-4: nhìn chữ viết lại hoặc nhìn nghĩa nhớ viết, đánh dấu đã thuộc / 50-50 / chưa thuộc cho từng từ.</p>
       </header>
       <div class="panel" id="panel-hoc">
-      <section class="controls" aria-label="Chọn khóa học">
-        <p class="label">Chọn khóa</p>
-        <div class="course-chips" id="courseGrid"></div>
-      </section>
-
-      
-
-      
-
-      <section class="controls" aria-label="Chọn bài và cách học">
-        <p class="label">Chọn bài — khóa đang chọn</p>
-        <div class="chips" id="lessonChips"></div>
+      <section class="controls" aria-label="Cách ra đề">
         <div class="mode-row">
           <div class="seg" role="group" aria-label="Cách ra đề">
             <button type="button" id="modeLook" aria-pressed="true">Nhìn chữ → viết lại</button>
@@ -881,7 +893,7 @@
           <span hidden><b id="legendKnown"></b><b id="legendHalf"></b><b id="legendUnknown"></b></span>
         </div>
         <div class="bars-grid" id="barsGrid">
-          <div class="course-bar course-bar-total">
+          <div class="course-bar course-bar-total" id="totalBarCard" role="button" tabindex="0" aria-pressed="false" aria-label="Học tất cả các khóa">
             <div class="cb-head"><span class="cb-name">Tổng</span><span class="cb-total" id="totalBarTotal">0 từ</span></div>
             <div class="bar cb-bar" aria-hidden="true"><div class="fill-known" id="barKnown"></div><div class="fill-half" id="barHalf"></div><div class="fill-unknown" id="barUnknown"></div></div>
             <div class="cb-nums" id="totalBarNums"></div>
@@ -2919,7 +2931,7 @@
 
       // ---------- dom ----------
       function $(id) { return document.getElementById(id); }
-      var chipsEl = $("lessonChips"), promptEl = $("prompt"), answerEl = $("answer"),
+      var promptEl = $("prompt"), answerEl = $("answer"),
           revealBtn = $("revealBtn"), gradeRow = $("gradeRow"), counterEl = $("counter"),
           secTagEl = $("secTag"), ghostEl = $("ghost"), strokeInfoEl = $("strokeInfo"),
           studyArea = $("studyArea"), doneMsg = $("doneMsg");
@@ -2951,10 +2963,12 @@
           state.finished = pool.length === 0;
           return;
         }
+        // Nhãn sách (04/12): thẻ Tổng đặt state.course = "all" -> học
+        // hết mọi khóa; bài cụ thể vẫn lọc theo tên bài như cũ.
         if (state.lesson === "all") {
-          pool = ALL.filter(function (x) { return x.course === state.course; });
+          pool = state.course === "all" ? ALL.slice() : ALL.filter(function (x) { return x.course === state.course; });
         } else {
-          pool = ALL.filter(function (x) { return x.course === state.course && x.sec === state.lesson; });
+          pool = state.course === "all" ? ALL.filter(function (x) { return x.sec === state.lesson; }) : ALL.filter(function (x) { return x.course === state.course && x.sec === state.lesson; });
         }
         state.deck = pool;
         // Khôi phục vị trí đang học dở của ĐÚNG bộ lọc này (đã lưu riêng cho
@@ -2986,32 +3000,6 @@
       function current() { return state.deck[state.idx] || null; }
 
       // ---------- chips ----------
-      function renderChips() {
-        chipsEl.innerHTML = "";
-        var course = courseOf(state.course);
-        var lessons = course ? sortedLessons(course.lessons) : [];
-        var mk = function (name, label, count) {
-          var b = document.createElement("button");
-          b.type = "button"; b.className = "chip";
-          b.setAttribute("aria-pressed", state.lesson === name && !state.reviewOnly ? "true" : "false");
-          b.appendChild(document.createTextNode(label));
-          var n = document.createElement("span"); n.className = "n"; n.textContent = count + " từ";
-          b.appendChild(n);
-          b.addEventListener("click", function () {
-            state.lesson = name; state.reviewOnly = false; state.reviewScope = null;
-            buildDeck(); renderAll(); saveProgress();
-          });
-          chipsEl.appendChild(b);
-        };
-        var total = lessons.reduce(function (a, l) { return a + l.words.length; }, 0);
-        mk("all", "Tất cả · " + state.course, total);
-        lessons.forEach(function (l) { mk(l.name, l.name, l.words.length); });
-        if (!lessons.length) {
-          var p = document.createElement("span"); p.className = "empty-note";
-          p.textContent = "Khóa này chưa có dữ liệu — đang chờ crawl.";
-          chipsEl.appendChild(p);
-        }
-      }
       // ---------- card ----------
       function esc(s) {
         return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -3392,6 +3380,110 @@
           el.appendChild(sp);
         });
       }
+      // ---------- chọn khóa/bài bằng thẻ tiến độ + nhãn sách (04/12) ----------
+      // Bấm thẻ khóa -> học hết từ của khóa; bấm thẻ Tổng -> học hết tất
+      // cả các khóa (state.course = "all", không hiện nhãn sách). Bấm thẻ
+      // khóa luôn đặt state.lesson = "all" (muốn về học hết từ của khóa thì
+      // bấm lại thẻ khóa; bấm lại nửa sách đang chọn thì KHÔNG làm gì).
+      function selectCourse(code) {
+        state.course = code; state.lesson = "all"; state.reviewOnly = false; state.reviewScope = null;
+        buildDeck(); renderAll(); saveProgress();
+      }
+      // Thống kê của MỘT bài (dùng cho tooltip nhãn sách): cùng cách tính
+      // với courseStatsFor nhưng lọc theo khóa + tên bài.
+      function lessonStatsFor(code, lessonName) {
+        var s = { total: 0, known: 0, half: 0, unknown: 0, none: 0, due: 0 };
+        var now = Date.now();
+        for (var i = 0; i < ALL.length; i++) {
+          var x = ALL[i];
+          if (x.course !== code || x.sec !== lessonName) continue;
+          s.total++;
+          if (state.known[x.id]) s.known++;
+          else if (state.half[x.id]) s.half++;
+          else if (state.unknown[x.id]) s.unknown++;
+          else s.none++;
+          if (isDue(x.id, now)) s.due++;
+        }
+        return s;
+      }
+      // Nhóm các bài của một khóa thành nhãn sách: bài "L<n> Katsudoo|Rikai"
+      // cùng số gộp thành một nhãn 2 nửa (trái KD, phải RK); bài tên khác
+      // (bài tự tạo: "L9", "Ôn tập", ...) mỗi bài một nhãn riêng 1 nửa
+      // chiếm trọn chiều rộng. Thứ tự: số bài tăng dần, bài tên lạ xếp cuối.
+      function bookGroupsFor(course) {
+        var lessons = course ? sortedLessons(course.lessons) : [];
+        var byNum = {}, order = [], singles = [];
+        lessons.forEach(function (l) {
+          var m = /^\s*L(\d+)\s+(Katsudoo|Rikai)\s*$/i.exec(String(l.name || ""));
+          if (m) {
+            var num = parseInt(m[1], 10);
+            var g = byNum[num];
+            if (!g) { g = { num: num, label: "L" + num, kd: null, rk: null }; byNum[num] = g; order.push(g); }
+            if (m[2].toLowerCase() === "rikai") g.rk = l; else g.kd = l;
+          } else {
+            singles.push({ num: null, label: String(l.name || ""), single: l });
+          }
+        });
+        order.sort(function (a, b) { return a.num - b.num; });
+        return order.concat(singles);
+      }
+      // Dòng chữ đầy đủ của một bài cho tooltip nhãn sách.
+      function bookTipText(lessonName, s) {
+        if (!s || s.total === 0) return "Bài " + lessonName + " · 0 từ";
+        return "Bài " + lessonName + " · " + s.total + " từ · ✓" + s.known + " ½" + s.half + " ✗" + s.unknown + " ○" + s.none + " · đến hạn " + s.due;
+      }
+      // Một nửa nhãn sách: <button> riêng (focus được, Enter/Space chọn).
+      // lesson = null (bài chưa có ở phía này) -> nửa mờ, không bấm được,
+      // tooltip "0 từ". Bấm lại nửa đang chọn -> KHÔNG làm gì (anh sửa
+      // 20:20). Bấm nửa khác -> chọn bài đó (dùng đúng đường chip cũ).
+      // Dùng onclick + className chuỗi (không addEventListener/classList)
+      // để các test cũ với mock DOM tối thiểu vẫn chạy được (theo mẫu
+      // grammar-collapse 04/12).
+      function bookHalf(code, lesson, kind, fullName) {
+        var b = document.createElement("button");
+        b.type = "button";
+        var s = lesson ? lessonStatsFor(code, lesson.name) : null;
+        var hasWords = !!(s && s.total > 0);
+        var cls = "book-half" + (kind === "rk" ? " book-half-rk" : (kind === "kd" ? " book-half-kd" : " book-half-single"));
+        if (lesson && state.lesson === lesson.name && !state.reviewOnly) cls += " sel";
+        if (!hasWords) cls += " is-empty";
+        b.className = cls;
+        if (!hasWords) b.setAttribute("aria-disabled", "true");
+        b.setAttribute("aria-pressed", (lesson && state.lesson === lesson.name && !state.reviewOnly) ? "true" : "false");
+        b.setAttribute("aria-label", "Học bài " + fullName + (hasWords ? (", " + s.total + " từ") : ", 0 từ"));
+        var tip = document.createElement("span"); tip.className = "book-tip"; tip.textContent = bookTipText(fullName, s);
+        b.appendChild(tip);
+        var cap = document.createElement("span"); cap.className = "book-cap"; cap.textContent = kind === "rk" ? "RK" : (kind === "kd" ? "KD" : "");
+        if (cap.textContent) b.appendChild(cap);
+        b.onclick = function (e) {
+          if (e && e.stopPropagation) e.stopPropagation();
+          if (!lesson || !hasWords) return;
+          if (state.lesson === lesson.name && !state.reviewOnly) return; // bấm lại nửa đang chọn: không làm gì
+          state.lesson = lesson.name; state.reviewOnly = false; state.reviewScope = null;
+          buildDeck(); renderAll(); saveProgress();
+        };
+        return b;
+      }
+      // Nhãn sách của khóa đang chọn: mỗi bài một nhãn, đặt dưới dòng số
+      // liệu trong thẻ khóa. Khóa 0 từ (không có bài) -> không nhãn nào.
+      function renderBookLabels(card, course) {
+        var groups = bookGroupsFor(course);
+        if (!groups.length) return;
+        var wrap = document.createElement("div"); wrap.className = "book-list";
+        groups.forEach(function (g) {
+          var book = document.createElement("div"); book.className = "book";
+          if (g.single) {
+            book.appendChild(bookHalf(course.code, g.single, null, g.single.name));
+          } else {
+            book.appendChild(bookHalf(course.code, g.kd, "kd", "L" + g.num + " Katsudoo"));
+            book.appendChild(bookHalf(course.code, g.rk, "rk", "L" + g.num + " Rikai"));
+          }
+          var num = document.createElement("span"); num.className = "book-num"; num.setAttribute("aria-hidden", "true"); num.textContent = g.label;
+          book.appendChild(num);
+          wrap.appendChild(book);
+        });
+        card.appendChild(wrap);
+      }
       function renderCourseBars() {
         var grid = $("barsGrid"); if (!grid) return;
         var old = grid.querySelectorAll(".course-bar[data-course]");
@@ -3399,8 +3491,17 @@
         sortedCourses(store.courses).forEach(function (c) {
           var s = courseStatsFor(c.code);
           var card = document.createElement("div");
-          card.className = "course-bar" + (s.total === 0 ? " is-empty" : "");
+          card.className = "course-bar" + (s.total === 0 ? " is-empty" : "") + (state.course === c.code ? " sel" : "");
           card.setAttribute("data-course", c.code);
+          // Thẻ tiến độ thành nút chọn khóa (nhãn sách, 04/12): toàn bộ
+          // thẻ bấm được; Enter/Space khi focus vào thẻ cũng chọn khóa.
+          // Dùng onclick/onkeydown + className chuỗi (không
+          // addEventListener/classList) để các test cũ với mock DOM tối
+          // thiểu vẫn chạy được (theo mẫu grammar-collapse 04/12).
+          card.setAttribute("role", "button");
+          card.tabIndex = 0;
+          card.setAttribute("aria-pressed", state.course === c.code ? "true" : "false");
+          card.setAttribute("aria-label", "Học khóa " + c.code + (s.total === 0 ? " (chưa có từ vựng)" : " (" + s.total + " từ)"));
           var head = document.createElement("div"); head.className = "cb-head";
           var nm = document.createElement("span"); nm.className = "cb-name"; nm.textContent = c.code;
           head.appendChild(nm);
@@ -3419,8 +3520,34 @@
           if (s.total === 0) nums.textContent = "Chưa có từ vựng nào trong khóa này";
           else setNums(nums, s.known, s.half, s.unknown, s.none);
           card.appendChild(nums);
+          // Nhãn sách chỉ hiện trong thẻ khóa đang chọn; khóa 0 từ không có nhãn.
+          if (state.course === c.code) renderBookLabels(card, c);
+          card.onclick = function () { selectCourse(c.code); };
+          card.onkeydown = function (e) {
+            if (!e || e.target !== card) return; // phím trên nút con (nửa sách) thì nút con tự xử lý
+            var k = e.key || e.keyCode;
+            if (k === "Enter" || k === " " || k === 13 || k === 32) {
+              if (e.preventDefault) e.preventDefault();
+              selectCourse(c.code);
+            }
+          };
           grid.appendChild(card);
         });
+        // Thẻ Tổng (HTML tĩnh trong #barsGrid): bấm để học hết tất cả các khóa.
+        var total = $("totalBarCard");
+        if (total) {
+          total.className = "course-bar course-bar-total" + (state.course === "all" ? " sel" : "");
+          total.setAttribute("aria-pressed", state.course === "all" ? "true" : "false");
+          total.onclick = function () { selectCourse("all"); };
+          total.onkeydown = function (e) {
+            if (!e || e.target !== total) return;
+            var k = e.key || e.keyCode;
+            if (k === "Enter" || k === " " || k === 13 || k === 32) {
+              if (e.preventDefault) e.preventDefault();
+              selectCourse("all");
+            }
+          };
+        }
       }
 
       // ---------- word list ----------
@@ -5167,14 +5294,14 @@
         state.reviewScope = scope || { course: null, lesson: "all" };
         state.reviewOnly = true;
         closeReviewPicker();
-        buildDeck(); renderChips(); renderProgress(); renderCard(); if (typeof renderGrammar === "function") renderGrammar(); saveProgress();
+        buildDeck(); renderProgress(); renderCard(); if (typeof renderGrammar === "function") renderGrammar(); saveProgress();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function exitReview() {
         state.reviewOnly = false;
         state.reviewScope = null;
         closeReviewPicker();
-        buildDeck(); renderChips(); renderProgress(); renderCard(); if (typeof renderGrammar === "function") renderGrammar(); saveProgress();
+        buildDeck(); renderProgress(); renderCard(); if (typeof renderGrammar === "function") renderGrammar(); saveProgress();
       }
       function renderReviewBar() {
         var bar = $("reviewBar"); if (!bar) return;
@@ -5288,28 +5415,6 @@
 
 
       // ---------- mục lục khóa / trạng thái trống / form tự tạo từ ----------
-      function renderCourses() {
-        var grid = $("courseGrid"); if (!grid) return;
-        grid.innerHTML = "";
-        sortedCourses(store.courses).forEach(function (c) {
-          var wc = 0;
-          (c.lessons || []).forEach(function (l) { wc += l.words.length; });
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "course-chip" + (state.course === c.code ? " sel" : "") + (wc === 0 ? " is-empty" : "");
-          b.setAttribute("aria-pressed", state.course === c.code ? "true" : "false");
-          b.title = c.name + (wc === 0 ? " — chưa có dữ liệu, đang chờ crawl" : "");
-          var cd = document.createElement("span"); cd.textContent = c.code; b.appendChild(cd);
-          var s = document.createElement("span"); s.className = "cc-stat";
-          s.textContent = wc > 0 ? (wc + " từ · " + c.lessons.length + " bài") : "trống";
-          b.appendChild(s);
-          b.addEventListener("click", function () {
-            state.course = c.code; state.lesson = "all"; state.reviewOnly = false; state.reviewScope = null;
-            buildDeck(); renderAll(); saveProgress();
-          });
-          grid.appendChild(b);
-        });
-      }
       function updateEmptyState() {
         var lt = $("listTitle"); if (lt) lt.textContent = ALL.length > 0 ? ("Tra cứu nhanh cả " + ALL.length + " từ") : "Tra cứu nhanh";
       }
@@ -5321,7 +5426,7 @@
           var o = document.createElement("option"); o.value = c.code; o.textContent = c.code + " — " + c.name; cs.appendChild(o);
         });
         cs.value = curC;
-        if (!courseOf(cs.value)) cs.value = state.course;
+        if (!courseOf(cs.value)) cs.value = courseOf(state.course) ? state.course : "A2-3";
         var ls = $("newWordLesson");
         var curL = ls.value || "";
         ls.innerHTML = "";
@@ -6334,12 +6439,16 @@
       function renderGrammar() {
         var box = $("grammarList"); if (!box) return;
         var sc = grammarScope();
-        if (!sc.course) {
-          if (lastGrammarKey === "review-all") return;
-          lastGrammarKey = "review-all";
+        // Nhãn sách (04/12): thẻ Tổng đặt state.course = "all" -> chưa
+        // chọn bài cụ thể nên không có ngữ pháp của một bài; hiện dòng
+        // nhắc như khi ôn nhiều khóa (review-all).
+        if (!sc.course || sc.course === "all") {
+          var gk = sc.course === "all" ? "all-courses" : "review-all";
+          if (lastGrammarKey === gk) return;
+          lastGrammarKey = gk;
           box.innerHTML = "";
           var p0 = document.createElement("p"); p0.className = "g-sub";
-          p0.textContent = "Đang ôn nhiều khóa — chọn một bài cụ thể để xem ngữ pháp của bài đó.";
+          p0.textContent = sc.course === "all" ? "Đang học tất cả các khóa — chọn một bài cụ thể để xem ngữ pháp của bài đó." : "Đang ôn nhiều khóa — chọn một bài cụ thể để xem ngữ pháp của bài đó.";
           box.appendChild(p0);
           return;
         }
@@ -7265,7 +7374,7 @@
         if (dismissBtn) dismissBtn.addEventListener("click", function () { dataLoadDismiss(); });
       }
       // ---------- init ----------
-      function renderAll() { renderCourses(); renderChips(); renderProgress(); renderCheckpoint(); renderCard(); renderList(); renderAddForm(); renderCustomList(); if (typeof renderBulkForm === "function") renderBulkForm(); if (typeof renderKho === "function") renderKho(); updateEmptyState(); if (typeof renderGrammar === "function") renderGrammar(); if (typeof applyBulkFilter === "function") applyBulkFilter(); renderMigrationReport(); }
+      function renderAll() { renderProgress(); renderCheckpoint(); renderCard(); renderList(); renderAddForm(); renderCustomList(); if (typeof renderBulkForm === "function") renderBulkForm(); if (typeof renderKho === "function") renderKho(); updateEmptyState(); if (typeof renderGrammar === "function") renderGrammar(); if (typeof applyBulkFilter === "function") applyBulkFilter(); renderMigrationReport(); }
       loadProgress();
       // Tự đồng bộ Kho vào bộ học ngay khi mở trang (chỉ thêm, không
       // xóa, không ghi đè — xem khoAutoSync). Chạy trước buildDeck() /
@@ -7555,7 +7664,7 @@
       $("newWordLesson").addEventListener("change", function () { var nw = $("newWordLessonNew"); if (nw) nw.hidden = $("newWordLesson").value !== "__new__"; });
 
       // ---------- tạo từ theo bài: mỗi hàng là một từ ----------
-      // Chọn khóa trước, chọn lại bài cũ (nạp TOÀN BỘ từ của bài đó —
+      // Đổi khóa trước, chọn lại bài cũ (nạp TOÀN BỘ từ của bài đó —
       // cả từ nhập từ file lẫn từ tự tạo — thành các hàng để xem / sửa /
       // xoá tiếp) hoặc tạo bài mới. Mỗi hàng gồm
       // chữ / cách đọc / nghĩa: bấm Enter là TỰ LƯU từ của hàng đó và
@@ -7857,7 +7966,7 @@
         sortedCourses(store.courses).forEach(function (c) {
           var o = document.createElement("option"); o.value = c.code; o.textContent = c.code + " — " + c.name; cs.appendChild(o);
         });
-        cs.value = courseOf(curC) ? curC : state.course;
+        cs.value = courseOf(curC) ? curC : (courseOf(state.course) ? state.course : "A2-3");
         var ls = $("bulkLesson");
         var curL = ls.value || "";
         ls.innerHTML = "";
