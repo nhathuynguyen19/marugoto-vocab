@@ -2917,7 +2917,16 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         else if (state.unknown[item.id]) { cls += " st-unknown"; sym = "✗"; label = "Chưa thuộc"; }
         el.className = cls;
         el.textContent = sym;
-        var pctTxt = (state.known[item.id] || state.half[item.id]) ? " — " + ((state.pct && typeof state.pct[item.id] === "number") ? state.pct[item.id] : 100) + "%" : "";
+        // % hien thi trong nhan (spec-label-fixes-chip.md): % thoi gian den
+        // han SM-2, nhung chan tren theo muc danh dau — tu 50-50 khong bao
+        // gio vuot qua 50% theo luat lat (known -> half o <=50%), nen tu
+        // vua cham 50-50 (pct SM-2 ~100% do interval moi) hien 50% chu
+        // khong hien 100%; tu chua thuoc hien 0%; tu chua danh dau khong hien %.
+        var pctShown = null;
+        if (state.known[item.id]) pctShown = (state.pct && typeof state.pct[item.id] === "number") ? state.pct[item.id] : 100;
+        else if (state.half[item.id]) pctShown = (state.pct && typeof state.pct[item.id] === "number") ? Math.min(state.pct[item.id], 50) : 50;
+        else if (state.unknown[item.id]) pctShown = 0;
+        var pctTxt = (pctShown === null) ? "" : " — " + pctShown + "%";
         el.title = label + pctTxt;
         el.setAttribute("aria-label", "Trạng thái của từ này: " + label + pctTxt);
       }
