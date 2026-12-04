@@ -1088,6 +1088,7 @@
         <p class="transfer-status" id="dataClearStatus" aria-live="polite"></p>
         <p class="t-label">Id từ ổn định (v2)</p>
         <p class="transfer-status" id="migrationReportStatus" aria-live="polite" hidden></p>
+        <p class="transfer-status" id="migrationBackupStatus" aria-live="polite" hidden></p>
       </section>
       </div>
 
@@ -1299,6 +1300,15 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         }
         return { byPos: byPos, byContent: byContent };
       }
+      // Hotfix Part D (2026-12-04): KHO_DATA chỉ có SAU khi
+      // loadBundledData fetch xong (giai đoạn 4a). Mọi chỗ gọi
+      // ensureStableIds khi KHO_DATA còn null đều cho từ v1 nhận UUID
+      // MỚI (khoStableIdMaps() rỗng, không khớp được posId/nội dung) —
+      // tiến độ chuyển sang UUID mới rồi bị prune + syncProgressToStore
+      // xóa mất. Vì vậy chỉ migration khi Kho đã về.
+      function khoDataAvailable() {
+        return typeof KHO_DATA !== "undefined" && !!KHO_DATA && Array.isArray(KHO_DATA.courses);
+      }
       // Đổi id của mọi từ trong store `s` sang id ổn định, đồng thời đổi
       // lại tiến độ (marks/srs/pct), positions, current, checkpoint.
       // - Từ đã có UUID: giữ nguyên.
@@ -1451,6 +1461,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         return lines.join(" ");
       }
       function renderMigrationReport() {
+        if (typeof renderMigrationBackupStatus === "function") renderMigrationBackupStatus();
         var el = document.getElementById("migrationReportStatus");
         if (!el) return;
         var rep = (typeof store !== "undefined" && store) ? store.migrationReport : null;
@@ -1461,6 +1472,61 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           el.hidden = true;
           el.textContent = "";
         }
+      }
+      // Hotfix Part D — hiển thị trạng thái sao lưu trước migration (tab
+      // Dữ liệu): CHỈ ĐỌC, không ghi/xóa/sửa bất kỳ khóa sao lưu hay store
+      // nào. localStorage đọc đồng bộ; IndexedDB đọc bất đồng bộ qua idbGet
+      // (chưa xong thì hiện "đang kiểm tra…", đọc xong cập nhật lại).
+      // Đối tượng sao lưu: {backedUpAt, source, idVersion, store}; số từ =
+      // đếm trong store.courses; số dấu = Object.keys(store.progress.marks
+      // || {}).length. Kết quả IndexedDB giữ lại khi đã đọc được; chưa thấy
+      // thì thử lại ở lần vẽ sau (sao lưu ghi bất đồng bộ, có thể chưa xong).
+      function migrationBackupSummary(rec) {
+        if (!rec || typeof rec !== "object" || !rec.store || !Array.isArray(rec.store.courses)) return null;
+        var words = 0;
+        rec.store.courses.forEach(function (c) { (c.lessons || []).forEach(function (l) { words += (l.words || []).length; }); });
+        var marks = 0;
+        if (rec.store.progress && rec.store.progress.marks && typeof rec.store.progress.marks === "object") marks = Object.keys(rec.store.progress.marks).length;
+        return { words: words, marks: marks };
+      }
+      function migrationBackupStatusText(ls, idb) {
+        function part(label, v) {
+          if (v === "pending") return label + ": đang kiểm tra…";
+          if (!v) return label + ": không có";
+          return label + ": có (" + v.words + " từ, " + v.marks + " dấu)";
+        }
+        return "Sao lưu trước migration: " + part("localStorage", ls) + " · " + part("IndexedDB", idb);
+      }
+      function readMigrationBackupLs() {
+        try {
+          var raw = window.localStorage.getItem(MIG_BACKUP_PREFIX + "ls");
+          if (raw) return migrationBackupSummary(JSON.parse(raw));
+        } catch (e) {}
+        return null;
+      }
+      var _migrationBackupIdb = undefined; // undefined: chưa đọc lần nào; null: đã đọc, chưa thấy; object: đã thấy
+      var _migrationBackupIdbBusy = false;
+      function renderMigrationBackupStatus() {
+        var el = document.getElementById("migrationBackupStatus");
+        if (!el) return;
+        var ls = readMigrationBackupLs();
+        el.hidden = false;
+        el.textContent = migrationBackupStatusText(ls, _migrationBackupIdb === undefined ? "pending" : _migrationBackupIdb);
+        if (_migrationBackupIdb && typeof _migrationBackupIdb === "object") return; // đã có, không đọc lại
+        if (_migrationBackupIdbBusy || typeof idbGet !== "function") return;
+        _migrationBackupIdbBusy = true;
+        idbGet(MIG_BACKUP_PREFIX + "idb").then(function (rawIdb) {
+          _migrationBackupIdbBusy = false;
+          var idb = null;
+          try { if (typeof rawIdb === "string" && rawIdb) idb = migrationBackupSummary(JSON.parse(rawIdb)); } catch (e) { idb = null; }
+          if (idb) _migrationBackupIdb = idb;
+          else if (_migrationBackupIdb === undefined) _migrationBackupIdb = null;
+          var el2 = document.getElementById("migrationBackupStatus");
+          if (el2) el2.textContent = migrationBackupStatusText(readMigrationBackupLs(), _migrationBackupIdb);
+        }).catch(function () {
+          _migrationBackupIdbBusy = false;
+          if (_migrationBackupIdb === undefined) _migrationBackupIdb = null;
+        });
       }
       // Mỗi từ có thêm trường "source": tu-vung-chinh | bai-tap | bai-hoc | kanji | tu-tao.
       // Dữ liệu nhập vào không có source thì mặc định "tu-vung-chinh".
@@ -2449,7 +2515,11 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         // ổn định (v2). Chạy ở đây để mọi đường nạp dữ liệu (localStorage,
         // IndexedDB, import, Drive) đều được migration, có cờ idVersion.
         sortStoreInPlace(s);
-        var migReport = ensureStableIds(s);
+        // Hotfix Part D: KHO_DATA còn null lúc boot (chưa fetch xong) thì
+        // KHÔNG migration ở đây — store giữ nguyên v1; migration chạy sau
+        // trong loadBundledData khi Kho đã về (xem đó). Migration ở đây
+        // với Kho rỗng cho từ v1 nhận UUID mới và làm mất tiến độ.
+        var migReport = khoDataAvailable() ? ensureStableIds(s) : null;
         if (migReport && !s.migrationReport) s.migrationReport = migReport;
         return s;
       }
@@ -6941,8 +7011,16 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           KHO_DATA = vocab;
           GRAMMAR_DATA = grammar;
           dataLoadHide();
+          // Hotfix Part D: migration id v1 -> v2 HOÃN tới đây — lúc này
+          // khoStableIdMaps() đã có Kho nên từ v1 khớp đúng UUID Kho theo
+          // posId rồi nội dung, không nhận UUID mới. Chỉ lưu khi migration
+          // thực sự đổi gì (tránh lưu thừa khi store đã v2).
+          var migReport = (typeof ensureStableIds === "function") ? ensureStableIds(store) : null;
+          var migChanged = !!migReport && (migReport.wordsTotal > migReport.alreadyStable || migReport.positionsDropped > 0 || (migReport.progressMoved && (migReport.progressMoved.marks > 0 || migReport.progressMoved.srs > 0 || migReport.progressMoved.pct > 0)) || (migReport.orphans && migReport.orphans.length > 0));
+          if (migReport && !store.migrationReport) store.migrationReport = migReport;
           // Đồng bộ Kho vào bộ học rồi vẽ lại (như boot ở cuối file).
-          if (typeof khoAutoSync === "function" && khoAutoSync() > 0) { rebuildAll(); applyProgressToState(); saveProgress(); }
+          var synced = (typeof khoAutoSync === "function") ? khoAutoSync() : 0;
+          if (synced > 0 || migChanged) { rebuildAll(); applyProgressToState(); saveProgress(); }
           if (typeof buildDeck === "function") buildDeck();
           if (typeof renderAll === "function") renderAll();
           return true;
