@@ -534,7 +534,7 @@
       @media (max-width: 520px) { .add-form { grid-template-columns: 1fr; } }
 
       /* ---------- giao diện 4 tab (mobile-first, DaisyUI + CSS dự phòng) ---------- */
-      /* ---------- navbar chính: Học / Tra cứu / Dữ liệu / Tự tạo từ nằm trên navbar dính ở đầu trang ---------- */
+      /* ---------- navbar chính: Học / Tra cứu / Tự tạo từ / Kho dữ liệu / Hồ sơ nằm trên navbar dính ở đầu trang ---------- */
       /* Navbar nằm NGOÀI .wrap (khung có padding ngang) và rộng đúng 100%:
          trước đây nó nằm trong .wrap và dùng margin âm (-16px hai bên) để
          tràn ra mép, nhưng daisyUI đặt .navbar{width:100%} nên margin âm chỉ
@@ -738,7 +738,7 @@
       .due-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 700; }
       .wd-meta .due-soon { color: var(--accent); font-weight: 700; }
 
-      /* ---------- menu hồ sơ góc phải trên cùng: đăng nhập / sync / tải JSON / đăng xuất ---------- */
+      /* ---------- nút hồ sơ góc phải trên cùng + tab Hồ sơ: đăng nhập / sync / tải JSON / đăng xuất ---------- */
       .navbar { display: flex; align-items: center; gap: 10px; }
       .navbar-list { flex: 1 1 auto; min-width: 0; }
       .profile-wrap { position: relative; flex: 0 0 auto; }
@@ -788,10 +788,10 @@
       .pm-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
       .pm-btn[hidden] { display: none; }
       .pm-btn:disabled { opacity: 0.45; cursor: default; }
-      /* Màn hình hẹp: 5 tab + nút Đăng nhập chen một hàng thì tab cuối
-         (“Kho dữ liệu”) bị nút Đăng nhập đè lên, không bấm được. Cho
+      /* Màn hình hẹp: 6 tab + nút Đăng nhập chen một hàng thì tab cuối
+         (“Hồ sơ”) bị nút Đăng nhập đè lên, không bấm được. Cho
          navbar xuống hai hàng: hàng trên là nút Đăng nhập / hồ sơ nằm
-         sát phải, hàng dưới là 5 tab chia đều hết chiều ngang. */
+         sát phải, hàng dưới là 6 tab chia đều hết chiều ngang. */
       @media (max-width: 640px) {
         .navbar { flex-wrap: wrap; row-gap: 6px; }
         .profile-wrap { order: 1; margin-left: auto; }
@@ -826,65 +826,20 @@
         <ul class="navbar-list">
           <li><button type="button" class="nav-link tab-btn tab-active" data-tab="hoc" aria-current="page">Học</button></li>
           <li><button type="button" class="nav-link tab-btn" data-tab="tracuu">Tra cứu</button></li>
-          <li><button type="button" class="nav-link tab-btn" data-tab="dulieu">Dữ liệu</button></li>
           <li><button type="button" class="nav-link tab-btn" data-tab="tutao">Tự tạo từ</button></li>
           <li><button type="button" class="nav-link tab-btn" data-tab="kho">Kho dữ liệu</button></li>
+          <li><button type="button" class="nav-link tab-btn" data-tab="profile">Hồ sơ</button></li>
         </ul>
         <div class="profile-wrap">
           <button type="button" class="signin-btn" id="googleSignInBtn" title="Đăng nhập bằng Google để đồng bộ tiến độ lên Drive">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.4 3.58v2.97h3.88c2.27-2.09 3.57-5.17 3.57-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-2.97c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.07A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.32A7.2 7.2 0 0 1 4.91 12c0-.81.14-1.59.38-2.32V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.07z"/><path fill="#EA4335" d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.28 6.61l4.01 3.07C6.23 6.84 8.88 4.73 12 4.73z"/></svg>
             <span>Đăng nhập</span>
           </button>
-          <button type="button" class="profile-btn" id="profileBtn" aria-haspopup="true" aria-expanded="false" aria-label="Mở menu tài khoản và đồng bộ" title="Tài khoản &amp; đồng bộ">
+          <button type="button" class="profile-btn" id="profileBtn" aria-label="Mở tab Hồ sơ" title="Tài khoản &amp; đồng bộ — bấm để mở tab Hồ sơ">
             <img id="profileAvatar" hidden alt="" referrerpolicy="no-referrer" />
             <span id="profileInitial" hidden></span>
             <svg id="profileIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg>
           </button>
-          <div class="profile-menu" id="profileMenu" hidden role="menu" aria-label="Menu tài khoản và đồng bộ">
-            <div class="pm-head">
-              <img id="profileMenuAvatar" hidden alt="" referrerpolicy="no-referrer" />
-              <p class="sync-user" id="syncUser" hidden></p>
-            </div>
-            <p class="transfer-status" id="driveStatus" aria-live="polite">Chưa đăng nhập — tiến độ hiện chỉ lưu trên máy này (IndexedDB).</p>
-            <div class="pm-actions">
-              <button type="button" class="tool-btn pm-btn" id="driveSyncBtn" disabled>
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-                <span>Sync ngay lên Drive</span>
-              </button>
-              <button type="button" class="tool-btn pm-btn" id="backupNowBtn">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L10 13.6V3h2zM4 19h16v2H4z"/></svg>
-                <span>Tải JSON (sao lưu tiến độ)</span>
-              </button>
-              <button type="button" class="tool-btn pm-btn danger-btn" id="googleSignOutBtn" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4V5z"/></svg>
-                <span>Đăng xuất</span>
-              </button>
-            </div>
-            <div class="pm-translate">
-              <p class="t-label">Dịch nghĩa (nút “Dịch”)</p>
-              <label class="pm-field">Nhà cung cấp dịch
-                <select id="translateProvider">
-                  <option value="google">Google Translate (miễn phí, không cần key)</option>
-                  <option value="gemini">Gemini AI (cần API key)</option>
-                  <option value="deepl">DeepL Free (cần API key)</option>
-                  <option value="mymemory">MyMemory (miễn phí, không cần key)</option>
-                </select>
-              </label>
-              <div class="pm-field">API key Gemini
-                <input id="geminiKey" type="password" placeholder="Nhập key Gemini của anh…" autocomplete="off" />
-                <span class="key-state" id="geminiKeyState">Chưa có key</span>
-                <button type="button" class="tool-btn key-del-btn" id="geminiKeyDelete" hidden>Xoá key Gemini</button>
-              </div>
-              <div class="pm-field">API key DeepL Free
-                <input id="deeplKey" type="password" placeholder="Nhập key DeepL Free của anh…" autocomplete="off" />
-                <span class="key-state" id="deeplKeyState">Chưa có key</span>
-                <button type="button" class="tool-btn key-del-btn" id="deeplKeyDelete" hidden>Xoá key DeepL</button>
-              </div>
-              <p class="t-note">Key được mã hoá (AES-GCM) rồi mới lưu trong IndexedDB của trình duyệt này — không lưu dạng text thường, không đẩy lên repo, không nằm trong file JSON xuất ra, và không hiện lại được sau khi lưu. Key Gemini miễn phí lấy tại Google AI Studio; key DeepL Free lấy tại deepl.com.</p>
-              <p class="transfer-status" id="translateSettingsStatus" aria-live="polite"></p>
-            </div>
-            <p class="transfer-status" id="backupStatus" aria-live="polite"></p>
-          </div>
         </div>
     </nav>
 
@@ -1043,14 +998,61 @@
       </section>
       </div>
 
-      <div class="panel" id="panel-dulieu" hidden>
+      <div class="panel" id="panel-profile" hidden>
+      <section class="profile-box" aria-label="Hồ sơ">
+        <h2>Hồ sơ</h2>
+            <div class="pm-head">
+              <img id="profileMenuAvatar" hidden alt="" referrerpolicy="no-referrer" />
+              <p class="sync-user" id="syncUser" hidden></p>
+            </div>
+            <p class="transfer-status" id="driveStatus" aria-live="polite">Chưa đăng nhập — tiến độ hiện chỉ lưu trên máy này (IndexedDB).</p>
+            <div class="pm-actions">
+              <button type="button" class="tool-btn pm-btn" id="profileSignInBtn" title="Đăng nhập bằng Google để đồng bộ tiến độ lên Drive">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.4 3.58v2.97h3.88c2.27-2.09 3.57-5.17 3.57-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-2.97c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.07A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.32A7.2 7.2 0 0 1 4.91 12c0-.81.14-1.59.38-2.32V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.07z"/><path fill="#EA4335" d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.28 6.61l4.01 3.07C6.23 6.84 8.88 4.73 12 4.73z"/></svg>
+                <span>Đăng nhập</span>
+              </button>
+              <button type="button" class="tool-btn pm-btn danger-btn" id="googleSignOutBtn" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4V5z"/></svg>
+                <span>Đăng xuất</span>
+              </button>
+              <button type="button" class="tool-btn pm-btn" id="driveSyncBtn" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                <span>Sync ngay lên Drive</span>
+              </button>
+              <button type="button" class="tool-btn pm-btn" id="backupNowBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L10 13.6V3h2zM4 19h16v2H4z"/></svg>
+                <span>Tải JSON (sao lưu tiến độ)</span>
+              </button>
+            </div>
+            <p class="transfer-status" id="backupStatus" aria-live="polite"></p>
+            <div class="pm-translate">
+              <p class="t-label">Dịch nghĩa (nút “Dịch”)</p>
+              <label class="pm-field">Nhà cung cấp dịch
+                <select id="translateProvider">
+                  <option value="google">Google Translate (miễn phí, không cần key)</option>
+                  <option value="gemini">Gemini AI (cần API key)</option>
+                  <option value="deepl">DeepL Free (cần API key)</option>
+                  <option value="mymemory">MyMemory (miễn phí, không cần key)</option>
+                </select>
+              </label>
+              <div class="pm-field">API key Gemini
+                <input id="geminiKey" type="password" placeholder="Nhập key Gemini của anh…" autocomplete="off" />
+                <span class="key-state" id="geminiKeyState">Chưa có key</span>
+                <button type="button" class="tool-btn key-del-btn" id="geminiKeyDelete" hidden>Xoá key Gemini</button>
+              </div>
+              <div class="pm-field">API key DeepL Free
+                <input id="deeplKey" type="password" placeholder="Nhập key DeepL Free của anh…" autocomplete="off" />
+                <span class="key-state" id="deeplKeyState">Chưa có key</span>
+                <button type="button" class="tool-btn key-del-btn" id="deeplKeyDelete" hidden>Xoá key DeepL</button>
+              </div>
+              <p class="transfer-status" id="translateSettingsStatus" aria-live="polite"></p>
+            </div>
+      </section>
       <section class="data-box" aria-label="Dữ liệu">
         <h2>Dữ liệu</h2>
         <div class="sync-box" aria-label="Đồng bộ Google Drive">
           <p class="t-label">Đồng bộ Google Drive</p>
-          <p class="t-note">Đăng nhập Google và cấp quyền Drive để lưu tiến độ vào <strong>thư mục dữ liệu riêng của ứng dụng</strong> trên Drive của bạn (app data — không hiện lẫn với file thường, ứng dụng khác không xem được). Đăng nhập, <strong>Sync ngay</strong>, tải JSON và đăng xuất nằm ở <strong>menu hồ sơ ở góc phải trên cùng</strong> của trang: chưa đăng nhập thì ở đó hiện nút “Đăng nhập”, đăng nhập rồi thì bấm biểu tượng hồ sơ để mở menu thả xuống. Khi đã đăng nhập, trang còn <strong>tự đồng bộ</strong>: đẩy lên Drive sau mỗi thay đổi vài giây, và tải về rồi gộp khi mở trang / đăng nhập — với từng từ, bản ghi nào có <strong>thời gian đánh dấu mới hơn</strong> thì bản đó thắng.</p>
-          <p class="t-note"><strong>Phiên đăng nhập giữ 7 ngày:</strong> sau khi đăng nhập, phiên được lưu vào cookie của trình duyệt (hạn 7 ngày, tự gia hạn mỗi lần bạn mở trang) nên tải lại trang hay trang cập nhật bản mới vẫn còn đăng nhập; token hết hạn thì bấm “Đăng nhập” trong menu hồ sơ để xin token mới; phiên vẫn giữ nguyên trong lúc chờ (đồng bộ tạm dừng), chỉ khi Google từ chối dứt khoát mới cần đăng nhập lại từ đầu. Bấm <strong>Đăng xuất</strong> là cookie phiên bị xoá sạch.</p>
-          <p class="t-note"><strong>Nếu đăng nhập xong mà đồng bộ báo lỗi 403:</strong> thường do một trong hai việc phía Google — chưa tick cấp quyền Drive ở màn hình đồng ý khi đăng nhập, hoặc project Google Cloud chưa bật <strong>Google Drive API</strong> (vào console.cloud.google.com → APIs &amp; Services → Library → “Google Drive API” → Enable). Thông báo lỗi đồng bộ trong menu hồ sơ sẽ chỉ rõ nguyên nhân nào.</p>
+          <p class="t-note">Đăng nhập Google và cấp quyền Drive để lưu tiến độ vào <strong>thư mục dữ liệu riêng của ứng dụng</strong> trên Drive của bạn (app data — không hiện lẫn với file thường, ứng dụng khác không xem được). Các nút Đăng nhập, <strong>Sync ngay</strong>, tải JSON và đăng xuất nằm ngay trong tab này. Khi đã đăng nhập, trang còn <strong>tự đồng bộ</strong>: đẩy lên Drive sau mỗi thay đổi vài giây, và tải về rồi gộp khi mở trang / đăng nhập — với từng từ, bản ghi nào có <strong>thời gian đánh dấu mới hơn</strong> thì bản đó thắng.</p>
           <p class="t-label" style="margin-top:10px;">Lưu trữ trên máy này</p>
           <p class="t-note" id="storagePersistStatus">Đang kiểm tra trạng thái lưu trữ…</p>
         </div>
@@ -1169,7 +1171,7 @@
           <span class="save-status" id="saveStatus" aria-live="polite">Tiến độ tự lưu trong trình duyệt này</span>
           <button type="button" class="clear-progress-btn" id="clearProgressBtn" hidden>Xoá tiến độ đã lưu</button>
         </div>
-        <p class="foot-line">Marugoto A1 + A2 · dữ liệu và tiến độ lưu trong IndexedDB của trình duyệt trên máy này (trang đã xin quyền lưu trữ bền vững để trình duyệt không tự xoá) — bấm nút Đăng nhập ở góc phải trên cùng để đồng bộ lên Drive, hoặc xuất file ở tab Dữ liệu rồi nhập lại khi đổi máy.</p>
+        <p class="foot-line">Marugoto A1 + A2 · dữ liệu và tiến độ lưu trong IndexedDB của trình duyệt trên máy này (trang đã xin quyền lưu trữ bền vững để trình duyệt không tự xoá) — bấm nút Đăng nhập ở góc phải trên cùng để đồng bộ lên Drive, hoặc xuất file ở tab Hồ sơ rồi nhập lại khi đổi máy.</p>
       </footer>
     </div>
 
@@ -1196,7 +1198,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
     </script>
     <script>
       // ---------- dữ liệu rời: trang mở lên TRỐNG, không nhúng từ vựng ----------
-      // Dữ liệu chỉ có sau khi người học dán JSON vào (mục Dữ liệu) hoặc tự tạo từ.
+      // Dữ liệu chỉ có sau khi người học dán JSON vào (tab Hồ sơ) hoặc tự tạo từ.
       // Schema: format "marugoto-vocab-data", version 1, courses[] {code, courseId,
       // name, lessons[] {name, words[] {id, legacyId, word, reading, meaning, custom}}},
       // progress {marks: {wordId: "known"|"half"|"unknown"}, positions, current, checkpoints}.
@@ -1457,7 +1459,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           }
         } catch (e) {}
       }
-      // Định dạng báo cáo migration thành văn bản cho anh đọc (tab Dữ liệu).
+      // Định dạng báo cáo migration thành văn bản cho anh đọc (tab Hồ sơ).
       function migrationReportText(rep) {
         if (!rep) return "";
         var lines = [];
@@ -2852,7 +2854,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           el.textContent = "Dữ liệu lưu trong IndexedDB trên máy này.";
         }
       }
-      // ----- Sao lưu JSON thủ công (nút “Tải JSON (sao lưu tiến độ)” ở menu hồ sơ) -----
+      // ----- Sao lưu JSON thủ công (nút “Tải JSON (sao lưu tiến độ)” ở tab Hồ sơ) -----
       // Không còn tự tải file: trước đây trang tự tải một bản JSON mỗi khi
       // số từ đã đánh dấu tăng thêm 20, gây cửa sổ tải file bất ngờ dù
       // người dùng không bấm gì. Nay file JSON chỉ tải khi người dùng bấm
@@ -3047,7 +3049,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         if (!has) {
           var d = $("doneDetail");
           if (ALL.length === 0) {
-            d.textContent = "Trang đang trống — chưa có từ vựng nào. Vào tab “Dữ liệu”, chọn hoặc kéo thả file .json để bắt đầu học.";
+            d.textContent = "Trang đang trống — chưa có từ vựng nào. Vào tab “Hồ sơ”, chọn hoặc kéo thả file .json để bắt đầu học.";
             $("doneReviewBtn").hidden = true;
             return;
           }
@@ -3559,7 +3561,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         if (!anyVisible) {
           var p = document.createElement("p"); p.className = "empty-note";
           p.textContent = ALL.length === 0
-            ? "Trang đang trống — vào tab “Dữ liệu” để nhập file .json."
+            ? "Trang đang trống — vào tab “Hồ sơ” để nhập file .json."
             : "Không tìm thấy từ nào khớp. Thử gõ cách đọc (hiragana) hoặc một phần của nghĩa tiếng Việt.";
           listEl.appendChild(p);
         }
@@ -5525,7 +5527,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function onCopyDataClick() {
         var text = exportJsonText();
         showExportText(text);
-        copyTextToClipboard(text, "<b>Đã sao chép dữ liệu</b> — " + countStats().words + " từ, kèm tiến độ và vị trí học. Dán nội dung đã chép vào một file .json, hoặc dán thẳng vào ô “Dán JSON để nhập” ở tab Dữ liệu của trang đích để nhập lại ngay.");
+        copyTextToClipboard(text, "<b>Đã sao chép dữ liệu</b> — " + countStats().words + " từ, kèm tiến độ và vị trí học. Dán nội dung đã chép vào một file .json, hoặc dán thẳng vào ô “Dán JSON để nhập” ở tab Hồ sơ của trang đích để nhập lại ngay.");
       }
       function onCopyDataNoProgressClick() {
         var text = exportJsonText(false);
@@ -6385,8 +6387,18 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         });
       }
       // ---------- chuyển tab ----------
+      // Key dịch đang gõ dở mà chưa lưu thì xóa khỏi ô khi rời tab
+      // Hồ sơ (giữ hành vi cũ lúc còn dropdown: đóng menu thì xoá
+      // key gõ dở; key đã lưu thì ô vốn trống) — xem clearTypedTranslateKeys.
+      function clearTypedTranslateKeys() {
+        var gk = $("geminiKey"); if (gk) gk.value = "";
+        var dk = $("deeplKey"); if (dk) dk.value = "";
+      }
       function switchTab(name) {
-        ["hoc", "tracuu", "dulieu", "tutao", "kho"].forEach(function (n) {
+        // Rời tab Hồ sơ thì xoá key đang gõ dở khỏi ô.
+        var profPanel = $("panel-profile");
+        if (profPanel && !profPanel.hidden && name !== "profile") clearTypedTranslateKeys();
+        ["hoc", "tracuu", "tutao", "kho", "profile"].forEach(function (n) {
           var p = $("panel-" + n); if (p) p.hidden = n !== name;
         });
         var btns = document.querySelectorAll(".tab-btn");
@@ -6507,59 +6519,79 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         el.innerHTML = html;
       }
       function renderDriveUI() {
-        var inBtn = $("googleSignInBtn"), outBtn = $("googleSignOutBtn"), syncBtn = $("driveSyncBtn"), userEl = $("syncUser");
+        var inBtn = $("googleSignInBtn"), inBtn2 = $("profileSignInBtn"), outBtn = $("googleSignOutBtn"), syncBtn = $("driveSyncBtn"), userEl = $("syncUser");
         var signed = !!driveState.token;
         // sessionPending: cookie phiên còn hạn nhưng token đã hết —
-        // giao diện vẫn hiện như đã đăng nhập (hồ sơ + tên), nút Sync
-        // chờ có token mới bấm được, nhưng nút Đăng nhập PHẢI hiện lại
-        // để xin token mới bằng tay (One Tap fix: không tự mở popup).
-        var displaySigned = signed || !!driveState.sessionPending;
+        // giao diện KHÔNG được trông như vẫn đang đăng nhập: ẩn hẳn
+        // avatar + tên/email, chỉ hiện câu hết hạn + nút Đăng nhập
+        // (và nút Đăng xuất để xoá phiên cũ rồi đăng nhập lại từ đầu).
+        var pending = !signed && !!driveState.sessionPending;
+        // Hai nút Đăng nhập (header + trong tab Hồ sơ) đồng bộ cùng
+        // một logic: ẩn khi đã đăng nhập, hiện khi chưa đăng nhập
+        // hoặc phiên hết hạn.
         if (inBtn) inBtn.hidden = signed;
-        if (outBtn) outBtn.hidden = !displaySigned;
+        if (inBtn2) inBtn2.hidden = signed;
+        // Nút Đăng xuất: hiện khi đã đăng nhập HOẶC phiên hết hạn;
+        // ẩn khi chưa đăng nhập.
+        if (outBtn) outBtn.hidden = !(signed || pending);
         if (syncBtn) syncBtn.disabled = !signed || driveState.busy;
-        if (userEl) {
-          userEl.hidden = !displaySigned;
-          userEl.textContent = displaySigned ? ("Đã đăng nhập: " + (driveState.name ? (driveState.name + (driveState.email ? " (" + driveState.email + ")" : "")) : (driveState.email || "Google")) + (signed ? " — tự đồng bộ đang bật." : " — phiên đăng nhập đã hết hạn, bấm “Đăng nhập” để khôi phục.")) : "";
+        // Trạng thái tài khoản trong tab Hồ sơ.
+        var statusEl = $("driveStatus");
+        if (signed) {
+          if (userEl) {
+            userEl.hidden = false;
+            userEl.textContent = "Đã đăng nhập: " + (driveState.name ? (driveState.name + (driveState.email ? " (" + driveState.email + ")" : "")) : (driveState.email || "Google")) + " — tự đồng bộ đang bật.";
+          }
+          // driveStatus giữ nguyên (kết quả đồng bộ / trạng thái khác
+          // đã ghi ở đó) — không ghi đè khi đang đăng nhập.
+        } else if (pending) {
+          if (userEl) { userEl.hidden = true; userEl.textContent = ""; }
+          if (statusEl) { statusEl.className = "transfer-status err"; statusEl.textContent = "Phiên đã hết hạn — bấm Đăng nhập để tiếp tục"; }
+        } else {
+          if (userEl) { userEl.hidden = true; userEl.textContent = ""; }
+          if (statusEl) { statusEl.className = "transfer-status"; statusEl.textContent = "Chưa đăng nhập — tiến độ hiện chỉ lưu trên máy này (IndexedDB)."; }
         }
-        // Ảnh hồ sơ ở góc phải trên cùng + nút hồ sơ / cài đặt.
-        // Nút hồ sơ LUÔN hiện (kể cả chưa đăng nhập) để mở menu profile:
-        // chọn provider dịch + nhập key ngay cả khi chưa đăng nhập
-        // (spec 2f) — nút "Đăng nhập" vẫn hiện song song khi chưa đăng
-        // nhập. Chưa đăng nhập thì hiện biểu tượng người dùng chung,
-        // không hiện ảnh / chữ cái đầu.
-        // Ưu tiên ảnh đại diện Google; chưa tải được ảnh thì hiện chữ
-        // cái đầu của tên / email; chưa có cả hai thì hiện biểu tượng
-        // người dùng. Đăng xuất xong thì đóng menu luôn (xem driveSignOut).
-        var pBtn = $("profileBtn"), pInit = $("profileInitial"), pIcon = $("profileIcon"), pMenu = $("profileMenu");
+        // Ảnh hồ sơ ở góc phải trên cùng (nút profileBtn): bấm là sang
+        // tab Hồ sơ, không mở menu nữa (đợt profile 04/12: bỏ dropdown).
+        // Đã đăng nhập → hiện avatar / chữ cái đầu / icon; phiên hết
+        // hạn → ẨN HẲN nút (chỉ còn nút Đăng nhập ở header); chưa đăng
+        // nhập → hiện biểu tượng người dùng chung.
+        var pBtn = $("profileBtn"), pInit = $("profileInitial"), pIcon = $("profileIcon");
         var pAva = $("profileAvatar"), pMenuAva = $("profileMenuAvatar");
         if (pBtn) {
-          pBtn.hidden = false;
-          if (displaySigned) {
-            var pic = driveState.picture || "";
-            var label = driveState.name || driveState.email || "";
-            if (pAva) {
-              if (pic && pAva.getAttribute("src") !== pic) pAva.src = pic;
-              pAva.hidden = !pic;
-              // Ảnh lỗi (hết hạn / bị chặn) thì tự rơi xuống chữ cái đầu.
-              pAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
-            }
-            if (pMenuAva) {
-              if (pic && pMenuAva.getAttribute("src") !== pic) pMenuAva.src = pic;
-              pMenuAva.hidden = !pic;
-              pMenuAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
-            }
-            if (pInit) { pInit.textContent = label ? label.charAt(0).toUpperCase() : ""; pInit.hidden = !!pic || !label; }
-            if (pIcon) pIcon.style.display = (!pic && !label) ? "" : "none";
-            pBtn.title = label ? ("Tài khoản: " + label + " — bấm để mở menu đồng bộ") : "Tài khoản & đồng bộ";
-          } else {
+          if (pending) {
+            pBtn.hidden = true;
             if (pAva) { pAva.hidden = true; pAva.removeAttribute("src"); }
             if (pMenuAva) { pMenuAva.hidden = true; pMenuAva.removeAttribute("src"); }
             if (pInit) pInit.hidden = true;
             if (pIcon) pIcon.style.display = "";
-            pBtn.title = "Cài đặt & tài khoản — bấm để mở menu (chọn provider dịch, nhập key)";
-            // KHÔNG đóng menu ở đây: renderDriveUI chạy cả khi phiên
-            // hết hạn lúc trang đang mở (menu có thể đang mở để nhập
-            // key) — chỉ đóng menu khi đăng xuất (driveSignOut).
+            pBtn.title = "Tài khoản — bấm để mở tab Hồ sơ";
+          } else {
+            pBtn.hidden = false;
+            if (signed) {
+              var pic = driveState.picture || "";
+              var label = driveState.name || driveState.email || "";
+              if (pAva) {
+                if (pic && pAva.getAttribute("src") !== pic) pAva.src = pic;
+                pAva.hidden = !pic;
+                // Ảnh lỗi (hết hạn / bị chặn) thì tự rơi xuống chữ cái đầu.
+                pAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
+              }
+              if (pMenuAva) {
+                if (pic && pMenuAva.getAttribute("src") !== pic) pMenuAva.src = pic;
+                pMenuAva.hidden = !pic;
+                pMenuAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
+              }
+              if (pInit) { pInit.textContent = label ? label.charAt(0).toUpperCase() : ""; pInit.hidden = !!pic || !label; }
+              if (pIcon) pIcon.style.display = (!pic && !label) ? "" : "none";
+              pBtn.title = label ? ("Tài khoản: " + label + " — bấm để mở tab Hồ sơ") : "Tài khoản & đồng bộ";
+            } else {
+              if (pAva) { pAva.hidden = true; pAva.removeAttribute("src"); }
+              if (pMenuAva) { pMenuAva.hidden = true; pMenuAva.removeAttribute("src"); }
+              if (pInit) pInit.hidden = true;
+              if (pIcon) pIcon.style.display = "";
+              pBtn.title = "Tài khoản — bấm để mở tab Hồ sơ (đăng nhập, chọn provider dịch, nhập key)";
+            }
           }
         }
       }
@@ -6595,7 +6627,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
               if (driveState.driveScopeOk) {
                 pullMergePush();
               } else {
-                setDriveStatus("Đã đăng nhập nhưng <b>chưa được cấp quyền Google Drive</b> (quyền drive.appdata đã bị bỏ tick ở màn hình đồng ý) nên đồng bộ sẽ bị Drive trả lỗi 403. Bấm <b>Đăng xuất</b> rồi đăng nhập lại và tick chọn quyền truy cập dữ liệu ứng dụng trên Google Drive.", true);
+                setDriveStatus("Chưa được cấp quyền Google Drive.", true);
               }
             } else if (driveState.sessionPending) {
               if (isDefinitiveAuthError(resp)) {
@@ -6639,7 +6671,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         return driveState.tokenClient;
       }
       // Đăng nhập Google — CHỈ chạy khi người học bấm nút Đăng nhập
-      // trong menu hồ sơ (One Tap fix 04/12: trong trang không còn lần
+      // (ở header hoặc trong tab Hồ sơ) (One Tap fix 04/12: trong trang không còn lần
       // xin token tự động nào; requestAccessToken tự chạy sẽ mở cửa sổ
       // đăng nhập dù người học chưa bấm gì, vì GIS không có chế độ
       // thật sự thầm lặng khi chưa có phiên / chưa cấp quyền trước đó).
@@ -6662,16 +6694,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         // thị hay thời hạn phiên nào trong trình duyệt.
         clearSessionCookie();
         renderDriveUI();
-        // Đăng xuất xong thì đóng menu luôn (renderDriveUI không đóng
-        // menu nữa để khỏi đóng nhầm lúc phiên hết hạn).
-        var pm = $("profileMenu"); if (pm) pm.hidden = true;
-        var pb = $("profileBtn"); if (pb) pb.setAttribute("aria-expanded", "false");
         setDriveStatus("Đã đăng xuất — cookie phiên đã xoá sạch, tiến độ vẫn lưu trong IndexedDB trên máy này.", false);
       }
-      // Dịch lỗi Drive API sang hướng dẫn kiểm tra cụ thể: lỗi 403 sau
-      // khi đăng nhập thành công thường KHÔNG phải lỗi trang mà do một
-      // trong hai việc phía Google — chưa cấp quyền Drive cho token,
-      // hoặc project Google Cloud chưa bật Google Drive API.
+      // Dịch lỗi Drive API sang trạng thái ngắn cho người học đọc.
+      // Riêng lỗi 403: chỉ trả "Chưa đồng bộ được (lỗi 403)." — không
+      // giải thích nguyên nhân (đợt profile 04/12, §4 spec; muốn lấy
+      // lại hướng dẫn thì khôi phục các nhánh 403 ở đây).
       function driveErrorMessage(status, bodyText) {
         var gmsg = "", reason = "";
         try {
@@ -6683,16 +6711,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           }
         } catch (e) {}
         if (status === 403) {
-          if (reason === "accessNotConfigured" || reason === "SERVICE_DISABLED" || /has not been used in project|is disabled/i.test(gmsg)) {
-            return "Drive trả lỗi 403 — <b>Google Drive API chưa được bật</b> cho project Google Cloud của ứng dụng. Cách kiểm tra: vào <b>console.cloud.google.com</b> → chọn đúng project → <b>APIs &amp; Services → Library</b> → tìm <b>“Google Drive API”</b> → bấm <b>Enable</b>, chờ vài phút rồi bấm “Sync ngay lên Drive” lại.";
-          }
-          if (reason === "insufficientPermissions" || reason === "ACCESS_TOKEN_SCOPE_INSUFFICIENT" || /insufficient.*(permission|scope)/i.test(gmsg)) {
-            return "Drive trả lỗi 403 — <b>token chưa có quyền Drive</b> (drive.appdata). Bấm <b>Đăng xuất</b> rồi đăng nhập lại, và ở màn hình đồng ý của Google hãy tick chọn quyền truy cập dữ liệu ứng dụng trên Google Drive.";
-          }
-          if (reason === "userRateLimitExceeded" || reason === "rateLimitExceeded" || reason === "dailyLimitExceeded") {
-            return "Drive trả lỗi 403 — Google đang giới hạn số lượt gọi tạm thời. Chờ vài phút rồi bấm “Sync ngay lên Drive” lại.";
-          }
-          return "Drive trả lỗi 403" + (gmsg ? " (" + esc(gmsg) + ")" : "") + ". Hai nguyên nhân thường gặp: <b>(1)</b> chưa cấp quyền Drive khi đăng nhập — đăng xuất rồi đăng nhập lại và tick đủ quyền ở màn hình đồng ý; <b>(2)</b> project Google Cloud chưa bật <b>Google Drive API</b> — vào console.cloud.google.com → APIs &amp; Services → Library → bật “Google Drive API” rồi Sync lại.";
+          // Đợt profile 04/12 (§4 spec): lỗi 403 chỉ hiện trạng thái
+          // ngắn, không còn giải thích nguyên nhân (API chưa bật /
+          // thiếu quyền / giới hạn lượt gọi) — cả 3 nhánh cũ (chưa bật
+          // API, thiếu quyền, giới hạn lượt gọi) lẫn trường hợp 403
+          // khác đều trả cùng một câu này.
+          return "Chưa đồng bộ được (lỗi 403).";
         }
         return "Drive trả lỗi " + status + (gmsg ? ": " + esc(gmsg) : "");
       }
@@ -6965,7 +6989,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             setDriveStatus("<b>Đã tự đồng bộ lên Drive</b> lúc " + fmtSavedAt(Date.now()) + ".", false);
           }).catch(function () {
             driveState.busy = false;
-            setDriveStatus("Tự đồng bộ lên Drive chưa được — mở menu hồ sơ ở góc phải trên cùng rồi bấm “Sync ngay lên Drive” để thử lại; tiến độ trên máy này vẫn an toàn.", true);
+            setDriveStatus("Tự đồng bộ lên Drive chưa được — mở tab Hồ sơ rồi bấm “Sync ngay lên Drive” để thử lại; tiến độ trên máy này vẫn an toàn.", true);
           });
         }, 4000);
       }
@@ -7147,6 +7171,8 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // ---------- nút đồng bộ Drive + sao lưu ----------
       var gInBtn = $("googleSignInBtn");
       if (gInBtn) gInBtn.addEventListener("click", function () { driveSignIn(); });
+      var pInBtn = $("profileSignInBtn");
+      if (pInBtn) pInBtn.addEventListener("click", function () { driveSignIn(); });
       var gOutBtn = $("googleSignOutBtn");
       if (gOutBtn) gOutBtn.addEventListener("click", driveSignOut);
       var gSyncBtn = $("driveSyncBtn");
@@ -7158,7 +7184,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         if (bs) bs.innerHTML = "<b>Đã tải file sao lưu JSON</b> — kèm toàn bộ từ vựng và tiến độ SM-2 hiện tại. Nếu trình duyệt không hiện file tải về, dùng nút “Xuất kèm tiến độ (.json)” ở dưới — cùng một nội dung.";
       });
       renderDriveUI();
-      // ---------- cài đặt dịch trong menu profile ----------
+      // ---------- cài đặt dịch trong tab Hồ sơ ----------
       function setTranslateSettingsStatus(html, isErr) {
         var el = $("translateSettingsStatus"); if (!el) return;
         el.className = "transfer-status" + (isErr ? " err" : "");
@@ -7224,28 +7250,13 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         });
       }
       initTranslateSettings();
-      // ---------- menu hồ sơ thả xuống (góc phải trên cùng) ----------
-      var profileBtnEl = $("profileBtn"), profileMenuEl = $("profileMenu");
-      function closeProfileMenu() {
-        if (profileMenuEl) profileMenuEl.hidden = true;
-        if (profileBtnEl) profileBtnEl.setAttribute("aria-expanded", "false");
-        // Key đang gõ dở mà chưa lưu thì xóa khỏi ô (không để key nằm
-        // lại trong DOM sau khi đóng menu; key đã lưu thì ô vốn trống).
-        var gk = $("geminiKey"); if (gk) gk.value = "";
-        var dk = $("deeplKey"); if (dk) dk.value = "";
-      }
-      if (profileBtnEl && profileMenuEl) {
-        profileBtnEl.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var willOpen = profileMenuEl.hidden;
-          profileMenuEl.hidden = !willOpen;
-          profileBtnEl.setAttribute("aria-expanded", willOpen ? "true" : "false");
-        });
-        // Bấm bên trong menu (Sync / Tải JSON / trạng thái) không đóng
-        // menu, để người học thấy kết quả đồng bộ ngay trong menu.
-        profileMenuEl.addEventListener("click", function (e) { e.stopPropagation(); });
-        document.addEventListener("click", function () { closeProfileMenu(); });
-        document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeProfileMenu(); });
+      // ---------- nút hồ sơ ở header -> sang tab Hồ sơ (đợt profile 04/12) ----------
+      // Không còn dropdown: bấm avatar ở header thì chuyển sang
+      // tab Hồ sơ; nút Đăng nhập trong tab (profileSignInBtn) gọi
+      // driveSignIn() như nút Đăng nhập ở header (xem wiring ở trên).
+      var profileBtnEl = $("profileBtn");
+      if (profileBtnEl) {
+        profileBtnEl.addEventListener("click", function () { switchTab("profile"); });
       }
       // Mở trang: ưu tiên phiên cookie 7 ngày — token khôi phục còn
       // hạn thì tự đồng bộ Drive ngay, không cần xin token mới. Cookie
@@ -7260,7 +7271,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           if (driveState.restoredValid && driveState.token) { pullMergePush(); return; }
           if (driveState.sessionPending) {
             renderDriveUI();
-            setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm <b>Đăng nhập</b> trong menu hồ sơ để khôi phục.", true);
+            setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm <b>Đăng nhập</b> ở tab Hồ sơ để khôi phục.", true);
           }
         }, 1200);
       });
