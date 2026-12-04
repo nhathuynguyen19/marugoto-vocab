@@ -676,7 +676,12 @@
       .grammar-box .g-sub { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 8px; line-height: 1.5; }
       .grammar-item { border-top: 1px solid var(--line); padding: 10px 0 4px; }
       .grammar-item:first-of-type { border-top: none; }
-      .grammar-item h3 { font-size: 14.5px; margin: 0 0 4px; }
+      .grammar-item h3 { font-size: 14.5px; margin: 0 0 4px; cursor: pointer; }
+      .grammar-item h3:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .grammar-item:not(.open) .grammar-formula,
+      .grammar-item:not(.open) .grammar-usage,
+      .grammar-item:not(.open) .grammar-examples,
+      .grammar-item:not(.open) .grammar-src { display: none; }
       .grammar-formula { font-size: 13.5px; background: var(--accent-soft); border-radius: 8px; padding: 6px 8px; margin: 0 0 4px; overflow-wrap: anywhere; }
       .grammar-usage { font-size: 13.5px; margin: 0 0 4px; line-height: 1.5; }
       .grammar-examples { margin: 4px 0 6px 18px; font-size: 14px; line-height: 1.7; }
@@ -6287,6 +6292,13 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       // từ trang bài học. Hiện chỉ có A2-3 L5–L8 (18 điểm); bài khác hiện
       // dòng "chưa có dữ liệu" chứ không bịa ngữ pháp.
       var lastGrammarKey = null;
+      // Trang thai mo/gon cua tung diem ngu phap trong phien (chi trong
+      // phien, khong luu qua tai lai trang): khoa "khoa/bai/trang/tieu
+      // de" -> true (dang mo); khong co trong map nghia la thu gon (mac
+      // dinh). Chi doi khi bam tieu de; renderGrammar() ve lai (doi bai,
+      // du lieu ve) thi ap lai trang thai da luu. Khong dong den
+      // lastGrammarKey: bam tieu de khong ep ve lai toan bo.
+      var grammarOpen = {};
       function grammarScope() {
         if (state.reviewOnly && state.reviewScope) return { course: state.reviewScope.course, lesson: state.reviewScope.lesson };
         return { course: state.course, lesson: state.lesson };
@@ -6335,8 +6347,30 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
             var lh = document.createElement("p"); lh.className = "grammar-lesson"; lh.textContent = l.name; box.appendChild(lh);
           }
           pts.forEach(function (g) {
-            var item = document.createElement("div"); item.className = "grammar-item";
-            var h = document.createElement("h3"); h.textContent = g.title || g.page || "Ngữ pháp"; item.appendChild(h);
+            var gkey = sc.course + "/" + l.name + "/" + (g.page || "") + "/" + (g.title || "");
+            var baseTitle = g.title || g.page || "Ngữ pháp";
+            var isOpen = !!grammarOpen[gkey];
+            var item = document.createElement("div"); item.className = isOpen ? "grammar-item open" : "grammar-item";
+            var h = document.createElement("h3");
+            h.textContent = (isOpen ? "▾ " : "▸ ") + baseTitle;
+            h.setAttribute("role", "button");
+            h.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            h.tabIndex = 0;
+            h.onclick = function () {
+              var nowOpen = !grammarOpen[gkey];
+              if (nowOpen) grammarOpen[gkey] = true; else delete grammarOpen[gkey];
+              item.className = nowOpen ? "grammar-item open" : "grammar-item";
+              h.textContent = (nowOpen ? "▾ " : "▸ ") + baseTitle;
+              h.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+            };
+            h.onkeydown = function (e) {
+              var k = (e && (e.key || e.keyCode)) || "";
+              if (k === "Enter" || k === " " || k === 13 || k === 32) {
+                if (e && e.preventDefault) e.preventDefault();
+                h.onclick();
+              }
+            };
+            item.appendChild(h);
             if (g.formula) { var f = document.createElement("p"); f.className = "grammar-formula"; f.textContent = g.formula; item.appendChild(f); }
             if (g.usage) { var u = document.createElement("p"); u.className = "grammar-usage"; u.textContent = g.usage; item.appendChild(u); }
             var exs = g.examples || [];
