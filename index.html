@@ -788,10 +788,10 @@
       .pm-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
       .pm-btn[hidden] { display: none; }
       .pm-btn:disabled { opacity: 0.45; cursor: default; }
-      /* Màn hình hẹp: 6 tab + nút Đăng nhập chen một hàng thì tab cuối
+      /* Màn hình hẹp: 5 tab + nút Đăng nhập chen một hàng thì tab cuối
          (“Hồ sơ”) bị nút Đăng nhập đè lên, không bấm được. Cho
          navbar xuống hai hàng: hàng trên là nút Đăng nhập / hồ sơ nằm
-         sát phải, hàng dưới là 6 tab chia đều hết chiều ngang. */
+         sát phải, hàng dưới là 5 tab chia đều hết chiều ngang. */
       @media (max-width: 640px) {
         .navbar { flex-wrap: wrap; row-gap: 6px; }
         .profile-wrap { order: 1; margin-left: auto; }
@@ -3448,7 +3448,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         var top = document.createElement("div"); top.className = "wd-top";
         var wEl = document.createElement("span"); wEl.className = "wd-word jp"; wEl.textContent = x.w;
         top.appendChild(wEl);
-        if (x.r && x.r !== x.w) {
+        if (x.r) {
           var rEl = document.createElement("span"); rEl.className = "wd-reading jp"; rEl.textContent = x.r;
           top.appendChild(rEl);
         }
@@ -6450,6 +6450,12 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
       function applyHashToTab() {
         var h = "";
         try { h = (typeof window !== "undefined" && window.location && window.location.hash) ? window.location.hash : ""; } catch (e) { h = ""; }
+        // #/data (tab Dữ liệu cũ đã xoá) chuyển hướng sang #/profile: viết lại URL
+        // bằng replaceState (không thêm mục lịch sử), rồi chạy tiếp logic cũ.
+        if (h === "#/data") {
+          try { if (typeof window !== "undefined" && window.history && window.history.replaceState) window.history.replaceState(null, "", "#/profile"); } catch (e) {}
+          h = "#/profile";
+        }
         var tab = HASH_TABS[h] || "hoc";
         if (tab === currentTab) return; // đã đúng tab rồi, không render lại thừa
         switchTab(tab, false);
