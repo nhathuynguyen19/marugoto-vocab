@@ -6303,7 +6303,7 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
           box.appendChild(p0);
           return;
         }
-        var key = sc.course + "/" + (sc.lesson || "");
+        var key = sc.course + "/" + (sc.lesson || "") + "/" + (typeof GRAMMAR_DATA !== "undefined" && GRAMMAR_DATA && Array.isArray(GRAMMAR_DATA.courses) ? "1" : "0");
         if (key === lastGrammarKey) return;
         lastGrammarKey = key;
         box.innerHTML = "";
@@ -6317,7 +6317,14 @@ var KVG_DATA = {"あ":{"p":["M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,2
         });
         if (!wanted.length || !wanted.some(function (l) { return (l.grammar || []).length; })) {
           var p = document.createElement("p"); p.className = "g-sub";
-          p.textContent = (sc.lesson === "all" ? "Khóa " + sc.course : "Bài " + sc.lesson + " (" + sc.course + ")") + " chưa có dữ liệu ngữ pháp — dữ liệu hiện chỉ có A2-3 L5–L8 (18 điểm, crawl từ Minato).";
+          var gsumParts = [];
+          data.forEach(function (c) {
+            var gn = 0;
+            (c.lessons || []).forEach(function (l) { gn += (l.grammar || []).length; });
+            if (gn > 0) gsumParts.push(c.code + " (" + gn + " điểm)");
+          });
+          var gsum = gsumParts.length ? "dữ liệu hiện có " + gsumParts.join(", ") + "." : "dữ liệu hiện chỉ có A2-3 L5–L8 (18 điểm, crawl từ Minato).";
+          p.textContent = (sc.lesson === "all" ? "Khóa " + sc.course : "Bài " + sc.lesson + " (" + sc.course + ")") + " chưa có dữ liệu ngữ pháp — " + gsum;
           box.appendChild(p);
           return;
         }
