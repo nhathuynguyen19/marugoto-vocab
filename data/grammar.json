@@ -1,8 +1,8 @@
 {
   "format": "marugoto-grammar-data",
   "version": 1,
-  "exportedAt": "2026-12-04T20:01:21+07:00",
-  "note": "Du lieu ngu phap RIENG, khong tron vao tu vung. Hien chi co A2-3 L5-L8: 18 diem, chuyen tu file du-lieu-ngu-phap-marugoto-2026-12-01.json (crawl Minato dung quy tac mui ten vang 2026-11-30). Moi diem: page, title, url, formula, usage, examples (cau mau lay dung tu trang bai hoc; gom ca cau co ban va hoi thoai). Phan 'Discover the rule' rieng chua tach - can crawl Minato them. Cac khoa/bai khac dang trong, cho crawl. | Build 2026-12-04T15:19:03+07:00: gộp 72 điểm ngữ pháp staging. | Build 2026-12-04T20:01:21+07:00: gộp 0 điểm ngữ pháp staging.",
+  "exportedAt": "2026-12-05T22:34:40+07:00",
+  "note": "Du lieu ngu phap RIENG, khong tron vao tu vung. Hien chi co A2-3 L5-L8: 18 diem, chuyen tu file du-lieu-ngu-phap-marugoto-2026-12-01.json (crawl Minato dung quy tac mui ten vang 2026-11-30). Moi diem: page, title, url, formula, usage, examples (cau mau lay dung tu trang bai hoc; gom ca cau co ban va hoi thoai). Phan 'Discover the rule' rieng chua tach - can crawl Minato them. Cac khoa/bai khac dang trong, cho crawl. | Build 2026-12-04T15:19:03+07:00: gộp 72 điểm ngữ pháp staging. | Build 2026-12-04T20:01:21+07:00: gộp 0 điểm ngữ pháp staging. | Build 2026-12-05T22:34:40+07:00: gộp 23 điểm ngữ pháp staging, 0 liên kết.",
   "courses": [
     {
       "code": "A1-1",
@@ -13,6 +13,7 @@
           "name": "L1 Katsudoo",
           "grammar": [
             {
+              "id": "g-1bffb4c5-d198-46c9-a111-3be27bb3b3de",
               "page": "4-1",
               "title": "4-1 — Chào hỏi theo thời điểm và hoàn cảnh",
               "url": "https://www.marugoto-online.jp/a1/course/4-1/?course_id=KC26_MGRS_A101_EN01",
@@ -42,6 +43,7 @@
           "name": "L2 Katsudoo",
           "grammar": [
             {
+              "id": "g-2f4c50e2-37a8-4a98-bd31-2287d57237a2",
               "page": "17-3",
               "title": "17-3 — [Động từ thể て] + ください — nhờ vả lịch sự",
               "url": "https://www.marugoto-online.jp/a1/course/17-3/?course_id=KC26_MGRS_A101_EN01",
@@ -59,6 +61,7 @@
               ]
             },
             {
+              "id": "g-6018ab56-2034-48e2-afdf-a03c05d7077e",
               "page": "17-2",
               "title": "17-2 — います / いません — có/không có (người, động vật)",
               "url": "https://www.marugoto-online.jp/a1/course/17-2/?course_id=KC26_MGRS_A101_EN01",
@@ -72,6 +75,7 @@
               ]
             },
             {
+              "id": "g-fcf2d104-e48e-44cb-ab94-c9c3c2691878",
               "page": "19-1",
               "title": "19-1 — ～って どういう いみですか — hỏi nghĩa của một từ",
               "url": "https://www.marugoto-online.jp/a1/course/19-1/?course_id=KC26_MGRS_A101_EN01",
@@ -82,6 +86,7 @@
               ]
             },
             {
+              "id": "g-35d79323-2fe5-486b-ac2b-67eeade403eb",
               "page": "19-1",
               "title": "19-1 — ～を はじめます / ～を おわります — bắt đầu/kết thúc (giờ học)",
               "url": "https://www.marugoto-online.jp/a1/course/19-1/?course_id=KC26_MGRS_A101_EN01",
@@ -102,6 +107,7 @@
           "name": "L3 Katsudoo",
           "grammar": [
             {
+              "id": "g-f67b1868-8b7e-4982-8684-603dfb6b26ff",
               "page": "30-1",
               "title": "30-1 — わたしは [tên] です。 — Tôi là…",
               "url": "https://www.marugoto-online.jp/a1/course/30-1/?course_id=KC26_MGRS_A101_EN01",
@@ -112,6 +118,7 @@
               ]
             },
             {
+              "id": "g-8576d874-8e64-4061-b0cb-099bbde7df84",
               "page": "30-1",
               "title": "30-1 — わたしは [ngôn ngữ] が できます。 — Tôi biết (nói được) tiếng…",
               "url": "https://www.marugoto-online.jp/a1/course/30-1/?course_id=KC26_MGRS_A101_EN01",
@@ -126,6 +133,7 @@
               ]
             },
             {
+              "id": "g-ea27926e-925b-4361-81e5-70b0c54ea814",
               "page": "30-1",
               "title": "30-1 — わたしも [nghề] です。 — Tôi cũng là…",
               "url": "https://www.marugoto-online.jp/a1/course/30-1/?course_id=KC26_MGRS_A101_EN01",
@@ -136,6 +144,7 @@
               ]
             },
             {
+              "id": "g-924d30f6-45a6-4ab2-9e1e-d402c7c97a96",
               "page": "34-2",
               "title": "34-2 — どちらから (ですか) / [nước] です — hỏi và trả lời quê quán",
               "url": "https://www.marugoto-online.jp/a1/course/34-2/?course_id=KC26_MGRS_A101_EN01",
@@ -147,6 +156,7 @@
               ]
             },
             {
+              "id": "g-56425ae9-2bb7-45ef-b593-5945e6964a51",
               "page": "42-1",
               "title": "42-1 — おしごとは (なんですか) / [nghề] です — hỏi và trả lời nghề nghiệp",
               "url": "https://www.marugoto-online.jp/a1/course/42-1/?course_id=KC26_MGRS_A101_EN01",
@@ -159,6 +169,7 @@
               ]
             },
             {
+              "id": "g-e6b9fbb1-a11c-4052-b8ec-eced9324c0f1",
               "page": "33-1",
               "title": "33-1 — はじめまして。…です。あのう、おなまえは？…ですね。どうぞ よろしく。 — khuôn mẫu tự giới thiệu lần đầu gặp",
               "url": "https://www.marugoto-online.jp/a1/course/33-1/?course_id=KC26_MGRS_A101_EN01",
@@ -178,6 +189,7 @@
           "name": "L3 Rikai",
           "grammar": [
             {
+              "id": "g-f811666b-71d7-46ca-81d4-df8400d41c05",
               "page": "244-1",
               "title": "244-1 — N1 は N2 です。/じゃないです。/ですか。 — N1 là N2",
               "url": "https://www.marugoto-online.jp/a1/course/244-1/?course_id=KC26_MGRS_A101_EN01",
@@ -188,6 +200,7 @@
               ]
             },
             {
+              "id": "g-e656a39b-9223-40fc-8b0e-4c90a5c9b6f7",
               "page": "248-1",
               "title": "248-1 — N1 (Person) は N2 (Language) が できます。/できません。/できますか。 — Ai có thể nói được ngôn ngữ nào",
               "url": "https://www.marugoto-online.jp/a1/course/248-1/?course_id=KC26_MGRS_A101_EN01",
@@ -198,6 +211,7 @@
               ]
             },
             {
+              "id": "g-b7e6da80-1a4e-4000-985b-3103900f87d4",
               "page": "251-1",
               "title": "251-1 — わたし も N です。 / わたし は N (Language) も できます。 — Cũng (も)",
               "url": "https://www.marugoto-online.jp/a1/course/251-1/?course_id=KC26_MGRS_A101_EN01",
@@ -213,6 +227,7 @@
           "name": "L4 Katsudoo",
           "grammar": [
             {
+              "id": "g-c9236f1d-682a-4373-adc6-836e8c999c05",
               "page": "50-1",
               "title": "50-1 — かぞくは [A]と [B]と [C]です。 — Liệt kê thành viên gia đình",
               "url": "https://www.marugoto-online.jp/a1/course/50-1/?course_id=KC26_MGRS_A101_EN01",
@@ -223,6 +238,7 @@
               ]
             },
             {
+              "id": "g-36506658-a3fc-46ef-9d08-bb15c9365a1f",
               "page": "50-1",
               "title": "50-1 — [người]は [nơi chốn]に すんでいます。 — Ai đó sống ở đâu",
               "url": "https://www.marugoto-online.jp/a1/course/50-1/?course_id=KC26_MGRS_A101_EN01",
@@ -233,6 +249,7 @@
               ]
             },
             {
+              "id": "g-64f8e40e-c444-4c0f-9f05-6f627f18148b",
               "page": "50-1",
               "title": "50-1 — [người]の [danh từ]は [số]さいです。 — Nói tuổi",
               "url": "https://www.marugoto-online.jp/a1/course/50-1/?course_id=KC26_MGRS_A101_EN01",
@@ -243,6 +260,7 @@
               ]
             },
             {
+              "id": "g-cd7d1da9-b281-41bc-b166-a517ebb2c442",
               "page": "57-1",
               "title": "57-1 — わたしの かぞくは [số]にんです。 — Gia đình tôi có mấy người",
               "url": "https://www.marugoto-online.jp/a1/course/57-1/?course_id=KC26_MGRS_A101_EN01",
@@ -253,6 +271,7 @@
               ]
             },
             {
+              "id": "g-1ea1045e-8d62-4de8-9c8d-244a1975bac5",
               "page": "62-2",
               "title": "62-2 — この ひとは だれですか。/ おいくつですか。/ どこに すんでますか。/ おしごとは？ — Hỏi về người khác",
               "url": "https://www.marugoto-online.jp/a1/course/62-2/?course_id=KC26_MGRS_A101_EN01",
@@ -263,6 +282,7 @@
               ]
             },
             {
+              "id": "g-091a03b6-8fa0-4473-882b-cf08174e8177",
               "page": "68-1",
               "title": "68-1 — Cách gọi người nhà của người khác (lịch sự) — khác với gọi người nhà của mình",
               "url": "https://www.marugoto-online.jp/a1/course/68-1/?course_id=KC26_MGRS_A101_EN01",
@@ -286,6 +306,7 @@
           "name": "L4 Rikai",
           "grammar": [
             {
+              "id": "g-b06df631-2068-454f-8a8e-77b776c69ffc",
               "page": "265-1",
               "title": "265-1 — N1 と N2 (と N3 …) — N1 và N2",
               "url": "https://www.marugoto-online.jp/a1/course/265-1/?course_id=KC26_MGRS_A101_EN01",
@@ -294,6 +315,7 @@
               "examples": []
             },
             {
+              "id": "g-5fe87ee9-507b-4144-9ab2-9b3fc941f2b4",
               "page": "267-1",
               "title": "267-1 — N1 (Person) は N2 (Place) に すんで います。 — Ai sống ở đâu",
               "url": "https://www.marugoto-online.jp/a1/course/267-1/?course_id=KC26_MGRS_A101_EN01",
@@ -302,6 +324,7 @@
               "examples": []
             },
             {
+              "id": "g-47f0b41d-40ef-4e17-aaa2-30ed249795e4",
               "page": "270-1",
               "title": "270-1 — N1 の N2 — N1 của N2",
               "url": "https://www.marugoto-online.jp/a1/course/270-1/?course_id=KC26_MGRS_A101_EN01",
@@ -315,6 +338,7 @@
           "name": "L5 Katsudoo",
           "grammar": [
             {
+              "id": "g-005fa7e1-0972-4fc4-8900-5e9d07aef995",
               "page": "69-1",
               "title": "69-1 — [món ăn]が すきです。/ [món ăn]は すきじゃないです。 — Thích / không thích món gì",
               "url": "https://www.marugoto-online.jp/a1/course/69-1/?course_id=KC26_MGRS_A101_EN01",
@@ -326,6 +350,7 @@
               ]
             },
             {
+              "id": "g-557a2135-f2c8-4a78-a1e6-2338203e9b24",
               "page": "69-1",
               "title": "69-1 — [món ăn]を たべます。/ [đồ uống]を よく のみます。 — Ăn / thường uống gì",
               "url": "https://www.marugoto-online.jp/a1/course/69-1/?course_id=KC26_MGRS_A101_EN01",
@@ -337,6 +362,7 @@
               ]
             },
             {
+              "id": "g-4ee973e0-3d6c-4afe-8d3a-024a1728c237",
               "page": "88-1",
               "title": "88-1 — [món ăn]は あまり ～ません — Ít khi ăn/uống gì",
               "url": "https://www.marugoto-online.jp/a1/course/88-1/?course_id=KC26_MGRS_A101_EN01",
@@ -348,6 +374,7 @@
               ]
             },
             {
+              "id": "g-8c14d806-39fd-4639-b8b4-401efcb85a25",
               "page": "74-1",
               "title": "74-1 — なにが すきですか。/ すきな料理はなんですか。 — Bạn thích món gì? / Món ăn yêu thích là gì?",
               "url": "https://www.marugoto-online.jp/a1/course/74-1/?course_id=KC26_MGRS_A101_EN01",
@@ -359,6 +386,7 @@
               ]
             },
             {
+              "id": "g-25449172-a915-4c3f-bbbc-95f26d1e7087",
               "page": "82-1",
               "title": "82-1 — Mẫu mời đồ uống — Mời / từ chối đồ uống",
               "url": "https://www.marugoto-online.jp/a1/course/82-1/?course_id=KC26_MGRS_A101_EN01",
@@ -373,6 +401,7 @@
               ]
             },
             {
+              "id": "g-c2d7263c-ac62-4995-b313-8e9d9b339879",
               "page": "88-1",
               "title": "88-1 — Mẫu hỏi thói quen ăn sáng — Hỏi thói quen ăn sáng",
               "url": "https://www.marugoto-online.jp/a1/course/88-1/?course_id=KC26_MGRS_A101_EN01",
@@ -391,6 +420,7 @@
           "name": "L5 Rikai",
           "grammar": [
             {
+              "id": "g-55a3571a-279d-45e7-877e-643af6d34318",
               "page": "284-1",
               "title": "284-1 — N (Food/Drink) が すき です。 / N は すき じゃないです。 — Thích đồ ăn/thức uống",
               "url": "https://www.marugoto-online.jp/a1/course/284-1/?course_id=KC26_MGRS_A101_EN01",
@@ -399,6 +429,7 @@
               "examples": []
             },
             {
+              "id": "g-1d884bcc-5dce-4c48-90ec-48de2c417184",
               "page": "288-1",
               "title": "288-1 — N を V ます。 — Tân ngữ を",
               "url": "https://www.marugoto-online.jp/a1/course/288-1/?course_id=KC26_MGRS_A101_EN01",
@@ -407,6 +438,7 @@
               "examples": []
             },
             {
+              "id": "g-86273c2e-5517-4bc4-bd5b-389337c445b9",
               "page": "290-1",
               "title": "290-1 — よく V ます。 / あまり V ません。 — Tần suất",
               "url": "https://www.marugoto-online.jp/a1/course/290-1/?course_id=KC26_MGRS_A101_EN01",
@@ -420,6 +452,7 @@
           "name": "L6 Katsudoo",
           "grammar": [
             {
+              "id": "g-70b38d9a-71ba-4bc7-ab9c-acb449f02742",
               "page": "93-1",
               "title": "93-1 — すきな [món]は [món ăn]です。 — Món yêu thích là gì",
               "url": "https://www.marugoto-online.jp/a1/course/93-1/?course_id=KC26_MGRS_A101_EN01",
@@ -430,6 +463,7 @@
               ]
             },
             {
+              "id": "g-95032f06-2e51-4ddc-9d90-2ddb41e78a8c",
               "page": "93-1",
               "title": "93-1 — [nơi chốn]で [món ăn]を たべます。 — Ăn gì ở đâu",
               "url": "https://www.marugoto-online.jp/a1/course/93-1/?course_id=KC26_MGRS_A101_EN01",
@@ -440,6 +474,7 @@
               ]
             },
             {
+              "id": "g-8324e0f8-9902-4d7e-a3c3-78e1fcbde03c",
               "page": "93-1",
               "title": "93-1 — あの [quán]は おいしいです。 — Quán kia ngon",
               "url": "https://www.marugoto-online.jp/a1/course/93-1/?course_id=KC26_MGRS_A101_EN01",
@@ -450,6 +485,7 @@
               ]
             },
             {
+              "id": "g-b12f371d-1d83-4d05-9a6d-94f0f3340716",
               "page": "111-2",
               "title": "111-2 — [món] を [ひとつ/ふたつ/みっつ] ください。 — Gọi món theo số lượng",
               "url": "https://www.marugoto-online.jp/a1/course/111-2/?course_id=KC26_MGRS_A101_EN01",
@@ -461,6 +497,7 @@
               ]
             },
             {
+              "id": "g-f3f6eb85-2165-43ef-b32c-8481ec64b4a0",
               "page": "103-1",
               "title": "103-1 — きょうは どこで たべますか。/ あの みせで たべましょう。 — Rủ nhau đi ăn trưa ở đâu",
               "url": "https://www.marugoto-online.jp/a1/course/103-1/?course_id=KC26_MGRS_A101_EN01",
@@ -475,6 +512,7 @@
               ]
             },
             {
+              "id": "g-9c83a593-2beb-42ec-97c9-3a340c274885",
               "page": "114-1",
               "title": "114-1 — Mẫu gọi món — Gọi món ở quán",
               "url": "https://www.marugoto-online.jp/a1/course/114-1/?course_id=KC26_MGRS_A101_EN01",
@@ -493,6 +531,7 @@
           "name": "L6 Rikai",
           "grammar": [
             {
+              "id": "g-f4cbcd65-7fc1-4e0f-bcf7-b8a6f49deb79",
               "page": "307-1",
               "title": "307-1 — すきな N1 は N2 です。 — Thứ yêu thích là gì",
               "url": "https://www.marugoto-online.jp/a1/course/307-1/?course_id=KC26_MGRS_A101_EN01",
@@ -501,6 +540,7 @@
               "examples": []
             },
             {
+              "id": "g-0fca7145-be79-4c66-ba75-d9311bd70061",
               "page": "310-1",
               "title": "310-1 — N (Place) で V ます。 — Nơi diễn ra hành động",
               "url": "https://www.marugoto-online.jp/a1/course/310-1/?course_id=KC26_MGRS_A101_EN01",
@@ -509,6 +549,7 @@
               "examples": []
             },
             {
+              "id": "g-a6892a25-93d9-44fd-918f-bb152f2599e1",
               "page": "312-1",
               "title": "312-1 — N は イA－い です。 / N は イA－く ないです。 — Tính từ đuôi い",
               "url": "https://www.marugoto-online.jp/a1/course/312-1/?course_id=KC26_MGRS_A101_EN01",
@@ -522,6 +563,7 @@
           "name": "L7 Katsudoo",
           "grammar": [
             {
+              "id": "g-b66fc585-7683-4155-8861-32db0758bb93",
               "page": "119-1",
               "title": "119-1 — [nơi chốn]に [vật]が あります。 — Có vật gì ở đâu",
               "url": "https://www.marugoto-online.jp/a1/course/119-1/?course_id=KC26_MGRS_A101_EN01",
@@ -532,6 +574,7 @@
               ]
             },
             {
+              "id": "g-a4fb3da9-66fd-4af8-bcec-28a2ead9ad3b",
               "page": "119-1",
               "title": "119-1 — [nơi chốn]に [người/vật sống]が います。 — Có ai/con gì ở đâu",
               "url": "https://www.marugoto-online.jp/a1/course/119-1/?course_id=KC26_MGRS_A101_EN01",
@@ -542,6 +585,7 @@
               ]
             },
             {
+              "id": "g-c1622c85-32e0-499d-a607-310c5fc72472",
               "page": "119-1",
               "title": "119-1 — [vật]が [số]つ あります。 — Có mấy cái",
               "url": "https://www.marugoto-online.jp/a1/course/119-1/?course_id=KC26_MGRS_A101_EN01",
@@ -552,6 +596,7 @@
               ]
             },
             {
+              "id": "g-25350b2e-0fce-4cf5-881e-853a4d235da4",
               "page": "119-1",
               "title": "119-1 — わたしの いえは [tính từ]です。 — Nhà tôi thì…",
               "url": "https://www.marugoto-online.jp/a1/course/119-1/?course_id=KC26_MGRS_A101_EN01",
@@ -562,6 +607,7 @@
               ]
             },
             {
+              "id": "g-68c87a89-bde6-4194-bac9-e6693f20de39",
               "page": "119-1",
               "title": "119-1 — [người]は [người]と すんで います。 — Ai sống cùng ai",
               "url": "https://www.marugoto-online.jp/a1/course/119-1/?course_id=KC26_MGRS_A101_EN01",
@@ -572,6 +618,7 @@
               ]
             },
             {
+              "id": "g-9771251b-4ab1-41b1-9997-102ba89a9bc9",
               "page": "136-1",
               "title": "136-1 — [nơi chốn]には [vật]が [số]あります。/ [vật]も あります。/ [vật]は ありません。 — Trong nhà có…/cũng có…/không có…",
               "url": "https://www.marugoto-online.jp/a1/course/136-1/?course_id=KC26_MGRS_A101_EN01",
@@ -587,6 +634,7 @@
           "name": "L7 Rikai",
           "grammar": [
             {
+              "id": "g-ac2be56f-3fc5-488f-bdfb-43fbdd1e7c5d",
               "page": "328-1",
               "title": "328-1 — N1 (Place) に N2 (Inanimate) が あります。 — Có vật ở đâu",
               "url": "https://www.marugoto-online.jp/a1/course/328-1/?course_id=KC26_MGRS_A101_EN01",
@@ -595,6 +643,7 @@
               "examples": []
             },
             {
+              "id": "g-3884568c-16ea-406f-b2a4-0201374b03ed",
               "page": "330-1",
               "title": "330-1 — N1 (Place) に N2 (Living) が います。 — Có người/vật sống ở đâu",
               "url": "https://www.marugoto-online.jp/a1/course/330-1/?course_id=KC26_MGRS_A101_EN01",
@@ -603,6 +652,7 @@
               "examples": []
             },
             {
+              "id": "g-a3d8c17d-9d75-466e-9bcb-dcfc355749fb",
               "page": "334-1",
               "title": "334-1 — N は イA－い です。 — Tính từ đuôi い (ôn lại)",
               "url": "https://www.marugoto-online.jp/a1/course/334-1/?course_id=KC26_MGRS_A101_EN01",
@@ -611,6 +661,7 @@
               "examples": []
             },
             {
+              "id": "g-5e8fa959-2adf-4b30-b36b-2f9bc1a2bf1a",
               "page": "334-1",
               "title": "334-1 — N1 (People) は N2 (People) と すんで います。 — Sống cùng với ai",
               "url": "https://www.marugoto-online.jp/a1/course/334-1/?course_id=KC26_MGRS_A101_EN01",
@@ -624,6 +675,7 @@
           "name": "L8 Katsudoo",
           "grammar": [
             {
+              "id": "g-4c59e64e-1fd6-49fb-8757-cc43743494f6",
               "page": "143-1",
               "title": "143-1 — [vật]は [nơi chốn]の [うえ/なか/した/よこ]です。 — Vật ở đâu (trên/trong/dưới/bên cạnh)",
               "url": "https://www.marugoto-online.jp/a1/course/143-1/?course_id=KC26_MGRS_A101_EN01",
@@ -634,6 +686,7 @@
               ]
             },
             {
+              "id": "g-27f88f47-4b43-4f6d-a9fd-5d61d7b18b7d",
               "page": "150-1",
               "title": "150-1 — [vật]は どこですか。/ [nơi chốn]の[vị trí]に おねがいします。/ [nơi chốn]の[vị trí]ですね。 — Hỏi/nhờ đặt đồ ở đâu",
               "url": "https://www.marugoto-online.jp/a1/course/150-1/?course_id=KC26_MGRS_A101_EN01",
@@ -646,6 +699,7 @@
               ]
             },
             {
+              "id": "g-808fc4bb-e210-4e26-867c-cfefe5555461",
               "page": "164-1",
               "title": "164-1 — ここは [phòng]です。 — Đây là phòng…",
               "url": "https://www.marugoto-online.jp/a1/course/164-1/?course_id=KC26_MGRS_A101_EN01",
@@ -657,6 +711,7 @@
               ]
             },
             {
+              "id": "g-43c16d98-a77a-4b0e-8ec4-0a878383a916",
               "page": "155-2",
               "title": "155-2 — Mẫu chào hỏi khi đến nhà — Chào hỏi khi đến nhà / uống trà / hỏi nhà vệ sinh",
               "url": "https://www.marugoto-online.jp/a1/course/155-2/?course_id=KC26_MGRS_A101_EN01",
@@ -681,6 +736,7 @@
           "name": "L8 Rikai",
           "grammar": [
             {
+              "id": "g-830065a7-49ee-40bb-bc04-62eb17812925",
               "page": "353-1",
               "title": "353-1 — N1 は N2 の うえ/した/なか/よこ です。 — Vị trí của vật",
               "url": "https://www.marugoto-online.jp/a1/course/353-1/?course_id=KC26_MGRS_A101_EN01",
@@ -696,6 +752,7 @@
           "name": "L9 Katsudoo",
           "grammar": [
             {
+              "id": "g-14c24488-95be-4f35-a4d7-760d7339efb4",
               "page": "172-1",
               "title": "172-1 — [người]は [giờ]に おきます。 — Ai thức dậy lúc mấy giờ",
               "url": "https://www.marugoto-online.jp/a1/course/172-1/?course_id=KC26_MGRS_A101_EN01",
@@ -706,6 +763,7 @@
               ]
             },
             {
+              "id": "g-7ab5ba3f-a9f0-4a18-b1d6-5030402b37fa",
               "page": "172-1",
               "title": "172-1 — [người]は [giờ]に ねます。 — Ai đi ngủ lúc mấy giờ",
               "url": "https://www.marugoto-online.jp/a1/course/172-1/?course_id=KC26_MGRS_A101_EN01",
@@ -716,6 +774,7 @@
               ]
             },
             {
+              "id": "g-5b60a25a-cd6b-4eee-817a-05398ddced36",
               "page": "186-1",
               "title": "186-1 — Mẫu hỏi về thời gian trong ngày — Hỏi về thời gian trong ngày / giờ giấc",
               "url": "https://www.marugoto-online.jp/a1/course/186-1/?course_id=KC26_MGRS_A101_EN01",
@@ -733,6 +792,7 @@
               ]
             },
             {
+              "id": "g-f8121d91-fd5b-46ac-b440-66c0e601799f",
               "page": "179-2",
               "title": "179-2 — Mẫu hỏi cuối tuần — Hỏi cuối tuần làm gì / hẹn nhau",
               "url": "https://www.marugoto-online.jp/a1/course/179-2/?course_id=KC26_MGRS_A101_EN01",
@@ -751,6 +811,7 @@
               ]
             },
             {
+              "id": "g-86238b6a-e8c8-4f7e-bdf1-06d399d44674",
               "page": "176-2",
               "title": "176-2 — [người]は [giờ]から [giờ]まで [việc]を します。 — Ai làm việc từ mấy giờ đến mấy giờ",
               "url": "https://www.marugoto-online.jp/a1/course/176-2/?course_id=KC26_MGRS_A101_EN01",
@@ -766,6 +827,7 @@
           "name": "L9 Rikai",
           "grammar": [
             {
+              "id": "g-eeba510f-2c1b-4371-9aff-6d95cf3e828d",
               "page": "370-1",
               "title": "370-1 — いま [Number] じ です。 / いま なんじ ですか。 — Mấy giờ rồi",
               "url": "https://www.marugoto-online.jp/a1/course/370-1/?course_id=KC26_MGRS_A101_EN01",
@@ -776,6 +838,7 @@
               ]
             },
             {
+              "id": "g-facac6e6-f387-4aa5-b86d-db688bedab9f",
               "page": "373-1",
               "title": "373-1 — [Time] じ に V ます。 / [Time] じ ごろ V ます。 (no に with ごろ) / なんじに V ますか。 / いつ V ますか。 — Làm gì lúc mấy giờ",
               "url": "https://www.marugoto-online.jp/a1/course/373-1/?course_id=KC26_MGRS_A101_EN01",
@@ -791,6 +854,7 @@
           "name": "L10 Katsudoo",
           "grammar": [
             {
+              "id": "g-941883f6-cee4-43c1-b9bf-73eab4f89d66",
               "page": "189-1",
               "title": "189-1 — [ngày/tháng]は [ngày tháng]です。 — Ngày… là ngày…",
               "url": "https://www.marugoto-online.jp/a1/course/189-1/?course_id=KC26_MGRS_A101_EN01",
@@ -801,6 +865,7 @@
               ]
             },
             {
+              "id": "g-cab41d24-9bb4-4df7-a2a6-fec5c9b1123e",
               "page": "189-1",
               "title": "189-1 — [sự kiện]は いつですか。 — Sự kiện diễn ra khi nào?",
               "url": "https://www.marugoto-online.jp/a1/course/189-1/?course_id=KC26_MGRS_A101_EN01",
@@ -811,6 +876,7 @@
               ]
             },
             {
+              "id": "g-bbe55352-c04c-4371-8ef2-4d2d0a92b4ff",
               "page": "189-1",
               "title": "189-1 — [sự kiện]は [ngày tháng]です。 — Sự kiện là vào ngày…",
               "url": "https://www.marugoto-online.jp/a1/course/189-1/?course_id=KC26_MGRS_A101_EN01",
@@ -821,6 +887,7 @@
               ]
             },
             {
+              "id": "g-fdb0d20b-808f-4922-972d-cd92ddbc55a7",
               "page": "200-1",
               "title": "200-1 — [ngày]は [lịch trình]です。 — Ngày đó làm gì",
               "url": "https://www.marugoto-online.jp/a1/course/200-1/?course_id=KC26_MGRS_A101_EN01",
@@ -831,6 +898,7 @@
               ]
             },
             {
+              "id": "g-649a3fc4-5f8d-4056-88af-f97cc5d6f531",
               "page": "204-2",
               "title": "204-2 — Mẫu chúc mừng sinh nhật — Chúc mừng sinh nhật",
               "url": "https://www.marugoto-online.jp/a1/course/204-2/?course_id=KC26_MGRS_A101_EN01",
@@ -848,6 +916,7 @@
               ]
             },
             {
+              "id": "g-3b04e599-ef17-4bce-9023-b6b0d1deb71d",
               "page": "198-2",
               "title": "198-2 — [ngày]は [lịch trình]です。 — Ngày đó làm gì",
               "url": "https://www.marugoto-online.jp/a1/course/198-2/?course_id=KC26_MGRS_A101_EN01",
@@ -863,6 +932,7 @@
           "name": "L10 Rikai",
           "grammar": [
             {
+              "id": "g-e5e05bcc-0c0b-46aa-a0c2-9b5d849846e5",
               "page": "391-1",
               "title": "391-1 — N1 (Starting time) から N2 (End time) まで です。 — Từ… đến… (thời gian)",
               "url": "https://www.marugoto-online.jp/a1/course/391-1/?course_id=KC26_MGRS_A101_EN01",
@@ -876,6 +946,7 @@
               ]
             },
             {
+              "id": "g-ea8aaf58-d615-4403-9b8b-c29a99b8e69d",
               "page": "395-1",
               "title": "395-1 — [Number] じかん V ます。 / なんじかん V ますか。 — Làm gì trong bao lâu",
               "url": "https://www.marugoto-online.jp/a1/course/395-1/?course_id=KC26_MGRS_A101_EN01",
@@ -890,6 +961,7 @@
               ]
             },
             {
+              "id": "g-9c4a92c3-488a-4679-a877-28d4e4b183f7",
               "page": "398-1",
               "title": "398-1 — いつ が いいですか。 / なんじ が いいですか。 / N (Word denoting time) が いいです。 / N は だめです。 / N は どうですか。 — Ngày/giờ nào thì tiện",
               "url": "https://www.marugoto-online.jp/a1/course/398-1/?course_id=KC26_MGRS_A101_EN01",
@@ -930,9 +1002,229 @@
       "name": "Marugoto A2-3 (Katsudoo & Rikai)",
       "lessons": [
         {
+          "name": "L1 Katsudoo",
+          "grammar": [
+            {
+              "id": "g-cf6142b2-379b-4713-93ec-d747e514e072",
+              "page": "3009-1",
+              "title": "3009-1 — N と いう いみ ／ N って いう いみ — giải thích ý nghĩa của một cái tên",
+              "url": "https://www.marugoto-online.jp/a2/course/3009-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "N と いう いみ ／ N って いう いみ",
+              "usage": "Dùng để giải thích ý nghĩa của một cái tên (N là cụm giải thích ý nghĩa). Trang viết: “This expression is used when explaining the meaning of a name.” Lưu ý trên trang: “\"って いう いみです\" is often used when talking.” và “*This expression is used for explaining not only the meaning of a name but also the meaning of a place.” (Mẫu ngữ pháp TRÍCH từ hộp “Find the rule” trên trang 3009-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "やさしい 子と いう いみ",
+                "けんこうな 人と いう いみ",
+                "あかるい 子って いう いみ",
+                "まじめな 人と いう いみ",
+                "東京は ひがしの まちと いう いみです。"
+              ]
+            },
+            {
+              "id": "g-106b8ed9-22e4-4044-93cc-01e1789b1c8a",
+              "page": "3011-1",
+              "title": "3011-1 — N1 と いう N2 — giải thích tên (công ty, thị trấn, nhà hàng…) mà người nghe chưa biết",
+              "url": "https://www.marugoto-online.jp/a2/course/3011-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "N1 と いう N2",
+              "usage": "Dùng để giải thích tên (công ty, thị trấn, nhà hàng…) mà người nghe chưa biết. Trang viết: “This expression is used when explaining about names of companies or towns that are unfamiliar to the listener.” (Mẫu ngữ pháp TRÍCH từ hộp “Find the rule” trên trang 3011-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "JFフーズ と いう 会社",
+                "さいたま と いう 町",
+                "はなび と いう レストラン",
+                "3人きょうだいの 1ばんめですから、いちろう と いう なまえ です。"
+              ]
+            },
+            {
+              "id": "g-9e505723-dfeb-46a2-ac21-c3c9286e2e94",
+              "page": "3018-1",
+              "title": "3018-1 — V-る／V-た ＋ N — động từ thể thường bổ nghĩa cho danh từ",
+              "url": "https://www.marugoto-online.jp/a2/course/3018-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-る／V-た ＋ N (plain form)",
+              "usage": "Động từ ở thể thường (hiện tại/tương lai -る hoặc quá khứ -た) đứng trước danh từ để bổ nghĩa cho danh từ đó. Trang viết: “This expression is used when adding some kind description about some thing, place or person.” (Mẫu ngữ pháp TRÍCH từ hộp “Find the rule” trên trang 3018-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "みました → みた えいが",
+                "かいました → かった もの",
+                "よみます → よむ さっか",
+                "（いったことが）あります → （いったことが）ある くに",
+                "さいきん 見た えいがは 「ボリウッドスター」です。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L2 Katsudoo",
+          "grammar": [
+            {
+              "id": "g-423c3152-cdd5-440f-bed2-aa778845f453",
+              "page": "3031-1",
+              "title": "3031-1 — V- ている — miêu tả người qua ngoại hình / hành động",
+              "url": "https://www.marugoto-online.jp/a2/course/3031-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V- ている",
+              "usage": "Dùng dạng thường (plain form) của động từ ～ている đứng trước danh từ chỉ người để miêu tả người đó qua ngoại hình / trang phục / hành động đang làm. Trang viết: “This expression is used when describing a person by talking about outward appearance, actions, etc.” Lưu ý trên trang: khi nói, “V- ている” được phát âm là “V- てる” dù nghĩa không đổi. (Mẫu ngữ pháp TRÍCH từ hộp “Find the rule” trên trang 3031-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "きています → きている",
+                "かけています → かけている",
+                "ないています → ないている",
+                "はいています → はいている",
+                "赤い サリーを 着て（い）る 人です。"
+              ]
+            },
+            {
+              "id": "g-1c039b32-41c3-485a-b364-54c6a6921280",
+              "page": "3038-1",
+              "title": "3038-1 — イA- い ／ ナA- な そう（な） — ấn tượng ban đầu về người chưa quen",
+              "url": "https://www.marugoto-online.jp/a2/course/3038-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "イA- い ／ ナA- な そう（な）",
+              "usage": "Dùng ～そう（な） sau tính từ để nói ấn tượng / cảm nhận ban đầu về một người chưa quen biết (“trông có vẻ …”). Trang viết: “This expression is used when talking about your impression of a person you don't know very well.” (Mẫu ngữ pháp TRÍCH từ hộp “Find the rule” trên trang 3038-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "おもしろい → おもしろそう",
+                "やさしい → やさしそう",
+                "いい → よさそう",
+                "まじめな → まじめそう",
+                "ジョイさんの ごしゅじんは まじめそうな 人です。",
+                "シンさんの おねえさんは やさしそうです。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L3 Katsudoo",
+          "grammar": [
+            {
+              "id": "g-f2b41012-fb1b-4dd2-bf79-ebb6e91cf34d",
+              "page": "3057-1",
+              "title": "3057-1 — V／イA／ナA（plain form）の — món/cái mình thích hoặc khuyên dùng nhất",
+              "url": "https://www.marugoto-online.jp/a2/course/3057-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V／イA／ナA（plain form）の",
+              "usage": "Dùng để nói về món/cái mình thích hoặc khuyên dùng nhất, đặt trước は (“cái mà… là…”). Trang viết: “This expression is used when talking about your recommended food.” (Mẫu ngữ pháp TRÍCH từ hộp “Find the rule” trên trang 3057-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "おいしいです → おいしいの",
+                "ゆうめいです → ゆうめいなの",
+                "たべます → たべるの",
+                "（にんきが）あります → あるの",
+                "この店でいちばんおいしいのはよせなべです。",
+                "この店でゆうめいなのはすきやきですよ。",
+                "私がいつも食べるのは野菜のてんぷらです。",
+                "にんきがあるのはやっぱりさしみです。"
+              ]
+            },
+            {
+              "id": "g-c27b5ee7-f14c-46c4-aac6-9852eb156405",
+              "page": "3064-1",
+              "title": "3064-1 — V／イA／ナA（plain form）ので — nêu lý do không ăn/uống được thứ gì",
+              "url": "https://www.marugoto-online.jp/a2/course/3064-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V／イA／ナA（plain form）ので",
+              "usage": "Nêu lý do “vì…” (dạng thường + ので) khi nói không ăn/uống được thứ gì. Trang viết: “This expression is used when talking about why you can't eat something.” (Mẫu ngữ pháp TRÍCH từ hộp “Find the rule” trên trang 3064-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "ベジタリアンです → ベジタリアンなので",
+                "あります → あるので",
+                "きました → きたので",
+                "にがてです → にがてなので",
+                "あのう、私、ベジタリアンなので、肉は食べないんです。",
+                "あのう、私、アレルギーがあるので、えびやかには食べられないんです。",
+                "あ、私、車で来たので、お酒は飲めないんです。",
+                "あのう、私、なまの魚はにがてなので、さしみはちょっと…。"
+              ]
+            },
+            {
+              "id": "g-2774d425-7f11-4a5b-b0c0-249c3d5589e1",
+              "page": "3065-1",
+              "title": "3065-1 — ～なら — gợi ý món phù hợp",
+              "url": "https://www.marugoto-online.jp/a2/course/3065-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "～なら (N なら、～がいいですよ)",
+              "usage": "“Nếu là (món)… thì … là tốt/được” — dùng để gợi ý món phù hợp. (Mẫu ngữ pháp TRÍCH từ hội thoại trên trang 3065 + câu cơ bản 3 — KHÔNG phải từ hộp “Find the rule”; Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "野菜なら、てんぷらがいいですよ。",
+                "野菜なら、この サラダが いいですよ。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L4 Katsudoo",
+          "grammar": [
+            {
+              "id": "g-1cc06cbe-d03a-42e7-b4d0-fc9649b8f838",
+              "page": "3079-1",
+              "title": "3079-1 — V- ちゃ (V- ては) だめです — ngăn/cấm ai làm gì",
+              "url": "https://www.marugoto-online.jp/a2/course/3079-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V- ちゃ (V- ては) だめです",
+              "usage": "Dùng để ngăn/cấm ai làm gì (chưa được làm) — \"đừng … (nhé) / chưa được …\". Trang viết: \"This expression is used when stopping a person's action.\" Trang ghi chú: \"When talking, 'V- ては' is pronounced as 'V- ちゃ／じゃ' although the meaning is the same.\" (Mẫu ngữ pháp TRÍCH từ hộp \"Find the rule\" trên trang 3079-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "のみます → のんじゃ (のんでは) だめです",
+                "たべます → たべちゃ (たべては) だめです",
+                "とります → とっちゃ (とっては) だめです",
+                "いれます → いれちゃ (いれては) だめです",
+                "まだ 飲んじゃ だめですよ。",
+                "いいえ、まだ 食べちゃ だめですよ。",
+                "あ、まだ とっちゃ だめですよ。",
+                "あ、ごはんは まだ いれちゃ だめですよ。"
+              ]
+            },
+            {
+              "id": "g-38bd2a83-c8f0-4291-8ff0-385586fe68d9",
+              "page": "3080-1",
+              "title": "3080-1 — V- てから — thứ tự các việc khi ăn",
+              "url": "https://www.marugoto-online.jp/a2/course/3080-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V- てから",
+              "usage": "\"Sau khi làm ~ thì mới…\" — diễn tả thứ tự các việc khi ăn: làm xong việc A rồi mới làm việc B. Trang viết: \"This expression is used when talking about the order of the meal.\" (Mẫu ngữ pháp TRÍCH từ hộp \"Find the rule\" trên trang 3080-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "かんぱいします → かんぱいしてから",
+                "かわります → かわってから",
+                "まちます → まってから",
+                "たべます → たべてから",
+                "みんなで かんぱいしてから、飲みましょう。",
+                "もう 少し 色が かわってから、食べて ください。",
+                "もう 少し まってから、とりましょう。",
+                "肉と 野菜を ぜんぶ 食べてから、さいごに いれるんです。"
+              ]
+            },
+            {
+              "id": "g-72ce0557-2353-44a0-b031-d07cc8cc6886",
+              "page": "3087-1",
+              "title": "3087-1 — V- て／V- ない で — cách thức ăn",
+              "url": "https://www.marugoto-online.jp/a2/course/3087-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V- て／V- ない で",
+              "usage": "\"Ăn bằng cách … / ăn mà không …\" — diễn tả cách thức ăn. Trang viết: \"This expression is used when talking about how to eat the food.\" (Mẫu ngữ pháp TRÍCH từ hộp \"Find the rule\" trên trang 3087-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "つけます → つけて",
+                "とります → とって",
+                "かけます → かけて",
+                "つけません → つけないで",
+                "とりません → とらないで",
+                "かけません → かけないで",
+                "この 料理は たれを つけて 食べて ください。",
+                "私は 卵を つけないで 食べます。",
+                "その たれを つけて 食べて ください。",
+                "じぶんの さらに とって 食べて くださいね。",
+                "しょうゆは かけないで 食べます。",
+                "卵を つけて 食べると、あつくないですよ。"
+              ]
+            },
+            {
+              "id": "g-fbb12d85-4813-46b7-9bf9-8d0d13f264b2",
+              "page": "3088-1",
+              "title": "3088-1 — V- ると、～ — điều kiện dẫn tới kết quả",
+              "url": "https://www.marugoto-online.jp/a2/course/3088-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V- ると、～",
+              "usage": "\"Nếu/cứ … thì sẽ …\" — điều kiện dẫn tới kết quả (thường là kết quả tất yếu). Trang viết: \"This expression is used when saying what happens after you do something.\" (Mẫu ngữ pháp TRÍCH từ hộp \"Find the rule\" trên trang 3088-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "つけすぎます → つけすぎると",
+                "たべます → たべると",
+                "かける → かけると",
+                "たれを つけすぎると、からいですよ。",
+                "あ、つけすぎると、からいですよ。",
+                "そのまま 食べると、あついですよ。",
+                "すきやきは しょうゆの 味ですから、もっと かけると、しょっぱいですよ。",
+                "卵を つけて 食べると、あつくないですよ。"
+              ]
+            }
+          ]
+        },
+        {
           "name": "L5 Katsudoo",
           "grammar": [
             {
+              "id": "g-d2d1458c-4787-4194-8795-20d0c500efee",
               "page": "3105-1",
               "title": "3105-1 — ～し / ～だし — liệt kê lý do",
               "url": "https://www.marugoto-online.jp/a2/course/3105-1/?course_id=KC26_MGRS_A203_EN02",
@@ -946,6 +1238,7 @@
               ]
             },
             {
+              "id": "g-2ab70b7e-7273-494d-b3d3-27a75799e01e",
               "page": "3112-1",
               "title": "3112-1 — V-た / V-ないほうがいい — nên / không nên",
               "url": "https://www.marugoto-online.jp/a2/course/3112-1/?course_id=KC26_MGRS_A203_EN02",
@@ -958,6 +1251,7 @@
               ]
             },
             {
+              "id": "g-9730ae83-fd46-48f4-a794-52ffa4cb63e9",
               "page": "3119-1",
               "title": "3119-1 — S1 (V-る / V-ている / V-た) とき、S2",
               "url": "https://www.marugoto-online.jp/a2/course/3119-1/?course_id=KC26_MGRS_A203_EN02",
@@ -976,6 +1270,7 @@
           "name": "L5 Rikai",
           "grammar": [
             {
+              "id": "g-045acc40-3e75-4df0-a70f-fc3c1bfeda16",
               "page": "3340-1",
               "title": "3340-1 — V-た / V-ないほうがいいです",
               "url": "https://www.marugoto-online.jp/a2/course/3340-1/?course_id=KC26_MGRS_A203_EN02",
@@ -988,6 +1283,7 @@
               ]
             },
             {
+              "id": "g-ebb05622-49b4-4732-8872-2e06c314ed17",
               "page": "3344-1",
               "title": "3344-1 — S1 (V-る / V-ている / V-た) とき、S2",
               "url": "https://www.marugoto-online.jp/a2/course/3344-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1006,6 +1302,7 @@
           "name": "L6 Katsudoo",
           "grammar": [
             {
+              "id": "g-fadc616a-ff76-4208-bd6c-12042f73249c",
               "page": "3130-1",
               "title": "3130-1 — Thể khả năng: N が V-(られ)ます",
               "url": "https://www.marugoto-online.jp/a2/course/3130-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1019,6 +1316,7 @@
               ]
             },
             {
+              "id": "g-0eae9272-48cb-4369-b0a1-cd5583c85508",
               "page": "3137-1",
               "title": "3137-1 — V-たし — liệt kê 2+ lý do cho cảm nhận / ý kiến",
               "url": "https://www.marugoto-online.jp/a2/course/3137-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1036,6 +1334,7 @@
           "name": "L6 Rikai",
           "grammar": [
             {
+              "id": "g-888f427a-c348-4c34-9095-de7e105caa98",
               "page": "3359-1",
               "title": "3359-1 — Potential ①: N が V-（られ）ます",
               "url": "https://www.marugoto-online.jp/a2/course/3359-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1049,6 +1348,7 @@
               ]
             },
             {
+              "id": "g-2f9f0100-aecd-4d9c-90ea-51e373bb23e1",
               "page": "3363-1",
               "title": "3363-1 — S (Plain form) し、___",
               "url": "https://www.marugoto-online.jp/a2/course/3363-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1066,6 +1366,7 @@
           "name": "L7 Katsudoo",
           "grammar": [
             {
+              "id": "g-2ec8f180-2c9d-4da7-b0db-b14a26c12535",
               "page": "3154-1",
               "title": "3154-1 — V-（られ）る 人 — người có thể làm…",
               "url": "https://www.marugoto-online.jp/a2/course/3154-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1079,6 +1380,7 @@
               ]
             },
             {
+              "id": "g-b4f2f7dd-dada-48a6-acea-40789b478021",
               "page": "3161-1",
               "title": "3161-1 — V-た ら — điều kiện",
               "url": "https://www.marugoto-online.jp/a2/course/3161-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1097,6 +1399,7 @@
           "name": "L7 Rikai",
           "grammar": [
             {
+              "id": "g-2ebf3749-052d-4b72-98a2-e499728ce4ff",
               "page": "3378-1",
               "title": "3378-1 — Potential ②: N が V-（られ）ます / N が V-（られ）る + 人",
               "url": "https://www.marugoto-online.jp/a2/course/3378-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1109,6 +1412,7 @@
               ]
             },
             {
+              "id": "g-87b87e7e-2fd2-475a-b49a-412b5c4849aa",
               "page": "3383-1",
               "title": "3383-1 — Conditional ①: S1 たら、S2",
               "url": "https://www.marugoto-online.jp/a2/course/3383-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1128,6 +1432,7 @@
           "name": "L8 Katsudoo",
           "grammar": [
             {
+              "id": "g-0e43570b-df0e-4100-9d92-6709f13e1351",
               "page": "3177-1",
               "title": "3177-1 — V-る / V-て(い)るか — câu hỏi lồng",
               "url": "https://www.marugoto-online.jp/a2/course/3177-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1141,6 +1446,7 @@
               ]
             },
             {
+              "id": "g-b6c36bce-4be0-4289-a8ca-df6b74489a08",
               "page": "3184-1",
               "title": "3184-1 — もう V-ました / まだ V-て(い)ません",
               "url": "https://www.marugoto-online.jp/a2/course/3184-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1159,6 +1465,7 @@
           "name": "L8 Rikai",
           "grammar": [
             {
+              "id": "g-7dd4a19c-1e23-4447-96ec-a9aed321ffd5",
               "page": "3398-1",
               "title": "3398-1 — もう Vました / まだ V-ていません",
               "url": "https://www.marugoto-online.jp/a2/course/3398-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1172,6 +1479,7 @@
               ]
             },
             {
+              "id": "g-c1868558-3141-4a59-bd3d-08ae149e0497",
               "page": "3402-1",
               "title": "3402-1 — まだ V1ます / V1-ています ; もう V1ません / V2ました",
               "url": "https://www.marugoto-online.jp/a2/course/3402-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1185,6 +1493,7 @@
               ]
             },
             {
+              "id": "g-488128d9-b91e-4d10-94c7-db3b445cbac7",
               "page": "3406-1",
               "title": "3406-1 — S〔いつ / どこ / … (Plain-form) か〕、しっていますか / わかりますか — câu hỏi lồng",
               "url": "https://www.marugoto-online.jp/a2/course/3406-1/?course_id=KC26_MGRS_A203_EN02",
@@ -1194,6 +1503,185 @@
                 "A: 何時にマンガきょうしつが終わるか、知っていますか。 B: わかりません。受付で聞いてみましょう。",
                 "A: どこでカラオケコンテストをやるか、わかりますか。 B: あの大きいホールですよ。",
                 "A: たいこきょうしつはどこでやっているか、わかりますか。 B: たいこきょうしつは1かいのホールですよ。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L9 Katsudoo",
+          "grammar": [
+            {
+              "id": "g-6fd83127-c251-4f53-8c9a-52f7edab1cc9",
+              "page": "3203-1",
+              "title": "3203-1 — Nとか Nとか — liệt kê một vài ví dụ",
+              "url": "https://www.marugoto-online.jp/a2/course/3203-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "Nとか Nとか",
+              "usage": "Dùng để liệt kê một vài ví dụ khi nói về những việc làm trong một dịp/sự kiện nào đó (…nào, …nào…). Trang viết: \"This expression is used when talking about things you do at a certain event by giving some examples.\" (Mẫu ngữ pháp TRÍCH từ hộp \"Find the rule\" trên trang 3203-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "お正月は 買い物とか 料理とか じゅんびが たくさん あります。",
+                "大そうじとか 正月のかざりつけとか。",
+                "はつもうでとか ねんがじょうとか 毎年毎年 おなじで つまらないです。",
+                "おとしだまとか ごちそうとか 楽しいことが たくさんあります。"
+              ]
+            },
+            {
+              "id": "g-cd5220ae-5e7d-40c3-9a12-2d5ccc379d03",
+              "page": "3210-1",
+              "title": "3210-1 — V-て (い)ました — nói mình đã trải qua / đã làm gì trong quá khứ",
+              "url": "https://www.marugoto-online.jp/a2/course/3210-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-て (い)ました",
+              "usage": "Dùng để nói mình đã trải qua / đã làm gì trong một khoảng thời gian trong quá khứ (đã đang làm gì, đã ở đâu suốt…). Trang viết: \"This expression is used when saying how you spent a certain period of time in the past.\" (Mẫu ngữ pháp TRÍCH từ hộp \"Find the rule\" trên trang 3210-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "かえります → かえって (い)ました",
+                "あそびにきます → あそびにきて (い)ました",
+                "ごろごろします → ごろごろして (い)ました",
+                "いきます → いって (い)ました",
+                "お正月は ずっと フランスに 帰って いました。",
+                "今年は いもうとが かんこくから あそびに来ていたので、東京にいました。",
+                "休みが みじかかったので、うちで ごろごろして いました。",
+                "かぞくで ホンコンに 旅行に 行って いました。"
+              ]
+            },
+            {
+              "id": "g-59fa3ab0-b3e5-4899-b005-6bd804add346",
+              "page": "3211-1",
+              "title": "3211-1 — V-（られ）て、よかったです — nói lý do vì sao thấy tốt/vui",
+              "url": "https://www.marugoto-online.jp/a2/course/3211-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-（られ）て、よかったです。",
+              "usage": "Dùng để nói lý do vì sao thấy tốt/vui — vì đã có thể làm được việc gì đó (…được…, thật là tốt). Trang viết: \"This expression is used when saying why it was good.\" (Mẫu ngữ pháp TRÍCH từ hộp \"Find the rule\" trên trang 3211-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "あえます → あえて",
+                "あんないできます → あんないできて",
+                "みられます → みられて／みれて",
+                "すごせます → すごせて",
+                "ひさしぶりに おやや しんせきに 会えて、よかったです。",
+                "東京を あちこち 案内できて、よかったです。",
+                "でも、インドえいがのDVDが たくさん 見れて、よかったですよ。",
+                "でも、つまや 子どもと 一緒に 過ごせて よかったです。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L9 Rikai",
+          "grammar": [
+            {
+              "id": "g-3fc1b85f-45d5-463b-99a1-0fd6bff0db32",
+              "page": "3420-1",
+              "title": "3420-1 — V-て いました — nói về khoảng thời gian trong quá khứ",
+              "url": "https://www.marugoto-online.jp/a2/course/3420-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-て いました",
+              "usage": "Dùng khi nói mình đã làm gì trong một khoảng thời gian trong quá khứ (đã trải qua kỳ nghỉ như thế nào). Trang viết: \"Used when saying how you spent a certain period of time in the past.\" Bảng ＜V てけい＞ trên trang CHỈ có 2 cột Nhóm 1 và Nhóm 3 — không có cột Nhóm 2 (Nhóm 1: いきます→いって, かえります→かえって, てつだいます→てつだって, はたらきます→はたらいて; Nhóm 3: きます→きて, します→して, きこくします→きこくして, べんきょうします→べんきょうして). Ví dụ ② B dùng dạng rút gọn してました. (Trang mô tả ngữ pháp chính thức 3420-1.)",
+              "examples": [
+                "お正月の休みは、ホンコンに旅行に行っていました。",
+                "年末年始の休みはどうしていましたか。",
+                "ゆうびんきょくでアルバイトをしてました。",
+                "冬休みは、うちでごろごろしていました。"
+              ]
+            },
+            {
+              "id": "g-75c000c7-1962-456e-8b68-f5d37213512c",
+              "page": "3422-1",
+              "title": "3422-1 — Potential③ V-（られ）て／V-（られ）なくて — nêu lý do của cảm xúc",
+              "url": "https://www.marugoto-online.jp/a2/course/3422-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-（られ）て／V-（られ）なくて",
+              "usage": "Dạng khả năng ở thể て / thể て phủ định + cảm xúc — \"vì đã (không) thể làm được… nên (vui/tiếc…)\". Trang viết: \"Used when telling the reason why you feel that way.\" Cấu trúc trên trang: \"V-（られ）て、 S (Feeling) / V-（られ）なくて、\". Bảng Potential-form: Nhóm 1 あいます→あえます, いきます→いけます, かいます→かえます, かえります→かえれます, すごします→すごせます, はなします→はなせます; Nhóm 2 たべます→たべられます, みせます→みせられます; Nhóm 3 します→できます. MÂU THUẪN TRANG MÔ TẢ — BÀI TẬP: ví dụ ④ trên trang mô tả dùng さんかできなくて (かぜでパーティーにさんかできなくて、ざんねんでした) nhưng bài tập 3423 Q5 lại chấm đúng 行けなくて (đáp án さんかできなくて không có trong lựa chọn) — ghi cả hai như trên trang, chờ quyết ở standardize. (Trang mô tả ngữ pháp chính thức 3422-1; ngữ pháp này có tên \"Potential③\" — Potential ①② ở các bài trước.)",
+              "examples": [
+                "長い休みはゆっくり好きなことができて、うれしいです。",
+                "冬休みはひさしぶりに国に帰れて、よかったです。",
+                "クリスマスコンサートのチケットがうりきれで買えなくて、ざんねんです。",
+                "かぜでパーティーにさんかできなくて、ざんねんでした。"
+              ]
+            },
+            {
+              "id": "g-c512fcb5-ec26-4a3d-8e48-860b177a35de",
+              "page": "3427-1",
+              "title": "3427-1 — N しか（V ません）／N だけ — nhấn mạnh giới hạn",
+              "url": "https://www.marugoto-online.jp/a2/course/3427-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "N しか（V ません）／N だけ",
+              "usage": "しか + động từ phủ định = \"chỉ… mà thôi\" (nhấn mạnh là ít); だけ = \"chỉ…\" (giới hạn ở mức đó). Trang viết: \"Used when emphasizing that the amount, degree or range is limited.\" Cấu trúc trên trang: \"N しか (V ません); N だけ\". (Trang mô tả ngữ pháp chính thức 3427-1.)",
+              "examples": [
+                "クリスマスにプレゼントを１つしかもらいませんでした。",
+                "去年、私は１日だけ仕事を休みました。",
+                "ひこうきのチケット、もう買いましたか。／いいえ、高いチケットしかなかったので、買いませんでした。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L10 Katsudoo",
+          "grammar": [
+            {
+              "id": "g-8e961845-d9c2-4f86-aaba-1b435960cd20",
+              "page": "3228-1",
+              "title": "3228-1 — V-る／V-ない ように — nói về điều mình cầu nguyện / mong ước",
+              "url": "https://www.marugoto-online.jp/a2/course/3228-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-る／V-ない ように",
+              "usage": "Dùng để nói về điều mình cầu nguyện / mong ước — động từ ở thể thường (khẳng định hoặc phủ định) + ように + 願います/祈ります; nghĩa: \"cầu mong cho… / mong rằng…\". Trang viết: \"This expression is used when saying what you wished or prayed for.\" (Mẫu ngữ pháp TRÍCH từ hộp \"Find the rule\" trên trang 3228-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "女の子が しあわせに なるように ねがいます。",
+                "みんな、いいことが あるように ほしに ねがいます。",
+                "そして、おやは 子どもが 元気に せいちょうするように いのります。",
+                "せつぶんは まめを なげて、みんなに わるいことが 来ないように、びょうきに ならないように ねがいます。"
+              ]
+            },
+            {
+              "id": "g-42557df7-04c9-41cc-a88a-4e6c87c51890",
+              "page": "3229-1",
+              "title": "3229-1 — V-たり — liệt kê ví dụ về những việc làm trong dịp lễ/sự kiện",
+              "url": "https://www.marugoto-online.jp/a2/course/3229-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-たり",
+              "usage": "Dùng để liệt kê ví dụ về những việc làm trong một dịp lễ/sự kiện — \"V-たり、V-たりします\" (làm này, làm kia…). Trang viết: \"This expression is used when giving examples of things you do at a certain event.\" (Mẫu ngữ pháp TRÍCH từ hộp \"Find the rule\" trên trang 3229-1 — Katsudoo không có trang mô tả ngữ pháp chính thức.)",
+              "examples": [
+                "ひなまつりのとき、にんぎょうを かざったりします。",
+                "七五三のとき、きものを きたり、写真を とったりします。",
+                "それで、にんぎょうを かざったりするんです。",
+                "それで、こいのぼりを かざったりします。",
+                "かざりを 作ったり、ねがいごとを 書いたりして、楽しみます。"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L10 Rikai",
+          "grammar": [
+            {
+              "id": "g-441f2730-a99d-4045-aa3c-03fbcce37c31",
+              "page": "3442-1",
+              "title": "3442-1 — S1（Plain form）ように、S2 — nói mục đích",
+              "url": "https://www.marugoto-online.jp/a2/course/3442-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "S1（Plain form）ように、S2",
+              "usage": "Dùng khi nói mục đích — \"để (cho) …\" (S1 là mục tiêu muốn đạt, S2 là cách thực hiện). Trang viết: \"Used when stating the purpose.\" Commentary trên trang: \"S1 expresses the goal or purpose you want to realize, while S2 shows the way or means of getting closer to this goal. The subject of the s1 is expressed by 'が'. Before 'ように,' the potential form of verb is also used.\" Bảng plain-form (V-ます / V-る / V-ない): こまります／こまる／こまらない; こられます／こられる／こられない; たのしめます／たのしめる／たのしめない; であえます／であえる／であえない; なれます／なれる／なれない; はいります／はいる／はいらない; わすれます／わすれる／わすれない. (Trang mô tả ngữ pháp chính thức 3442-1; nút PDF ngữ pháp trên trang là link tương đối \"pdf/file.pdf\", URL tuyệt đối chưa xác minh.)",
+              "examples": [
+                "子どもの日は、子どもが元気に成長するように、こいのぼりをかざります。",
+                "たくさんの人が入るように、会場はとても広い場所です。",
+                "せつぶんは、わるいことが来ないように、おににまめをなげます。"
+              ]
+            },
+            {
+              "id": "g-87a52b62-3ee3-4268-86ba-cee9e8666baa",
+              "page": "3447-1",
+              "title": "3447-1 — V-たりして — liệt kê ví dụ các hành động",
+              "url": "https://www.marugoto-online.jp/a2/course/3447-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "V-たりして、＿＿＿",
+              "usage": "Dùng khi liệt kê ví dụ các hành động — \"làm những việc như …\". Trang viết: \"Used when giving an example of actions\". Cấu trúc: V-たり して、 S. Bảng động từ trên trang CHỈ liệt kê Nhóm 1 (うたいます→うたったり; おります→おったり; かきます→かいたり; きります→きったり) — không có bảng Nhóm 2/3. Lưu ý: bản dịch tiếng Anh của ví dụ ③ trên trang bỏ mất mệnh đề ăn đậu (まめを食べたり) trong khi câu tiếng Nhật có đủ — câu tiếng Nhật ghi nguyên như đã trích. (Trang mô tả ngữ pháp chính thức 3447-1.)",
+              "examples": [
+                "七五三のとき、子どもたちはきれいなきものを着たりします。",
+                "たなばたのとき、かみをおったりして、かざりを作ります。",
+                "A: せつぶんのとき、どんなことをしますか。 B: おににまめをなげたり、まめを食べたりして、長生きを願います。"
+              ]
+            },
+            {
+              "id": "g-4b0c53bd-a361-4c33-aa7e-98cf15a86ce7",
+              "page": "3449-1",
+              "title": "3449-1 — S（V Plain form）ように ねがいます／いのります — cầu nguyện/ước mong",
+              "url": "https://www.marugoto-online.jp/a2/course/3449-1/?course_id=KC26_MGRS_A203_EN02",
+              "formula": "S（V Plain form）ように ねがいます／いのります",
+              "usage": "Dùng khi cầu nguyện/ước mong điều gì thành hiện thực — \"cầu cho …\". Trang viết: \"Used when wishing or praying for one's wish or prayer to come true.\" Cấu trúc: S（V Plain form）ように、ねがいます／いのります. Commentary: \"The form becomes 'S (V ます form) + ように' when writing one's wish on paper or when praying.\" Bảng plain-form: うまくいきます／うまくいく／うまくいかない; おこります／おこる／おこらない; かえれます／かえれる／かえれない; します／する／しない; なります／なる／ならない. (Trang mô tả ngữ pháp chính thức 3449-1.)",
+              "examples": [
+                "結婚式の日に、私はむすめが幸せになるようにいのりました。",
+                "子どもたちが学校でけがをしないように願っています。",
+                "試験にぜったい合格できますように。"
               ]
             }
           ]

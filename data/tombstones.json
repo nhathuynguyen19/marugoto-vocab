@@ -1,8 +1,8 @@
 {
   "format": "marugoto-tombstones",
   "version": 1,
-  "generatedAt": "2026-12-04T20:01:21+07:00",
-  "source": "build 4b: tombstone lịch sử 2d+2e + từ bị xóa ở build này",
+  "generatedAt": "2026-12-05T22:34:40+07:00",
+  "source": "build liên kết: tombstone lịch sử 2d+2e + từ chính bị thay thế ở build này",
   "entries": [
     {
       "deletedId": "667d9cdb-f7ef-4ad5-9be3-3b47228d3538",
@@ -9351,6 +9351,126 @@
       "course": "A2-4",
       "lesson": "L8 Rikai",
       "reason": "duplicate"
+    },
+    {
+      "deletedId": "a0679687-c94d-42fb-b4cb-28bb30961a0b",
+      "deletedPosId": "A2-3/L1 Rikai/89",
+      "keptId": "ccc3bd30-8f56-4b44-a7a1-df173af289b2",
+      "keptPosId": "A2-3/L1 Katsudoo/144",
+      "word": "本屋",
+      "reading": "ほんや",
+      "meaning": "hiệu sách",
+      "course": "A2-3",
+      "lesson": "L1 Rikai",
+      "reason": "displaced-by-link"
+    },
+    {
+      "deletedId": "57ad0540-7324-4408-877d-f1726237cebe",
+      "deletedPosId": "A2-3/L2 Rikai/46",
+      "keptId": "81fcf299-2023-49ac-b5a8-337af415eeac",
+      "keptPosId": "A2-3/L2 Katsudoo/117",
+      "word": "低い",
+      "reading": "ひくい",
+      "meaning": "thấp",
+      "course": "A2-3",
+      "lesson": "L2 Rikai",
+      "reason": "displaced-by-link"
+    },
+    {
+      "deletedId": "b7d69daa-3070-43fd-984e-6a43a742847b",
+      "deletedPosId": "A2-3/L3 Rikai/47",
+      "keptId": "20d76858-09aa-4d92-afce-b0bfc26fcf31",
+      "keptPosId": "A2-3/L3 Katsudoo/108",
+      "word": "とり肉",
+      "reading": "とりにく",
+      "meaning": "thịt gà",
+      "course": "A2-3",
+      "lesson": "L3 Rikai",
+      "reason": "displaced-by-link"
+    },
+    {
+      "deletedId": "8d0569a4-9267-4085-b6b4-d881c59a3e0a",
+      "deletedPosId": "A2-3/L3 Rikai/4",
+      "keptId": "11207ddb-da7f-4a28-ae31-5e8854c180f6",
+      "keptPosId": "A2-3/L3 Katsudoo/84",
+      "word": "アレルギー",
+      "reading": "アレルギー",
+      "meaning": "dị ứng",
+      "course": "A2-3",
+      "lesson": "L3 Rikai",
+      "reason": "displaced-by-link"
+    },
+    {
+      "deletedId": "a5035ad3-fe2c-4508-900c-ebf4ca9533cc",
+      "deletedPosId": "A2-3/L3 Rikai/62",
+      "keptId": "b468ff81-abcb-4b92-90eb-730e6d2e6bab",
+      "keptPosId": "A2-3/L3 Katsudoo/97",
+      "word": "ベジタリアン",
+      "reading": "ベジタリアン",
+      "meaning": "người ăn chay",
+      "course": "A2-3",
+      "lesson": "L3 Rikai",
+      "reason": "displaced-by-link"
+    },
+    {
+      "deletedId": "c492aa2f-70c2-4e86-bb1b-37570e4bf15c",
+      "deletedPosId": "A2-3/L4 Rikai/32",
+      "keptId": "f000ab01-9434-42ba-af72-ded77a1031f6",
+      "keptPosId": "A2-3/L4 Katsudoo/72",
+      "word": "塩",
+      "reading": "しお",
+      "meaning": "muối",
+      "course": "A2-3",
+      "lesson": "L4 Rikai",
+      "reason": "displaced-by-link"
+    },
+    {
+      "deletedId": "9f305023-abcc-4ce6-9d46-9fecd1eb5cfc",
+      "deletedPosId": "A2-3/L5 Rikai/52",
+      "keptId": "07129b04-0061-413d-869c-295533922ddb",
+      "keptPosId": "A2-3/L4 Katsudoo/55",
+      "word": "アドバイス",
+      "reading": "アドバイス",
+      "meaning": "lời khuyên",
+      "course": "A2-3",
+      "lesson": "L5 Rikai",
+      "reason": "displaced-by-link"
+    },
+    {
+      "deletedId": "191f3fb7-a3ea-455c-aa74-59a8173964bd",
+      "deletedPosId": "A2-3/L5 Rikai/11",
+      "keptId": "14b52dc4-239e-4010-9ea1-f3660377a08d",
+      "keptPosId": "A2-3/L3 Katsudoo/119",
+      "word": "観光地",
+      "reading": "かんこうち",
+      "meaning": "điểm du lịch",
+      "course": "A2-3",
+      "lesson": "L5 Rikai",
+      "reason": "displaced-by-link"
+    },
+    {
+      "deletedId": "ab187cc6-7978-4427-9350-46be69cb96cb",
+      "deletedPosId": "A2-3/L8 Katsudoo/24",
+      "keptId": "c3a2b264-9f36-47ca-94d4-c3fbafd744e7",
+      "keptPosId": "A2-3/L4 Katsudoo/82",
+      "word": "入場料",
+      "reading": "にゅうじょうりょう",
+      "meaning": "phí vào cửa",
+      "course": "A2-3",
+      "lesson": "L8 Katsudoo",
+      "reason": "displaced-by-link"
+    },
+    {
+      "deletedId": "9e79c9df-23d1-4d88-85c6-5ee96549947c",
+      "deletedPosId": "A2-3/L8 Rikai/19",
+      "keptId": "0d834816-aa80-4e94-85bf-e71693cbf7f1",
+      "keptPosId": "A2-3/L2 Katsudoo/94",
+      "word": "ドア",
+      "reading": "ドア",
+      "meaning": "cửa",
+      "course": "A2-3",
+      "lesson": "L8 Rikai",
+      "reason": "displaced-by-link"
     }
   ]
 }

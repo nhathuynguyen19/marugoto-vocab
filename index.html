@@ -312,6 +312,16 @@
         background: var(--accent-soft); border-radius: 999px; padding: 3px 10px;
       }
       .card-meta .counter { font-size: 12.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      /* Badge từ liên kết trên thẻ học (mô hình từ liên kết, R20): bấm để
+         nhảy tới bài gốc chứa từ chính. */
+      .link-badge { appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-soft); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+      .link-badge:hover { border-color: var(--accent); color: var(--accent); }
+      .link-badge[hidden] { display: none; }
+      /* Banner lỗi liên kết lạ (R19): ref trỏ tới id không tồn tại — hiện
+         rõ trên trang + console.error, các liên kết lỗi bị bỏ qua, các từ
+         khác vẫn học bình thường. */
+      .link-err-banner { background: var(--accent-soft); border: 1.5px solid var(--accent); color: var(--ink); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.5; }
+      .link-err-banner[hidden] { display: none; }
       /* Biểu tượng trạng thái của từ đang học, ở góc trái trên của thẻ
          (không che nút ? và nút loa ở góc phải): xanh ✓ = thuộc, cam ◐ =
          50-50, đỏ ✗ = chưa thuộc, xám ○ = chưa đánh dấu. */
@@ -510,6 +520,9 @@
       /* Chỉ dùng vòng ring để báo từ đang chọn — giữ nguyên màu viền
          trạng thái (xanh/vàng/đỏ/xám) của chip, không đè bằng đỏ. (L1) */
       .wchip.sel { box-shadow: 0 0 0 1.5px var(--accent); }
+      /* Chip từ liên kết trong Tra cứu (R22): viền đứt + nhãn 🔗 bài gốc. */
+      .wchip.is-link { border-style: dashed; }
+      .wchip .link-tag { font-size: 11px; margin-left: 6px; color: var(--ink-soft); font-family: "Be Vietnam Pro", sans-serif; font-weight: 600; white-space: nowrap; }
       /* Khung chi tiết của MỘT từ được chọn trong Tra cứu: chiếm trọn một
          hàng ngay dưới từ đó — danh sách bình thường chỉ có chip từ cho
          thoáng mắt, cách đọc / nghĩa / nút Học · Sửa · Xoá chỉ hiện ở đây
@@ -548,6 +561,8 @@
       .occ-chip .occ-origin-tag { font-size: 11px; font-weight: 600; color: var(--ink-soft); }
       button.occ-chip { cursor: pointer; }
       button.occ-chip:hover { border-color: var(--accent); }
+      /* Chip "Xuất hiện ở" đang được tô sáng (bấm từ dòng liên kết trong Tra cứu). */
+      button.occ-chip.hl, .occ-chip.hl { border-color: var(--accent); background: var(--accent-soft); }
       .occ-more { appearance: none; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink-soft); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
       .occ-hint { font-size: 12.5px; color: var(--ink-soft); margin: 6px 0 0; line-height: 1.5; }
       .wd-edit-form { border-top: 1.5px solid var(--line); margin-top: 12px; padding-top: 4px; }
@@ -608,6 +623,14 @@
       .kho-lessons { padding-left: 26px; }
       .kho-file .spacer { flex: 1; }
       .kho-file { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-top: 1px dashed var(--line); padding: 8px 0; font-size: 13.5px; }
+      /* Nhóm từ liên kết trong tab Kho (R23): gập/mở được, mỗi dòng chữ +
+         cách đọc (lấy từ từ chính) + link về bài gốc + nút Sửa mở từ chính. */
+      .kho-link-group { border-top: 1px dashed var(--line); padding: 6px 0 6px 12px; }
+      .kho-link-toggle { appearance: none; border: none; background: none; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 4px 0; text-align: left; }
+      .kho-link-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 5px 0 5px 16px; font-size: 13.5px; border-top: 1px dashed var(--line); }
+      .kho-link-row .jp { font-size: 15px; }
+      .kho-link-back { appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+      .kho-link-back:hover { border-color: var(--accent); }
       .kho-file .kf-name { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
       .kho-file .kf-meta { color: var(--ink-soft); font-size: 12.5px; }
       .course-card .cc-src { font-size: 12px; color: var(--ink-soft); }
@@ -766,6 +789,8 @@
       .grammar-examples { margin: 4px 0 6px 18px; font-size: 14px; line-height: 1.7; }
       .grammar-src { font-size: 12px; color: var(--ink-soft); }
       .grammar-lesson { font-size: 13px; font-weight: 700; color: var(--accent); margin: 10px 0 2px; }
+      /* Badge điểm ngữ pháp liên kết (R24): cùng mẫu badge từ vựng. */
+      .grammar-link-badge { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; margin-left: 8px; vertical-align: middle; font-family: "Be Vietnam Pro", sans-serif; }
       /* ---------- ôn lại: thanh đang ôn + dòng khóa chuyển khóa/bài ---------- */
       .bars-grid.locked, #bookShelf.locked { opacity: .45; pointer-events: none; }
       .review-lock-line { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
@@ -1040,6 +1065,8 @@
 
     <div class="wrap">
 
+      <div class="link-err-banner" id="linkErrBanner" role="alert" hidden></div>
+
       <div class="panel" id="panel-hoc">
       <section class="controls" aria-label="Cách ra đề">
         <div class="mode-row">
@@ -1084,6 +1111,7 @@
         <div class="card-meta">
           <span class="card-state-icon" id="cardStateIcon" title="Chưa đánh dấu" aria-label="Trạng thái của từ này: Chưa đánh dấu">○</span>
           <span class="sec-tag" id="secTag">—</span>
+          <button type="button" class="link-badge" id="linkBadge" hidden title="Từ liên kết — bấm để nhảy tới bài gốc"></button>
           <span class="counter" id="counter">—</span>
           <button type="button" class="help-btn" id="helpBtn" aria-expanded="false" aria-controls="helpPop" title="Hướng dẫn viết theo thứ tự nét" aria-label="Hướng dẫn viết theo thứ tự nét">?</button>
         </div>
@@ -1759,6 +1787,25 @@
       var ALL = [];
       var byId = {};
       var byLegacy = {};
+      // ---------- MÔ HÌNH TỪ LIÊN KẾT (spec-linked-words, R19) ----------
+      // byOcc: id + "\u0001" + khóa + "\u0001" + bài + "\u0001" + (ref?1:0)
+      // -> item trong ALL — giữ đúng LẦN XUẤT HIỆN cho refreshDeckItems
+      // (byId chỉ giữ lần đầu = từ chính; thẻ liên kết trong deck phải
+      // map về đúng thẻ liên kết, không về từ chính).
+      var byOcc = {};
+      // Map từ KHO_DATA (chỉ từ chính, không ref) — dựng lại mỗi lần
+      // rebuildAll() (dữ liệu Kho đổi thì map đổi theo):
+      // khoCanonById: id -> { word, course, lesson } (từ chính).
+      // khoGrammarById: id -> { point, course, lesson } (điểm ngữ pháp chính).
+      // khoRefIdsByLesson: "khóa\u0001bài" -> [id từ chính của các ref trong bài].
+      // khoOccById: id từ chính -> [{ course, lesson }] (mọi bài có ref tới từ này).
+      // khoRefErrors: ref trỏ tới id không tồn tại ({ kind, refId, course, lesson }).
+      var khoCanonById = {};
+      var khoGrammarById = {};
+      var khoRefIdsByLesson = {};
+      var khoOccById = {};
+      var khoRefErrors = [];
+      var lastLinkErrorKey = "";
       function courseOf(code) {
         for (var i = 0; i < store.courses.length; i++) if (store.courses[i].code === code) return store.courses[i];
         return null;
@@ -2660,12 +2707,15 @@
         // Chuẩn hoá thứ tự khóa/bài trong store để ALL (bộ học, Tra cứu)
         // luôn theo thứ tự chuẩn, không theo thứ tự dữ liệu.
         sortStoreInPlace(store);
-        ALL = []; byId = {}; byLegacy = {}; romajiCache = {};
+        ALL = []; byId = {}; byLegacy = {}; romajiCache = {}; byOcc = {};
         store.courses.forEach(function (c) {
           (c.lessons || []).forEach(function (l) {
             (l.words || []).forEach(function (w) {
               var it = effectiveWordView(w, c.code, l.name);
-              ALL.push(it); byId[it.id] = it;
+              ALL.push(it);
+              // byId giữ LẦN ĐẦU TIÊN (từ chính) — lần xuất hiện đầu tiên
+              // theo thứ tự chuẩn luôn là từ chính (xem R1/R8).
+              if (!byId[it.id]) byId[it.id] = it;
               // Romaji của cách đọc + của mặt chữ (chỉ phần kana) để tra
               // cứu bằng romaji — đã chuẩn hoá nguyên âm dài.
               romajiCache[it.id] = normalizeRomajiForMatch(kanaToRomaji(cleanReadingText(alignedReadingRaw(it))) + " " + kanaToRomaji(it.w));
@@ -2673,6 +2723,197 @@
             });
           });
         });
+        // Mô hình từ liên kết (R19–R20): dựng map từ KHO_DATA rồi chèn
+        // thẻ liên kết vào ALL đúng vị trí bài của chúng.
+        buildKhoLinkMaps();
+        expandKhoRefs();
+        renderLinkErrors();
+      }
+      // ---------- MÔ HÌNH TỪ LIÊN KẾT — map + giải quyết ref (R19) ----------
+      // Dựng map từ KHO_DATA / GRAMMAR_DATA (chỉ từ/điểm chính, không ref).
+      // Ref lạ (trỏ tới id không có trong map) ghi vào khoRefErrors để
+      // banner lỗi hiện rõ + console.error (không render thẻ trống,
+      // không crash, không tự thay bằng từ khác).
+      function buildKhoLinkMaps() {
+        khoCanonById = {}; khoGrammarById = {}; khoRefIdsByLesson = {}; khoOccById = {}; khoRefErrors = [];
+        khoCourses().forEach(function (kc) {
+          (kc.lessons || []).forEach(function (kl) {
+            (kl.words || []).forEach(function (w) {
+              if (!w) return;
+              if (typeof w.ref === "string" && w.ref) return; // ref không phải từ chính
+              if (typeof w.id === "string" && w.id) khoCanonById[w.id] = { word: w, course: kc.code, lesson: kl.name };
+            });
+          });
+        });
+        // Lần 2: ghi lại ref + ref lạ (id đích không có trong map).
+        khoCourses().forEach(function (kc) {
+          (kc.lessons || []).forEach(function (kl) {
+            (kl.words || []).forEach(function (w) {
+              if (!w || typeof w.ref !== "string" || !w.ref) return;
+              var lk = kc.code + "\u0001" + kl.name;
+              if (!khoRefIdsByLesson[lk]) khoRefIdsByLesson[lk] = [];
+              khoRefIdsByLesson[lk].push(w.ref);
+              if (!khoCanonById[w.ref]) {
+                khoRefErrors.push({ kind: "word", refId: w.ref, course: kc.code, lesson: kl.name });
+                return;
+              }
+              if (!khoOccById[w.ref]) khoOccById[w.ref] = [];
+              khoOccById[w.ref].push({ course: kc.code, lesson: kl.name });
+            });
+          });
+        });
+        var gd = (typeof GRAMMAR_DATA !== "undefined" && GRAMMAR_DATA && Array.isArray(GRAMMAR_DATA.courses)) ? GRAMMAR_DATA.courses : [];
+        gd.forEach(function (gc) {
+          (gc.lessons || []).forEach(function (gl) {
+            (gl.grammar || []).forEach(function (g) {
+              if (!g) return;
+              if (typeof g.ref === "string" && g.ref) return;
+              if (typeof g.id === "string" && g.id) khoGrammarById[g.id] = { point: g, course: gc.code, lesson: gl.name };
+            });
+          });
+        });
+        gd.forEach(function (gc) {
+          (gc.lessons || []).forEach(function (gl) {
+            (gl.grammar || []).forEach(function (g) {
+              if (!g || typeof g.ref !== "string" || !g.ref) return;
+              if (!khoGrammarById[g.ref]) khoRefErrors.push({ kind: "grammar", refId: g.ref, course: gc.code, lesson: gl.name });
+            });
+          });
+        });
+      }
+      // Giải quyết 1 entry trong mảng words của KHO_DATA: từ chính -> chính
+      // nó; {"ref": id} -> từ chính (hoặc null nếu ref lạ).
+      function resolveKhoWord(entry) {
+        if (!entry) return null;
+        if (typeof entry.ref === "string" && entry.ref) {
+          var c = khoCanonById[entry.ref];
+          return c ? c.word : null;
+        }
+        return entry;
+      }
+      // Giải quyết 1 điểm ngữ pháp: điểm chính -> chính nó; {"ref": id} ->
+      // điểm chính (hoặc null nếu ref lạ).
+      function resolveKhoGrammar(point) {
+        if (!point) return null;
+        if (typeof point.ref === "string" && point.ref) {
+          var c = khoGrammarById[point.ref];
+          return c ? c.point : null;
+        }
+        return point;
+      }
+      // Item hiển thị cho 1 thẻ liên kết: chữ/đọc/nghĩa lấy từ từ chính
+      // (kèm local override), id = id từ chính (tiến độ dùng chung, D4),
+      // course/sec = bài CHỨA ref, origin* = bài gốc chứa từ chính.
+      function makeRefItem(canon, containingCourse, containingLesson) {
+        var it = effectiveWordView(canon.word, canon.course, canon.lesson);
+        it.ref = true;
+        it.originCourse = canon.course;
+        it.originLesson = canon.lesson;
+        it.course = containingCourse;
+        it.sec = containingLesson;
+        return it;
+      }
+      // Chèn thẻ liên kết vào ALL đúng vị trí bài: duyệt từng bài trong
+      // KHO_DATA theo đúng thứ tự mảng words (từ chính + ref xen kẽ);
+      // từ chính lấy item đã có trong ALL (từ store), ref tạo item mới;
+      // từ trong store mà không có trong Kho (từ tự tạo, từ cũ) giữ ở
+      // cuối bài, giữ thứ tự cũ. Bài không có trong Kho giữ nguyên.
+      function expandKhoRefs() {
+        if (typeof KHO_DATA === "undefined" || !KHO_DATA || !Array.isArray(KHO_DATA.courses)) return;
+        var groups = []; // [{ key, course, lesson, items }] theo đúng thứ tự ALL hiện tại
+        ALL.forEach(function (it) {
+          var k = it.course + "\u0001" + it.sec;
+          var g = groups.length ? groups[groups.length - 1] : null;
+          if (!g || g.key !== k) { g = { key: k, course: it.course, lesson: it.sec, items: [] }; groups.push(g); }
+          g.items.push(it);
+        });
+        var khoLessons = {};
+        KHO_DATA.courses.forEach(function (kc) {
+          (kc.lessons || []).forEach(function (kl) { khoLessons[kc.code + "\u0001" + kl.name] = kl.words || []; });
+        });
+        var merged = [];
+        groups.forEach(function (g) {
+          var kw = khoLessons[g.key];
+          if (!kw) { merged = merged.concat(g.items); return; }
+          var byIdInGroup = {};
+          g.items.forEach(function (it) { if (!byIdInGroup[it.id]) byIdInGroup[it.id] = it; });
+          var used = {};
+          var out = [];
+          kw.forEach(function (w) {
+            if (!w) return;
+            if (typeof w.ref === "string" && w.ref) {
+              var canon = khoCanonById[w.ref];
+              if (!canon) return; // ref lạ: đã ghi lỗi, không render thẻ
+              out.push(makeRefItem(canon, g.course, g.lesson));
+            } else if (typeof w.id === "string" && w.id) {
+              var it2 = byIdInGroup[w.id];
+              if (it2) { out.push(it2); used[w.id] = true; }
+              // Từ chính trong Kho nhưng chưa có trong store (chưa đồng
+              // bộ): bỏ qua — không tự tạo từ từ Kho, store là nguồn của ALL.
+            }
+          });
+          g.items.forEach(function (it) { if (!used[it.id]) out.push(it); });
+          merged = merged.concat(out);
+        });
+        ALL = merged;
+        byOcc = {};
+        ALL.forEach(function (it) {
+          byOcc[it.id + "\u0001" + it.course + "\u0001" + it.sec + "\u0001" + (it.ref ? "1" : "0")] = it;
+        });
+      }
+      // Nhãn badge của thẻ liên kết: "🔗 Từ bài L1 Katsudoo" (+ " · A1-1"
+      // khi bài gốc khác khóa với bài đang chứa thẻ).
+      function linkBadgeText(originCourse, originLesson, containingCourse) {
+        return "🔗 Từ bài " + originLesson + ((originCourse && containingCourse && originCourse !== containingCourse) ? " · " + originCourse : "");
+      }
+      // Các thẻ liên kết của 1 bài (đã giải quyết qua từ chính) — dùng
+      // chung cho Tra cứu (renderList) + Kho (renderKho).
+      function khoRefItemsFor(courseCode, lessonName) {
+        var ids = khoRefIdsByLesson[courseCode + "\u0001" + lessonName] || [];
+        var out = [];
+        ids.forEach(function (rid) {
+          var c = khoCanonById[rid];
+          if (!c) return; // ref lạ: đã ghi lỗi, không render
+          out.push(makeRefItem(c, courseCode, lessonName));
+        });
+        return out;
+      }
+      function khoRefCountFor(courseCode, lessonName) {
+        // Chỉ đếm ref có đích tồn tại trong khoCanonById (khớp với
+        // khoRefItemsFor — nếu không, dữ liệu hỏng có ref lạ sẽ làm dòng
+        // đếm "M liên kết" cao hơn số hàng thực tế hiện ra).
+        var ids = khoRefIdsByLesson[courseCode + "\u0001" + lessonName] || [];
+        var n = 0;
+        ids.forEach(function (rid) { if (khoCanonById[rid]) n++; });
+        return n;
+      }
+      // Tổng từ chính trong Kho (ref không cộng vào tổng — R21).
+      function canonicalTotal() {
+        var n = 0;
+        for (var i = 0; i < ALL.length; i++) if (!ALL[i].ref) n++;
+        return n;
+      }
+      // Banner lỗi liên kết lạ (R19): hiện rõ trên trang + console.error
+      // (chỉ log khi tập lỗi đổi, tránh spam mỗi lần rebuildAll chạy lại).
+      function renderLinkErrors() {
+        var key = khoRefErrors.map(function (e) { return e.kind + ":" + e.refId + "@" + e.course + "/" + e.lesson; }).join(";");
+        if (key !== lastLinkErrorKey) {
+          lastLinkErrorKey = key;
+          if (typeof console !== "undefined" && console && typeof console.error === "function") {
+            khoRefErrors.forEach(function (e) {
+              console.error("Từ liên kết trỏ tới id không tồn tại (" + e.kind + "): " + e.refId + " (bài " + e.course + " · " + e.lesson + ")");
+            });
+          }
+        }
+        if (typeof document === "undefined") return;
+        var el = (typeof $ === "function") ? $("linkErrBanner") : null;
+        if (!el) return;
+        if (!khoRefErrors.length) { el.hidden = true; el.textContent = ""; return; }
+        el.hidden = false;
+        var shown = khoRefErrors.slice(0, 5).map(function (e) {
+          return (e.kind === "grammar" ? "Ngữ pháp" : "Từ") + " liên kết trỏ tới id không tồn tại: " + e.refId + " (bài " + e.course + " · " + e.lesson + ")";
+        });
+        el.textContent = "Lỗi dữ liệu liên kết (" + khoRefErrors.length + "): " + shown.join(" · ") + (khoRefErrors.length > 5 ? " · …" : "") + " — các liên kết lỗi đã được bỏ qua, các từ khác vẫn học bình thường.";
       }
       function resolveWordId(v) {
         if (typeof v === "string" && byId[v]) return v;
@@ -3076,7 +3317,11 @@
             applyProgressToState();
             // Bản IndexedDB mới hơn vừa thay thế store — đồng bộ Kho lại
             // trên bản này (chỉ thêm, không xóa — xem khoAutoSync).
-            if (khoAutoSync() > 0) { rebuildAll(); saveProgress(); }
+            // Đồng bộ có thể dời mark sang id mới (vd 10 từ bị thay thế
+            // ở -11) nên phải dựng lại state.known/half/unknown từ store
+            // mới — như loadBundledData (nếu không, hiển thị cũ tới lần
+            // tải lại trang sau).
+            if (khoAutoSync() > 0) { rebuildAll(); applyProgressToState(); saveProgress(); }
             firstDeckLoad = true;
             buildDeck();
             renderAll();
@@ -3272,12 +3517,25 @@
         el.title = label + pctTxt;
         el.setAttribute("aria-label", "Trạng thái của từ này: " + label + pctTxt);
       }
+      // Badge từ liên kết trên thẻ học (R20): thẻ liên kết hiện badge
+      // "🔗 Từ bài …"; bấm badge nhảy tới bài gốc (jumpTo — ngoại lệ duy
+      // nhất của khóa ôn, KHÔNG thêm guard ôn vào jumpTo/switchTab).
+      function updateLinkBadge(item) {
+        var b = $("linkBadge");
+        if (!b) return;
+        if (!item || !item.ref) { b.hidden = true; b.textContent = ""; b.onclick = null; return; }
+        b.hidden = false;
+        b.textContent = linkBadgeText(item.originCourse, item.originLesson, item.course);
+        b.title = "Từ liên kết — bấm để nhảy tới bài gốc " + item.originCourse + " · " + item.originLesson;
+        b.onclick = function () { jumpTo(item.id); };
+      }
       function renderCard() {
         var item = current();
         var has = !!item && !state.finished;
         studyArea.style.display = has ? "" : "none";
         doneMsg.hidden = has;
         updateCardStateIcon(has ? item : null);
+        updateLinkBadge(has ? item : null); // badge từ liên kết (R20)
         if (!has) {
           var d = $("doneDetail");
           if (ALL.length === 0) {
@@ -3297,7 +3555,7 @@
             d.textContent = "Đã ôn hết " + rt + " từ trong lượt ôn của phần " + reviewScopeLabel() + " trong lượt này. Mỗi từ vừa ôn đã được hẹn lịch ôn tiếp theo theo SM-2. Bấm “Thoát chế độ ôn” ở thanh phía trên thẻ để quay lại học bình thường.";
           } else {
             d.textContent = "Anh đã đi hết " + state.deck.length + " từ của lượt này: " +
-              countObj(state.known) + " từ đã thuộc, " + countObj(state.half) + " từ thuộc 50-50, " + countObj(state.unknown) + " từ chưa thuộc trên tổng " + ALL.length + " từ.";
+              countObj(state.known) + " từ đã thuộc, " + countObj(state.half) + " từ thuộc 50-50, " + countObj(state.unknown) + " từ chưa thuộc trên tổng " + canonicalTotal() + " từ.";
           }
           $("doneReviewBtn").hidden = state.reviewOnly || dueCountTotal() === 0;
           return;
@@ -3428,8 +3686,14 @@
         return e.dueAt <= (now || Date.now());
       }
       function dueCountTotal() {
-        var n = 0, now = Date.now();
-        for (var i = 0; i < ALL.length; i++) if (isDue(ALL[i].id, now)) n++;
+        // Đếm TỪ (không đếm thẻ): 1 từ chính có thể xuất hiện nhiều lần
+        // (thẻ chính + các thẻ liên kết) nhưng chỉ đến hạn 1 lần.
+        var seen = {}, n = 0, now = Date.now();
+        for (var i = 0; i < ALL.length; i++) {
+          if (seen[ALL[i].id]) continue;
+          seen[ALL[i].id] = true;
+          if (isDue(ALL[i].id, now)) n++;
+        }
         return n;
       }
       // ---------- % thời gian đến hạn theo SM-2 ----------
@@ -3551,17 +3815,19 @@
 
       // ---------- progress ----------
       function fmtPct(n) {
-        var p = ALL.length ? (n / ALL.length * 100) : 0;
+        var tot = canonicalTotal(); // % trên tổng TỪ CHÍNH (ref không tính)
+        var p = tot ? (n / tot * 100) : 0;
         return (Math.round(p * 10) / 10).toString().replace(".", ",") + "%";
       }
       function renderProgress() {
         var k = countObj(state.known), u = countObj(state.unknown), h = countObj(state.half);
-        var none = Math.max(ALL.length - k - u - h, 0);
+        var total = canonicalTotal(); // tổng từ chính (ref không cộng vào)
+        var none = Math.max(total - k - u - h, 0);
         $("statKnown").textContent = k;
         $("statHalf").textContent = h;
         $("statUnknown").textContent = u;
-        $("statTotal").textContent = ALL.length;
-        var tot = ALL.length || 1;
+        $("statTotal").textContent = total;
+        var tot = total || 1;
         $("barKnown").style.width = (k / tot * 100) + "%";
         $("barHalf").style.width = (h / tot * 100) + "%";
         $("barUnknown").style.width = (u / tot * 100) + "%";
@@ -3570,7 +3836,7 @@
         $("legendUnknown").textContent = u + " từ (" + fmtPct(u) + ")";
         $("legendNone").textContent = none + " từ (" + fmtPct(none) + ")";
         var dueEl = $("statDue"); if (dueEl) dueEl.textContent = dueCountTotal() + " từ";
-        var tbt = $("totalBarTotal"); if (tbt) tbt.textContent = ALL.length + " từ · đến hạn " + dueCountTotal();
+        var tbt = $("totalBarTotal"); if (tbt) tbt.textContent = total + " từ · đến hạn " + dueCountTotal();
         var tbn = $("totalBarNums"); if (tbn) setNums(tbn, k, h, u, none);
         renderCourseBars();
         renderBookShelf();
@@ -3597,11 +3863,18 @@
       // từ tự tạo nằm trong khóa mà người dùng chọn khi tạo từ, nên nó
       // đã được tính vào đúng khóa của nó).
       function courseStatsFor(code) {
-        var s = { total: 0, known: 0, half: 0, unknown: 0, none: 0, due: 0 };
+        // Số liệu theo TỪ CHÍNH (một từ chỉ đếm 1 lần dù xuất hiện nhiều
+        // bài — R21); linked = số thẻ liên kết trong khóa (chỉ để hiển
+        // thị tách riêng, không cộng vào total).
+        var s = { total: 0, known: 0, half: 0, unknown: 0, none: 0, due: 0, linked: 0 };
+        var seen = {};
         var now = Date.now();
         for (var i = 0; i < ALL.length; i++) {
           var x = ALL[i];
           if (x.course !== code) continue;
+          if (x.ref) { s.linked++; continue; }
+          if (seen[x.id]) continue;
+          seen[x.id] = true;
           s.total++;
           if (state.known[x.id]) s.known++;
           else if (state.half[x.id]) s.half++;
@@ -3633,12 +3906,17 @@
       // Thống kê của MỘT bài (dùng cho tooltip nhãn sách): cùng cách tính
       // với courseStatsFor nhưng lọc theo khóa + tên bài.
       function lessonStatsFor(code, lessonName) {
-        var s = { total: 0, known: 0, half: 0, unknown: 0, none: 0, due: 0 };
+        // Số liệu theo THẺ (canonical + liên kết — R20/R21): học 1 bài
+        // gặp cả N từ mới lẫn M từ liên kết; trạng thái lấy từ từ chính.
+        // canonical/linked tách riêng để bìa sách + dòng thông tin hiện
+        // split "N từ mới + M liên kết".
+        var s = { total: 0, known: 0, half: 0, unknown: 0, none: 0, due: 0, canonical: 0, linked: 0 };
         var now = Date.now();
         for (var i = 0; i < ALL.length; i++) {
           var x = ALL[i];
           if (x.course !== code || x.sec !== lessonName) continue;
           s.total++;
+          if (x.ref) s.linked++; else s.canonical++;
           if (state.known[x.id]) s.known++;
           else if (state.half[x.id]) s.half++;
           else if (state.unknown[x.id]) s.unknown++;
@@ -3692,6 +3970,9 @@
       // tố "Bài ").
       function bookInfoText(lessonName, s) {
         if (!s || s.total === 0) return lessonName + " · 0 từ";
+        // Mô hình từ liên kết (R21/D2): khi bài có từ liên kết thì hiện
+        // split "N từ mới + M liên kết" thay cho "N+M từ".
+        if (s.linked > 0) return lessonName + " · " + s.canonical + " từ mới + " + s.linked + " liên kết · " + bookStatsText(s) + " · đến hạn " + s.due;
         return lessonName + " · " + s.total + " từ · " + bookStatsText(s) + " · đến hạn " + s.due;
       }
       // Dòng thông tin mặc định (không trỏ sách nào): thông tin bài đang
@@ -3728,7 +4009,7 @@
         b.className = cls;
         if (!hasWords) b.setAttribute("aria-disabled", "true");
         b.setAttribute("aria-pressed", isOpen ? "true" : "false");
-        b.setAttribute("aria-label", "Học bài " + lesson.name + (hasWords ? (", " + s.total + " từ") : ", 0 từ"));
+        b.setAttribute("aria-label", "Học bài " + lesson.name + (hasWords ? (s.linked > 0 ? (", " + s.canonical + " từ mới, " + s.linked + " từ liên kết") : (", " + s.total + " từ")) : ", 0 từ"));
         var cover = document.createElement("span"); cover.className = "book-cover";
         var lab = document.createElement("span"); lab.className = "book-cover-label"; lab.textContent = item.label;
         cover.appendChild(lab);
@@ -3741,7 +4022,14 @@
         pl.appendChild(l1);
         var kindName = item.kind === "kd" ? "Katsudoo" : (item.kind === "rk" ? "Rikai" : "");
         if (kindName) { var l2 = document.createElement("span"); l2.className = "book-page-line"; l2.textContent = kindName; pl.appendChild(l2); }
-        var l3 = document.createElement("span"); l3.className = "book-page-line"; l3.textContent = bookCoverCountText(s);
+        var l3 = document.createElement("span"); l3.className = "book-page-line";
+        // Trang trái của sách mở: khi có từ liên kết thì hiện split
+        // "N mới · M 🔗" (R21/D2). Trang phải GIỮ NGUYÊN đúng 4 dòng
+        // ✓/½/✗/đến hạn theo quyết định của anh 05/12 ~13:22 — không thêm
+        // dòng nào vào trang phải (ghi chú: spec R21 đề xuất thêm 2 dòng
+        // vào trang phải, nhưng anh đã chốt trang phải chỉ có 4 dòng ký
+        // hiệu; split đã hiện ở dòng thông tin + trang trái).
+        l3.textContent = s.linked > 0 ? (s.canonical + " mới · " + s.linked + " 🔗") : bookCoverCountText(s);
         pl.appendChild(l3);
         pages.appendChild(pl);
         var pr = document.createElement("span"); pr.className = "book-page book-page-r";
@@ -3872,6 +4160,11 @@
       // tiết (cách đọc, nghĩa, trạng thái + nút Học / Sửa / Xoá) mở ra
       // ngay dưới nó; bấm lại vào từ đang chọn thì đóng khung.
       var listSelId = null;
+      // Lần xuất hiện đang chọn trong Tra cứu (R22): null = từ chính;
+      // "khóa/bài" = thẻ liên kết ở bài đó. detailOccHighlight = bài cần
+      // tô sáng trong "Xuất hiện ở" khi bấm từ dòng liên kết.
+      var listSelOcc = null;
+      var detailOccHighlight = null;
       // Trạng thái mở của panel chi tiết từ (Tra cứu, 05/12): form sửa /
       // panel xác nhận Reset / danh sách "Xuất hiện ở" mở rộng — giữ ở đây
       // (không giữ trong DOM) để renderList() vẽ lại vẫn giữ nguyên.
@@ -3883,13 +4176,29 @@
       function lessonShort(course, lesson) {
         return course + " · " + String(lesson || "").replace(" Katsudoo", " KD").replace(" Rikai", " RK");
       }
-      // "Xuất hiện ở" (05/12): bài của chính từ (★ bài gốc) + mọi entry
-      // tombstone có keptId === id từ (mỗi entry = 1 bài từng chứa bản đã
-      // xóa). Sắp xếp theo thứ tự khóa rồi số bài, KD trước RK cùng số.
+      // "Xuất hiện ở" (05/12, sửa 05/12 theo mô hình từ liên kết R22):
+      // bài của chính từ (★ bài gốc) + mọi bài có ref tới từ này (nguồn
+      // CHÍNH — vocab.json) + mọi entry tombstone có keptId === id từ
+      // (dự phòng cho các bài chưa được khôi phục ref — các khóa khác đợt
+      // này). Gộp theo (khóa, bài) — 1 bài chỉ 1 dòng dù vừa có ref vừa
+      // có tombstone (10 entry "displaced-by-link" trỏ về bài cũ mà bước
+      // link đã đặt ref ở đó). Sắp xếp theo thứ tự khóa rồi số bài,
+      // KD trước RK cùng số.
       function wordAppearances(x) {
-        var out = [{ course: x.course, lesson: x.sec, origin: true }];
+        // x có thể là thẻ liên kết (mở chi tiết từ dòng ref) — bài gốc
+        // khi đó là originCourse/originLesson, không phải bài chứa thẻ.
+        var oc = x.ref ? x.originCourse : x.course;
+        var ol = x.ref ? x.originLesson : x.sec;
+        var out = [{ course: oc, lesson: ol, origin: true }];
         var seen = {};
-        seen[x.course + "/" + x.sec] = true;
+        seen[oc + "/" + ol] = true;
+        var refs = (khoOccById && khoOccById[x.id]) ? khoOccById[x.id] : [];
+        refs.forEach(function (r) {
+          var key = r.course + "/" + r.lesson;
+          if (seen[key]) return;
+          seen[key] = true;
+          out.push({ course: r.course, lesson: r.lesson, origin: false });
+        });
         var entries = (typeof TOMBSTONE_DATA !== "undefined" && TOMBSTONE_DATA && Array.isArray(TOMBSTONE_DATA.entries)) ? TOMBSTONE_DATA.entries : [];
         entries.forEach(function (e) {
           if (!e || e.keptId !== x.id) return;
@@ -3959,7 +4268,12 @@
       // sẽ xáo lại pool ôn nếu đang ôn dở). (H1, 05/12)
       function refreshDeckItems() {
         if (!state.deck) return;
-        state.deck = state.deck.map(function (it) { return byId[it.id] || it; });
+        // Map theo LẦN XUẤT HIỆN (byOcc): thẻ liên kết phải map về đúng
+        // thẻ liên kết của nó (cùng id nhưng khác bài/badge), không về
+        // từ chính trong byId. Rơi lại byId rồi giữ nguyên item cũ.
+        state.deck = state.deck.map(function (it) {
+          return byOcc[it.id + "\u0001" + it.course + "\u0001" + it.sec + "\u0001" + (it.ref ? "1" : "0")] || byId[it.id] || it;
+        });
       }
       // Panel chi tiết ở chế độ "Chi tiết" (2 cột): danh sách bên trái +
       // panel chi tiết bên phải, cùng hiện. Chưa chọn từ nào thì hiện
@@ -3972,7 +4286,18 @@
         pane.hidden = (mode !== "detail");
         if (mode !== "detail") { pane.innerHTML = ""; return; }
         pane.innerHTML = "";
-        var item = (listSelId && byId[listSelId]) ? byId[listSelId] : null;
+        // M1 (pane path, DETAIL mode): khi đang chọn 1 lần xuất hiện liên
+        // kết (listSelOcc = "khóa/bài"), lấy đúng item ref từ byOcc trước
+        // (khóa byOcc: id + course + lesson + "1") để buildWordDetail nhận
+        // được x.ref và nút "✕ Xoá" bị ẩn; không có thì rơi lại byId.
+        var item = null;
+        if (listSelId) {
+          if (listSelOcc) {
+            var pp = listSelOcc.split("/");
+            item = byOcc[listSelId + "\u0001" + pp[0] + "\u0001" + pp.slice(1).join("/") + "\u0001" + "1"];
+          }
+          if (!item) item = byId[listSelId];
+        }
         if (!item) {
           var p = document.createElement("p"); p.className = "lookup-empty";
           p.textContent = "Chưa chọn từ nào — bấm một từ trong danh sách để xem chi tiết.";
@@ -3991,27 +4316,42 @@
         var f = d && d._editFirstInput ? d._editFirstInput : null;
         if (f) { try { f.focus(); f.select(); } catch (e) {} }
       }
-      function findListChip(id) {
+      function findListChip(id, occ) {
         if (id == null) return null;
         var chips = document.querySelectorAll(".wchip[data-wid]");
+        // Khớp đúng lần xuất hiện: occ = "khóa/bài" (thẻ liên kết) hoặc
+        // null (từ chính — chip không có data-refocc).
         for (var i = 0; i < chips.length; i++) {
-          if (chips[i].dataset.wid === String(id)) return chips[i];
+          if (chips[i].dataset.wid !== String(id)) continue;
+          var ro = chips[i].dataset.refocc || null;
+          if (occ != null ? ro === String(occ) : !ro) return chips[i];
+        }
+        // Không có chip đúng lần xuất hiện: rơi lại chip đầu của từ đó.
+        for (var j = 0; j < chips.length; j++) {
+          if (chips[j].dataset.wid === String(id)) return chips[j];
         }
         return null;
       }
-      function selectListWord(id, anchorId) {
+      function selectListWord(id, anchorId, occKey) {
         // Giữ nguyên vị trí của từ vừa bấm: renderList() dựng lại toàn bộ
         // danh sách (xoá sạch DOM rồi tạo mới) làm trình duyệt mất vị trí
         // cuộn và trang nhảy lên trên, nhất là với các từ ở phía dưới.
         // Đo vị trí của chip trên màn hình TRƯỚC khi dựng lại, dựng xong
         // thì cuộn bù đúng độ lệch đó để chip đứng yên tại chỗ cũ.
         var aid = anchorId != null ? anchorId : id;
-        var anchor = findListChip(aid);
+        var anchor = findListChip(aid, listSelOcc);
         var topBefore = anchor ? anchor.getBoundingClientRect().top : null;
         listSelId = id;
+        // occKey = "khóa/bài" của thẻ liên kết vừa bấm; không truyền (null)
+        // = từ chính — đồng thời đặt/bỏ bài tô sáng trong "Xuất hiện ở".
+        listSelOcc = (occKey != null) ? String(occKey) : null;
+        if (listSelOcc) {
+          var parts = listSelOcc.split("/");
+          detailOccHighlight = { course: parts[0], lesson: parts.slice(1).join("/") };
+        } else detailOccHighlight = null;
         renderList();
         if (anchor && topBefore !== null) {
-          var na = findListChip(aid);
+          var na = findListChip(aid, listSelOcc);
           if (na) {
             var delta = na.getBoundingClientRect().top - topBefore;
             if (delta) window.scrollTo(0, (window.scrollY || window.pageYOffset || 0) + delta);
@@ -4025,9 +4365,10 @@
         var d = document.createElement("div");
         d.className = "word-detail";
         var ov = wordOverrides()[x.id] || null;
-        // Kicker: bài gốc chứa từ chính (theo mock).
+        // Kicker: bài gốc chứa từ chính (theo mock). Thẻ liên kết mở chi
+        // tiết thì bài gốc là originCourse/originLesson (R22).
         var kick = document.createElement("p"); kick.className = "wd-kicker";
-        kick.textContent = "★ Bài gốc: " + x.course + " " + x.sec;
+        kick.textContent = "★ Bài gốc: " + (x.ref ? x.originCourse : x.course) + " " + (x.ref ? x.originLesson : x.sec);
         d.appendChild(kick);
         var pctX = (state.pct && typeof state.pct[x.id] === "number") ? state.pct[x.id] : 0;
         var status = state.known[x.id] ? "Đã thuộc ✓ " + pctX + "%"
@@ -4095,7 +4436,9 @@
               oc.appendChild(tag);
               chipsBox.appendChild(oc);
             } else {
-              var ob = document.createElement("button"); ob.type = "button"; ob.className = "occ-chip";
+              var ob = document.createElement("button"); ob.type = "button";
+              // Tô sáng bài vừa bấm từ dòng liên kết (R22).
+              ob.className = "occ-chip" + ((detailOccHighlight && detailOccHighlight.course === a.course && detailOccHighlight.lesson === a.lesson) ? " hl" : "");
               ob.textContent = lessonShort(a.course, a.lesson);
               ob.title = "Nhảy tới bài " + a.course + " · " + a.lesson + " trong tab Học";
               ob.onclick = function () { jumpToLesson(a.course, a.lesson); };
@@ -4133,13 +4476,18 @@
         // Sửa TẠI CHỖ trong panel chi tiết (05/12) — không redirect qua tab Tự tạo từ nữa.
         ed.onclick = function () { detailEditId = x.id; detailResetId = null; detailEditDraft = null; detailEditJustOpened = true; renderList(); };
         acts.appendChild(ed);
-        var dl = document.createElement("button");
-        dl.type = "button"; dl.className = "wd-btn danger"; dl.textContent = "✕ Xoá";
-        dl.title = "Xoá từ này (bấm 2 lần để xác nhận)";
-        dl.dataset.label = "✕ Xoá";
-        dl.setAttribute("aria-label", "Xoá từ " + x.w);
-        dl.addEventListener("click", function () { deleteWordById(x.id, dl); });
-        acts.appendChild(dl);
+        // R23: thẻ liên kết KHÔNG có nút Xoá — x.id ở đây là id của TỪ
+        // CHÍNH nên xoá sẽ phá luôn từ chính + toàn bộ tiến độ SM-2 và
+        // bản sửa local của nó (muốn xoá thì mở chi tiết ở bài gốc).
+        if (!x.ref) {
+          var dl = document.createElement("button");
+          dl.type = "button"; dl.className = "wd-btn danger"; dl.textContent = "✕ Xoá";
+          dl.title = "Xoá từ này (bấm 2 lần để xác nhận)";
+          dl.dataset.label = "✕ Xoá";
+          dl.setAttribute("aria-label", "Xoá từ " + x.w);
+          dl.addEventListener("click", function () { deleteWordById(x.id, dl); });
+          acts.appendChild(dl);
+        }
         var cl = document.createElement("button");
         cl.type = "button"; cl.className = "wd-btn"; cl.textContent = "Đóng";
         cl.addEventListener("click", function () { selectListWord(null, x.id); });
@@ -4240,6 +4588,43 @@
         }
         return d;
       }
+      // Một chip từ trong Tra cứu (R22): occKey = null (từ chính) hoặc
+      // "khóa/bài" (thẻ liên kết — viền đứt + nhãn 🔗 bài gốc + data-refocc
+      // để findListChip khớp đúng lần xuất hiện). Trạng thái/bong bóng %
+      // lấy theo id từ chính (tiến độ dùng chung, D4).
+      function renderListChip(box, x, occKey) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "wchip jp" + (occKey ? " is-link" : "");
+        b.dataset.wid = x.id;
+        if (occKey) b.dataset.refocc = occKey;
+        if (state.known[x.id]) b.classList.add("is-known");
+        if (state.unknown[x.id]) b.classList.add("is-unknown");
+        if (state.half[x.id]) b.classList.add("is-half");
+        b.textContent = x.w + (x.custom ? " ✎" : "");
+        if (wordOverrides()[x.id]) { var eb2 = document.createElement("span"); eb2.className = "edited-badge"; eb2.textContent = "edited"; b.appendChild(eb2); }
+        if (occKey) { var lt = document.createElement("span"); lt.className = "link-tag"; lt.textContent = "🔗 " + lessonShort(x.originCourse, x.originLesson); b.appendChild(lt); }
+        if (state.known[x.id]) { var t = document.createElement("span"); t.className = "tick"; t.textContent = "✓"; b.appendChild(t); }
+        if (state.unknown[x.id]) { var t2 = document.createElement("span"); t2.className = "cross"; t2.textContent = "✗"; b.appendChild(t2); }
+        if (state.half[x.id]) { var t3 = document.createElement("span"); t3.className = "halfmark"; t3.textContent = "½"; b.appendChild(t3); }
+        // Bong bóng % thuộc ở góc phải trên của chip — đọc từ state.pct
+        // đã tính sẵn khi mở trang / đổi đánh dấu, không tính lại ở đây.
+        var pctV = (state.pct && typeof state.pct[x.id] === "number") ? state.pct[x.id] : 0;
+        var pb = document.createElement("span");
+        // Màu bong bóng theo GIÁ TRỊ % (mục 2, 04/12): từ đã đánh
+        // dấu thì pctColorClass(pctV), từ chưa đánh dấu vẫn xám.
+        var marked = !!(state.known[x.id] || state.half[x.id] || state.unknown[x.id]);
+        pb.className = "pct-bubble " + (marked ? pctColorClass(pctV) : "pct-none");
+        pb.textContent = pctV + "%";
+        pb.title = "Thời gian đến hạn theo SM-2: " + pctV + "%" + ((state.known[x.id] || state.half[x.id]) ? " — 50% thì sang 50-50, 0% (đến hạn) thì thành chưa thuộc" : "");
+        b.appendChild(pb);
+        b.title = "Bấm để xem nhanh cách đọc, nghĩa và các nút học / sửa / xoá của từ này";
+        var isSel = (x.id === listSelId && listSelOcc === occKey);
+        if (isSel) b.classList.add("sel");
+        b.setAttribute("aria-expanded", isSel ? "true" : "false");
+        b.addEventListener("click", function () { selectListWord(isSel ? null : x.id, x.id, isSel ? null : occKey); });
+        box.appendChild(b);
+        if (isSel && lookupMode() !== "detail") { var det = buildWordDetail(x); box.appendChild(det); focusDetailEditFirst(det); }
+      }
       function renderList() {
         var q = $("searchBox").value.trim().toLowerCase();
         // Truy vấn romaji đã chuẩn hoá (khoan dung nguyên âm dài, bỏ khoảng
@@ -4260,44 +4645,25 @@
                      x.m.toLowerCase().indexOf(q) >= 0 ||
                      (qIsRomaji && romajiCache[x.id] && romajiCache[x.id].indexOf(qr) >= 0);
             });
-            if (!words.length) return;
+            // Thẻ liên kết của bài (R22): mỗi lần xuất hiện là 1 dòng
+            // kết quả (cùng bộ lọc truy vấn như từ chính).
+            var refs = khoRefItemsFor(c.code, l.name).filter(function (x) {
+              if (!q) return true;
+              return x.w.toLowerCase().indexOf(q) >= 0 ||
+                     x.r.toLowerCase().indexOf(q) >= 0 ||
+                     x.m.toLowerCase().indexOf(q) >= 0 ||
+                     (qIsRomaji && romajiCache[x.id] && romajiCache[x.id].indexOf(qr) >= 0);
+            });
+            if (!words.length && !refs.length) return;
             anyVisible = true;
             var g = document.createElement("div"); g.className = "group";
             var h = document.createElement("h3");
             h.appendChild(document.createTextNode(c.code + " · " + l.name));
-            var cnt = document.createElement("span"); cnt.className = "cnt"; cnt.textContent = l.words.length + " từ";
+            var cnt = document.createElement("span"); cnt.className = "cnt"; cnt.textContent = (l.words.length + khoRefCountFor(c.code, l.name)) + " từ";
             h.appendChild(cnt); g.appendChild(h);
             var box = document.createElement("div"); box.className = "words";
-            words.forEach(function (x) {
-              var b = document.createElement("button");
-              b.type = "button"; b.className = "wchip jp";
-              b.dataset.wid = x.id;
-              if (state.known[x.id]) b.classList.add("is-known");
-              if (state.unknown[x.id]) b.classList.add("is-unknown");
-              if (state.half[x.id]) b.classList.add("is-half");
-              b.textContent = x.w + (x.custom ? " ✎" : "");
-              if (wordOverrides()[x.id]) { var eb2 = document.createElement("span"); eb2.className = "edited-badge"; eb2.textContent = "edited"; b.appendChild(eb2); }
-              if (state.known[x.id]) { var t = document.createElement("span"); t.className = "tick"; t.textContent = "✓"; b.appendChild(t); }
-              if (state.unknown[x.id]) { var t2 = document.createElement("span"); t2.className = "cross"; t2.textContent = "✗"; b.appendChild(t2); }
-              if (state.half[x.id]) { var t3 = document.createElement("span"); t3.className = "halfmark"; t3.textContent = "½"; b.appendChild(t3); }
-              // Bong bóng % thuộc ở góc phải trên của chip — đọc từ state.pct
-              // đã tính sẵn khi mở trang / đổi đánh dấu, không tính lại ở đây.
-              var pctV = (state.pct && typeof state.pct[x.id] === "number") ? state.pct[x.id] : 0;
-              var pb = document.createElement("span");
-              // Màu bong bóng theo GIÁ TRỊ % (mục 2, 04/12): từ đã đánh
-              // dấu thì pctColorClass(pctV), từ chưa đánh dấu vẫn xám.
-              var marked = !!(state.known[x.id] || state.half[x.id] || state.unknown[x.id]);
-              pb.className = "pct-bubble " + (marked ? pctColorClass(pctV) : "pct-none");
-              pb.textContent = pctV + "%";
-              pb.title = "Thời gian đến hạn theo SM-2: " + pctV + "%" + ((state.known[x.id] || state.half[x.id]) ? " — 50% thì sang 50-50, 0% (đến hạn) thì thành chưa thuộc" : "");
-              b.appendChild(pb);
-              b.title = "Bấm để xem nhanh cách đọc, nghĩa và các nút học / sửa / xoá của từ này";
-              if (x.id === listSelId) b.classList.add("sel");
-              b.setAttribute("aria-expanded", x.id === listSelId ? "true" : "false");
-              b.addEventListener("click", function () { selectListWord(x.id === listSelId ? null : x.id, x.id); });
-              box.appendChild(b);
-              if (x.id === listSelId && lookupMode() !== "detail") { var det = buildWordDetail(x); box.appendChild(det); focusDetailEditFirst(det); }
-            });
+            words.forEach(function (x) { renderListChip(box, x, null); });
+            refs.forEach(function (x) { renderListChip(box, x, c.code + "/" + l.name); });
             g.appendChild(box);
             listEl.appendChild(g);
           });
@@ -6054,7 +6420,7 @@
           return;
         }
         delete dcdBtn.dataset.confirming; dcdBtn.textContent = "Xoá toàn bộ dữ liệu";
-        var nWords = ALL.length;
+        var nWords = canonicalTotal(); // số từ đã nhập = từ chính (ref chỉ là thẻ hiển thị, không có trong store)
         store = { format: "marugoto-vocab-data", version: 1, idVersion: 2, migrationReport: null, exportedAt: null, note: "", courses: emptyCourses(), progress: { marks: {}, srs: {}, positions: {}, current: null, checkpoints: {}, updatedAt: 0 }, customSeq: 0, savedAt: 0 };
         state.known = {}; state.half = {}; state.unknown = {}; state.srs = {};
         state.positions = {}; state.checkpoint = null;
@@ -6099,7 +6465,7 @@
 
       // ---------- mục lục khóa / trạng thái trống / form tự tạo từ ----------
       function updateEmptyState() {
-        var lt = $("listTitle"); if (lt) lt.textContent = ALL.length > 0 ? ("Tra cứu nhanh cả " + ALL.length + " từ") : "Tra cứu nhanh";
+        var lt = $("listTitle"); if (lt) lt.textContent = canonicalTotal() > 0 ? ("Tra cứu nhanh cả " + canonicalTotal() + " từ") : "Tra cứu nhanh";
       }
       function renderAddForm() {
         var cs = $("newWordCourse"); if (!cs) return;
@@ -7071,6 +7437,15 @@
       // renderKho chạy lại sau mỗi lần renderAll nên trạng thái giữ ở
       // đây, không giữ trong DOM.
       var khoOpenState = {};
+      // Trạng thái gập/mở của nhóm từ liên kết trong Kho (R23): "khóa/bài" -> true (đang mở).
+      var khoLinkOpenState = {};
+      // Mở từ chính trong Tra cứu (nút "Sửa" ở dòng liên kết trong Kho):
+      // chuyển tab rồi chọn từ chính — form sửa nằm ở chi tiết từ chính.
+      function openCanonicalInLookup(id) {
+        if (typeof switchTab === "function") switchTab("tracuu", true);
+        listSelId = id; listSelOcc = null; detailOccHighlight = null;
+        renderList();
+      }
       function renderKho() {
         var box = $("khoList"); if (!box) return;
         box.innerHTML = "";
@@ -7078,7 +7453,12 @@
         sortedCourses(khoCourses()).forEach(function (c) {
           var lessons = sortedLessons(c.lessons);
           var cw = 0;
-          lessons.forEach(function (l) { cw += (l.words || []).length; totalFiles++; totalWords += (l.words || []).length; });
+          lessons.forEach(function (l) {
+            // Tổng Kho chỉ đếm TỪ CHÍNH (ref không cộng vào — R21/R23).
+            var canon = 0;
+            (l.words || []).forEach(function (w) { if (!(w && typeof w.ref === "string" && w.ref)) canon++; });
+            cw += canon; totalFiles++; totalWords += canon;
+          });
           var open = !!khoOpenState[c.code];
           var wrap = document.createElement("div"); wrap.className = "kho-course";
           var head = document.createElement("button");
@@ -7101,7 +7481,10 @@
             lessons.forEach(function (l) {
               var row = document.createElement("div"); row.className = "kho-file";
               var fn = document.createElement("span"); fn.className = "kf-name"; fn.textContent = khoFileName(c, l); row.appendChild(fn);
-              var mt = document.createElement("span"); mt.className = "kf-meta"; mt.textContent = (l.words || []).length + " từ"; row.appendChild(mt);
+              // Số từ của bài: "N từ mới + M liên kết" khi có ref (R23).
+              var lkCount = khoRefCountFor(c.code, l.name);
+              var canonCount = (l.words || []).length - lkCount;
+              var mt = document.createElement("span"); mt.className = "kf-meta"; mt.textContent = lkCount > 0 ? (canonCount + " từ mới + " + lkCount + " liên kết") : ((l.words || []).length + " từ"); row.appendChild(mt);
               var sp2 = document.createElement("span"); sp2.className = "spacer"; row.appendChild(sp2);
               var bDl = document.createElement("button"); bDl.type = "button"; bDl.className = "tool-btn"; bDl.textContent = "Tải file về";
               bDl.title = "Tải file JSON của bài này về máy";
@@ -7111,6 +7494,38 @@
               });
               row.appendChild(bDl);
               list.appendChild(row);
+              // Nhóm từ liên kết của bài (R23): gập/mở được; mỗi dòng chữ
+              // + cách đọc (từ chính) + link về bài gốc + nút Sửa mở từ
+              // chính trong Tra cứu. Từ liên kết KHÔNG sửa/xóa tại đây.
+              var refs = khoRefItemsFor(c.code, l.name);
+              if (refs.length) {
+                var lkKey = c.code + "/" + l.name;
+                var lkOpen = !!khoLinkOpenState[lkKey];
+                var grp = document.createElement("div"); grp.className = "kho-link-group";
+                var tg = document.createElement("button"); tg.type = "button"; tg.className = "kho-link-toggle";
+                tg.setAttribute("aria-expanded", lkOpen ? "true" : "false");
+                tg.textContent = (lkOpen ? "▾ " : "▸ ") + "🔗 Từ liên kết từ bài trước (" + refs.length + ")";
+                tg.addEventListener("click", function () { khoLinkOpenState[lkKey] = !khoLinkOpenState[lkKey]; renderKho(); });
+                grp.appendChild(tg);
+                if (lkOpen) {
+                  refs.forEach(function (ri) {
+                    var rr = document.createElement("div"); rr.className = "kho-link-row";
+                    var wEl = document.createElement("span"); wEl.className = "jp"; wEl.textContent = ri.w; rr.appendChild(wEl);
+                    if (ri.r && ri.r !== ri.w) { var rEl = document.createElement("span"); rEl.className = "kf-meta"; rEl.textContent = "（" + ri.r + "）"; rr.appendChild(rEl); }
+                    var back = document.createElement("button"); back.type = "button"; back.className = "kho-link-back";
+                    back.textContent = "← " + ri.originLesson;
+                    back.title = "Nhảy tới bài gốc " + ri.originCourse + " · " + ri.originLesson + " trong tab Học";
+                    back.addEventListener("click", function () { jumpToLesson(ri.originCourse, ri.originLesson); });
+                    rr.appendChild(back);
+                    var ed = document.createElement("button"); ed.type = "button"; ed.className = "tool-btn"; ed.textContent = "Sửa";
+                    ed.title = "Mở từ chính trong Tra cứu để sửa tại chỗ";
+                    ed.addEventListener("click", function () { openCanonicalInLookup(ri.id); });
+                    rr.appendChild(ed);
+                    grp.appendChild(rr);
+                  });
+                }
+                list.appendChild(grp);
+              }
             });
             wrap.appendChild(list);
           }
@@ -7133,6 +7548,18 @@
       // du lieu ve) thi ap lai trang thai da luu. Khong dong den
       // lastGrammarKey: bam tieu de khong ep ve lai toan bo.
       var grammarOpen = {};
+      // Nhãn badge của điểm ngữ pháp liên kết (R24): cùng mẫu badge từ
+      // vựng ("🔗 Từ bài …" + " · KHÓA" khi bài gốc khác khóa).
+      function grammarLinkBadgeText(refId, containingCourse) {
+        var oc = khoGrammarById[refId];
+        if (!oc) return "🔗 Từ bài …";
+        return "🔗 Từ bài " + oc.lesson + ((oc.course && containingCourse && oc.course !== containingCourse) ? " · " + oc.course : "");
+      }
+      function addGrammarBadge(h, refId, containingCourse) {
+        var b = document.createElement("span"); b.className = "grammar-link-badge";
+        b.textContent = grammarLinkBadgeText(refId, containingCourse);
+        h.appendChild(b);
+      }
       function grammarScope() {
         if (state.reviewOnly && state.reviewScope) return { course: state.reviewScope.course, lesson: state.reviewScope.lesson };
         return { course: state.course, lesson: state.lesson };
@@ -7181,16 +7608,37 @@
         wanted.forEach(function (l) {
           var pts = l.grammar || [];
           if (!pts.length) return;
-          if (sc.lesson === "all") {
-            var lh = document.createElement("p"); lh.className = "grammar-lesson"; lh.textContent = l.name; box.appendChild(lh);
-          }
+          // Mô hình từ liên kết (R24): điểm ref hiện như điểm thường
+          // (công thức/cách dùng/câu mẫu lấy từ điểm chính) + badge 🔗;
+          // ref lạ đã ghi lỗi ở buildKhoLinkMaps nên bỏ qua tại đây.
+          var resolved = [];
           pts.forEach(function (g) {
+            var rg = resolveKhoGrammar(g);
+            if (!rg) return;
+            resolved.push({ point: rg, isRef: !!(g && typeof g.ref === "string" && g.ref), refId: (g && typeof g.ref === "string") ? g.ref : null });
+          });
+          if (!resolved.length) return;
+          var linkedCount = 0;
+          resolved.forEach(function (r) { if (r.isRef) linkedCount++; });
+          var canonCount = resolved.length - linkedCount;
+          if (sc.lesson === "all") {
+            var lh = document.createElement("p"); lh.className = "grammar-lesson";
+            lh.textContent = l.name + (linkedCount > 0 ? (" · " + canonCount + " điểm mới + " + linkedCount + " liên kết") : "");
+            box.appendChild(lh);
+          } else if (linkedCount > 0) {
+            var split = document.createElement("p"); split.className = "g-sub";
+            split.textContent = canonCount + " điểm mới + " + linkedCount + " liên kết";
+            box.appendChild(split);
+          }
+          resolved.forEach(function (r) {
+            var g = r.point;
             var gkey = sc.course + "/" + l.name + "/" + (g.page || "") + "/" + (g.title || "");
             var baseTitle = g.title || g.page || "Ngữ pháp";
             var isOpen = !!grammarOpen[gkey];
             var item = document.createElement("div"); item.className = isOpen ? "grammar-item open" : "grammar-item";
             var h = document.createElement("h3");
             h.textContent = (isOpen ? "▾ " : "▸ ") + baseTitle;
+            if (r.isRef) addGrammarBadge(h, r.refId, sc.course);
             h.setAttribute("role", "button");
             h.setAttribute("aria-expanded", isOpen ? "true" : "false");
             h.tabIndex = 0;
@@ -7199,6 +7647,7 @@
               if (nowOpen) grammarOpen[gkey] = true; else delete grammarOpen[gkey];
               item.className = nowOpen ? "grammar-item open" : "grammar-item";
               h.textContent = (nowOpen ? "▾ " : "▸ ") + baseTitle;
+              if (r.isRef) addGrammarBadge(h, r.refId, sc.course);
               h.setAttribute("aria-expanded", nowOpen ? "true" : "false");
             };
             h.onkeydown = function (e) {
@@ -8145,7 +8594,13 @@
           if (migReport && !store.migrationReport) store.migrationReport = migReport;
           // Đồng bộ Kho vào bộ học rồi vẽ lại (như boot ở cuối file).
           var synced = (typeof khoAutoSync === "function") ? khoAutoSync() : 0;
-          if (synced > 0 || migChanged) { rebuildAll(); applyProgressToState(); saveProgress(); }
+          // Mô hình từ liên kết (R19): rebuildAll() PHẢI chạy sau MỖI lần
+          // Kho về, kể cả khi khoAutoSync không thêm từ nào — nếu không,
+          // thẻ liên kết (chỉ tồn tại trong KHO_DATA, không có trong
+          // store) sẽ không bao giờ xuất hiện trong ALL ở những lần mở
+          // trang sau lần đầu. Chỉ lưu khi có gì đổi (tránh lưu thừa).
+          rebuildAll(); applyProgressToState();
+          if (synced > 0 || migChanged) saveProgress();
           if (typeof buildDeck === "function") buildDeck();
           if (typeof renderAll === "function") renderAll();
           return true;
@@ -9161,7 +9616,7 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-10</div>
+    <div id="appVersion">build 20261205-11</div>
     <!-- Cây cọ nổi bám theo con trỏ — CHỈ hiện khi đang mắc nét (chế độ theo thứ tự nét)
          mà con trỏ đã kéo ra ngoài canvas (spec-brush-cursor.md R3). pointer-events: none
          nên không chặn bất kỳ tương tác nào; JS đặt display + transform, mặc định ẩn. -->
