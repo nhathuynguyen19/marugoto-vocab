@@ -235,28 +235,38 @@
       .book-shelf-empty { font-size: 13px; color: var(--ink-soft); }
       .book-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
       .book { position: relative; width: 64px; height: 86px; flex: 0 0 auto; appearance: none; border: 0; padding: 0; font: inherit; cursor: pointer; background: transparent; perspective: 400px; box-shadow: 0 2px 5px rgba(0,0,0,.28); transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, width .4s cubic-bezier(.22,1,.36,1); }
+      .book::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: 6px; background-color: var(--paper); background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.07) 2px 3px); border: 1px solid var(--paper-line); pointer-events: none; }
       .book:not(.open):not(.is-empty):hover, .book:not(.open):not(.is-empty):focus-visible { transform: translateY(-6px); box-shadow: 0 10px 16px rgba(0,0,0,.32); }
       .book:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 3; }
       .book.open { width: 178px; z-index: 3; box-shadow: 0 8px 18px rgba(0,0,0,.30); }
       .book.is-empty { opacity: 0.45; cursor: default; }
-      .book-cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding-left: 6px; padding-right: 6px; border-radius: 6px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4); transform-origin: left center; transition: transform .45s cubic-bezier(.34,1.3,.64,1); backface-visibility: hidden; }
+      .book-cover { position: absolute; inset: 2px 4px 2px 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding-left: 6px; padding-right: 6px; border-radius: 6px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4); transform-origin: left center; transition: transform .55s cubic-bezier(.34,1.3,.64,1); backface-visibility: hidden; }
       .book-cover::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7px; background: rgba(0,0,0,.22); border-radius: 6px 0 0 6px; box-shadow: inset -1px 0 0 rgba(255,255,255,.25); }
-      .book-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0) 45%, rgba(0,0,0,.12)); border-radius: 6px; pointer-events: none; }
+      .book-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.30) 45%, rgba(255,255,255,.06) 52%, transparent 65%), linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0) 40%, rgba(0,0,0,.14)); border-radius: 6px; pointer-events: none; }
       .book-kd .book-cover, .book-single .book-cover { background: var(--good); }
       .book-rk .book-cover { background: #d97b29; }
       .book:not(.open):not(.is-empty):hover .book-cover, .book:not(.open):not(.is-empty):focus-visible .book-cover { transform: rotateY(-26deg); }
       .book.open .book-cover { transform: rotateY(-158deg); pointer-events: none; }
       .book-cover-label, .book-cover-count { max-width: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .book-cover-label { font-size: 13px; font-weight: 700; }
+      .book-cover-label { font-size: 12px; font-weight: 700; }
       .book-cover-count { font-size: 11px; font-weight: 500; }
-      .book-pages { position: absolute; inset: 0; z-index: 1; display: none; border-radius: 6px; overflow: hidden; background-color: var(--paper); background-image: linear-gradient(90deg, transparent 46%, rgba(0,0,0,.10) 50%, transparent 54%); box-shadow: inset 0 1px 3px rgba(0,0,0,.18); border: 1px solid var(--paper-line); }
+      .book-pages { position: absolute; inset: 0; z-index: 1; display: none; border-radius: 6px; overflow: hidden; background-color: var(--paper); background-image: linear-gradient(90deg, transparent 42%, rgba(0,0,0,.20) 48%, rgba(0,0,0,.28) 50%, rgba(0,0,0,.20) 52%, transparent 58%); box-shadow: inset 0 1px 3px rgba(0,0,0,.18); border: 1px solid var(--paper-line); }
       .book.open .book-pages { display: flex; }
       .book-page { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 4px; font-size: 11px; line-height: 1.35; color: var(--ink); text-align: center; overflow: hidden; }
-      .book-page-l { border-right: 1px solid var(--paper-line); }
-      .book-page-r { font-size: 10px; }
+      .book-page-l { border-right: 1px solid var(--paper-line); background: linear-gradient(90deg, transparent 70%, rgba(0,0,0,.08)); }
+      .book-page-r { font-size: 10px; background: linear-gradient(270deg, transparent 70%, rgba(0,0,0,.08)); }
       .book-page-line { display: block; }
       .book-page-line.big { font-size: 13px; font-weight: 700; }
       .book-info { margin-top: 8px; min-height: 18px; font-size: 13px; color: var(--ink-soft); }
+      @media (prefers-color-scheme: dark) {
+        .book-pages { background-color: #262626; border-color: rgba(255,255,255,.16); }
+        .book-page-l { border-right-color: rgba(255,255,255,.16); }
+        .book::before { background-color: #262626; background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,.08) 2px 3px); border-color: rgba(255,255,255,.16); }
+        .book { box-shadow: 0 2px 6px rgba(0,0,0,.60); }
+        .book:not(.open):not(.is-empty):hover, .book:not(.open):not(.is-empty):focus-visible { box-shadow: 0 14px 22px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.10); }
+        .book.open { box-shadow: 0 10px 24px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.10); }
+      }
+      #appVersion { font-size: 11px; color: var(--ink-soft); text-align: center; margin: 24px 0 8px; }
       .cb-k b { color: var(--good); }
       .cb-h b { color: var(--half); }
       .cb-u b { color: var(--accent); }
@@ -3456,9 +3466,9 @@
         if (!s || s.total === 0) return "0 từ";
         return s.total + " từ";
       }
-      // Chuỗi thống kê ✓/½/✗/○ dùng chung cho trang phải của sách mở và
-      // dòng thông tin (1 nguồn đúng duy nhất; chuẩn bị cho split từ mới +
-      // từ liên kết ở spec §7).
+      // Chuỗi thống kê ✓/½/✗/○ chỉ còn dùng cho dòng thông tin (hover);
+      // trang phải của sách mở tự dựng 4 dòng (✓/½/✗/đến hạn) — chuẩn bị
+      // cho split từ mới + từ liên kết ở spec §7 (mô hình từ liên kết).
       function bookStatsText(s) {
         return "✓" + s.known + " ½" + s.half + " ✗" + s.unknown + " ○" + s.none;
       }
@@ -3518,11 +3528,14 @@
         pl.appendChild(l3);
         pages.appendChild(pl);
         var pr = document.createElement("span"); pr.className = "book-page book-page-r";
-        var r1 = document.createElement("span"); r1.className = "book-page-line"; r1.textContent = bookStatsText(s);
+        var r1 = document.createElement("span"); r1.className = "book-page-line"; r1.textContent = "✓" + s.known;
         pr.appendChild(r1);
-        var r2 = document.createElement("span"); r2.className = "book-page-line"; r2.textContent = "đến hạn " + s.due;
+        var r2 = document.createElement("span"); r2.className = "book-page-line"; r2.textContent = "½" + s.half;
         pr.appendChild(r2);
-        if (isOpen) { var r3 = document.createElement("span"); r3.className = "book-page-line"; r3.textContent = "✓ Đang học bài này"; pr.appendChild(r3); }
+        var r3 = document.createElement("span"); r3.className = "book-page-line"; r3.textContent = "✗" + s.unknown;
+        pr.appendChild(r3);
+        var r4 = document.createElement("span"); r4.className = "book-page-line"; r4.textContent = "đến hạn " + s.due;
+        pr.appendChild(r4);
         pages.appendChild(pr);
         b.appendChild(pages);
         b.onmouseenter = function () { setBookInfo(bookInfoText(lesson.name, s)); };
@@ -8213,5 +8226,6 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
+    <div id="appVersion">build 20261205-3</div>
   </body>
 </html>
