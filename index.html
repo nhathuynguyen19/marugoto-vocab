@@ -733,28 +733,10 @@
       .grammar-examples { margin: 4px 0 6px 18px; font-size: 14px; line-height: 1.7; }
       .grammar-src { font-size: 12px; color: var(--ink-soft); }
       .grammar-lesson { font-size: 13px; font-weight: 700; color: var(--accent); margin: 10px 0 2px; }
-      /* ---------- ôn lại theo phần bài: bộ chọn phần + thanh đang ôn ---------- */
-      .review-picker { margin-top: 10px; background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
-      .review-picker[hidden] { display: none; }
-      .rp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1.5px dashed var(--line); padding-bottom: 8px; }
-      .rp-head h2 { font-size: 16.5px; margin: 0; }
-      .rp-note { font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin: 8px 0 6px; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
-      .rp-note b { color: var(--ink); }
-      .rp-group { margin-top: 12px; }
-      .rp-group-title { font-size: 13.5px; font-weight: 700; margin: 0 0 6px; color: var(--accent); }
-      .rp-group-title .muted { color: var(--ink-soft); font-weight: 500; }
-      .rp-opts { display: flex; flex-wrap: wrap; gap: 8px; }
-      .rp-opt {
-        appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
-        border-radius: 12px; padding: 9px 13px; min-height: 44px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
-        display: inline-flex; align-items: center; gap: 6px;
-      }
-      .rp-opt .n { color: var(--ink-soft); font-size: 12px; font-weight: 600; background: var(--surface-2); border-radius: 999px; padding: 2px 8px; }
-      .rp-opt:hover, .rp-opt:active { border-color: var(--accent); background: var(--accent-soft); }
-      .rp-opt.all-scope { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-      .rp-opt.all-scope .n { color: inherit; opacity: 0.85; background: rgba(255,255,255,0.55); }
-      .rp-opts-top .rp-opt { flex: 1 1 100%; justify-content: center; font-size: 14.5px; min-height: 46px; }
-      .rp-empty { font-size: 13px; color: var(--ink-soft); margin: 6px 0 0; }
+      /* ---------- ôn lại: thanh đang ôn + dòng khóa chuyển khóa/bài ---------- */
+      .bars-grid.locked, #bookShelf.locked { opacity: .45; pointer-events: none; }
+      .review-lock-line { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+      .review-lock-line[hidden] { display: none; }
       .review-bar {
         margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between;
         background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 12px; padding: 8px 12px;
@@ -924,17 +906,9 @@
         </div>
         <div id="bookShelf" aria-label="Kệ sách"></div>
         <div class="progress-sub">
-          <button type="button" class="review-btn" id="reviewBtn" hidden>Ôn lại các từ đến hạn — chọn phần bài để ôn</button>
+          <button type="button" class="review-btn" id="reviewBtn" hidden>Ôn lại các từ đến hạn</button>
         </div>
-      </section>
-
-      <section class="review-picker" id="reviewPicker" hidden aria-label="Chọn phần bài để ôn lại">
-        <div class="rp-head">
-          <h2>Ôn lại — chọn phần bài</h2>
-          <button type="button" class="reset-btn" id="reviewPickerClose">Đóng</button>
-        </div>
-        <p class="rp-note">Bấm vào một phần để bắt đầu ôn: gồm các từ <b>đến hạn ôn</b> của phần đó — từ <b>chưa thuộc</b> và từ <b>50-50 chưa từng thuộc lần nào</b> luôn đến hạn, còn từ đã thuộc (kể cả 50-50 đã từng thuộc) thì ôn theo lịch <b>SM-2</b> (lặp lại ngắt quãng): mỗi từ có ngày hẹn ôn riêng dựa trên số lần bạn đã nhớ được nó, nhớ càng nhiều lần thì hẹn càng xa. Các từ trong lượt ôn được <b>xáo trộn ngẫu nhiên</b>. Từ chưa đến hạn không xuất hiện trong lúc ôn — thoát chế độ ôn mới viết lại được các từ đó.</p>
-        <div id="reviewPickerList"></div>
+        <div class="review-lock-line" id="reviewLockLine" hidden>🔒 Đang ôn — tắt Ôn mới đổi được khóa / bài.</div>
       </section>
 
       <div class="review-bar" id="reviewBar" hidden>
@@ -1014,7 +988,7 @@
         <div class="done-msg" id="doneMsg" hidden>
           <p class="big">Đã đi hết lượt này rồi</p>
           <p id="doneDetail"></p>
-          <button type="button" class="review-btn" id="doneReviewBtn" hidden>Ôn lại các từ đến hạn — chọn phần bài để ôn</button>
+          <button type="button" class="review-btn" id="doneReviewBtn" hidden>Ôn lại các từ đến hạn</button>
           <button type="button" class="nav-btn" id="restartBtn" style="width:100%; margin-top:10px;">Học lại từ đầu lượt này</button>
         </div>
       </section>
@@ -2965,16 +2939,14 @@
       function buildDeck() {
         var pool;
         if (state.reviewOnly) {
-          // Ôn lại: các từ ĐẾN HẠN ÔN (xem isDue) của đúng phần đã chọn
-          // (một bài / cả một khóa / mọi khóa) — gồm từ đã đến hạn theo
-          // lịch SM-2, từ chưa thuộc (luôn đến hạn) và từ 50-50 chưa
-          // từng thuộc lần nào (luôn đến hạn). Từ 50-50 đã từng thuộc
-          // rồi thì ôn theo lịch SM-2 như từ đã thuộc. Thứ tự trong lượt
-          // ôn được XÁO TRỘN NGẪU NHIÊN mỗi lần bắt đầu ôn.
+          // Ôn lại (pool (b), chốt 05/12): mọi từ CHƯA THUỘC + 50-50
+          // của đúng phần đã chọn (một bài / cả một khóa / mọi khóa) —
+          // từ đã thuộc được skip khỏi lượt ôn kể cả khi đến hạn.
+          // Không lọc theo isDue. Thứ tự trong lượt ôn được XÁO TRỘN
+          // NGẪU NHIÊN mỗi lần bắt đầu ôn.
           var sc = state.reviewScope || { course: null, lesson: "all" };
-          var nowR = Date.now();
           pool = ALL.filter(function (x) {
-            if (!isDue(x.id, nowR)) return false;
+            if (state.known[x.id]) return false;
             if (sc.course && x.course !== sc.course) return false;
             if (sc.course && sc.lesson !== "all" && x.sec !== sc.lesson) return false;
             return true;
@@ -3086,10 +3058,16 @@
             $("doneReviewBtn").hidden = true;
             return;
           }
-          if (state.reviewOnly && state.deck.length === 0) {
-            d.textContent = "Phần " + reviewScopeLabel() + " hiện không có từ nào đến hạn ôn theo SM-2. Bấm “Thoát chế độ ôn” ở thanh phía trên thẻ để quay lại học bình thường.";
+          // Pool rỗng LÚC VÀO ÔN (reviewTotal = 0) thì báo "không còn từ
+          // nào chưa thuộc". Còn lượt ôn có từ mà chấm thuộc hết nên
+          // deck về 0 thì KHÔNG vào nhánh này — rơi xuống nhánh "Đã ôn
+          // hết N từ" bên dưới (dùng reviewTotal), nếu không thông báo
+          // hết lượt sẽ không bao giờ hiện khi chấm thuộc từ cuối cùng.
+          if (state.reviewOnly && state.deck.length === 0 && !(typeof state.reviewTotal === "number" && state.reviewTotal > 0)) {
+            d.textContent = "Phần " + reviewScopeLabel() + " hiện không còn từ nào chưa thuộc — mọi từ trong phần này đã thuộc hết. Bấm “Thoát chế độ ôn” ở thanh phía trên thẻ để quay lại học bình thường.";
           } else if (state.reviewOnly) {
-            d.textContent = "Đã ôn hết " + state.deck.length + " từ đến hạn của phần " + reviewScopeLabel() + " trong lượt này. Mỗi từ vừa ôn đã được hẹn lịch ôn tiếp theo theo SM-2. Bấm “Thoát chế độ ôn” ở thanh phía trên thẻ để quay lại học bình thường.";
+            var rt = (typeof state.reviewTotal === "number" && state.reviewTotal > 0) ? state.reviewTotal : state.deck.length;
+            d.textContent = "Đã ôn hết " + rt + " từ trong lượt ôn của phần " + reviewScopeLabel() + " trong lượt này. Mỗi từ vừa ôn đã được hẹn lịch ôn tiếp theo theo SM-2. Bấm “Thoát chế độ ôn” ở thanh phía trên thẻ để quay lại học bình thường.";
           } else {
             d.textContent = "Anh đã đi hết " + state.deck.length + " từ của lượt này: " +
               countObj(state.known) + " từ đã thuộc, " + countObj(state.half) + " từ thuộc 50-50, " + countObj(state.unknown) + " từ chưa thuộc trên tổng " + ALL.length + " từ.";
@@ -3098,7 +3076,7 @@
           return;
         }
         secTagEl.textContent = (state.reviewOnly ? "Ôn lại " + reviewScopeLabel() + " · " : "") + item.course + " · " + item.sec;
-        counterEl.textContent = "Từ " + (state.idx + 1) + " / " + state.deck.length;
+        counterEl.textContent = "Từ " + (state.idx + 1) + " / " + state.deck.length + (state.reviewOnly ? " của lượt ôn" : "");
         if (typeof stopSpeaking === "function") stopSpeaking();
         state.revealed = false;
         answerEl.hidden = true;
@@ -3369,7 +3347,16 @@
         var tbn = $("totalBarNums"); if (tbn) setNums(tbn, k, h, u, none);
         renderCourseBars();
         renderBookShelf();
-        $("reviewBtn").hidden = dueCountTotal() === 0 || state.reviewOnly;
+        // Nút Ôn: chỉ ẩn khi không còn từ nào đến hạn (giữ luật cũ về
+        // dueCountTotal); khi đang ôn nút VẪN HIỆN với nhãn "Đang ôn … —
+        // bấm để tắt Ôn" để bấm lại thoát ôn (R8) — không ẩn theo
+        // state.reviewOnly như trước.
+        var rb = $("reviewBtn");
+        rb.hidden = dueCountTotal() === 0;
+        rb.textContent = state.reviewOnly ? ("Đang ôn " + reviewBtnScopeLabel() + " — bấm để tắt Ôn") : "Ôn lại các từ đến hạn";
+        var bg = $("barsGrid"); if (bg) bg.className = "bars-grid" + (state.reviewOnly ? " locked" : "");
+        var sh = $("bookShelf"); if (sh) sh.className = state.reviewOnly ? "locked" : "";
+        var ll = $("reviewLockLine"); if (ll) ll.hidden = !state.reviewOnly;
         renderReviewBar();
         var cp = $("clearProgressBtn");
         if (cp && !cp.dataset.confirming) cp.hidden = (k + u + h) === 0;
@@ -3411,6 +3398,7 @@
       // khóa luôn đặt state.lesson = "all" (muốn về học hết từ của khóa thì
       // bấm lại thẻ khóa; bấm lại nửa sách đang chọn thì KHÔNG làm gì).
       function selectCourse(code) {
+        if (state.reviewOnly) return; // đang ôn: khóa chuyển khóa (R7) — chỉ tắt Ôn mới đổi được
         state.course = code; state.lesson = "all"; state.reviewOnly = false; state.reviewScope = null;
         buildDeck(); renderAll(); saveProgress();
       }
@@ -3544,6 +3532,7 @@
         b.onblur = function () { setBookInfo(defaultBookInfo()); };
         b.onclick = function (e) {
           if (e && e.stopPropagation) e.stopPropagation();
+          if (state.reviewOnly) return; // đang ôn: khóa chuyển bài (R7) — chỉ tắt Ôn mới đổi được
           if (!hasWords) return;
           if (state.lesson === lesson.name && !state.reviewOnly) return; // bấm lại quyển đang mở: không làm gì
           state.lesson = lesson.name; state.reviewOnly = false; state.reviewScope = null;
@@ -5317,100 +5306,102 @@
         renderCard(); saveProgress();
       }
       // ---------- ôn lại theo phần bài ----------
-      // Bấm "Ôn" KHÔNG vào ôn ngay: mở bộ chọn để chọn rõ PHẦN BÀI
-      // (một bài / cả một khóa / mọi khóa). Lượt ôn gồm các từ đến hạn
-      // của phần đó (xem isDue): từ chưa thuộc và từ 50-50 chưa từng
-      // thuộc lần nào luôn đến hạn, còn từ đã thuộc (kể cả 50-50 đã
-      // từng thuộc) thì ôn theo lịch SM-2; thứ tự trong lượt ôn được
-      // xáo trộn ngẫu nhiên.
-      function reviewCountFor(courseCode, lessonName) {
-        var n = 0, now = Date.now();
-        for (var i = 0; i < ALL.length; i++) {
-          var x = ALL[i];
-          if (!isDue(x.id, now)) continue;
-          if (courseCode && x.course !== courseCode) continue;
-          if (courseCode && lessonName !== "all" && x.sec !== lessonName) continue;
-          n++;
-        }
-        return n;
-      }
+      // Ôn lại (mới 05/12): bấm nút Ôn thì ôn thẳng khóa/bài ĐANG CHỌN,
+      // không còn bộ chọn phần mở rộng. Pool ôn = mọi từ CHƯA THUỘC +
+      // 50-50 của phần đó (từ đã thuộc được skip kể cả khi đến hạn);
+      // thứ tự trong lượt ôn xáo trộn ngẫu nhiên mỗi lần vào ôn.
       function reviewScopeLabel() {
         var sc = state.reviewScope;
         if (!sc || !sc.course) return "tất cả các khóa";
         return sc.lesson === "all" ? ("khóa " + sc.course) : (sc.course + " · " + sc.lesson);
       }
-      function renderReviewPicker() {
-        var list = $("reviewPickerList"); if (!list) return;
-        list.innerHTML = "";
-        var total = reviewCountFor(null, "all");
-        if (total === 0) {
-          var p0 = document.createElement("p"); p0.className = "rp-empty";
-          p0.textContent = "Hiện chưa có từ nào đến hạn ôn. Từ chưa thuộc và từ 50-50 chưa từng thuộc lần nào luôn đến hạn; từ đã thuộc thì ôn theo lịch SM-2 — mỗi từ có ngày hẹn ôn riêng, nhớ càng nhiều lần, hẹn càng xa. Quay lại vào ngày hẹn để ôn đúng lúc sắp quên.";
-          list.appendChild(p0);
-          return;
+      // Số từ đã thuộc trong phạm vi đang ôn (mục "Bỏ qua …" của thanh
+      // trạng thái, pool (b)): đếm theo đúng phạm vi của reviewScope.
+      function reviewKnownSkippedCount() {
+        var sc = state.reviewScope || { course: null, lesson: "all" };
+        var n = 0;
+        for (var i = 0; i < ALL.length; i++) {
+          var x = ALL[i];
+          if (!state.known[x.id]) continue;
+          if (sc.course && x.course !== sc.course) continue;
+          if (sc.course && sc.lesson !== "all" && x.sec !== sc.lesson) continue;
+          n++;
         }
-        var mkOpt = function (label, count, scope, isAll) {
-          var b = document.createElement("button");
-          b.type = "button"; b.className = "rp-opt" + (isAll ? " all-scope" : "");
-          b.appendChild(document.createTextNode(label));
-          var n = document.createElement("span"); n.className = "n"; n.textContent = count + " từ đến hạn";
-          b.appendChild(n);
-          b.addEventListener("click", function () { startReview(scope); });
-          return b;
-        };
-        var topRow = document.createElement("div"); topRow.className = "rp-opts rp-opts-top";
-        topRow.appendChild(mkOpt("Ôn tất cả các khóa", total, { course: null, lesson: "all" }, true));
-        list.appendChild(topRow);
-        sortedCourses(store.courses).forEach(function (c) {
-          var cTotal = reviewCountFor(c.code, "all");
-          if (cTotal === 0) return;
-          var g = document.createElement("div"); g.className = "rp-group";
-          var t = document.createElement("p"); t.className = "rp-group-title";
-          t.appendChild(document.createTextNode(c.code));
-          var nm = document.createElement("span"); nm.className = "muted"; nm.textContent = " — " + (c.name || "");
-          t.appendChild(nm);
-          g.appendChild(t);
-          var opts = document.createElement("div"); opts.className = "rp-opts";
-          opts.appendChild(mkOpt("Cả khóa " + c.code, cTotal, { course: c.code, lesson: "all" }, false));
-          sortedLessons(c.lessons).forEach(function (l) {
-            var n = reviewCountFor(c.code, l.name);
-            if (n === 0) return;
-            opts.appendChild(mkOpt(l.name, n, { course: c.code, lesson: l.name }, false));
-          });
-          g.appendChild(opts);
-          list.appendChild(g);
-        });
+        return n;
       }
-      function openReviewPicker() {
-        if (dueCountTotal() === 0) return;
-        renderReviewPicker();
-        var pk = $("reviewPicker"); if (pk) pk.hidden = false;
-        if (pk && pk.scrollIntoView) pk.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Nhãn phạm vi cho nút Ôn khi đang ôn: tên bài / "khóa X" /
+      // "tất cả các khóa" (khác reviewScopeLabel ở dạng một bài: chỉ
+      // tên bài, vd "L1 Rikai", không kèm mã khóa).
+      function reviewBtnScopeLabel() {
+        var sc = state.reviewScope;
+        if (!sc || !sc.course) return "tất cả các khóa";
+        if (sc.lesson === "all") return "khóa " + sc.course;
+        return sc.lesson;
       }
-      function closeReviewPicker() { var pk = $("reviewPicker"); if (pk) pk.hidden = true; }
-      function startReview(scope) {
-        state.reviewScope = scope || { course: null, lesson: "all" };
+      function startReview() {
+        var cur = current();
+        var curKnown = cur ? !!state.known[cur.id] : false;
+        var sc;
+        if (state.course === "all") sc = { course: null, lesson: "all" };
+        else if (state.lesson === "all") sc = { course: state.course, lesson: "all" };
+        else sc = { course: state.course, lesson: state.lesson };
+        state.reviewScope = sc;
         state.reviewOnly = true;
-        closeReviewPicker();
-        buildDeck(); renderProgress(); renderCard(); if (typeof renderGrammar === "function") renderGrammar(); saveProgress();
+        buildDeck();
+        // Giữ từ đang học nếu nó nằm trong lượt ôn và chưa thuộc: XOAY
+        // deck để từ đó về đầu lượt ôn (idx = 0) — deck = phần sau từ
+        // đó + phần trước từ đó, vẫn là thứ tự xáo, chỉ xoay vòng.
+        // grade() kết thúc lượt khi idx chạy hết deck, nên bắt đầu giữa
+        // deck (idx = p > 0) làm lượt ôn kết thúc sớm sau N − p lần chấm
+        // và bỏ sót p từ đứng trước nó. Từ đã thuộc thì nhảy về từ đầu
+        // lượt ôn (idx = 0). Không có từ hiện tại (deck rỗng / đã học
+        // hết lượt) thì idx = 0.
+        state.idx = 0;
+        if (cur && !curKnown) {
+          for (var i = 0; i < state.deck.length; i++) {
+            if (state.deck[i].id === cur.id) {
+              if (i > 0) state.deck = state.deck.slice(i).concat(state.deck.slice(0, i));
+              break;
+            }
+          }
+        }
+        // Số từ của lượt ôn lúc vào ôn — thông báo hết lượt dùng số này
+        // (R4b): deck bị rút ngắn mỗi lần chấm thuộc nên deck.length lúc
+        // kết thúc không còn là số từ của lượt ôn nữa.
+        state.reviewTotal = state.deck.length;
+        state.finished = state.deck.length === 0;
+        renderProgress(); renderCard(); if (typeof renderGrammar === "function") renderGrammar(); saveProgress();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
       function exitReview() {
+        // Thoát ôn về chế độ học thường của CÙNG bài đang ôn, thứ tự
+        // bài, GIỮ NGUYÊN từ đang xem lúc thoát (ghi đè vị trí đã lưu
+        // của bộ lọc — buildDeck thường sẽ khôi phục vị trí cũ nếu để yên).
+        var cur = current();
+        var curId = cur ? cur.id : null;
         state.reviewOnly = false;
         state.reviewScope = null;
-        closeReviewPicker();
-        buildDeck(); renderProgress(); renderCard(); if (typeof renderGrammar === "function") renderGrammar(); saveProgress();
+        buildDeck();
+        if (curId) {
+          for (var i = 0; i < state.deck.length; i++) {
+            if (state.deck[i].id === curId) {
+              state.idx = i;
+              state.positions[filterKey()] = { id: curId, idx: i };
+              break;
+            }
+          }
+        }
+        renderProgress(); renderCard(); if (typeof renderGrammar === "function") renderGrammar(); saveProgress();
       }
       function renderReviewBar() {
         var bar = $("reviewBar"); if (!bar) return;
         if (!state.reviewOnly) { bar.hidden = true; return; }
         bar.hidden = false;
         var t = $("reviewBarText");
-        if (t) t.innerHTML = "Đang ôn: <b>" + esc(reviewScopeLabel()) + "</b> <span class=\"muted\">— " + state.deck.length + " từ đến hạn (SM-2), thứ tự ngẫu nhiên; từ chưa đến hạn không xuất hiện trong lúc ôn</span>";
+        if (t) t.innerHTML = "Đang ôn: <b>" + esc(reviewScopeLabel()) + "</b> · Thứ tự: random · Bỏ qua " + reviewKnownSkippedCount() + " từ đã thuộc · Còn " + state.deck.length + " từ trong lượt ôn";
       }
-      $("reviewBtn").addEventListener("click", openReviewPicker);
-      $("doneReviewBtn").addEventListener("click", openReviewPicker);
-      $("reviewPickerClose").addEventListener("click", closeReviewPicker);
+      $("reviewBtn").addEventListener("click", function () { if (state.reviewOnly) exitReview(); else startReview(); });
+      $("doneReviewBtn").addEventListener("click", startReview);
       $("exitReviewBtn").addEventListener("click", exitReview);
       $("restartBtn").addEventListener("click", function () {
         state.finished = false; state.idx = 0; renderCard(); saveProgress();
@@ -8226,6 +8217,6 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-4</div>
+    <div id="appVersion">build 20261205-5</div>
   </body>
 </html>
