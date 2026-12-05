@@ -792,39 +792,29 @@
       .wd-meta .due-soon { color: var(--accent); font-weight: 700; }
 
       /* ---------- sidebar trái + navbar mới (logo/search/profile) + dropdown hồ sơ + trang Cài đặt ---------- */
-      .main-col { margin-left: 224px; min-width: 0; }
-      .main-col.sb-mini { margin-left: 68px; }
+      /* MOBILE-FIRST (§7a): base = mobile (thanh tab dưới đáy); desktop mở
+         rộng dần qua @media (min-width: …). Không còn @media (max-width: …)
+         trong khối này — breakpoint khớp JS isMobileLayout() (640px). */
+      /* --- base mobile: thanh tab dưới đáy (4 tab + Hồ sơ) --- */
+      .main-col { margin-left: 0; min-width: 0; }
       .main-col[hidden] { display: none; }
-      .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 224px; z-index: 50; background: var(--surface); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; padding: 10px 8px; }
+      .sidebar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; height: 58px; z-index: 50; background: var(--surface); border-top: 1px solid var(--line); display: flex; flex-direction: row; align-items: stretch; gap: 4px; padding: 2px 4px calc(2px + env(safe-area-inset-bottom)); }
       .sidebar[hidden] { display: none; }
-      .sidebar .sb-collapse { appearance: none; display: flex; align-items: center; justify-content: flex-start; gap: 8px; border: 0; background: transparent; color: var(--ink-soft); border-radius: 9px; padding: 9px 12px; min-height: 42px; font: inherit; cursor: pointer; }
-      .sidebar .sb-collapse:hover { background: var(--surface-2); color: var(--ink); }
-      .sidebar .sb-collapse svg { width: 18px; height: 18px; flex: 0 0 auto; transition: transform .2s ease; }
-      .sidebar .sb-tab { display: flex; align-items: center; gap: 10px; justify-content: flex-start; text-align: left; padding-left: 12px; padding-right: 12px; }
-      .sidebar .sb-tab svg { width: 20px; height: 20px; flex: 0 0 auto; }
-      .sidebar .sb-tab .sb-label { font-size: 13.5px; }
-      .sidebar .sb-profile { margin-top: auto; }
+      .sidebar .sb-collapse { display: none; }
+      .sidebar .sb-tab, .sidebar .sb-profile { display: flex; flex: 1 1 0; flex-direction: column; gap: 2px; justify-content: center; align-items: center; padding: 4px 2px; min-height: 0; }
+      .sidebar .sb-tab svg, .sidebar .sb-profile svg { width: 20px; height: 20px; flex: 0 0 auto; }
+      .sidebar .sb-tab .sb-label, .sidebar .sb-profile .sb-label { display: block; font-size: 11px; }
       .sidebar .sb-ava { width: 22px; height: 22px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: 0 0 auto; }
       .sidebar .sb-ava[hidden] { display: none; }
-      .sidebar.mini { width: 68px; }
-      .sidebar.mini .sb-label { display: none; }
-      .sidebar.mini .sb-tab { justify-content: center; padding-left: 0; padding-right: 0; }
-      .sidebar.mini .sb-collapse { justify-content: center; padding-left: 0; padding-right: 0; }
-      .sidebar.mini .sb-collapse svg { transform: rotate(180deg); }
-      .sidebar.hover-expand { width: 224px; box-shadow: 18px 0 44px rgba(0,0,0,.18); }
-      .sidebar.hover-expand .sb-label { display: inline; }
-      .sidebar.hover-expand .sb-tab { justify-content: flex-start; padding-left: 12px; padding-right: 12px; }
-      .sidebar.hover-expand .sb-collapse { justify-content: flex-start; padding-left: 12px; padding-right: 12px; }
-      .sidebar.hover-expand .sb-collapse svg { transform: none; }
       #sidebar.locked .sb-tab[data-tab] { opacity: .45; pointer-events: none; }
+      .wrap { padding-bottom: 76px; }
       .brand { appearance: none; display: inline-flex; align-items: center; gap: 9px; border: 0; background: transparent; padding: 2px 4px 2px 0; cursor: pointer; font: inherit; text-align: left; flex: 0 0 auto; }
       .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: #f26a2e; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
       .brand-mark svg { width: 20px; height: 20px; }
-      .brand-text { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.15; }
-      .brand-text b { color: #f26a2e; font-weight: 700; }
-      .brand-sub { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+      .brand-text { display: none; }
+      .brand-sub { display: none; }
       .nav-search { flex: 1 1 auto; min-width: 0; display: flex; }
-      .nav-search input { width: 100%; max-width: 460px; margin: 0 auto; font: inherit; font-size: 14px; padding: 8px 12px; min-height: 38px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); }
+      .nav-search input { width: 100%; max-width: 460px; margin: 0 auto; font: inherit; font-size: 13.5px; padding: 8px 12px; min-height: 38px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); }
       .nav-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
       .pm-dd-head { display: flex; align-items: center; gap: 10px; padding: 2px 2px 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
       .pm-dd-head img { width: 38px; height: 38px; border-radius: 999px; object-fit: cover; flex: 0 0 auto; border: 1.5px solid var(--accent); }
@@ -854,7 +844,7 @@
       .pm-dd-login[hidden] { display: none; }
       .pm-dd-sep { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
       .pm-dd-sep[hidden] { display: none; }
-      .settings-view { max-width: 860px; margin: 0 auto; padding: 12px 16px 48px; }
+      .settings-view { max-width: 860px; margin: 0 auto; padding: 12px 16px calc(76px + env(safe-area-inset-bottom)); }
       .settings-view[hidden] { display: none; }
       .settings-head { display: flex; margin-bottom: 4px; }
       .back-btn { appearance: none; display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; min-height: 38px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
@@ -866,7 +856,7 @@
       .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 55; }
       .scrim[hidden] { display: none; }
 
-      /* ---------- nút hồ sơ góc phải trên cùng + menu hồ sơ: đăng nhập / sync / tải JSON / đăng xuất ---------- */
+      /* ---------- nút hồ sơ + menu hồ sơ: đăng nhập / sync / tải JSON / đăng xuất ---------- */
       .navbar { display: flex; align-items: center; gap: 10px; }
       .navbar-list { flex: 1 1 auto; min-width: 0; }
       .profile-wrap { position: relative; flex: 0 0 auto; }
@@ -879,6 +869,7 @@
       .signin-btn:hover, .signin-btn:active { border-color: var(--accent); color: var(--accent); }
       .signin-btn[hidden] { display: none; }
       .signin-btn svg { width: 17px; height: 17px; flex: 0 0 auto; }
+      #profileBtn { display: none; }
       .profile-btn {
         appearance: none; width: 40px; height: 40px; border-radius: 999px; padding: 0;
         border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink);
@@ -916,27 +907,48 @@
       .pm-btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
       .pm-btn[hidden] { display: none; }
       .pm-btn:disabled { opacity: 0.45; cursor: default; }
-      /* Màn hình hẹp: 5 tab + nút Đăng nhập chen một hàng thì tab cuối
-         (“Hồ sơ”) bị nút Đăng nhập đè lên, không bấm được. Cho
-         navbar xuống hai hàng: hàng trên là nút Đăng nhập / hồ sơ nằm
-         sát phải, hàng dưới là 5 tab chia đều hết chiều ngang. */
-      @media (max-width: 640px) {
-        .main-col, .main-col.sb-mini { margin-left: 0; }
-        .brand-sub { display: none; }
-        .brand-text { font-size: 14.5px; }
-        .nav-search input { font-size: 13.5px; }
-        #profileBtn { display: none; }
-        .sidebar { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 58px; flex-direction: row; align-items: stretch; border-right: 0; border-top: 1px solid var(--line); padding: 2px 4px calc(2px + env(safe-area-inset-bottom)); z-index: 50; }
-        .sidebar.mini, .sidebar.hover-expand { width: auto; box-shadow: none; }
-        .sidebar .sb-collapse { display: none; }
-        .sidebar .sb-tab, .sidebar .sb-profile { flex: 1 1 0; flex-direction: column; gap: 2px; justify-content: center; align-items: center; padding: 4px 2px; min-height: 0; }
-        .sidebar .sb-tab .sb-label, .sidebar .sb-profile .sb-label { display: block; font-size: 11px; }
-        .sidebar .sb-tab svg, .sidebar .sb-profile svg { width: 20px; height: 20px; }
-        .sidebar .sb-profile { margin-top: 0; }
-        .wrap { padding-bottom: 76px; }
-        .settings-view { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-        .profile-menu.mobile-drawer { position: fixed; top: 0; left: 0; bottom: 0; right: auto; width: 320px; max-width: 86vw; border-radius: 0; border-right: 1px solid var(--line); padding: 16px 12px calc(12px + env(safe-area-inset-bottom)); overflow-y: auto; box-shadow: 18px 0 44px rgba(0,0,0,.5); z-index: 60; transform: translateX(-105%); transition: transform .26s ease; }
-        .profile-menu.mobile-drawer.open { transform: translateX(0); }
+      /* Drawer trái trên mobile (mở từ nút Hồ sơ ở thanh tab dưới): chỉ
+         áp dụng khi JS thêm class mobile-drawer. */
+      .profile-menu.mobile-drawer { position: fixed; top: 0; left: 0; bottom: 0; right: auto; width: 320px; max-width: 86vw; border-radius: 0; border-right: 1px solid var(--line); padding: 16px 12px calc(12px + env(safe-area-inset-bottom)); overflow-y: auto; box-shadow: 18px 0 44px rgba(0,0,0,.5); z-index: 60; transform: translateX(-105%); transition: transform .26s ease; }
+      .profile-menu.mobile-drawer.open { transform: translateX(0); }
+      /* --- ≥361px: hiện lại tên thương hiệu cạnh logo mark (mục 8: ở
+         màn hẹp nhất ≤360px chỉ còn logo mark để nhường chỗ cho ô tìm kiếm) --- */
+      @media (min-width: 361px) {
+        .brand-text { display: inline; font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+        .brand-text b { color: #f26a2e; font-weight: 700; }
+      }
+      /* --- desktop ≥641px: sidebar dọc bên trái, navbar đầy đủ --- */
+      @media (min-width: 641px) {
+        .main-col { margin-left: 224px; }
+        .main-col.sb-mini { margin-left: 68px; }
+        .sidebar { left: 0; right: auto; top: 0; bottom: 0; width: 224px; height: auto; flex-direction: column; border-top: 0; border-right: 1px solid var(--line); padding: 10px 8px; }
+        .sidebar .sb-collapse { display: flex; align-items: center; justify-content: flex-start; gap: 8px; border: 0; background: transparent; color: var(--ink-soft); border-radius: 9px; padding: 9px 12px; min-height: 42px; font: inherit; cursor: pointer; }
+        .sidebar .sb-collapse:hover { background: var(--surface-2); color: var(--ink); }
+        .sidebar .sb-collapse svg { width: 18px; height: 18px; flex: 0 0 auto; transition: transform .2s ease; }
+        /* Mục 1: tab sidebar là danh sách gọn ở đầu — KHÔNG flex-grow
+           (luật .tab-btn flex: 1 1 auto áp cho chính 4 tab sidebar này,
+           cần ở thanh tab mobile để chia đều — desktop ghi đè 0 0 auto). */
+        .sidebar .sb-tab { flex: 0 0 auto; flex-direction: row; gap: 10px; justify-content: flex-start; text-align: left; padding: 9px 12px; min-height: 42px; }
+        .sidebar .sb-tab .sb-label { display: inline; font-size: 13.5px; }
+        /* Mục 3: desktop chỉ 1 điểm vào Hồ sơ là nút profile tròn trên
+           navbar; nút Hồ sơ dưới sidebar chỉ hiện ở thanh tab mobile. */
+        .sidebar .sb-profile { display: none; }
+        .sidebar.mini { width: 68px; }
+        .sidebar.mini .sb-label { display: none; }
+        .sidebar.mini .sb-tab { justify-content: center; padding-left: 0; padding-right: 0; }
+        .sidebar.mini .sb-collapse { justify-content: center; padding-left: 0; padding-right: 0; }
+        .sidebar.mini .sb-collapse svg { transform: rotate(180deg); }
+        .sidebar.hover-expand { width: 224px; box-shadow: 18px 0 44px rgba(0,0,0,.18); }
+        .sidebar.hover-expand .sb-label { display: inline; }
+        .sidebar.hover-expand .sb-tab { justify-content: flex-start; padding-left: 12px; padding-right: 12px; }
+        .sidebar.hover-expand .sb-collapse { justify-content: flex-start; padding-left: 12px; padding-right: 12px; }
+        .sidebar.hover-expand .sb-collapse svg { transform: none; }
+        .wrap { padding-bottom: 40px; }
+        .brand-text { font-size: 15.5px; }
+        .brand-sub { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+        .nav-search input { font-size: 14px; }
+        #profileBtn:not([hidden]) { display: flex; }
+        .settings-view { padding-bottom: 48px; }
       }
       /* Lớp phủ tải dữ liệu có sẵn (giai đoạn 4a): hiện lúc mở trang
          trong lúc fetch data/vocab.json + data/grammar.json; lỗi thì
@@ -964,10 +976,10 @@
     </div>
     <aside class="sidebar" id="sidebar" aria-label="Các tab">
       <button type="button" class="sb-collapse" id="sidebarCollapseBtn" aria-label="Thu gọn sidebar" title="Thu gọn sidebar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></svg></button>
-      <button type="button" class="sb-tab tab-btn tab-active" data-tab="hoc" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span class="sb-label">Học</span></button>
-      <button type="button" class="sb-tab tab-btn" data-tab="tracuu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span class="sb-label">Tra cứu</span></button>
-      <button type="button" class="sb-tab tab-btn" data-tab="tutao"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="sb-label">Tự tạo từ</span></button>
-      <button type="button" class="sb-tab tab-btn" data-tab="kho"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"/></svg><span class="sb-label">Kho dữ liệu</span></button>
+      <button type="button" class="sb-tab tab-btn tab-active" data-tab="hoc" aria-current="page" aria-label="Học"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span class="sb-label">Học</span></button>
+      <button type="button" class="sb-tab tab-btn" data-tab="tracuu" aria-label="Tra cứu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span class="sb-label">Tra cứu</span></button>
+      <button type="button" class="sb-tab tab-btn" data-tab="tutao" aria-label="Tự tạo từ"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="sb-label">Tự tạo từ</span></button>
+      <button type="button" class="sb-tab tab-btn" data-tab="kho" aria-label="Kho dữ liệu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"/></svg><span class="sb-label">Kho dữ liệu</span></button>
       <button type="button" class="sb-tab sb-profile" id="profileTabBtn" aria-label="Mở menu tài khoản" aria-haspopup="true" aria-expanded="false"><span class="sb-ava" id="profileTabAvatar" hidden></span><svg id="profileTabIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg><span class="sb-label">Hồ sơ</span></button>
     </aside>
     <div class="main-col" id="mainCol">
@@ -1234,7 +1246,7 @@
           <span class="save-status" id="saveStatus" aria-live="polite">Tiến độ tự lưu trong trình duyệt này</span>
           <button type="button" class="clear-progress-btn" id="clearProgressBtn" hidden>Xoá tiến độ đã lưu</button>
         </div>
-        <p class="foot-line">Marugoto A1 + A2 · dữ liệu và tiến độ lưu trong IndexedDB của trình duyệt trên máy này (trang đã xin quyền lưu trữ bền vững để trình duyệt không tự xoá) — bấm nút hồ sơ ở góc phải trên cùng để đăng nhập và đồng bộ lên Drive, hoặc xuất file trong Cài đặt rồi nhập lại khi đổi máy.</p>
+        <p class="foot-line">Marugoto A1 + A2 · dữ liệu và tiến độ lưu trong IndexedDB của trình duyệt trên máy này (trang đã xin quyền lưu trữ bền vững để trình duyệt không tự xoá) — bấm nút Hồ sơ để đăng nhập và đồng bộ lên Drive, hoặc xuất file trong Cài đặt rồi nhập lại khi đổi máy.</p>
       </footer>
     </div>
     </div>
@@ -2506,13 +2518,13 @@
         var p = translateProvider();
         if (p === "gemini") {
           return getTranslateKey("gemini").then(function (gk) {
-            if (!gk) return Promise.reject(new Error("Gemini: chưa nhập API key — mở menu profile (góc phải trên cùng) để nhập key Gemini."));
+            if (!gk) return Promise.reject(new Error("Gemini: chưa nhập API key — mở menu Hồ sơ để nhập key Gemini."));
             return trGemini(text, gk);
           });
         }
         if (p === "deepl") {
           return getTranslateKey("deepl").then(function (dk) {
-            if (!dk) return Promise.reject(new Error("DeepL: chưa nhập API key — mở menu profile (góc phải trên cùng) để nhập key DeepL Free."));
+            if (!dk) return Promise.reject(new Error("DeepL: chưa nhập API key — mở menu Hồ sơ để nhập key DeepL Free."));
             return trDeepL(text, dk);
           });
         }
@@ -3680,6 +3692,7 @@
         if (state.lesson && state.lesson !== "all" && !state.reviewOnly && state.course !== "all") {
           return bookInfoText(state.lesson, lessonStatsFor(state.course, state.lesson));
         }
+        if (typeof isMobileLayout === "function" && isMobileLayout()) return "Chạm vào một quyển sách để xem thông tin · chạm để mở ra";
         return "Di chuột qua một quyển sách để xem thông tin · bấm để mở ra";
       }
       function setBookInfo(text) {
@@ -8221,7 +8234,7 @@
       // dòng mặc định "Tự đồng bộ đang bật"; khi bấm "Đồng bộ ngay" thì
       // giữ "Đang đồng bộ…" / kết quả để renderProfileMenu không ghi đè.
       var ddSyncMsg = null;
-      function isMobileLayout() { try { return !!(window.matchMedia && window.matchMedia("(max-width: 640px)").matches); } catch (e) { return false; } }
+      function isMobileLayout() { try { return !!(window.matchMedia && !window.matchMedia("(min-width: 641px)").matches); } catch (e) { return false; } }
       function renderProfileMenu() {
         var signed = !!driveState.token;
         var pending = !signed && !!driveState.sessionPending;
@@ -8408,7 +8421,7 @@
       applySidebarClass();
       placeProfileMenu();
       if (window.matchMedia) {
-        try { window.matchMedia("(max-width: 640px)").addEventListener("change", placeProfileMenu); } catch (e) {}
+        try { window.matchMedia("(min-width: 641px)").addEventListener("change", placeProfileMenu); } catch (e) {}
       }
       // Mở trang: ưu tiên phiên cookie 7 ngày — token khôi phục còn
       // hạn thì tự đồng bộ Drive ngay, không cần xin token mới. Cookie
@@ -8423,7 +8436,7 @@
           if (driveState.restoredValid && driveState.token) { pullMergePush(); return; }
           if (driveState.sessionPending) {
             renderDriveUI();
-            setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm nút hồ sơ ở góc phải trên cùng rồi bấm <b>Đăng nhập</b> để khôi phục.", true);
+            setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm nút Hồ sơ rồi bấm <b>Đăng nhập</b> để khôi phục.", true);
           }
         }, 1200);
       });
@@ -9035,6 +9048,6 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-7</div>
+    <div id="appVersion">build 20261205-8</div>
   </body>
 </html>
