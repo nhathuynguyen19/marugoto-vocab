@@ -145,17 +145,6 @@
       .jp { font-family: "Klee One", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif; }
       .wrap { max-width: none; margin: 0; padding: 4px 16px 40px; }
 
-      header.intro { padding: 4px 2px 0; }
-      header.intro h1 {
-        font-size: clamp(22px, 4.5vw, 30px);
-        line-height: 1.2;
-        margin: 0 0 4px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-      }
-      header.intro h1 .jp { font-weight: 800; }
-      header.intro p { margin: 0; color: var(--ink-soft); font-size: 13.5px; line-height: 1.45; max-width: 72ch; }
-      header.intro p strong { color: var(--ink); }
 
       /* ---------- controls ---------- */
       .controls { margin-top: 10px; }
@@ -662,7 +651,6 @@
       @media (min-width: 900px) {
         .study-main { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 14px; align-items: start; }
         .side-panel { margin-top: 0; border-top: 0; border-left: 1.5px dashed var(--line); padding-top: 0; padding-left: 14px; }
-        header.intro h1 { font-size: 26px; }
       }
       @media (max-width: 520px) {
         .answer-slot { min-height: 138px; }
@@ -766,7 +754,82 @@
       .due-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 700; }
       .wd-meta .due-soon { color: var(--accent); font-weight: 700; }
 
-      /* ---------- nút hồ sơ góc phải trên cùng + tab Hồ sơ: đăng nhập / sync / tải JSON / đăng xuất ---------- */
+      /* ---------- sidebar trái + navbar mới (logo/search/profile) + dropdown hồ sơ + trang Cài đặt ---------- */
+      .main-col { margin-left: 224px; min-width: 0; }
+      .main-col.sb-mini { margin-left: 68px; }
+      .main-col[hidden] { display: none; }
+      .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 224px; z-index: 50; background: var(--surface); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; padding: 10px 8px; }
+      .sidebar[hidden] { display: none; }
+      .sidebar .sb-collapse { appearance: none; display: flex; align-items: center; justify-content: flex-start; gap: 8px; border: 0; background: transparent; color: var(--ink-soft); border-radius: 9px; padding: 9px 12px; min-height: 42px; font: inherit; cursor: pointer; }
+      .sidebar .sb-collapse:hover { background: var(--surface-2); color: var(--ink); }
+      .sidebar .sb-collapse svg { width: 18px; height: 18px; flex: 0 0 auto; transition: transform .2s ease; }
+      .sidebar .sb-tab { display: flex; align-items: center; gap: 10px; justify-content: flex-start; text-align: left; padding-left: 12px; padding-right: 12px; }
+      .sidebar .sb-tab svg { width: 20px; height: 20px; flex: 0 0 auto; }
+      .sidebar .sb-tab .sb-label { font-size: 13.5px; }
+      .sidebar .sb-profile { margin-top: auto; }
+      .sidebar .sb-ava { width: 22px; height: 22px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: 0 0 auto; }
+      .sidebar .sb-ava[hidden] { display: none; }
+      .sidebar.mini { width: 68px; }
+      .sidebar.mini .sb-label { display: none; }
+      .sidebar.mini .sb-tab { justify-content: center; padding-left: 0; padding-right: 0; }
+      .sidebar.mini .sb-collapse { justify-content: center; padding-left: 0; padding-right: 0; }
+      .sidebar.mini .sb-collapse svg { transform: rotate(180deg); }
+      .sidebar.hover-expand { width: 224px; box-shadow: 18px 0 44px rgba(0,0,0,.18); }
+      .sidebar.hover-expand .sb-label { display: inline; }
+      .sidebar.hover-expand .sb-tab { justify-content: flex-start; padding-left: 12px; padding-right: 12px; }
+      .sidebar.hover-expand .sb-collapse { justify-content: flex-start; padding-left: 12px; padding-right: 12px; }
+      .sidebar.hover-expand .sb-collapse svg { transform: none; }
+      #sidebar.locked .sb-tab[data-tab] { opacity: .45; pointer-events: none; }
+      .brand { appearance: none; display: inline-flex; align-items: center; gap: 9px; border: 0; background: transparent; padding: 2px 4px 2px 0; cursor: pointer; font: inherit; text-align: left; flex: 0 0 auto; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: #f26a2e; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+      .brand-mark svg { width: 20px; height: 20px; }
+      .brand-text { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+      .brand-text b { color: #f26a2e; font-weight: 700; }
+      .brand-sub { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); }
+      .nav-search { flex: 1 1 auto; min-width: 0; display: flex; }
+      .nav-search input { width: 100%; max-width: 460px; margin: 0 auto; font: inherit; font-size: 14px; padding: 8px 12px; min-height: 38px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); }
+      .nav-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
+      .pm-dd-head { display: flex; align-items: center; gap: 10px; padding: 2px 2px 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+      .pm-dd-head img { width: 38px; height: 38px; border-radius: 999px; object-fit: cover; flex: 0 0 auto; border: 1.5px solid var(--accent); }
+      .pm-dd-head img[hidden] { display: none; }
+      .pm-dd-initial { width: 38px; height: 38px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex: 0 0 auto; }
+      .pm-dd-initial[hidden] { display: none; }
+      .pm-dd-icon { width: 38px; height: 38px; border-radius: 999px; background: var(--surface-2); color: var(--ink-soft); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+      .pm-dd-icon[hidden] { display: none; }
+      .pm-dd-icon svg { width: 21px; height: 21px; }
+      .pm-dd-id { min-width: 0; flex: 1 1 auto; }
+      .pm-dd-name { font-size: 13.5px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+      .pm-dd-sub { font-size: 12px; color: var(--ink-soft); margin: 2px 0 0; overflow-wrap: anywhere; line-height: 1.4; }
+      .pm-dd-expired { margin: 0 0 8px; }
+      .pm-dd-expired[hidden] { display: none; }
+      .pm-dd-sync { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; background: var(--surface-2); }
+      .pm-dd-sync[hidden] { display: none; }
+      .pm-dd-sync-line { font-size: 12.5px; font-weight: 600; margin: 0 0 6px; }
+      .pm-dd-item { appearance: none; width: 100%; display: flex; align-items: center; gap: 9px; border: 0; background: transparent; color: var(--ink); border-radius: 9px; padding: 9px 10px; min-height: 40px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: left; }
+      .pm-dd-item:hover { background: var(--surface-2); }
+      .pm-dd-item svg { width: 18px; height: 18px; flex: 0 0 auto; }
+      .pm-dd-item.danger { color: var(--accent); }
+      .pm-dd-item[hidden] { display: none; }
+      .pm-dd-item:disabled { opacity: .45; cursor: default; }
+      .pm-dd-login { appearance: none; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 12px; min-height: 40px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+      .pm-dd-login:hover { border-color: var(--accent); color: var(--accent); }
+      .pm-dd-login svg { width: 17px; height: 17px; flex: 0 0 auto; }
+      .pm-dd-login[hidden] { display: none; }
+      .pm-dd-sep { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
+      .pm-dd-sep[hidden] { display: none; }
+      .settings-view { max-width: 860px; margin: 0 auto; padding: 12px 16px 48px; }
+      .settings-view[hidden] { display: none; }
+      .settings-head { display: flex; margin-bottom: 4px; }
+      .back-btn { appearance: none; display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; min-height: 38px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+      .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .settings-view h1 { font-size: 24px; margin: 8px 0 2px; }
+      .settings-sub { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 14px; }
+      .settings-sec { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+      .settings-sec h2 { font-size: 16px; margin: 0 0 8px; }
+      .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 55; }
+      .scrim[hidden] { display: none; }
+
+      /* ---------- nút hồ sơ góc phải trên cùng + menu hồ sơ: đăng nhập / sync / tải JSON / đăng xuất ---------- */
       .navbar { display: flex; align-items: center; gap: 10px; }
       .navbar-list { flex: 1 1 auto; min-width: 0; }
       .profile-wrap { position: relative; flex: 0 0 auto; }
@@ -821,10 +884,22 @@
          navbar xuống hai hàng: hàng trên là nút Đăng nhập / hồ sơ nằm
          sát phải, hàng dưới là 5 tab chia đều hết chiều ngang. */
       @media (max-width: 640px) {
-        .navbar { flex-wrap: wrap; row-gap: 6px; }
-        .profile-wrap { order: 1; margin-left: auto; }
-        .navbar-list { order: 2; flex: 1 1 100%; }
-        .tab-btn { font-size: 12.5px; padding: 8px 1px; }
+        .main-col, .main-col.sb-mini { margin-left: 0; }
+        .brand-sub { display: none; }
+        .brand-text { font-size: 14.5px; }
+        .nav-search input { font-size: 13.5px; }
+        #profileBtn { display: none; }
+        .sidebar { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 58px; flex-direction: row; align-items: stretch; border-right: 0; border-top: 1px solid var(--line); padding: 2px 4px calc(2px + env(safe-area-inset-bottom)); z-index: 50; }
+        .sidebar.mini, .sidebar.hover-expand { width: auto; box-shadow: none; }
+        .sidebar .sb-collapse { display: none; }
+        .sidebar .sb-tab, .sidebar .sb-profile { flex: 1 1 0; flex-direction: column; gap: 2px; justify-content: center; align-items: center; padding: 4px 2px; min-height: 0; }
+        .sidebar .sb-tab .sb-label, .sidebar .sb-profile .sb-label { display: block; font-size: 11px; }
+        .sidebar .sb-tab svg, .sidebar .sb-profile svg { width: 20px; height: 20px; }
+        .sidebar .sb-profile { margin-top: 0; }
+        .wrap { padding-bottom: 76px; }
+        .settings-view { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+        .profile-menu.mobile-drawer { position: fixed; top: 0; left: 0; bottom: 0; right: auto; width: 320px; max-width: 86vw; border-radius: 0; border-right: 1px solid var(--line); padding: 16px 12px calc(12px + env(safe-area-inset-bottom)); overflow-y: auto; box-shadow: 18px 0 44px rgba(0,0,0,.5); z-index: 60; transform: translateX(-105%); transition: transform .26s ease; }
+        .profile-menu.mobile-drawer.open { transform: translateX(0); }
       }
       /* Lớp phủ tải dữ liệu có sẵn (giai đoạn 4a): hiện lúc mở trang
          trong lúc fetch data/vocab.json + data/grammar.json; lỗi thì
@@ -850,32 +925,64 @@
         </div>
       </div>
     </div>
-    <nav class="navbar" aria-label="Điều hướng chính">
-        <ul class="navbar-list">
-          <li><button type="button" class="nav-link tab-btn tab-active" data-tab="hoc" aria-current="page">Học</button></li>
-          <li><button type="button" class="nav-link tab-btn" data-tab="tracuu">Tra cứu</button></li>
-          <li><button type="button" class="nav-link tab-btn" data-tab="tutao">Tự tạo từ</button></li>
-          <li><button type="button" class="nav-link tab-btn" data-tab="kho">Kho dữ liệu</button></li>
-          <li><button type="button" class="nav-link tab-btn" data-tab="profile">Hồ sơ</button></li>
-        </ul>
-        <div class="profile-wrap">
-          <button type="button" class="signin-btn" id="googleSignInBtn" title="Đăng nhập bằng Google để đồng bộ tiến độ lên Drive">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.4 3.58v2.97h3.88c2.27-2.09 3.57-5.17 3.57-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-2.97c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.07A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.32A7.2 7.2 0 0 1 4.91 12c0-.81.14-1.59.38-2.32V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.07z"/><path fill="#EA4335" d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.28 6.61l4.01 3.07C6.23 6.84 8.88 4.73 12 4.73z"/></svg>
-            <span>Đăng nhập</span>
-          </button>
-          <button type="button" class="profile-btn" id="profileBtn" aria-label="Mở tab Hồ sơ" title="Tài khoản &amp; đồng bộ — bấm để mở tab Hồ sơ">
+    <aside class="sidebar" id="sidebar" aria-label="Các tab">
+      <button type="button" class="sb-collapse" id="sidebarCollapseBtn" aria-label="Thu gọn sidebar" title="Thu gọn sidebar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></svg></button>
+      <button type="button" class="sb-tab tab-btn tab-active" data-tab="hoc" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span class="sb-label">Học</span></button>
+      <button type="button" class="sb-tab tab-btn" data-tab="tracuu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span class="sb-label">Tra cứu</span></button>
+      <button type="button" class="sb-tab tab-btn" data-tab="tutao"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="sb-label">Tự tạo từ</span></button>
+      <button type="button" class="sb-tab tab-btn" data-tab="kho"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"/></svg><span class="sb-label">Kho dữ liệu</span></button>
+      <button type="button" class="sb-tab sb-profile" id="profileTabBtn" aria-label="Mở menu tài khoản" aria-haspopup="true" aria-expanded="false"><span class="sb-ava" id="profileTabAvatar" hidden></span><svg id="profileTabIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg><span class="sb-label">Hồ sơ</span></button>
+    </aside>
+    <div class="main-col" id="mainCol">
+    <nav class="navbar" id="topNavbar" aria-label="Điều hướng chính">
+        <button type="button" class="brand" id="brandBtn" aria-label="Về trang Học">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="#fff" d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></span>
+          <span class="brand-text">Marugoto <b>Học từ vựng</b><span class="brand-sub">まるごと ・ Học tiếng Nhật mỗi ngày</span></span>
+        </button>
+        <div class="nav-search"><input type="search" id="navSearchBox" placeholder="Tìm từ…" autocomplete="off" aria-label="Tìm từ trong Tra cứu" /></div>
+        <div class="profile-wrap" id="profileWrap">
+          <button type="button" class="profile-btn" id="profileBtn" aria-label="Mở menu tài khoản" aria-haspopup="true" aria-expanded="false" title="Tài khoản &amp; đồng bộ — bấm để mở menu tài khoản">
             <img id="profileAvatar" hidden alt="" referrerpolicy="no-referrer" />
             <span id="profileInitial" hidden></span>
             <svg id="profileIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg>
           </button>
+          <div class="profile-menu" id="profileMenu" hidden>
+            <div class="pm-dd-head">
+              <img id="profileMenuAvatar" hidden alt="" referrerpolicy="no-referrer" />
+              <span class="pm-dd-initial" id="ddInitial" hidden></span>
+              <span class="pm-dd-icon" id="ddIcon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg></span>
+              <div class="pm-dd-id">
+                <p class="pm-dd-name" id="ddName">Chưa đăng nhập</p>
+                <p class="pm-dd-sub" id="ddSub">Đăng nhập để đồng bộ tiến độ học lên Google Drive.</p>
+              </div>
+            </div>
+            <p class="transfer-status err pm-dd-expired" id="ddExpired" hidden>Phiên đã hết hạn — bấm Đăng nhập để tiếp tục</p>
+            <div class="pm-dd-sync" id="ddSyncBox" hidden>
+              <p class="pm-dd-sync-line" id="ddSyncStatus">Tự đồng bộ đang bật</p>
+              <button type="button" class="pm-dd-item" id="driveSyncBtn" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span>Đồng bộ ngay</span>
+              </button>
+            </div>
+            <button type="button" class="pm-dd-login" id="profileSignInBtn" title="Đăng nhập bằng Google để đồng bộ tiến độ lên Drive">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.4 3.58v2.97h3.88c2.27-2.09 3.57-5.17 3.57-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-2.97c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.07A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.32A7.2 7.2 0 0 1 4.91 12c0-.81.14-1.59.38-2.32V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.07z"/><path fill="#EA4335" d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.28 6.61l4.01 3.07C6.23 6.84 8.88 4.73 12 4.73z"/></svg><span>Đăng nhập với Google</span>
+            </button>
+            <hr class="pm-dd-sep" id="ddSep1" />
+            <button type="button" class="pm-dd-item" id="ddProfileItem" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg><span>Hồ sơ</span>
+            </button>
+            <button type="button" class="pm-dd-item" id="ddSettingsItem">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span>Cài đặt</span>
+            </button>
+            <hr class="pm-dd-sep" id="ddSep2" hidden />
+            <button type="button" class="pm-dd-item danger" id="googleSignOutBtn" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4V5z"/></svg><span>Đăng xuất</span>
+            </button>
+          </div>
         </div>
     </nav>
 
     <div class="wrap">
-      <header class="intro">
-        <h1>Học từ vựng Marugoto <span class="jp">まるごと</span> — A1 + A2</h1>
-        <p>Học viết tay theo thứ tự nét cho 6 khóa A1-1 → A2-4: nhìn chữ viết lại hoặc nhìn nghĩa nhớ viết, đánh dấu đã thuộc / 50-50 / chưa thuộc cho từng từ.</p>
-      </header>
+
       <div class="panel" id="panel-hoc">
       <section class="controls" aria-label="Cách ra đề">
         <div class="mode-row">
@@ -1008,106 +1115,7 @@
       </section>
       </div>
 
-      <div class="panel" id="panel-profile" hidden>
-      <section class="profile-box" aria-label="Hồ sơ">
-        <h2>Hồ sơ</h2>
-            <div class="pm-head">
-              <img id="profileMenuAvatar" hidden alt="" referrerpolicy="no-referrer" />
-              <p class="sync-user" id="syncUser" hidden></p>
-            </div>
-            <p class="transfer-status" id="driveStatus" aria-live="polite">Chưa đăng nhập — tiến độ hiện chỉ lưu trên máy này (IndexedDB).</p>
-            <div class="pm-actions">
-              <button type="button" class="tool-btn pm-btn" id="profileSignInBtn" title="Đăng nhập bằng Google để đồng bộ tiến độ lên Drive">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.4 3.58v2.97h3.88c2.27-2.09 3.57-5.17 3.57-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-2.97c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.07A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.32A7.2 7.2 0 0 1 4.91 12c0-.81.14-1.59.38-2.32V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.07z"/><path fill="#EA4335" d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.28 6.61l4.01 3.07C6.23 6.84 8.88 4.73 12 4.73z"/></svg>
-                <span>Đăng nhập</span>
-              </button>
-              <button type="button" class="tool-btn pm-btn danger-btn" id="googleSignOutBtn" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4V5z"/></svg>
-                <span>Đăng xuất</span>
-              </button>
-              <button type="button" class="tool-btn pm-btn" id="driveSyncBtn" disabled>
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-                <span>Sync ngay lên Drive</span>
-              </button>
-              <button type="button" class="tool-btn pm-btn" id="backupNowBtn">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L10 13.6V3h2zM4 19h16v2H4z"/></svg>
-                <span>Tải JSON (sao lưu tiến độ)</span>
-              </button>
-            </div>
-            <p class="transfer-status" id="backupStatus" aria-live="polite"></p>
-            <div class="pm-translate">
-              <p class="t-label">Dịch nghĩa (nút “Dịch”)</p>
-              <label class="pm-field">Nhà cung cấp dịch
-                <select id="translateProvider">
-                  <option value="google">Google Translate (miễn phí, không cần key)</option>
-                  <option value="gemini">Gemini AI (cần API key)</option>
-                  <option value="deepl">DeepL Free (cần API key)</option>
-                  <option value="mymemory">MyMemory (miễn phí, không cần key)</option>
-                </select>
-              </label>
-              <div class="pm-field">API key Gemini
-                <input id="geminiKey" type="password" placeholder="Nhập key Gemini của anh…" autocomplete="off" />
-                <span class="key-state" id="geminiKeyState">Chưa có key</span>
-                <button type="button" class="tool-btn key-del-btn" id="geminiKeyDelete" hidden>Xoá key Gemini</button>
-              </div>
-              <div class="pm-field">API key DeepL Free
-                <input id="deeplKey" type="password" placeholder="Nhập key DeepL Free của anh…" autocomplete="off" />
-                <span class="key-state" id="deeplKeyState">Chưa có key</span>
-                <button type="button" class="tool-btn key-del-btn" id="deeplKeyDelete" hidden>Xoá key DeepL</button>
-              </div>
-              <p class="transfer-status" id="translateSettingsStatus" aria-live="polite"></p>
-            </div>
-      </section>
-      <section class="data-box" aria-label="Dữ liệu">
-        <h2>Dữ liệu</h2>
-        <div class="sync-box" aria-label="Đồng bộ Google Drive">
-          <p class="t-label">Đồng bộ Google Drive</p>
-          <p class="t-note">Đăng nhập Google và cấp quyền Drive để lưu tiến độ vào <strong>thư mục dữ liệu riêng của ứng dụng</strong> trên Drive của bạn (app data — không hiện lẫn với file thường, ứng dụng khác không xem được). Các nút Đăng nhập, <strong>Sync ngay</strong>, tải JSON và đăng xuất nằm ngay trong tab này. Khi đã đăng nhập, trang còn <strong>tự đồng bộ</strong>: đẩy lên Drive sau mỗi thay đổi vài giây, và tải về rồi gộp khi mở trang / đăng nhập — với từng từ, bản ghi nào có <strong>thời gian đánh dấu mới hơn</strong> thì bản đó thắng.</p>
-          <p class="t-label" style="margin-top:10px;">Lưu trữ trên máy này</p>
-          <p class="t-note" id="storagePersistStatus">Đang kiểm tra trạng thái lưu trữ…</p>
-        </div>
-        <p>Nhập dữ liệu (format <code>marugoto-vocab-data</code>) bằng <strong>file .json</strong> — bấm vào ô bên dưới để chọn file, hoặc kéo thả file từ thư mục trên máy vào ô đó — hoặc <strong>dán thẳng nội dung JSON</strong> vào ô “Dán JSON để nhập” ngay phía dưới. Nhập là <strong>gộp, không ghi đè</strong>: chỉ thêm những từ chưa có — từ nào trùng mã từ hoặc trùng cả chữ + cách đọc + nghĩa với một từ đã có sẽ bị bỏ qua, và tiến độ học của các từ đã có giữ nguyên, không bị đụng tới.</p>
-        <div class="dropzone" id="dropZone" role="button" tabindex="0" aria-label="Chọn hoặc kéo thả file dữ liệu JSON">
-          <p class="dz-title">Kéo thả file .json vào đây</p>
-          <p class="dz-sub">hoặc bấm vào đây để chọn file từ máy</p>
-        </div>
-        <input type="file" id="importFile" accept=".json,application/json" hidden />
-        <p class="transfer-status" id="importStatus" aria-live="polite"></p>
-        <p class="t-label">Dán JSON để nhập</p>
-        <p class="t-note">Đã bấm <strong>“Sao chép dữ liệu”</strong> ở trang / máy khác thì dán nội dung đã chép vào ô này rồi bấm <strong>“Nhập từ JSON đã dán”</strong> — không cần lưu thành file. Nút <strong>“Dán từ clipboard”</strong> sẽ tự lấy nội dung đang có trong clipboard (trình duyệt có thể hỏi quyền đọc clipboard; nếu không được, bấm vào ô rồi dán thủ công bằng Ctrl+V).</p>
-        <textarea class="transfer-code" id="pasteJsonText" rows="6" placeholder="Dán nội dung JSON (format marugoto-vocab-data) vào đây…" aria-label="Ô dán nội dung JSON để nhập dữ liệu"></textarea>
-        <div class="transfer-row">
-          <button type="button" class="tool-btn" id="pasteFromClipboardBtn">Dán từ clipboard</button>
-          <button type="button" class="tool-btn" id="importPastedJsonBtn">Nhập từ JSON đã dán</button>
-          <button type="button" class="tool-btn" id="clearPastedJsonBtn">Xoá ô dán</button>
-        </div>
-        <p class="transfer-status" id="pasteJsonStatus" aria-live="polite"></p>
-        <p class="t-label">Xuất dữ liệu</p>
-        <div class="transfer-row">
-          <button type="button" class="tool-btn" id="downloadDataBtn">Xuất kèm tiến độ (.json)</button>
-          <button type="button" class="tool-btn" id="downloadDataNoProgressBtn">Xuất không kèm tiến độ (.json)</button>
-          <button type="button" class="tool-btn" id="copyDataBtn">Sao chép dữ liệu (kèm tiến độ)</button>
-          <button type="button" class="tool-btn" id="copyDataNoProgressBtn">Sao chép (không tiến độ)</button>
-        </div>
-        <p class="transfer-status" id="exportStatus" aria-live="polite">Bản “kèm tiến độ” mang theo mức đã thuộc / 50-50 / chưa thuộc và vị trí đang học; bản “không kèm tiến độ” chỉ có từ vựng thuần. Bấm “Xuất…” là trang tải file .json xuống và đồng thời hiện nội dung vào ô bên dưới — nếu không thấy file tải về, bấm “Sao chép…” hoặc tự chọn hết nội dung trong ô rồi sao chép, dán vào file .json là dùng được.</p>
-        <div class="export-out" id="exportOut" hidden>
-          <textarea id="exportText" rows="8" readonly aria-label="Nội dung dữ liệu đã xuất (JSON) — chọn hết rồi sao chép nếu file không tải xuống được"></textarea>
-          <div class="transfer-row">
-            <button type="button" class="tool-btn" id="copyExportTextBtn">Sao chép nội dung trong ô</button>
-          </div>
-        </div>
-        <p class="t-label">Xoá tiến độ / xoá dữ liệu</p>
-        <p class="t-note"><strong>Xoá tiến độ</strong> chỉ xoá các đánh dấu đã thuộc / 50-50 / chưa thuộc và vị trí đang học — dữ liệu từ vựng vẫn giữ nguyên. <strong>Xoá dữ liệu</strong> xoá toàn bộ từ vựng đã nhập kèm tiến độ của nó, trang trở về trống như lúc đầu. Cả hai đều phải bấm 2 lần để xác nhận.</p>
-        <div class="transfer-row">
-          <button type="button" class="tool-btn" id="dataClearProgressBtn">Xoá tiến độ</button>
-          <button type="button" class="tool-btn danger-btn" id="dataClearDataBtn">Xoá toàn bộ dữ liệu</button>
-        </div>
-        <p class="transfer-status" id="dataClearStatus" aria-live="polite"></p>
-        <p class="t-label">Id từ ổn định (v2)</p>
-        <p class="transfer-status" id="migrationReportStatus" aria-live="polite" hidden></p>
-        <p class="transfer-status" id="migrationBackupStatus" aria-live="polite" hidden></p>
-      </section>
-      </div>
+
 
       <div class="panel" id="panel-tutao" hidden>
       <section class="add-box" aria-label="Tạo từ mới theo bài">
@@ -1181,9 +1189,114 @@
           <span class="save-status" id="saveStatus" aria-live="polite">Tiến độ tự lưu trong trình duyệt này</span>
           <button type="button" class="clear-progress-btn" id="clearProgressBtn" hidden>Xoá tiến độ đã lưu</button>
         </div>
-        <p class="foot-line">Marugoto A1 + A2 · dữ liệu và tiến độ lưu trong IndexedDB của trình duyệt trên máy này (trang đã xin quyền lưu trữ bền vững để trình duyệt không tự xoá) — bấm nút Đăng nhập ở góc phải trên cùng để đồng bộ lên Drive, hoặc xuất file ở tab Hồ sơ rồi nhập lại khi đổi máy.</p>
+        <p class="foot-line">Marugoto A1 + A2 · dữ liệu và tiến độ lưu trong IndexedDB của trình duyệt trên máy này (trang đã xin quyền lưu trữ bền vững để trình duyệt không tự xoá) — bấm nút hồ sơ ở góc phải trên cùng để đăng nhập và đồng bộ lên Drive, hoặc xuất file trong Cài đặt rồi nhập lại khi đổi máy.</p>
       </footer>
     </div>
+    </div>
+
+    <div class="settings-view" id="settingsView" hidden>
+      <div class="settings-head"><button type="button" class="back-btn" id="settingsBackBtn">← Quay lại</button></div>
+      <h1>Cài đặt</h1>
+      <p class="settings-sub">Tài khoản, đồng bộ, dịch nghĩa và dữ liệu của anh — gom hết về một nơi.</p>
+      <section class="settings-sec" id="set-account" aria-label="Tài khoản">
+        <h2>Tài khoản</h2>
+        <div class="pm-head">
+          <img id="settingsAvatar" hidden alt="" referrerpolicy="no-referrer" />
+          <p class="sync-user" id="syncUser" hidden></p>
+        </div>
+        <p class="transfer-status" id="driveStatus" aria-live="polite">Chưa đăng nhập — tiến độ hiện chỉ lưu trên máy này (IndexedDB).</p>
+        <div class="pm-actions">
+          <button type="button" class="pm-dd-login" id="settingsSignInBtn" title="Đăng nhập bằng Google để đồng bộ tiến độ lên Drive">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.4 3.58v2.97h3.88c2.27-2.09 3.57-5.17 3.57-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-2.97c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.07A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.32A7.2 7.2 0 0 1 4.91 12c0-.81.14-1.59.38-2.32V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.07z"/><path fill="#EA4335" d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.28 6.61l4.01 3.07C6.23 6.84 8.88 4.73 12 4.73z"/></svg><span>Đăng nhập với Google</span>
+          </button>
+          <button type="button" class="tool-btn pm-btn" id="settingsSyncBtn" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span>Đồng bộ ngay lên Drive</span>
+          </button>
+          <button type="button" class="tool-btn pm-btn" id="backupNowBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L10 13.6V3h2zM4 19h16v2H4z"/></svg><span>Tải JSON (sao lưu tiến độ)</span>
+          </button>
+          <button type="button" class="tool-btn pm-btn danger-btn" id="settingsSignOutBtn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4V5z"/></svg><span>Đăng xuất</span>
+          </button>
+        </div>
+        <p class="transfer-status" id="backupStatus" aria-live="polite"></p>
+        <div class="sync-box" aria-label="Đồng bộ Google Drive">
+          <p class="t-label">Đồng bộ Google Drive</p>
+          <p class="t-note">Đăng nhập Google và cấp quyền Drive để lưu tiến độ vào <strong>thư mục dữ liệu riêng của ứng dụng</strong> trên Drive của bạn (app data — không hiện lẫn với file thường, ứng dụng khác không xem được). Các nút Đăng nhập, <strong>Sync ngay</strong>, tải JSON và đăng xuất nằm ngay trong mục này. Khi đã đăng nhập, trang còn <strong>tự đồng bộ</strong>: đẩy lên Drive sau mỗi thay đổi vài giây, và tải về rồi gộp khi mở trang / đăng nhập — với từng từ, bản ghi nào có <strong>thời gian đánh dấu mới hơn</strong> thì bản đó thắng.</p>
+          <p class="t-label" style="margin-top:10px;">Lưu trữ trên máy này</p>
+          <p class="t-note" id="storagePersistStatus">Đang kiểm tra trạng thái lưu trữ…</p>
+        </div>
+      </section>
+      <section class="settings-sec" id="set-translate" aria-label="Dịch nghĩa">
+        <h2>Dịch nghĩa</h2>
+            <div class="pm-translate">
+              <p class="t-label">Dịch nghĩa (nút “Dịch”)</p>
+              <label class="pm-field">Nhà cung cấp dịch
+                <select id="translateProvider">
+                  <option value="google">Google Translate (miễn phí, không cần key)</option>
+                  <option value="gemini">Gemini AI (cần API key)</option>
+                  <option value="deepl">DeepL Free (cần API key)</option>
+                  <option value="mymemory">MyMemory (miễn phí, không cần key)</option>
+                </select>
+              </label>
+              <div class="pm-field">API key Gemini
+                <input id="geminiKey" type="password" placeholder="Nhập key Gemini của anh…" autocomplete="off" />
+                <span class="key-state" id="geminiKeyState">Chưa có key</span>
+                <button type="button" class="tool-btn key-del-btn" id="geminiKeyDelete" hidden>Xoá key Gemini</button>
+              </div>
+              <div class="pm-field">API key DeepL Free
+                <input id="deeplKey" type="password" placeholder="Nhập key DeepL Free của anh…" autocomplete="off" />
+                <span class="key-state" id="deeplKeyState">Chưa có key</span>
+                <button type="button" class="tool-btn key-del-btn" id="deeplKeyDelete" hidden>Xoá key DeepL</button>
+              </div>
+              <p class="transfer-status" id="translateSettingsStatus" aria-live="polite"></p>
+            </div>
+      </section>
+      <section class="settings-sec" id="set-data" aria-label="Dữ liệu">
+        <h2>Dữ liệu</h2>
+        <p>Nhập dữ liệu (format <code>marugoto-vocab-data</code>) bằng <strong>file .json</strong> — bấm vào ô bên dưới để chọn file, hoặc kéo thả file từ thư mục trên máy vào ô đó — hoặc <strong>dán thẳng nội dung JSON</strong> vào ô “Dán JSON để nhập” ngay phía dưới. Nhập là <strong>gộp, không ghi đè</strong>: chỉ thêm những từ chưa có — từ nào trùng mã từ hoặc trùng cả chữ + cách đọc + nghĩa với một từ đã có sẽ bị bỏ qua, và tiến độ học của các từ đã có giữ nguyên, không bị đụng tới.</p>
+        <div class="dropzone" id="dropZone" role="button" tabindex="0" aria-label="Chọn hoặc kéo thả file dữ liệu JSON">
+          <p class="dz-title">Kéo thả file .json vào đây</p>
+          <p class="dz-sub">hoặc bấm vào đây để chọn file từ máy</p>
+        </div>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+        <p class="transfer-status" id="importStatus" aria-live="polite"></p>
+        <p class="t-label">Dán JSON để nhập</p>
+        <p class="t-note">Đã bấm <strong>“Sao chép dữ liệu”</strong> ở trang / máy khác thì dán nội dung đã chép vào ô này rồi bấm <strong>“Nhập từ JSON đã dán”</strong> — không cần lưu thành file. Nút <strong>“Dán từ clipboard”</strong> sẽ tự lấy nội dung đang có trong clipboard (trình duyệt có thể hỏi quyền đọc clipboard; nếu không được, bấm vào ô rồi dán thủ công bằng Ctrl+V).</p>
+        <textarea class="transfer-code" id="pasteJsonText" rows="6" placeholder="Dán nội dung JSON (format marugoto-vocab-data) vào đây…" aria-label="Ô dán nội dung JSON để nhập dữ liệu"></textarea>
+        <div class="transfer-row">
+          <button type="button" class="tool-btn" id="pasteFromClipboardBtn">Dán từ clipboard</button>
+          <button type="button" class="tool-btn" id="importPastedJsonBtn">Nhập từ JSON đã dán</button>
+          <button type="button" class="tool-btn" id="clearPastedJsonBtn">Xoá ô dán</button>
+        </div>
+        <p class="transfer-status" id="pasteJsonStatus" aria-live="polite"></p>
+        <p class="t-label">Xuất dữ liệu</p>
+        <div class="transfer-row">
+          <button type="button" class="tool-btn" id="downloadDataBtn">Xuất kèm tiến độ (.json)</button>
+          <button type="button" class="tool-btn" id="downloadDataNoProgressBtn">Xuất không kèm tiến độ (.json)</button>
+          <button type="button" class="tool-btn" id="copyDataBtn">Sao chép dữ liệu (kèm tiến độ)</button>
+          <button type="button" class="tool-btn" id="copyDataNoProgressBtn">Sao chép (không tiến độ)</button>
+        </div>
+        <p class="transfer-status" id="exportStatus" aria-live="polite">Bản “kèm tiến độ” mang theo mức đã thuộc / 50-50 / chưa thuộc và vị trí đang học; bản “không kèm tiến độ” chỉ có từ vựng thuần. Bấm “Xuất…” là trang tải file .json xuống và đồng thời hiện nội dung vào ô bên dưới — nếu không thấy file tải về, bấm “Sao chép…” hoặc tự chọn hết nội dung trong ô rồi sao chép, dán vào file .json là dùng được.</p>
+        <div class="export-out" id="exportOut" hidden>
+          <textarea id="exportText" rows="8" readonly aria-label="Nội dung dữ liệu đã xuất (JSON) — chọn hết rồi sao chép nếu file không tải xuống được"></textarea>
+          <div class="transfer-row">
+            <button type="button" class="tool-btn" id="copyExportTextBtn">Sao chép nội dung trong ô</button>
+          </div>
+        </div>
+        <p class="t-label">Xoá tiến độ / xoá dữ liệu</p>
+        <p class="t-note"><strong>Xoá tiến độ</strong> chỉ xoá các đánh dấu đã thuộc / 50-50 / chưa thuộc và vị trí đang học — dữ liệu từ vựng vẫn giữ nguyên. <strong>Xoá dữ liệu</strong> xoá toàn bộ từ vựng đã nhập kèm tiến độ của nó, trang trở về trống như lúc đầu. Cả hai đều phải bấm 2 lần để xác nhận.</p>
+        <div class="transfer-row">
+          <button type="button" class="tool-btn" id="dataClearProgressBtn">Xoá tiến độ</button>
+          <button type="button" class="tool-btn danger-btn" id="dataClearDataBtn">Xoá toàn bộ dữ liệu</button>
+        </div>
+        <p class="transfer-status" id="dataClearStatus" aria-live="polite"></p>
+        <p class="t-label">Id từ ổn định (v2)</p>
+        <p class="transfer-status" id="migrationReportStatus" aria-live="polite" hidden></p>
+        <p class="transfer-status" id="migrationBackupStatus" aria-live="polite" hidden></p>
+      </section>
+    </div>
+    <div class="scrim" id="scrim" hidden></div>
 
     <script>
       // ---------- dữ liệu có sẵn (tách JSON, giai đoạn 4a) ----------
@@ -1209,7 +1322,7 @@
     </script>
     <script>
       // ---------- dữ liệu rời: trang mở lên TRỐNG, không nhúng từ vựng ----------
-      // Dữ liệu chỉ có sau khi người học dán JSON vào (tab Hồ sơ) hoặc tự tạo từ.
+      // Dữ liệu chỉ có sau khi người học dán JSON vào (Cài đặt → Dữ liệu) hoặc tự tạo từ.
       // Schema: format "marugoto-vocab-data", version 1, courses[] {code, courseId,
       // name, lessons[] {name, words[] {id, legacyId, word, reading, meaning, custom}}},
       // progress {marks: {wordId: "known"|"half"|"unknown"}, positions, current, checkpoints}.
@@ -1484,7 +1597,7 @@
           }
         } catch (e) {}
       }
-      // Định dạng báo cáo migration thành văn bản cho anh đọc (tab Hồ sơ).
+      // Định dạng báo cáo migration thành văn bản cho anh đọc (Cài đặt → Dữ liệu).
       function migrationReportText(rep) {
         if (!rep) return "";
         var lines = [];
@@ -2075,6 +2188,7 @@
       var LS_TR_GEMINI = "marugoto-key-gemini";
       var LS_TR_DEEPL = "marugoto-key-deepl";
       var LS_AUTO_TR = "marugoto-auto-translate";
+      var LS_SIDEBAR_MINI = "marugoto-sidebar-mini";
       function lsGet(k) { try { return window.localStorage.getItem(k) || ""; } catch (e) { return ""; } }
       function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
       function translateProvider() { var p = lsGet(LS_TR_PROVIDER); return (p === "gemini" || p === "deepl" || p === "mymemory") ? p : "google"; }
@@ -2885,7 +2999,7 @@
           el.textContent = "Dữ liệu lưu trong IndexedDB trên máy này.";
         }
       }
-      // ----- Sao lưu JSON thủ công (nút “Tải JSON (sao lưu tiến độ)” ở tab Hồ sơ) -----
+      // ----- Sao lưu JSON thủ công (nút “Tải JSON (sao lưu tiến độ)” ở Cài đặt → Tài khoản) -----
       // Không còn tự tải file: trước đây trang tự tải một bản JSON mỗi khi
       // số từ đã đánh dấu tăng thêm 20, gây cửa sổ tải file bất ngờ dù
       // người dùng không bấm gì. Nay file JSON chỉ tải khi người dùng bấm
@@ -3054,7 +3168,7 @@
         if (!has) {
           var d = $("doneDetail");
           if (ALL.length === 0) {
-            d.textContent = "Trang đang trống — chưa có từ vựng nào. Vào tab “Hồ sơ”, chọn hoặc kéo thả file .json để bắt đầu học.";
+            d.textContent = "Trang đang trống — chưa có từ vựng nào. Vào Cài đặt → Dữ liệu, chọn hoặc kéo thả file .json để bắt đầu học.";
             $("doneReviewBtn").hidden = true;
             return;
           }
@@ -3357,6 +3471,7 @@
         var bg = $("barsGrid"); if (bg) bg.className = "bars-grid" + (state.reviewOnly ? " locked" : "");
         var sh = $("bookShelf"); if (sh) sh.className = state.reviewOnly ? "locked" : "";
         var ll = $("reviewLockLine"); if (ll) ll.hidden = !state.reviewOnly;
+        sidebarLocked = !!state.reviewOnly; if (typeof applySidebarClass === "function") applySidebarClass(); // khóa tab sidebar khi đang ôn (P9)
         renderReviewBar();
         var cp = $("clearProgressBtn");
         if (cp && !cp.dataset.confirming) cp.hidden = (k + u + h) === 0;
@@ -3796,7 +3911,7 @@
         if (!anyVisible) {
           var p = document.createElement("p"); p.className = "empty-note";
           p.textContent = ALL.length === 0
-            ? "Trang đang trống — vào tab “Hồ sơ” để nhập file .json."
+            ? "Trang đang trống — vào Cài đặt → Dữ liệu để nhập file .json."
             : "Không tìm thấy từ nào khớp. Thử gõ cách đọc (hiragana) hoặc một phần của nghĩa tiếng Việt.";
           listEl.appendChild(p);
         }
@@ -5481,7 +5596,12 @@
       // "checkpoint"), nên tắt trang mở lại vẫn còn nguyên.
       function renderCheckpoint() { /* Tính năng mốc đã bỏ — hàm giữ rỗng. */ }
       window.addEventListener("pagehide", function () { saveProgress(); });
-      $("searchBox").addEventListener("input", renderList);
+      var tracuuSearchEl = $("searchBox");
+      if (tracuuSearchEl) tracuuSearchEl.addEventListener("input", function () {
+        var nv = $("navSearchBox");
+        if (nv && nv.value !== tracuuSearchEl.value) nv.value = tracuuSearchEl.value;
+        renderList();
+      });
       var csb = $("customSearchBox"); if (csb) csb.addEventListener("input", renderCustomList);
       document.addEventListener("keydown", function (e) {
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
@@ -5747,7 +5867,7 @@
       function onCopyDataClick() {
         var text = exportJsonText();
         showExportText(text);
-        copyTextToClipboard(text, "<b>Đã sao chép dữ liệu</b> — " + countStats().words + " từ, kèm tiến độ và vị trí học. Dán nội dung đã chép vào một file .json, hoặc dán thẳng vào ô “Dán JSON để nhập” ở tab Hồ sơ của trang đích để nhập lại ngay.");
+        copyTextToClipboard(text, "<b>Đã sao chép dữ liệu</b> — " + countStats().words + " từ, kèm tiến độ và vị trí học. Dán nội dung đã chép vào một file .json, hoặc dán thẳng vào ô “Dán JSON để nhập” ở Cài đặt → Dữ liệu của trang đích để nhập lại ngay.");
       }
       function onCopyDataNoProgressClick() {
         var text = exportJsonText(false);
@@ -6619,12 +6739,17 @@
         var dk = $("deeplKey"); if (dk) dk.value = "";
       }
       // ---------- hash route cho từng tab + lưu trạng thái tab trong phiên (yêu cầu sáng (e), 04/12) ----------
-      // Hash route: hoc -> #/learn, tracuu -> #/lookup, tutao -> #/create, kho -> #/kho, profile -> #/profile.
-      // #/data (tab Dữ liệu cũ — chức năng đã dời vào Hồ sơ, đợt profile) -> #/profile. Hash rỗng/lạ -> hoc.
+      // Hash route: hoc -> #/learn, tracuu -> #/lookup, tutao -> #/create, kho -> #/kho.
+      // #/settings: trang Cài đặt (không phải tab — xem openSettings/closeSettings).
+      // #/profile (tab Hồ sơ cũ đã bỏ) và #/data (tab Dữ liệu cũ đã xoá) -> #/learn. Hash rỗng/lạ -> hoc.
       // Trạng thái tab CHỈ lưu trong phiên (in-memory, object tabState); tắt/tải lại trang thì mất.
       // Không ghi tabState vào localStorage/IndexedDB (phần cache/lưu qua tải lại là câu hỏi chưa rõ — xem spec §5).
-      var TAB_HASHES = { hoc: "#/learn", tracuu: "#/lookup", tutao: "#/create", kho: "#/kho", profile: "#/profile" };
-      var HASH_TABS = { "#/learn": "hoc", "#/lookup": "tracuu", "#/create": "tutao", "#/kho": "kho", "#/profile": "profile", "#/data": "profile" };
+      // Trạng thái Cài đặt + sidebar (không phải tab): settingsOpen/settingsReturnTab/settingsReturnScroll,
+      // sidebarMini/sidebarHover/sidebarLocked — xem khối menu hồ sơ / sidebar ở cuối file.
+      var settingsOpen = false, settingsReturnTab = "hoc", settingsReturnScroll = 0;
+      var sidebarMini = false, sidebarHover = false, sidebarLocked = false;
+      var TAB_HASHES = { hoc: "#/learn", tracuu: "#/lookup", tutao: "#/create", kho: "#/kho" };
+      var HASH_TABS = { "#/learn": "hoc", "#/lookup": "tracuu", "#/create": "tutao", "#/kho": "kho", "#/profile": "hoc", "#/data": "hoc" };
       var tabState = {};      // key: tên tab, value: trạng thái đã lưu của tab đó (chỉ trong phiên)
       var currentTab = "hoc"; // tab đang hiện (mặc định theo HTML: nút Học active)
       function saveTabState(tab) {
@@ -6646,13 +6771,13 @@
           }
         }
         // hoc: course/lesson/mode/deck/idx đã nằm trong `state` toàn cục — không lưu trùng, chỉ xác minh không reset.
-        // profile: chỉ vị trí cuộn.
       }
       function restoreTabState(tab) {
         var st = tabState[tab]; if (!st) return;
         if (tab === "tracuu") {
           var sb = $("searchBox");
           if (sb && typeof st.q === "string" && sb.value !== st.q) sb.value = st.q;
+          var nv = $("navSearchBox"); if (nv && sb) nv.value = sb.value || "";
           if (typeof renderList === "function") renderList();
           if (st.selId && typeof byId !== "undefined" && byId && byId[st.selId] && typeof selectListWord === "function") selectListWord(st.selId);
         } else if (tab === "tutao") {
@@ -6674,12 +6799,21 @@
       function applyHashToTab() {
         var h = "";
         try { h = (typeof window !== "undefined" && window.location && window.location.hash) ? window.location.hash : ""; } catch (e) { h = ""; }
-        // #/data (tab Dữ liệu cũ đã xoá) chuyển hướng sang #/profile: viết lại URL
-        // bằng replaceState (không thêm mục lịch sử), rồi chạy tiếp logic cũ.
-        if (h === "#/data") {
-          try { if (typeof window !== "undefined" && window.history && window.history.replaceState) window.history.replaceState(null, "", "#/profile"); } catch (e) {}
-          h = "#/profile";
+        // #/data (tab Dữ liệu cũ đã xoá) và #/profile (tab Hồ sơ cũ đã bỏ)
+        // đều chuyển hướng sang #/learn: viết lại URL bằng replaceState
+        // (không thêm mục lịch sử), rồi chạy tiếp logic cũ.
+        if (h === "#/data" || h === "#/profile") {
+          try { if (typeof window !== "undefined" && window.history && window.history.replaceState) window.history.replaceState(null, "", "#/learn"); } catch (e) {}
+          h = "#/learn";
         }
+        // #/settings: mở trang Cài đặt (không qua switchTab).
+        if (h === "#/settings") {
+          if (!settingsOpen) openSettings(null, false);
+          return;
+        }
+        // Đang ở Cài đặt mà hash đổi sang tab khác (bấm Back / sửa hash):
+        // đóng Cài đặt rồi chạy tiếp logic tab như thường.
+        if (settingsOpen) closeSettingsView();
         var tab = HASH_TABS[h] || "hoc";
         if (tab === currentTab) return; // đã đúng tab rồi, không render lại thừa
         switchTab(tab, false);
@@ -6694,10 +6828,9 @@
         var prevTab = currentTab;
         // Lưu trạng thái tab đang rời (chỉ trong phiên) trước khi đổi.
         saveTabState(prevTab);
-        // Rời tab Hồ sơ thì xoá key đang gõ dở khỏi ô.
-        var profPanel = $("panel-profile");
-        if (profPanel && !profPanel.hidden && name !== "profile") clearTypedTranslateKeys();
-        ["hoc", "tracuu", "tutao", "kho", "profile"].forEach(function (n) {
+        // (Rời Cài đặt thì xoá key đang gõ dở — xem closeSettings;
+        // switchTab không đụng tới Cài đặt vì nó không phải tab.)
+        ["hoc", "tracuu", "tutao", "kho"].forEach(function (n) {
           var p = $("panel-" + n); if (p) p.hidden = n !== name;
         });
         var btns = document.querySelectorAll(".tab-btn");
@@ -6826,23 +6959,26 @@
         el.innerHTML = html;
       }
       function renderDriveUI() {
-        var inBtn = $("googleSignInBtn"), inBtn2 = $("profileSignInBtn"), outBtn = $("googleSignOutBtn"), syncBtn = $("driveSyncBtn"), userEl = $("syncUser");
+        var inBtn2 = $("profileSignInBtn"), outBtn = $("googleSignOutBtn"), syncBtn = $("driveSyncBtn"), userEl = $("syncUser");
+        var sInBtn = $("settingsSignInBtn"), sOutBtn = $("settingsSignOutBtn"), sSyncBtn = $("settingsSyncBtn");
         var signed = !!driveState.token;
         // sessionPending: cookie phiên còn hạn nhưng token đã hết —
         // giao diện KHÔNG được trông như vẫn đang đăng nhập: ẩn hẳn
         // avatar + tên/email, chỉ hiện câu hết hạn + nút Đăng nhập
         // (và nút Đăng xuất để xoá phiên cũ rồi đăng nhập lại từ đầu).
         var pending = !signed && !!driveState.sessionPending;
-        // Hai nút Đăng nhập (header + trong tab Hồ sơ) đồng bộ cùng
-        // một logic: ẩn khi đã đăng nhập, hiện khi chưa đăng nhập
-        // hoặc phiên hết hạn.
-        if (inBtn) inBtn.hidden = signed;
+        // Các nút Đăng nhập (menu hồ sơ + Cài đặt) đồng bộ cùng một
+        // logic: ẩn khi đã đăng nhập, hiện khi chưa đăng nhập hoặc
+        // phiên hết hạn.
         if (inBtn2) inBtn2.hidden = signed;
+        if (sInBtn) sInBtn.hidden = signed;
         // Nút Đăng xuất: hiện khi đã đăng nhập HOẶC phiên hết hạn;
         // ẩn khi chưa đăng nhập.
         if (outBtn) outBtn.hidden = !(signed || pending);
+        if (sOutBtn) sOutBtn.hidden = !(signed || pending);
         if (syncBtn) syncBtn.disabled = !signed || driveState.busy;
-        // Trạng thái tài khoản trong tab Hồ sơ.
+        if (sSyncBtn) sSyncBtn.disabled = !signed || driveState.busy;
+        // Trạng thái tài khoản trong Cài đặt → Tài khoản.
         var statusEl = $("driveStatus");
         if (signed) {
           if (userEl) {
@@ -6858,49 +6994,63 @@
           if (userEl) { userEl.hidden = true; userEl.textContent = ""; }
           if (statusEl) { statusEl.className = "transfer-status"; statusEl.textContent = "Chưa đăng nhập — tiến độ hiện chỉ lưu trên máy này (IndexedDB)."; }
         }
-        // Ảnh hồ sơ ở góc phải trên cùng (nút profileBtn): bấm là sang
-        // tab Hồ sơ, không mở menu nữa (đợt profile 04/12: bỏ dropdown).
-        // Đã đăng nhập → hiện avatar / chữ cái đầu / icon; phiên hết
-        // hạn → ẨN HẲN nút (chỉ còn nút Đăng nhập ở header); chưa đăng
-        // nhập → hiện biểu tượng người dùng chung.
+        // Ảnh hồ sơ ở nút profileBtn góc phải (bấm là mở menu tài khoản,
+        // không sang tab nữa): đã đăng nhập → hiện avatar / chữ cái đầu /
+        // icon; phiên hết hạn → ẨN avatar nhưng nút vẫn hiện (không còn
+        // nút Đăng nhập riêng ở navbar — bấm nút này để mở menu đăng nhập);
+        // chưa đăng nhập → hiện biểu tượng người dùng chung.
         var pBtn = $("profileBtn"), pInit = $("profileInitial"), pIcon = $("profileIcon");
-        var pAva = $("profileAvatar"), pMenuAva = $("profileMenuAvatar");
+        var pAva = $("profileAvatar"), pMenuAva = $("profileMenuAvatar"), sAva = $("settingsAvatar");
+        var ddInit = $("ddInitial"), ddIcon = $("ddIcon");
+        var tabAva = $("profileTabAvatar"), tabIcon = $("profileTabIcon");
         if (pBtn) {
-          if (pending) {
-            pBtn.hidden = true;
+          pBtn.hidden = false;
+          if (signed) {
+            var pic = driveState.picture || "";
+            var label = driveState.name || driveState.email || "";
+            if (pAva) {
+              if (pic && pAva.getAttribute("src") !== pic) pAva.src = pic;
+              pAva.hidden = !pic;
+              // Ảnh lỗi (hết hạn / bị chặn) thì tự rơi xuống chữ cái đầu.
+              pAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
+            }
+            if (pMenuAva) {
+              if (pic && pMenuAva.getAttribute("src") !== pic) pMenuAva.src = pic;
+              pMenuAva.hidden = !pic;
+              pMenuAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
+            }
+            if (sAva) {
+              if (pic && sAva.getAttribute("src") !== pic) sAva.src = pic;
+              sAva.hidden = !pic;
+              sAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
+            }
+            if (pInit) { pInit.textContent = label ? label.charAt(0).toUpperCase() : ""; pInit.hidden = !!pic || !label; }
+            if (pIcon) pIcon.style.display = (!pic && !label) ? "" : "none";
+            if (ddInit) { ddInit.textContent = label ? label.charAt(0).toUpperCase() : ""; ddInit.hidden = !!pic || !label; }
+            if (ddIcon) ddIcon.hidden = !!pic || !!label;
+            if (tabAva) { tabAva.textContent = label ? label.charAt(0).toUpperCase() : ""; tabAva.hidden = !label; }
+            if (tabIcon) tabIcon.style.display = label ? "none" : "";
+            pBtn.title = label ? ("Tài khoản: " + label + " — bấm để mở menu tài khoản") : "Tài khoản & đồng bộ";
+          } else {
             if (pAva) { pAva.hidden = true; pAva.removeAttribute("src"); }
             if (pMenuAva) { pMenuAva.hidden = true; pMenuAva.removeAttribute("src"); }
+            if (sAva) { sAva.hidden = true; sAva.removeAttribute("src"); }
             if (pInit) pInit.hidden = true;
             if (pIcon) pIcon.style.display = "";
-            pBtn.title = "Tài khoản — bấm để mở tab Hồ sơ";
-          } else {
-            pBtn.hidden = false;
-            if (signed) {
-              var pic = driveState.picture || "";
-              var label = driveState.name || driveState.email || "";
-              if (pAva) {
-                if (pic && pAva.getAttribute("src") !== pic) pAva.src = pic;
-                pAva.hidden = !pic;
-                // Ảnh lỗi (hết hạn / bị chặn) thì tự rơi xuống chữ cái đầu.
-                pAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
-              }
-              if (pMenuAva) {
-                if (pic && pMenuAva.getAttribute("src") !== pic) pMenuAva.src = pic;
-                pMenuAva.hidden = !pic;
-                pMenuAva.onerror = function () { driveState.picture = ""; renderDriveUI(); };
-              }
-              if (pInit) { pInit.textContent = label ? label.charAt(0).toUpperCase() : ""; pInit.hidden = !!pic || !label; }
-              if (pIcon) pIcon.style.display = (!pic && !label) ? "" : "none";
-              pBtn.title = label ? ("Tài khoản: " + label + " — bấm để mở tab Hồ sơ") : "Tài khoản & đồng bộ";
-            } else {
-              if (pAva) { pAva.hidden = true; pAva.removeAttribute("src"); }
-              if (pMenuAva) { pMenuAva.hidden = true; pMenuAva.removeAttribute("src"); }
-              if (pInit) pInit.hidden = true;
-              if (pIcon) pIcon.style.display = "";
-              pBtn.title = "Tài khoản — bấm để mở tab Hồ sơ (đăng nhập, chọn provider dịch, nhập key)";
-            }
+            if (ddInit) ddInit.hidden = true;
+            if (ddIcon) ddIcon.hidden = false;
+            if (tabAva) tabAva.hidden = true;
+            if (tabIcon) tabIcon.style.display = "";
+            pBtn.title = "Tài khoản — bấm để mở menu tài khoản (đăng nhập, chọn provider dịch, nhập key)";
           }
         }
+        // L1: menu hồ sơ đang mở thì làm tươi luôn các dòng trong menu
+        // (tên/email, hết hạn, khối sync, mục Hồ sơ, đường kẻ) để trạng
+        // thái đổi giữa chừng (vd. làm mới token thầm lặng thất bại)
+        // hiện ngay mà không cần đóng/mở lại menu. renderProfileMenu
+        // giữ dòng trạng thái đồng bộ đang chạy (ddSyncMsg) nên không
+        // xoá phản hồi trong menu của M3.
+        if (typeof profileMenuOpen !== "undefined" && profileMenuOpen && typeof renderProfileMenu === "function") renderProfileMenu();
       }
       function ensureTokenClient() {
         if (driveState.tokenClient) return driveState.tokenClient;
@@ -6993,7 +7143,7 @@
         return driveState.tokenClient;
       }
       // Đăng nhập Google — CHỈ chạy khi người học bấm nút Đăng nhập
-      // (ở header hoặc trong tab Hồ sơ) (One Tap fix 04/12: trong trang không còn lần
+      // (ở menu hồ sơ hoặc trong Cài đặt) (One Tap fix 04/12: trong trang không còn lần
       // xin token tự động nào; requestAccessToken tự chạy sẽ mở cửa sổ
       // đăng nhập dù người học chưa bấm gì, vì GIS không có chế độ
       // thật sự thầm lặng khi chưa có phiên / chưa cấp quyền trước đó).
@@ -7331,7 +7481,7 @@
             setDriveStatus("<b>Đã tự đồng bộ lên Drive</b> lúc " + fmtSavedAt(Date.now()) + ".", false);
           }).catch(function () {
             driveState.busy = false;
-            setDriveStatus("Tự đồng bộ lên Drive chưa được — mở tab Hồ sơ rồi bấm “Sync ngay lên Drive” để thử lại; tiến độ trên máy này vẫn an toàn.", true);
+            setDriveStatus("Tự đồng bộ lên Drive chưa được — mở menu hồ sơ rồi bấm “Đồng bộ ngay” để thử lại; tiến độ trên máy này vẫn an toàn.", true);
           });
         }, 4000);
       }
@@ -7520,25 +7670,53 @@
       renderVol();
       var tabBtns = document.querySelectorAll(".tab-btn");
       for (var ti = 0; ti < tabBtns.length; ti++) {
+        if (tabBtns[ti].closest && tabBtns[ti].closest("#sidebar")) continue; // nút tab trong sidebar có onclick riêng (khóa khi đang ôn, P9)
         tabBtns[ti].addEventListener("click", function () { switchTab(this.getAttribute("data-tab"), true); });
       }
       // ---------- nút đồng bộ Drive + sao lưu ----------
-      var gInBtn = $("googleSignInBtn");
-      if (gInBtn) gInBtn.addEventListener("click", function () { driveSignIn(); });
+      // (Nút Đăng nhập ở navbar đã bỏ theo R2 — chỉ còn nút trong
+      // menu hồ sơ (profileSignInBtn) và trong Cài đặt (settingsSignInBtn).)
       var pInBtn = $("profileSignInBtn");
-      if (pInBtn) pInBtn.addEventListener("click", function () { driveSignIn(); });
+      if (pInBtn) pInBtn.addEventListener("click", function () { closeProfileMenu(); driveSignIn(); });
       var gOutBtn = $("googleSignOutBtn");
-      if (gOutBtn) gOutBtn.addEventListener("click", driveSignOut);
+      if (gOutBtn) gOutBtn.addEventListener("click", function () { closeProfileMenu(); driveSignOut(); });
       var gSyncBtn = $("driveSyncBtn");
-      if (gSyncBtn) gSyncBtn.addEventListener("click", function () { pullMergePush(true); });
+      // M3: phản hồi trong menu (menu/drawer vẫn mở theo mock): hiện
+      // "Đang đồng bộ…" rồi cập nhật kết quả tại chỗ sau khi xong.
+      // pullMergePush KHÔNG đổi — chỉ đọc lại #driveStatus nó đã ghi.
+      if (gSyncBtn) gSyncBtn.addEventListener("click", function () {
+        var st = $("ddSyncStatus");
+        var ds = $("driveStatus");
+        var before = ds ? ds.textContent : "";
+        ddSyncMsg = "Đang đồng bộ…";
+        if (st) st.textContent = ddSyncMsg;
+        pullMergePush(true).then(function () {
+          var after = ds ? ds.textContent : "";
+          if (after && after !== before && after.indexOf("Đã đồng bộ xong") === 0) {
+            ddSyncMsg = "Đã đồng bộ lúc " + fmtSavedAt(Date.now());
+          } else if (after && after !== before && after.indexOf("Đồng bộ chưa được") === 0) {
+            ddSyncMsg = "Đồng bộ chưa được — xem Cài đặt → Tài khoản";
+          } else {
+            ddSyncMsg = null;
+          }
+          var st2 = $("ddSyncStatus");
+          if (st2) st2.textContent = ddSyncMsg || "Tự đồng bộ đang bật";
+        });
+      });
       var bkBtn = $("backupNowBtn");
       if (bkBtn) bkBtn.addEventListener("click", function () {
         downloadBackupFile();
         var bs = $("backupStatus");
         if (bs) bs.innerHTML = "<b>Đã tải file sao lưu JSON</b> — kèm toàn bộ từ vựng và tiến độ SM-2 hiện tại. Nếu trình duyệt không hiện file tải về, dùng nút “Xuất kèm tiến độ (.json)” ở dưới — cùng một nội dung.";
       });
+      var sInBtn = $("settingsSignInBtn");
+      if (sInBtn) sInBtn.addEventListener("click", function () { driveSignIn(); });
+      var sSyncBtn = $("settingsSyncBtn");
+      if (sSyncBtn) sSyncBtn.addEventListener("click", function () { pullMergePush(true); });
+      var sOutBtn = $("settingsSignOutBtn");
+      if (sOutBtn) sOutBtn.addEventListener("click", driveSignOut);
       renderDriveUI();
-      // ---------- cài đặt dịch trong tab Hồ sơ ----------
+      // ---------- cài đặt dịch trong Cài đặt ----------
       function setTranslateSettingsStatus(html, isErr) {
         var el = $("translateSettingsStatus"); if (!el) return;
         el.className = "transfer-status" + (isErr ? " err" : "");
@@ -7604,13 +7782,206 @@
         });
       }
       initTranslateSettings();
-      // ---------- nút hồ sơ ở header -> sang tab Hồ sơ (đợt profile 04/12) ----------
-      // Không còn dropdown: bấm avatar ở header thì chuyển sang
-      // tab Hồ sơ; nút Đăng nhập trong tab (profileSignInBtn) gọi
-      // driveSignIn() như nút Đăng nhập ở header (xem wiring ở trên).
+      // ---------- menu hồ sơ: dropdown desktop / drawer trái mobile + trang Cài đặt + sidebar ----------
+      // Menu hồ sơ (R1–R4): nút profile tròn ở navbar mở menu; chưa đăng
+      // nhập thì menu có Đăng nhập + Cài đặt; đã đăng nhập thì có avatar/
+      // tên/email + Đồng bộ ngay + Hồ sơ + Cài đặt + Đăng xuất; mọi mục
+      // đều có icon. Nội dung menu đọc driveState lúc MỞ (không cache).
+      // Mobile (<=640px): cùng một menu, dời sang <body> và trượt vào
+      // từ trái như drawer, có scrim; Đồng bộ ngay không đóng menu.
+      var profileMenuOpen = false;
+      // M3: dòng trạng thái đồng bộ trong menu (ddSyncStatus) — null =
+      // dòng mặc định "Tự đồng bộ đang bật"; khi bấm "Đồng bộ ngay" thì
+      // giữ "Đang đồng bộ…" / kết quả để renderProfileMenu không ghi đè.
+      var ddSyncMsg = null;
+      function isMobileLayout() { try { return !!(window.matchMedia && window.matchMedia("(max-width: 640px)").matches); } catch (e) { return false; } }
+      function renderProfileMenu() {
+        var signed = !!driveState.token;
+        var pending = !signed && !!driveState.sessionPending;
+        var nameEl = $("ddName"), subEl = $("ddSub");
+        if (nameEl) nameEl.textContent = signed ? (driveState.name || driveState.email || "Google") : (pending ? "Phiên đã hết hạn" : "Chưa đăng nhập");
+        if (subEl) subEl.textContent = signed ? (driveState.email || "Đã đăng nhập Google") : (pending ? "Bấm Đăng nhập để tiếp tục" : "Đăng nhập để đồng bộ tiến độ học lên Google Drive.");
+        var ex = $("ddExpired"); if (ex) ex.hidden = !pending;
+        var sb = $("ddSyncBox"); if (sb) sb.hidden = !signed;
+        var pi = $("ddProfileItem"); if (pi) pi.hidden = !signed;
+        var s2 = $("ddSep2"); if (s2) s2.hidden = !signed;
+        // Trạng thái đồng bộ ngắn trong menu: dòng cố định khi đã đăng
+        // nhập (trạng thái chi tiết nằm ở Cài đặt → Tài khoản).
+        // M3: khi vừa bấm "Đồng bộ ngay" thì ddSyncMsg giữ "Đang đồng
+        // bộ…" / kết quả để lần vẽ lại này (kể cả từ renderDriveUI
+        // trong lúc đồng bộ) không ghi đè phản hồi trong menu.
+        var st = $("ddSyncStatus"); if (st && signed) st.textContent = ddSyncMsg || "Tự đồng bộ đang bật";
+      }
+      function placeProfileMenu() {
+        var menu = $("profileMenu"); if (!menu) return;
+        if (isMobileLayout()) {
+          if (menu.parentElement !== document.body) document.body.appendChild(menu);
+          menu.className = "profile-menu mobile-drawer";
+        } else {
+          var wrap = $("profileWrap");
+          if (wrap && menu.parentElement !== wrap) wrap.appendChild(menu);
+          menu.className = "profile-menu";
+          var sc = $("scrim"); if (sc) sc.hidden = true;
+        }
+      }
+      function openProfileMenu() {
+        var menu = $("profileMenu"); if (!menu) return;
+        ddSyncMsg = null; // mở menu mới: dòng trạng thái về mặc định
+        renderProfileMenu();
+        placeProfileMenu();
+        menu.hidden = false;
+        profileMenuOpen = true;
+        var b1 = $("profileBtn"), b2 = $("profileTabBtn");
+        if (b1) b1.setAttribute("aria-expanded", "true");
+        if (b2) b2.setAttribute("aria-expanded", "true");
+        if (isMobileLayout()) {
+          var sc = $("scrim"); if (sc) sc.hidden = false;
+          void menu.offsetWidth; // reflow để transition trượt vào chạy
+          menu.className = "profile-menu mobile-drawer open";
+        }
+      }
+      function closeProfileMenu() {
+        var menu = $("profileMenu"); if (!menu || !profileMenuOpen) return;
+        profileMenuOpen = false;
+        var b1 = $("profileBtn"), b2 = $("profileTabBtn");
+        if (b1) b1.setAttribute("aria-expanded", "false");
+        if (b2) b2.setAttribute("aria-expanded", "false");
+        var sc = $("scrim"); if (sc) sc.hidden = true;
+        if (menu.className.indexOf("mobile-drawer") >= 0) {
+          menu.className = "profile-menu mobile-drawer"; // bỏ .open -> trượt ra
+          setTimeout(function () { if (!profileMenuOpen) menu.hidden = true; }, 300);
+        } else {
+          menu.hidden = true;
+        }
+      }
+      function toggleProfileMenu() { if (profileMenuOpen) closeProfileMenu(); else openProfileMenu(); }
+      // Đóng menu khi bấm ra ngoài / bấm Esc (không đụng tới các nút
+      // mở menu hay các mục trong menu — chúng tự xử lý).
+      document.addEventListener("click", function (e) {
+        if (!profileMenuOpen) return;
+        var tt = e.target;
+        if (tt && tt.closest && (tt.closest("#profileMenu") || tt.closest("#profileBtn") || tt.closest("#profileTabBtn"))) return;
+        closeProfileMenu();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e && e.key === "Escape" && profileMenuOpen) closeProfileMenu();
+      });
+      // ---------- trang Cài đặt (#/settings, R6/R11) ----------
+      // Không phải tab: mở ra thì ẩn navbar + nội dung chính (desktop ẩn
+      // luôn sidebar; mobile giữ thanh tab dưới), chỉ còn nút quay lại
+      // ở trên cùng bên trái. Vào/ra không làm mất trạng thái 4 tab
+      // (currentTab không đổi; vị trí cuộn được nhớ để trả lại).
+      function scrollToSettingsSection(section) {
+        if (!section) return;
+        var id = section === "account" ? "set-account" : null;
+        if (!id) return;
+        var el = $(id);
+        if (el && el.scrollIntoView) { try { el.scrollIntoView(); } catch (e) {} }
+      }
+      function openSettings(section, push) {
+        if (settingsOpen) { if (section) scrollToSettingsSection(section); return; }
+        settingsReturnTab = currentTab;
+        try { settingsReturnScroll = (typeof window !== "undefined" && typeof window.scrollY === "number") ? window.scrollY : 0; } catch (e) { settingsReturnScroll = 0; }
+        settingsOpen = true;
+        closeProfileMenu();
+        var mc = $("mainCol"); if (mc) mc.hidden = true;
+        var sb = $("sidebar");
+        if (sb) sb.hidden = !isMobileLayout(); // desktop: ẩn sidebar; mobile: giữ thanh tab dưới
+        var sv = $("settingsView"); if (sv) sv.hidden = false;
+        if (push !== false) { try { if (typeof history !== "undefined" && history.pushState) history.pushState(null, "", "#/settings"); } catch (e) {} }
+        try { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0); } catch (e) {}
+        if (section) setTimeout(function () { scrollToSettingsSection(section); }, 30);
+      }
+      function closeSettingsView() {
+        if (!settingsOpen) return;
+        settingsOpen = false;
+        clearTypedTranslateKeys(); // rời Cài đặt thì xoá key đang gõ dở
+        var sv = $("settingsView"); if (sv) sv.hidden = true;
+        var mc = $("mainCol"); if (mc) mc.hidden = false;
+        var sb = $("sidebar"); if (sb) sb.hidden = false;
+        try { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, settingsReturnScroll || 0); } catch (e) {}
+      }
+      function closeSettings(push) {
+        if (!settingsOpen) return;
+        var back = settingsReturnTab;
+        closeSettingsView();
+        if (push !== false) { try { if (typeof history !== "undefined" && history.pushState) history.pushState(null, "", TAB_HASHES[back] || "#/learn"); } catch (e) {} }
+      }
+      // ---------- sidebar trái (desktop) / thanh tab dưới (mobile) ----------
+      function applySidebarClass() {
+        var sb = $("sidebar"); if (!sb) return;
+        var cls = "sidebar";
+        if (sidebarMini) cls += " mini";
+        if (sidebarHover) cls += " hover-expand";
+        if (sidebarLocked) cls += " locked";
+        sb.className = cls;
+        var mc = $("mainCol"); if (mc) mc.className = "main-col" + (sidebarMini ? " sb-mini" : "");
+        var btn = $("sidebarCollapseBtn");
+        if (btn) { btn.setAttribute("aria-label", sidebarMini ? "Mở rộng sidebar" : "Thu gọn sidebar"); btn.title = sidebarMini ? "Mở rộng sidebar" : "Thu gọn sidebar"; }
+      }
+      var sidebarCollapseBtn = $("sidebarCollapseBtn");
+      if (sidebarCollapseBtn) sidebarCollapseBtn.onclick = function () {
+        sidebarMini = !sidebarMini; sidebarHover = false;
+        lsSet(LS_SIDEBAR_MINI, sidebarMini ? "1" : "0");
+        applySidebarClass();
+      };
+      var sidebarEl = $("sidebar");
+      if (sidebarEl) {
+        // Hover mở rộng tạm thời khi đang thu gọn (R9): chỉ là class tạm,
+        // không đổi preference bền; rời chuột thì thu lại.
+        sidebarEl.onmouseenter = function () { if (sidebarMini && !isMobileLayout()) { sidebarHover = true; applySidebarClass(); } };
+        sidebarEl.onmouseleave = function () { if (sidebarHover) { sidebarHover = false; applySidebarClass(); } };
+      }
+      var sbTabs = document.querySelectorAll("#sidebar .sb-tab[data-tab]");
+      for (var sbi = 0; sbi < sbTabs.length; sbi++) {
+        sbTabs[sbi].onclick = function () {
+          if (typeof state !== "undefined" && state.reviewOnly) return; // đang ôn: khóa chuyển tab (P9)
+          var name = this.getAttribute("data-tab");
+          if (settingsOpen) closeSettingsView();
+          switchTab(name, true);
+          // Bấm tab đang hiện trong lúc ở Cài đặt: switchTab không đẩy
+          // hash trùng nên URL còn #/settings — sửa lại cho đúng tab.
+          try { if (window.location.hash === "#/settings" && window.history && window.history.replaceState) window.history.replaceState(null, "", TAB_HASHES[name] || "#/learn"); } catch (e) {}
+        };
+      }
+      // ---------- logo + search ở navbar (R12) ----------
+      var brandBtnEl = $("brandBtn");
+      if (brandBtnEl) brandBtnEl.onclick = function () {
+        if (typeof state !== "undefined" && state.reviewOnly) return;
+        switchTab("hoc", true);
+      };
+      var navSearchEl = $("navSearchBox");
+      if (navSearchEl) navSearchEl.oninput = function () {
+        if (typeof state !== "undefined" && state.reviewOnly) return; // đang ôn: khóa search navbar (M1) — không đổi tab, không lọc
+        var v = navSearchEl.value;
+        if (v && currentTab !== "tracuu") switchTab("tracuu", true);
+        navSearchEl.value = v; // re-assert: restoreTabState trong switchTab có thể đã đè navSearchBox bằng query cũ đã lưu (M1-LOW)
+        var sb = $("searchBox");
+        if (sb && sb.value !== v) sb.value = v;
+        if (typeof renderList === "function") renderList();
+      };
+      // ---------- nút hồ sơ: mở menu (dropdown desktop / drawer mobile) ----------
       var profileBtnEl = $("profileBtn");
-      if (profileBtnEl) {
-        profileBtnEl.addEventListener("click", function () { switchTab("profile", true); });
+      if (profileBtnEl) profileBtnEl.onclick = function () { toggleProfileMenu(); };
+      var profileTabBtnEl = $("profileTabBtn");
+      if (profileTabBtnEl) profileTabBtnEl.onclick = function () {
+        if (settingsOpen) closeSettings(true); // bấm tab khi đang ở Cài đặt thì thoát Cài đặt trước (theo mock)
+        toggleProfileMenu();
+      };
+      var ddProfileEl = $("ddProfileItem");
+      if (ddProfileEl) ddProfileEl.onclick = function () { openSettings("account", true); };
+      var ddSettingsEl = $("ddSettingsItem");
+      if (ddSettingsEl) ddSettingsEl.onclick = function () { openSettings(null, true); };
+      var settingsBackBtnEl = $("settingsBackBtn");
+      if (settingsBackBtnEl) settingsBackBtnEl.onclick = function () { closeSettings(true); };
+      var scrimEl = $("scrim");
+      if (scrimEl) scrimEl.onclick = function () { closeProfileMenu(); };
+      // Khởi tạo sidebar theo preference đã lưu + đặt menu hồ sơ đúng chỗ (desktop/mobile).
+      try { sidebarMini = lsGet(LS_SIDEBAR_MINI) === "1"; } catch (e) { sidebarMini = false; }
+      applySidebarClass();
+      placeProfileMenu();
+      if (window.matchMedia) {
+        try { window.matchMedia("(max-width: 640px)").addEventListener("change", placeProfileMenu); } catch (e) {}
       }
       // Mở trang: ưu tiên phiên cookie 7 ngày — token khôi phục còn
       // hạn thì tự đồng bộ Drive ngay, không cần xin token mới. Cookie
@@ -7625,7 +7996,7 @@
           if (driveState.restoredValid && driveState.token) { pullMergePush(); return; }
           if (driveState.sessionPending) {
             renderDriveUI();
-            setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm <b>Đăng nhập</b> ở tab Hồ sơ để khôi phục.", true);
+            setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm nút hồ sơ ở góc phải trên cùng rồi bấm <b>Đăng nhập</b> để khôi phục.", true);
           }
         }, 1200);
       });
@@ -7634,7 +8005,7 @@
       window.addEventListener("online", function () {
         if (driveState.sessionPending && !driveState.token) {
           renderDriveUI();
-          setDriveStatus("Đã có mạng trở lại — bấm <b>Đăng nhập</b> để khôi phục phiên rồi bấm “Sync ngay lên Drive”.", true);
+          setDriveStatus("Đã có mạng trở lại — mở menu hồ sơ rồi bấm <b>Đăng nhập</b> để khôi phục phiên, sau đó bấm “Đồng bộ ngay”.", true);
         }
       });
       // Làm mới token thầm lặng (yêu cầu sáng (f) 04/12): CHỈ thử khi tab
@@ -8217,6 +8588,6 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-5</div>
+    <div id="appVersion">build 20261205-6</div>
   </body>
 </html>
