@@ -499,7 +499,9 @@
       .wchip .pct-bubble.pct-known { background: var(--good-soft); border-color: var(--good); color: var(--good); }
       .wchip .pct-bubble.pct-half { background: var(--half-soft); border-color: var(--half-line); color: var(--half-ink); }
       .wchip .pct-bubble.pct-unknown { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-      .wchip.sel { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+      /* Chỉ dùng vòng ring để báo từ đang chọn — giữ nguyên màu viền
+         trạng thái (xanh/vàng/đỏ/xám) của chip, không đè bằng đỏ. (L1) */
+      .wchip.sel { box-shadow: 0 0 0 1.5px var(--accent); }
       /* Khung chi tiết của MỘT từ được chọn trong Tra cứu: chiếm trọn một
          hàng ngay dưới từ đó — danh sách bình thường chỉ có chip từ cho
          thoáng mắt, cách đọc / nghĩa / nút Học · Sửa · Xoá chỉ hiện ở đây
@@ -514,6 +516,41 @@
       .wd-btn { appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 13px; min-height: 34px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
       .wd-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
       .wd-btn.danger { border-color: var(--accent); color: var(--accent); }
+      /* ---------- Tra cứu 2 chế độ + sửa tại chỗ + "Xuất hiện ở" (05/12) ---------- */
+      .lookup-mode-row { display: flex; align-items: center; gap: 8px; margin: 10px 0 8px; }
+      .lookup-mode-label { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+      .lookup-mode-btn { appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 13px; min-height: 32px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+      .lookup-mode-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .lookup-cols.detail { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+      #lookupDetail { position: sticky; top: 76px; }
+      .lookup-empty { color: var(--ink-soft); font-size: 13.5px; border: 1.5px dashed var(--line); border-radius: 12px; padding: 14px; margin: 0; }
+      @media (max-width: 640px) {
+        .lookup-cols.detail { grid-template-columns: minmax(0, 1fr); }
+        #lookupDetail { position: static; }
+      }
+      .edited-badge { display: inline-block; font-size: 10px; font-weight: 700; line-height: 1; background: var(--half-soft); color: var(--half-ink); border: 1px solid var(--half-line); border-radius: 999px; padding: 2px 6px; margin-left: 6px; vertical-align: middle; font-family: "Be Vietnam Pro", sans-serif; }
+      .wd-kicker { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin: 0 0 6px; }
+      .wd-edited-banner { margin-top: 8px; border: 1.5px solid var(--half-line); background: var(--half-soft); color: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.5; }
+      .wd-edited-banner p { margin: 0; }
+      .wd-diff-line { font-size: 12.5px; color: var(--half-ink); margin: 4px 0 0; }
+      .wd-sec { font-size: 13px; font-weight: 700; margin: 12px 0 6px; }
+      .wd-occ-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+      .occ-chip { display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; font-weight: 600; }
+      .occ-chip .occ-star { color: var(--half-ink); }
+      .occ-chip .occ-origin-tag { font-size: 11px; font-weight: 600; color: var(--ink-soft); }
+      button.occ-chip { cursor: pointer; }
+      button.occ-chip:hover { border-color: var(--accent); }
+      .occ-more { appearance: none; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink-soft); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+      .occ-hint { font-size: 12.5px; color: var(--ink-soft); margin: 6px 0 0; line-height: 1.5; }
+      .wd-edit-form { border-top: 1.5px solid var(--line); margin-top: 12px; padding-top: 4px; }
+      .wd-edit-form label { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin: 8px 0 4px; }
+      .wd-edit-form input { width: 100%; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
+      .wd-edit-form input.wd-input-err { border-color: var(--accent); }
+      .wd-diff-note { font-size: 12px; color: var(--half-ink); margin: 4px 0 0; }
+      .wd-edit-note { font-size: 12.5px; color: var(--ink-soft); margin: 8px 0 0; line-height: 1.5; }
+      .wd-form-err { font-size: 13px; color: var(--accent); font-weight: 700; margin: 10px 0 0; line-height: 1.5; }
+      .wd-reset-confirm { margin-top: 10px; border: 1.5px solid var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; }
+      .wd-reset-confirm p { font-size: 13px; margin: 0 0 8px; line-height: 1.5; }
       .empty-note { color: var(--ink-soft); font-size: 14px; padding: 10px 2px; }
       footer { margin-top: 40px; color: var(--ink-soft); font-size: 13px; text-align: center; }
       @media (max-width: 520px) {
@@ -1110,8 +1147,16 @@
       <section class="list-section" aria-label="Danh sách toàn bộ từ vựng">
         <h2 id="listTitle">Tra cứu nhanh</h2>
         <p class="sub">Xem nhanh để ôn lại: bấm vào một từ để hiện cách đọc và nghĩa ngay tại chỗ — nút học, sửa, xoá chỉ nằm trong khung chi tiết của từ được chọn, không dàn trên từng từ nữa. Từ đã thuộc có dấu ✓, từ chưa thuộc có dấu ✗, từ thuộc 50-50 có dấu ½, từ tự tạo có dấu ✎.</p>
+        <div class="lookup-mode-row" role="group" aria-label="Chế độ tra cứu">
+          <span class="lookup-mode-label">Chế độ xem:</span>
+          <button type="button" class="lookup-mode-btn" id="lookupModeListBtn" aria-pressed="false">Danh sách</button>
+          <button type="button" class="lookup-mode-btn" id="lookupModeDetailBtn" aria-pressed="true">Chi tiết</button>
+        </div>
         <input type="search" class="search-box" id="searchBox" placeholder="Tìm từ… gõ chữ, cách đọc, romaji hoặc nghĩa tiếng Việt" autocomplete="off" />
-        <div id="wordList"></div>
+        <div class="lookup-cols" id="lookupCols">
+          <div id="wordList"></div>
+          <div id="lookupDetail" hidden></div>
+        </div>
       </section>
       </div>
 
@@ -1342,7 +1387,11 @@
         courses: emptyCourses(),
         progress: { marks: {}, srs: {}, positions: {}, current: null, checkpoints: {}, updatedAt: 0 },
         customSeq: 0,
-        savedAt: 0
+        savedAt: 0,
+        // Local override sửa từ tại chỗ (Tra cứu, 05/12): { wordId: { word, reading, meaning, editedAt } }.
+        // Chỉ dữ liệu local của riêng anh — không đi vào build, không lên repo; đi theo đường lưu/đồng bộ
+        // tiến độ hiện có (saveProgress -> localStorage + IndexedDB + Drive).
+        overrides: {}
       };
       // ---------- ID ỔN ĐỊNH + THỨ TỰ HIỂN THỊ (giai đoạn 3) ----------
       // Id ổn định: UUID v4, gắn với từ, không đổi khi chèn giữa bài hay
@@ -2189,6 +2238,22 @@
       var LS_TR_DEEPL = "marugoto-key-deepl";
       var LS_AUTO_TR = "marugoto-auto-translate";
       var LS_SIDEBAR_MINI = "marugoto-sidebar-mini";
+      var LS_LOOKUP_MODE = "marugoto-lookup-mode";
+      // Chế độ tra cứu (05/12): "detail" (2 cột, mặc định) | "list" (1 cột kiểu cũ). Lưu bền như lựa chọn
+      // nhà cung cấp Dịch — lần sau mở trang thì mở đúng chế độ đã chọn (kể cả sau khi tải lại trang).
+      function lookupMode() { var m = lsGet(LS_LOOKUP_MODE); return m === "list" ? "list" : "detail"; }
+      function updateLookupModeButtons() {
+        var mode = lookupMode();
+        var lb = $("lookupModeListBtn"), db = $("lookupModeDetailBtn");
+        if (lb) { lb.className = "lookup-mode-btn" + (mode === "list" ? " active" : ""); lb.setAttribute("aria-pressed", mode === "list" ? "true" : "false"); }
+        if (db) { db.className = "lookup-mode-btn" + (mode === "detail" ? " active" : ""); db.setAttribute("aria-pressed", mode === "detail" ? "true" : "false"); }
+      }
+      function setLookupMode(m) {
+        if (m !== "list" && m !== "detail") m = "detail";
+        lsSet(LS_LOOKUP_MODE, m);
+        updateLookupModeButtons();
+        if (typeof renderList === "function") renderList();
+      }
       function lsGet(k) { try { return window.localStorage.getItem(k) || ""; } catch (e) { return ""; } }
       function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
       function translateProvider() { var p = lsGet(LS_TR_PROVIDER); return (p === "gemini" || p === "deepl" || p === "mymemory") ? p : "google"; }
@@ -2555,6 +2620,22 @@
         if (r) { r.addEventListener("input", autoUpd); r.addEventListener("change", upd); r.addEventListener("blur", upd); }
         upd();
       }
+      // Local override sửa từ tại chỗ (Tra cứu, 05/12): map { wordId: { word, reading, meaning, editedAt } }
+      // trong store — đi theo đường lưu/đồng bộ tiến độ hiện có.
+      function wordOverrides() { return (typeof store !== "undefined" && store && store.overrides && typeof store.overrides === "object") ? store.overrides : {}; }
+      // Bản sao hiển thị của 1 từ trong store (1 CHỖ DUY NHẤT áp override,
+      // §4): giá trị server giữ trong sw/sr/sm để so sánh + Reset; w/r/m là
+      // giá trị HIỆU DỤNG (đã sửa nếu có override). Dùng chung cho bộ học
+      // (rebuildAll -> ALL/byId) và danh sách Tra cứu (renderList) để mọi
+      // view đều thấy giá trị đã sửa; dữ liệu gốc trong store.courses
+      // không đổi.
+      function effectiveWordView(w, course, sec) {
+        var it = { id: w.id, course: course, sec: sec, w: w.word, r: (w.reading || w.word), m: w.meaning, custom: !!w.custom, source: (w.source || "tu-vung-chinh"), legacyId: (typeof w.legacyId === "number" ? w.legacyId : null) };
+        it.sw = w.word; it.sr = (w.reading || w.word); it.sm = w.meaning;
+        var ov = wordOverrides()[it.id];
+        if (ov) { it.w = ov.word; it.r = (ov.reading || ov.word); it.m = ov.meaning; }
+        return it;
+      }
       function rebuildAll() {
         // Chuẩn hoá thứ tự khóa/bài trong store để ALL (bộ học, Tra cứu)
         // luôn theo thứ tự chuẩn, không theo thứ tự dữ liệu.
@@ -2563,7 +2644,7 @@
         store.courses.forEach(function (c) {
           (c.lessons || []).forEach(function (l) {
             (l.words || []).forEach(function (w) {
-              var it = { id: w.id, course: c.code, sec: l.name, w: w.word, r: (w.reading || w.word), m: w.meaning, custom: !!w.custom, source: (w.source || "tu-vung-chinh"), legacyId: (typeof w.legacyId === "number" ? w.legacyId : null) };
+              var it = effectiveWordView(w, c.code, l.name);
               ALL.push(it); byId[it.id] = it;
               // Romaji của cách đọc + của mặt chữ (chỉ phần kana) để tra
               // cứu bằng romaji — đã chuẩn hoá nguyên âm dài.
@@ -2590,7 +2671,7 @@
         dedupDropped = 0;
         var seenDup = {};
         var pendingDupTransfers = [];
-        var s = { format: "marugoto-vocab-data", version: 1, idVersion: (typeof obj.idVersion === "number" ? obj.idVersion : 1), migrationReport: (obj.migrationReport && typeof obj.migrationReport === "object" ? obj.migrationReport : null), exportedAt: (obj.exportedAt || null), note: (typeof obj.note === "string" ? obj.note : ""), courses: [], progress: { marks: {}, srs: {}, positions: {}, current: null, checkpoints: {}, updatedAt: 0 }, customSeq: (typeof obj.customSeq === "number" ? obj.customSeq : 0), savedAt: (typeof obj.savedAt === "number" ? obj.savedAt : 0) };
+        var s = { format: "marugoto-vocab-data", version: 1, idVersion: (typeof obj.idVersion === "number" ? obj.idVersion : 1), migrationReport: (obj.migrationReport && typeof obj.migrationReport === "object" ? obj.migrationReport : null), exportedAt: (obj.exportedAt || null), note: (typeof obj.note === "string" ? obj.note : ""), courses: [], progress: { marks: {}, srs: {}, positions: {}, current: null, checkpoints: {}, updatedAt: 0 }, customSeq: (typeof obj.customSeq === "number" ? obj.customSeq : 0), savedAt: (typeof obj.savedAt === "number" ? obj.savedAt : 0), overrides: {} };
         var byCode = {};
         COURSE_DEFS.forEach(function (cd) { var c = { code: cd.code, courseId: cd.courseId, name: cd.name, lessons: [] }; s.courses.push(c); byCode[cd.code] = c; });
         (obj.courses || []).forEach(function (c) {
@@ -2663,6 +2744,17 @@
         if (p.current && typeof p.current === "object") s.progress.current = p.current;
         if (p.checkpoints && typeof p.checkpoints === "object") s.progress.checkpoints = p.checkpoints;
         if (p.checkpoint && typeof p.checkpoint === "object") s.progress.checkpoints = { saved: p.checkpoint };
+        // Local override sửa từ tại chỗ (Tra cứu, 05/12): giữ nguyên qua
+        // mọi đường nạp dữ liệu (localStorage, IndexedDB, import, Drive) —
+        // chỉ nhận entry đúng dạng { word, reading, meaning, editedAt }.
+        if (obj.overrides && typeof obj.overrides === "object") {
+          Object.keys(obj.overrides).forEach(function (id) {
+            var o = obj.overrides[id];
+            if (o && typeof o === "object" && typeof o.word === "string" && o.word && typeof o.reading === "string" && typeof o.meaning === "string") {
+              s.overrides[id] = { word: o.word, reading: o.reading, meaning: o.meaning, editedAt: (typeof o.editedAt === "number" && o.editedAt > 0) ? o.editedAt : 0 };
+            }
+          });
+        }
         if (p.mode) s.progress.mode = p.mode;
         if (p.writeMode) s.progress.writeMode = p.writeMode;
         if (typeof p.soundOn === "boolean") s.progress.soundOn = p.soundOn;
@@ -2810,7 +2902,8 @@
         srs: {},              // wordId -> {level, markedAt, reps, ef, interval, dueAt} (SM-2)
         finished: false,
         positions: {},        // vị trí đang học RIÊNG cho từng bộ lọc: key = "khóa/bài" / "khóa/all" / 'review' -> { id, idx }
-        checkpoint: null      // mốc quay lại: { id, course, lesson, idx, deckLen, savedAt }
+        checkpoint: null,     // mốc quay lại: { id, course, lesson, idx, deckLen, savedAt }
+        cardStaleId: null    // id từ vừa đổi giá trị hiệu dụng (override Tra cứu / sửa ở Tự tạo từ) mà thẻ học chưa vẽ lại — switchTab("hoc") vẽ lại đúng từ đó rồi xoá cờ; lưu nhiều từ thì cờ chỉ giữ từ cuối (T6, 05/12)
       };
       // ---------- lưu trữ: IndexedDB là kho CHÍNH (bền vững) ----------
       // Trước đây dữ liệu nằm trong localStorage — trình duyệt có thể tự
@@ -3758,6 +3851,125 @@
       // tiết (cách đọc, nghĩa, trạng thái + nút Học / Sửa / Xoá) mở ra
       // ngay dưới nó; bấm lại vào từ đang chọn thì đóng khung.
       var listSelId = null;
+      // Trạng thái mở của panel chi tiết từ (Tra cứu, 05/12): form sửa /
+      // panel xác nhận Reset / danh sách "Xuất hiện ở" mở rộng — giữ ở đây
+      // (không giữ trong DOM) để renderList() vẽ lại vẫn giữ nguyên.
+      var detailEditId = null;        // id từ đang mở form sửa tại chỗ
+      var detailEditJustOpened = false; // vừa bấm "Sửa" -> focus ô đầu + chọn hết chữ
+      var detailEditDraft = null;     // { id, w, r, m } chữ đang gõ dở trong form (giữ qua lần vẽ lại)
+      var detailResetId = null;       // id từ đang mở panel xác nhận Reset
+      var detailOccExpandedId = null; // id từ đang mở hết chips "Xuất hiện ở"
+      function lessonShort(course, lesson) {
+        return course + " · " + String(lesson || "").replace(" Katsudoo", " KD").replace(" Rikai", " RK");
+      }
+      // "Xuất hiện ở" (05/12): bài của chính từ (★ bài gốc) + mọi entry
+      // tombstone có keptId === id từ (mỗi entry = 1 bài từng chứa bản đã
+      // xóa). Sắp xếp theo thứ tự khóa rồi số bài, KD trước RK cùng số.
+      function wordAppearances(x) {
+        var out = [{ course: x.course, lesson: x.sec, origin: true }];
+        var seen = {};
+        seen[x.course + "/" + x.sec] = true;
+        var entries = (typeof TOMBSTONE_DATA !== "undefined" && TOMBSTONE_DATA && Array.isArray(TOMBSTONE_DATA.entries)) ? TOMBSTONE_DATA.entries : [];
+        entries.forEach(function (e) {
+          if (!e || e.keptId !== x.id) return;
+          var key = e.course + "/" + e.lesson;
+          if (seen[key]) return;
+          seen[key] = true;
+          out.push({ course: e.course, lesson: e.lesson, origin: false });
+        });
+        var order = {};
+        COURSE_DEFS.forEach(function (cd, i) { order[cd.code] = i; });
+        function lessonNum(name) { var m = /L(\d+)/.exec(name || ""); return m ? parseInt(m[1], 10) : 999; }
+        function lessonTypeRank(name) { return (name || "").indexOf("Katsudoo") >= 0 ? 0 : 1; }
+        out.sort(function (a, b) {
+          var ca = (order[a.course] === undefined ? 99 : order[a.course]) - (order[b.course] === undefined ? 99 : order[b.course]);
+          if (ca) return ca;
+          var ln = lessonNum(a.lesson) - lessonNum(b.lesson);
+          if (ln) return ln;
+          return lessonTypeRank(a.lesson) - lessonTypeRank(b.lesson);
+        });
+        return out;
+      }
+      // Nhảy tới 1 bài ở tab Học (chip "Xuất hiện ở", 05/12): đi đúng đường
+      // chọn bài (state.course/lesson, buildDeck, renderAll, hash #/learn).
+      // Đang ôn thì THOÁT ÔN TRƯỚC rồi mới nhảy (ngoại lệ duy nhất của luật
+      // khóa chuyển khóa/bài khi ôn — như jumpTo, xem spec-review-mode R7).
+      function jumpToLesson(course, lesson) {
+        state.reviewOnly = false; state.reviewScope = null;
+        state.course = course; state.lesson = lesson;
+        buildDeck();
+        state.finished = false;
+        renderAll(); saveProgress();
+        if (typeof switchTab === "function") switchTab("hoc");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      // Kiểm tra trùng khi lưu bản sửa (luật 2e của trang: chữ + cách đọc +
+      // nghĩa — SO VỚI GIÁ TRỊ HIỆU DỤNG của các từ khác; loại trừ chính
+      // từ đang sửa). Trả về từ trùng, hoặc null.
+      function findOverrideDuplicate(w, r, m, excludeId) {
+        for (var i = 0; i < ALL.length; i++) {
+          var it = ALL[i];
+          if (it.id === excludeId) continue;
+          if (it.w === w && it.r === r && it.m === m) return it;
+        }
+        return null;
+      }
+      function saveWordOverride(id, w, r, m) {
+        if (!store.overrides || typeof store.overrides !== "object") store.overrides = {};
+        store.overrides[id] = { word: w, reading: r, meaning: m, editedAt: Date.now() };
+        rebuildAll();
+        refreshDeckItems();
+        // Thẻ học giữ DOM cũ cho tới lần vẽ lại: đánh dấu để switchTab("hoc") vẽ lại đúng từ này. (T6, 05/12)
+        state.cardStaleId = id;
+        saveProgress();
+      }
+      function deleteWordOverride(id) {
+        if (store.overrides && store.overrides[id]) {
+          delete store.overrides[id];
+          rebuildAll();
+          refreshDeckItems();
+          state.cardStaleId = id;
+          saveProgress();
+        }
+      }
+      // Thẻ học đang giữ object cũ sau rebuildAll(): thay object trong
+      // deck tại chỗ theo id để thẻ hiện giá trị mới ngay mà không xáo
+      // lại thứ tự / vị trí / lượt ôn (KHÔNG gọi buildDeck() ở đây —
+      // sẽ xáo lại pool ôn nếu đang ôn dở). (H1, 05/12)
+      function refreshDeckItems() {
+        if (!state.deck) return;
+        state.deck = state.deck.map(function (it) { return byId[it.id] || it; });
+      }
+      // Panel chi tiết ở chế độ "Chi tiết" (2 cột): danh sách bên trái +
+      // panel chi tiết bên phải, cùng hiện. Chưa chọn từ nào thì hiện
+      // trạng thái trống (không tự mở từ đầu tiên).
+      function renderLookupDetail() {
+        var pane = $("lookupDetail"); if (!pane) return;
+        var cols = $("lookupCols");
+        var mode = lookupMode();
+        if (cols) cols.className = "lookup-cols" + (mode === "detail" ? " detail" : "");
+        pane.hidden = (mode !== "detail");
+        if (mode !== "detail") { pane.innerHTML = ""; return; }
+        pane.innerHTML = "";
+        var item = (listSelId && byId[listSelId]) ? byId[listSelId] : null;
+        if (!item) {
+          var p = document.createElement("p"); p.className = "lookup-empty";
+          p.textContent = "Chưa chọn từ nào — bấm một từ trong danh sách để xem chi tiết.";
+          pane.appendChild(p);
+          return;
+        }
+        var det = buildWordDetail(item);
+        pane.appendChild(det);
+        focusDetailEditFirst(det);
+      }
+      // Focus ô đầu của form sửa (vừa bấm "Sửa") + chọn hết chữ trong ô —
+      // chỉ chạy 1 lần lúc vừa mở form, không cướp focus ở lần vẽ lại sau.
+      function focusDetailEditFirst(d) {
+        if (!detailEditJustOpened) return;
+        detailEditJustOpened = false;
+        var f = d && d._editFirstInput ? d._editFirstInput : null;
+        if (f) { try { f.focus(); f.select(); } catch (e) {} }
+      }
       function findListChip(id) {
         if (id == null) return null;
         var chips = document.querySelectorAll(".wchip[data-wid]");
@@ -3791,6 +4003,11 @@
       function buildWordDetail(x) {
         var d = document.createElement("div");
         d.className = "word-detail";
+        var ov = wordOverrides()[x.id] || null;
+        // Kicker: bài gốc chứa từ chính (theo mock).
+        var kick = document.createElement("p"); kick.className = "wd-kicker";
+        kick.textContent = "★ Bài gốc: " + x.course + " " + x.sec;
+        d.appendChild(kick);
         var pctX = (state.pct && typeof state.pct[x.id] === "number") ? state.pct[x.id] : 0;
         var status = state.known[x.id] ? "Đã thuộc ✓ " + pctX + "%"
           : state.unknown[x.id] ? "Chưa thuộc ✗"
@@ -3798,6 +4015,10 @@
         var top = document.createElement("div"); top.className = "wd-top";
         var wEl = document.createElement("span"); wEl.className = "wd-word jp"; wEl.textContent = x.w;
         top.appendChild(wEl);
+        if (ov) {
+          var eb = document.createElement("span"); eb.className = "edited-badge"; eb.textContent = "edited";
+          top.appendChild(eb);
+        }
         if (x.r) {
           var rEl = document.createElement("span"); rEl.className = "wd-reading jp"; rEl.textContent = x.r;
           top.appendChild(rEl);
@@ -3815,6 +4036,63 @@
           meta.appendChild(dueSpan);
         }
         d.appendChild(meta);
+        // Banner edited + dòng diff so với server (chỉ khi đã sửa trên máy).
+        if (ov) {
+          var banner = document.createElement("div"); banner.className = "wd-edited-banner";
+          var bp = document.createElement("p");
+          bp.textContent = "Đã sửa trên máy này. Đây là bản ghi đè cục bộ (local override) — dữ liệu gốc trên server vẫn giữ nguyên, không bị thay đổi.";
+          banner.appendChild(bp);
+          var diffs = [];
+          if (x.w !== x.sw) diffs.push("Chữ: " + x.sw + " → " + x.w);
+          if (x.r !== x.sr) diffs.push("Cách đọc: " + x.sr + " → " + x.r);
+          if (x.m !== x.sm) diffs.push("Nghĩa: " + x.sm + " → " + x.m);
+          if (diffs.length) {
+            var dp = document.createElement("p"); dp.className = "wd-diff-line";
+            dp.textContent = "So với server — " + diffs.join(" · ");
+            banner.appendChild(dp);
+          }
+          d.appendChild(banner);
+        }
+        // "Xuất hiện ở": CHỈ khi từ xuất hiện ở 2 bài trở lên (R5 — ẩn hẳn
+        // khi chỉ 1 bài). Chip bài gốc có ★ + "bài gốc", các chip còn lại
+        // bấm được để nhảy tới bài đó; quá 4 bài thì "+n nữa" / "Thu gọn".
+        var apps = wordAppearances(x);
+        if (apps.length >= 2) {
+          var occSec = document.createElement("div"); occSec.className = "wd-occ";
+          var occH = document.createElement("h4"); occH.className = "wd-sec"; occH.textContent = "Xuất hiện ở";
+          occSec.appendChild(occH);
+          var chipsBox = document.createElement("div"); chipsBox.className = "wd-occ-chips";
+          var showAllOcc = (detailOccExpandedId === x.id);
+          var shownOcc = showAllOcc ? apps : apps.slice(0, 4);
+          shownOcc.forEach(function (a) {
+            if (a.origin) {
+              var oc = document.createElement("span"); oc.className = "occ-chip origin";
+              var st = document.createElement("span"); st.className = "occ-star"; st.textContent = "★";
+              oc.appendChild(st);
+              oc.appendChild(document.createTextNode(lessonShort(a.course, a.lesson) + " "));
+              var tag = document.createElement("span"); tag.className = "occ-origin-tag"; tag.textContent = "bài gốc";
+              oc.appendChild(tag);
+              chipsBox.appendChild(oc);
+            } else {
+              var ob = document.createElement("button"); ob.type = "button"; ob.className = "occ-chip";
+              ob.textContent = lessonShort(a.course, a.lesson);
+              ob.title = "Nhảy tới bài " + a.course + " · " + a.lesson + " trong tab Học";
+              ob.onclick = function () { jumpToLesson(a.course, a.lesson); };
+              chipsBox.appendChild(ob);
+            }
+          });
+          if (apps.length > 4) {
+            var more = document.createElement("button"); more.type = "button"; more.className = "occ-more";
+            more.textContent = showAllOcc ? "Thu gọn" : "+" + (apps.length - 4) + " nữa";
+            more.onclick = function () { detailOccExpandedId = showAllOcc ? null : x.id; renderList(); };
+            chipsBox.appendChild(more);
+          }
+          occSec.appendChild(chipsBox);
+          var hint = document.createElement("p"); hint.className = "occ-hint";
+          hint.textContent = "★ là bài gốc chứa từ chính. Các bài còn lại là thẻ liên kết — học ở đâu cũng tính chung một tiến độ. Bấm vào từng mục để nhảy tới bài đó.";
+          occSec.appendChild(hint);
+          d.appendChild(occSec);
+        }
         var acts = document.createElement("div"); acts.className = "wd-actions";
         var spk = document.createElement("button");
         spk.type = "button"; spk.className = "wd-btn"; spk.textContent = "Nghe cách đọc";
@@ -3830,8 +4108,9 @@
         acts.appendChild(learn);
         var ed = document.createElement("button");
         ed.type = "button"; ed.className = "wd-btn"; ed.textContent = "Sửa";
-        ed.title = "Sửa chữ, cách đọc và nghĩa của từ này";
-        ed.addEventListener("click", function () { startEditWord(x.id); });
+        ed.title = "Sửa chữ, cách đọc và nghĩa của từ này ngay tại đây";
+        // Sửa TẠI CHỖ trong panel chi tiết (05/12) — không redirect qua tab Tự tạo từ nữa.
+        ed.onclick = function () { detailEditId = x.id; detailResetId = null; detailEditDraft = null; detailEditJustOpened = true; renderList(); };
         acts.appendChild(ed);
         var dl = document.createElement("button");
         dl.type = "button"; dl.className = "wd-btn danger"; dl.textContent = "✕ Xoá";
@@ -3844,7 +4123,100 @@
         cl.type = "button"; cl.className = "wd-btn"; cl.textContent = "Đóng";
         cl.addEventListener("click", function () { selectListWord(null, x.id); });
         acts.appendChild(cl);
+        if (ov) {
+          var rs = document.createElement("button");
+          rs.type = "button"; rs.className = "wd-btn"; rs.textContent = "Reset — trở về dữ liệu server";
+          rs.title = "Xoá bản sửa trên máy, trở về dữ liệu gốc của server";
+          rs.onclick = function () { detailResetId = x.id; detailEditId = null; renderList(); };
+          acts.appendChild(rs);
+        }
         d.appendChild(acts);
+        // Panel xác nhận Reset inline (không dùng confirm() của trình duyệt).
+        if (detailResetId === x.id) {
+          var rc = document.createElement("div"); rc.className = "wd-reset-confirm";
+          var rp = document.createElement("p");
+          rp.textContent = "Đưa từ này về đúng dữ liệu server? Bản sửa trên máy sẽ bị xoá, từ sẽ trở lại: " + x.sw + "（" + x.sr + "） — " + x.sm;
+          rc.appendChild(rp);
+          var rActs = document.createElement("div"); rActs.className = "wd-actions";
+          var rOk = document.createElement("button"); rOk.type = "button"; rOk.className = "wd-btn danger"; rOk.textContent = "Reset về bản gốc";
+          rOk.onclick = function () { detailResetId = null; deleteWordOverride(x.id); renderList(); };
+          var rNo = document.createElement("button"); rNo.type = "button"; rNo.className = "wd-btn"; rNo.textContent = "Huỷ";
+          rNo.onclick = function () { detailResetId = null; renderList(); };
+          rActs.appendChild(rOk); rActs.appendChild(rNo); rc.appendChild(rActs);
+          d.appendChild(rc);
+        }
+        // Form sửa tại chỗ (chỉ khi bấm "Sửa"): 3 ô Chữ / Cách đọc / Nghĩa,
+        // nhãn kèm giá trị server; trống trước, trùng sau; lưu đúng y hệt
+        // server thì gỡ override.
+        if (detailEditId === x.id) {
+          var form = document.createElement("div"); form.className = "wd-edit-form";
+          var fh = document.createElement("h4"); fh.className = "wd-sec"; fh.textContent = "Sửa tại chỗ";
+          form.appendChild(fh);
+          var draft = (detailEditDraft && detailEditDraft.id === x.id) ? detailEditDraft : null;
+          var fields = [];
+          function editField(labelText, serverVal, initVal, cls) {
+            var lab = document.createElement("label"); lab.textContent = labelText; form.appendChild(lab);
+            var inp = document.createElement("input"); inp.type = "text"; inp.className = cls; inp.value = initVal; inp.autocomplete = "off";
+            form.appendChild(inp);
+            var note = document.createElement("p"); note.className = "wd-diff-note"; note.hidden = true; form.appendChild(note);
+            var f = { inp: inp, note: note, server: serverVal };
+            fields.push(f);
+            return f;
+          }
+          var fW = editField("Chữ · server: " + x.sw, x.sw, draft ? draft.w : x.w, "wd-edit-word");
+          var fR = editField("Cách đọc · server: " + x.sr, x.sr, draft ? draft.r : x.r, "wd-edit-reading");
+          var fM = editField("Nghĩa · server: " + x.sm, x.sm, draft ? draft.m : x.m, "wd-edit-meaning");
+          d._editFirstInput = fW.inp;
+          function refreshDiffNote(f) {
+            var v = f.inp.value.trim();
+            var changed = v !== "" && v !== f.server;
+            f.note.hidden = !changed;
+            if (changed) f.note.textContent = "Khác bản server — sẽ hiện nhãn edited sau khi lưu.";
+          }
+          function updateDraft() { detailEditDraft = { id: x.id, w: fW.inp.value, r: fR.inp.value, m: fM.inp.value }; }
+          fields.forEach(function (f) { f.inp.oninput = function () { refreshDiffNote(f); updateDraft(); }; refreshDiffNote(f); });
+          if (ov) {
+            var fn = document.createElement("p"); fn.className = "wd-edit-note";
+            fn.textContent = "Từ này đang có bản sửa trên máy. Nếu anh sửa rồi lưu lại đúng y hệt bản server, nhãn edited sẽ tự mất.";
+            form.appendChild(fn);
+          }
+          var errEl = document.createElement("p"); errEl.className = "wd-form-err"; errEl.hidden = true;
+          form.appendChild(errEl);
+          var fActs = document.createElement("div"); fActs.className = "wd-actions";
+          var saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.className = "wd-btn primary"; saveBtn.textContent = "Lưu";
+          saveBtn.onclick = function () {
+            var w = fW.inp.value.trim(), r = fR.inp.value.trim(), m = fM.inp.value.trim();
+            fields.forEach(function (f) { f.inp.className = f.inp.className.replace(" wd-input-err", ""); });
+            errEl.hidden = true; errEl.textContent = "";
+            function fail(msg, focusInp, errFields) {
+              errEl.textContent = msg; errEl.hidden = false;
+              (errFields || []).forEach(function (f) { if (f.inp.className.indexOf("wd-input-err") < 0) f.inp.className += " wd-input-err"; });
+              try { focusInp.focus(); } catch (e) {}
+            }
+            // Trống TRƯỚC (ô Chữ trống thì không lưu — luật hiện hành của
+            // trang; ô Cách đọc trống thì cách đọc = chính từ đó; ô Nghĩa
+            // trống thì báo như ô Chữ).
+            if (!w) { fail("Chưa lưu được: ô \"Chữ\" đang trống.", fW.inp, [fW]); return; }
+            if (!m) { fail("Chưa lưu được: ô \"Nghĩa\" đang trống.", fM.inp, [fM]); return; }
+            var effR = r || w;
+            // Trùng SAU (luật 2e: chữ + cách đọc + nghĩa, so với giá trị
+            // hiệu dụng của các từ khác, loại trừ chính từ đang sửa).
+            var dup = findOverrideDuplicate(w, effR, m, x.id);
+            if (dup) {
+              fail("Trùng từ — không lưu được. \"" + w + "（" + effR + "）\" đã có trong kho: từ " + dup.w + " ở bài " + dup.course + " · " + dup.sec + " — " + dup.m + ". Anh sửa lại chữ, cách đọc hoặc nghĩa rồi lưu tiếp nhé.", fW.inp, [fW, fR]);
+              return;
+            }
+            detailEditId = null; detailEditDraft = null;
+            if (w === x.sw && effR === x.sr && m === x.sm) deleteWordOverride(x.id);
+            else saveWordOverride(x.id, w, effR, m);
+            renderList();
+          };
+          var cancelBtn = document.createElement("button"); cancelBtn.type = "button"; cancelBtn.className = "wd-btn"; cancelBtn.textContent = "Huỷ";
+          cancelBtn.onclick = function () { detailEditId = null; detailEditDraft = null; renderList(); };
+          fActs.appendChild(saveBtn); fActs.appendChild(cancelBtn);
+          form.appendChild(fActs);
+          d.appendChild(form);
+        }
         return d;
       }
       function renderList() {
@@ -3859,7 +4231,7 @@
         sortedCourses(store.courses).forEach(function (c) {
           sortedLessons(c.lessons).forEach(function (l) {
             var words = l.words.map(function (w) {
-              return { id: w.id, w: w.word, r: w.reading || w.word, m: w.meaning, custom: !!w.custom, source: (w.source || "tu-vung-chinh") };
+              return effectiveWordView(w, c.code, l.name);
             }).filter(function (x) {
               if (!q) return true;
               return x.w.toLowerCase().indexOf(q) >= 0 ||
@@ -3883,6 +4255,7 @@
               if (state.unknown[x.id]) b.classList.add("is-unknown");
               if (state.half[x.id]) b.classList.add("is-half");
               b.textContent = x.w + (x.custom ? " ✎" : "");
+              if (wordOverrides()[x.id]) { var eb2 = document.createElement("span"); eb2.className = "edited-badge"; eb2.textContent = "edited"; b.appendChild(eb2); }
               if (state.known[x.id]) { var t = document.createElement("span"); t.className = "tick"; t.textContent = "✓"; b.appendChild(t); }
               if (state.unknown[x.id]) { var t2 = document.createElement("span"); t2.className = "cross"; t2.textContent = "✗"; b.appendChild(t2); }
               if (state.half[x.id]) { var t3 = document.createElement("span"); t3.className = "halfmark"; t3.textContent = "½"; b.appendChild(t3); }
@@ -3902,7 +4275,7 @@
               b.setAttribute("aria-expanded", x.id === listSelId ? "true" : "false");
               b.addEventListener("click", function () { selectListWord(x.id === listSelId ? null : x.id, x.id); });
               box.appendChild(b);
-              if (x.id === listSelId) box.appendChild(buildWordDetail(x));
+              if (x.id === listSelId && lookupMode() !== "detail") { var det = buildWordDetail(x); box.appendChild(det); focusDetailEditFirst(det); }
             });
             g.appendChild(box);
             listEl.appendChild(g);
@@ -3915,6 +4288,10 @@
             : "Không tìm thấy từ nào khớp. Thử gõ cách đọc (hiragana) hoặc một phần của nghĩa tiếng Việt.";
           listEl.appendChild(p);
         }
+        // Chế độ "Chi tiết": panel chi tiết nằm ở cột phải (renderLookupDetail);
+        // chế độ "Danh sách": chi tiết inline ngay dưới chip (xem trên).
+        renderLookupDetail();
+        updateLookupModeButtons();
       }
 
       function jumpTo(id) {
@@ -5993,6 +6370,12 @@
             nl2.words.push(target);
           }
           target.word = word; target.reading = reading; target.meaning = meaning; target.source = src;
+          // Lưu ở Tự tạo từ là bản ghi chính thức: gỡ override Tra cứu
+          // của từ này (nếu có) để giá trị vừa lưu hiện ở mọi view thay
+          // vì bị override cũ đè lên. (M1, 05/12)
+          if (store.overrides) delete store.overrides[editingWordId];
+          // Như saveWordOverride: đánh dấu để lần về tab Học vẽ lại thẻ nếu đúng từ này đang hiện. (T6, 05/12)
+          state.cardStaleId = editingWordId;
           var editedId = editingWordId;
           cancelEditWord();
           rebuildAll();
@@ -6043,6 +6426,8 @@
           });
         }
         delete state.known[id]; delete state.half[id]; delete state.unknown[id];
+        // Xoá từ thì bản sửa local của nó cũng bỏ (không còn từ để áp vào).
+        if (store.overrides) delete store.overrides[id];
         if (typeof listSelId !== "undefined" && listSelId === id) listSelId = null;
         if (state.checkpoint && state.checkpoint.id === id) state.checkpoint = null;
         Object.keys(state.positions).forEach(function (k) { if (state.positions[k] && state.positions[k].id === id) state.positions[k].id = null; });
@@ -6083,11 +6468,21 @@
       }
       function khoFileName(course, lesson) { return "marugoto-" + course.code + "-" + String(lesson.name).replace(/\s+/g, "-") + ".json"; }
       function khoLessonFileText(course, lesson) {
+        // File tải về hiện đúng giá trị đang thấy trên trang: từ nào có
+        // local override sửa tại chỗ thì ghi giá trị đã sửa (dữ liệu gốc
+        // trên server không đổi — override chỉ sống trên máy này).
+        var outWords = (lesson.words || []).map(function (w) {
+          var ov = wordOverrides()[w.id];
+          if (!ov) return w;
+          var nw = {}; Object.keys(w).forEach(function (k) { nw[k] = w[k]; });
+          nw.word = ov.word; nw.reading = ov.reading; nw.meaning = ov.meaning;
+          return nw;
+        });
         var obj = {
           format: "marugoto-vocab-data", version: 1, idVersion: 2,
           exportedAt: (typeof KHO_DATA !== "undefined" && KHO_DATA.exportedAt) || null,
           note: "File bài " + lesson.name + " (" + course.code + ") trong kho dữ liệu có sẵn của trang Học từ vựng Marugoto.",
-          courses: [{ code: course.code, courseId: course.courseId || "", name: course.name, lessons: [{ name: lesson.name, words: lesson.words }] }],
+          courses: [{ code: course.code, courseId: course.courseId || "", name: course.name, lessons: [{ name: lesson.name, words: outWords }] }],
           progress: { marks: {}, srs: {}, positions: {}, current: null, checkpoints: {}, updatedAt: 0 },
           customSeq: 0
         };
@@ -6842,6 +7237,20 @@
         currentTab = name;
         // Khôi phục trạng thái tab mới (chữ tìm kiếm, vị trí cuộn, ...).
         restoreTabState(name);
+        // Thẻ học có thể đang giữ DOM cũ: từ đang hiện vừa đổi giá trị
+        // hiệu dụng (override Tra cứu / sửa ở Tự tạo từ) thì deck đã có
+        // object mới nhưng renderCard() chưa chạy lại. Chỉ vẽ lại khi
+        // đúng từ đang hiện trên thẻ bị đổi — các lần chuyển tab thường
+        // KHÔNG đụng tới thẻ (không reset nét viết / trạng thái lật).
+        // Cờ trỏ tới từ khác (đã sang từ khác trước khi về Học) thì cũ:
+        // xoá cờ không vẽ lại — deck đã có giá trị mới, lần renderCard()
+        // tới sẽ hiện đúng. Lưu nhiều từ liên tiếp thì cờ chỉ giữ từ
+        // cuối, các từ trước cũng đã có object mới trong deck. (T6, 05/12)
+        if (name === "hoc" && state.cardStaleId) {
+          var curStale = current();
+          if (curStale && curStale.id === state.cardStaleId) renderCard();
+          state.cardStaleId = null;
+        }
         // Chỉ bấm nút tab / bấm avatar header mới đẩy URL (push === true);
         // không đẩy trùng khi bấm lại tab đang hiện.
         if (push === true && prevTab !== name && TAB_HASHES[name]) {
@@ -7349,6 +7758,20 @@
           });
         });
         if (remote.customSeq > store.customSeq) store.customSeq = remote.customSeq;
+        // Local override sửa từ tại chỗ (Tra cứu, 05/12): gộp theo
+        // editedAt — bản sửa mới hơn thắng (cùng triết lý markedAt mới hơn
+        // thắng của tiến độ từng từ ở bước 2 dưới đây).
+        if (remote.overrides && typeof remote.overrides === "object") {
+          if (!store.overrides || typeof store.overrides !== "object") store.overrides = {};
+          Object.keys(remote.overrides).forEach(function (id) {
+            var ro = remote.overrides[id];
+            if (!ro || typeof ro !== "object" || typeof ro.word !== "string" || !ro.word || typeof ro.reading !== "string" || typeof ro.meaning !== "string") return;
+            var lo = store.overrides[id];
+            if (!lo || (typeof ro.editedAt === "number" && ro.editedAt > (lo.editedAt || 0))) {
+              store.overrides[id] = { word: ro.word, reading: ro.reading, meaning: ro.meaning, editedAt: (typeof ro.editedAt === "number" ? ro.editedAt : 0) };
+            }
+          });
+        }
         rebuildAll();
         // 2) tiến độ từng từ: markedAt mới hơn thắng
         var rp = remote.progress || {};
@@ -7625,6 +8048,10 @@
       // Kho rồi vẽ lại (xem loadBundledData).
       wireDataLoadButtons();
       loadBundledData();
+      // Nút chuyển 2 chế độ Tra cứu (05/12): "Danh sách" | "Chi tiết" (mặc định).
+      var lmlBtn = $("lookupModeListBtn"); if (lmlBtn) lmlBtn.onclick = function () { setLookupMode("list"); };
+      var lmdBtn = $("lookupModeDetailBtn"); if (lmdBtn) lmdBtn.onclick = function () { setLookupMode("detail"); };
+      updateLookupModeButtons();
       $("modeLook").setAttribute("aria-pressed", state.mode === "look" ? "true" : "false");
       $("modeRecall").setAttribute("aria-pressed", state.mode === "recall" ? "true" : "false");
       if (restoredWriteMode) setWriteMode(restoredWriteMode, true);
@@ -8271,6 +8698,12 @@
         }
         if (target) {
           target.word = wtext; target.reading = r; target.meaning = m;
+          // Như onAddWordClick (M1): lưu ở Tự tạo từ là bản ghi chính
+          // thức — gỡ override Tra cứu của từ này để giá trị vừa lưu
+          // hiện ở mọi view thay vì bị override cũ đè lên.
+          if (store.overrides) delete store.overrides[existingId];
+          // Như saveWordOverride: đánh dấu để lần về tab Học vẽ lại thẻ nếu đúng từ này đang hiện. (T6, 05/12)
+          state.cardStaleId = existingId;
         } else {
           // Id ổn định (UUID) — không dùng customSeq nữa.
           var nid = newStableId();
@@ -8333,9 +8766,19 @@
         if (kWraps[1]) { attachRomajiIme(kWraps[1].querySelector(".br-reading")); wireKanaButtons(kWraps[1].querySelector(".br-reading"), kWraps[1].querySelector(".kana-mode-btn"), kWraps[1].querySelector(".kana-flip-btn")); }
         if (wordObj) {
           row.dataset.wordId = wordObj.id;
-          row.querySelector(".br-word").value = wordObj.word;
-          row.querySelector(".br-reading").value = wordObj.reading || "";
-          row.querySelector(".br-meaning").value = wordObj.meaning || "";
+          // Hàng nhập hiện giá trị HIỆU DỤNG (đã sửa ở Tra cứu nếu có
+          // override) để cùng 1 từ không hiện 2 giá trị khác nhau ở 2
+          // tab (M1, 05/12); byId giữ view hiệu dụng sau rebuildAll().
+          // Giữ đúng giá trị hiệu dụng kể cả khi cách đọc trùng mặt chữ
+          // (như hành vi cũ: wordObj.reading) để saveBulkRow vẫn nhận
+          // diện hàng chưa sửa qua phép so sánh hiệu dụng của nó.
+          var vw = (typeof byId !== "undefined" && byId && byId[wordObj.id]) ? byId[wordObj.id] : null;
+          var vwW = vw ? vw.w : wordObj.word;
+          var vwR = vw ? vw.r : (wordObj.reading || wordObj.word);
+          var vwM = vw ? vw.m : (wordObj.meaning || "");
+          row.querySelector(".br-word").value = vwW;
+          row.querySelector(".br-reading").value = vwR;
+          row.querySelector(".br-meaning").value = vwM;
           setBulkRowState(row, "✓ Đã lưu", false);
         }
         wireRowTranslate(row);
@@ -8388,6 +8831,8 @@
             cc.lessons.forEach(function (ll) { ll.words = ll.words.filter(function (x) { return x.id !== id; }); });
           });
           delete state.known[id]; delete state.half[id]; delete state.unknown[id];
+          // Như deleteWordById: xoá từ thì bản sửa local của nó cũng bỏ.
+          if (store.overrides) delete store.overrides[id];
           rebuildAll();
         }
         var parent = row.parentNode;
@@ -8508,6 +8953,8 @@
         c.lessons = c.lessons.filter(function (x) { return x.name !== t.lesson; });
         Object.keys(ids).forEach(function (id) {
           delete state.known[id]; delete state.half[id]; delete state.unknown[id]; delete state.srs[id];
+          // Như deleteWordById: xoá từ thì bản sửa local của nó cũng bỏ.
+          if (store.overrides) delete store.overrides[id];
         });
         Object.keys(state.positions).forEach(function (k) { if (state.positions[k] && ids[state.positions[k].id]) state.positions[k].id = null; });
         if (state.checkpoint && ids[state.checkpoint.id]) state.checkpoint = null;
@@ -8588,6 +9035,6 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-6</div>
+    <div id="appVersion">build 20261205-7</div>
   </body>
 </html>
