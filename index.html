@@ -227,23 +227,34 @@
       .course-bar[role="button"]:hover { border-color: var(--ink-soft); }
       .course-bar[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       .course-bar.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow); }
-      /* Nhãn sách: mỗi bài một cuốn sách, chia dọc 2 nửa (trái KD xanh lá, phải RK cam). */
+      /* Kệ sách v3: mỗi bài một quyển (bìa KD xanh lá, RK cam); hover/focus
+         bìa hé mở, bấm mở ra thành 2 trang trong. Kệ nằm riêng dưới lưới
+         thẻ tiến độ (#bookShelf), không nằm trong thẻ khóa. */
+      #bookShelf { margin-top: 12px; }
+      .book-shelf-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+      .book-shelf-empty { font-size: 13px; color: var(--ink-soft); }
       .book-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-      .book { position: relative; width: 62px; height: 86px; flex: 0 0 auto; }
-      .book-half { appearance: none; position: absolute; top: 0; bottom: 0; width: 50%; border: 0; padding: 0; font: inherit; color: #fff; cursor: pointer; }
-      .book-half-kd { left: 0; background: var(--good); border-radius: 6px 0 0 6px; }
-      .book-half-rk { right: 0; background: #d97b29; border-radius: 0 6px 6px 0; }
-      .book-half-single { left: 0; width: 100%; background: var(--good); border-radius: 6px; }
-      .book-half:hover { filter: brightness(1.3); }
-      .book-half:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 3; }
-      .book-half.sel { box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px var(--ink); }
-      .book-half.sel::after { content: "\2713"; position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: #fff; }
-      .book-half.is-empty { opacity: 0.45; cursor: default; }
-      .book-half.is-empty:hover { filter: none; }
-      .book-num { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 96%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4); z-index: 2; }
-      .book-cap { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); pointer-events: none; font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.92); }
-      .book-tip { display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 260px; white-space: normal; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 500; line-height: 1.4; padding: 5px 8px; border-radius: 8px; z-index: 5; pointer-events: none; }
-      .book-half:hover .book-tip, .book-half:focus .book-tip { display: block; }
+      .book { position: relative; width: 64px; height: 86px; flex: 0 0 auto; appearance: none; border: 0; padding: 0; font: inherit; cursor: pointer; background: transparent; perspective: 400px; transition: transform .25s ease, width .35s ease; }
+      .book:not(.open):not(.is-empty):hover, .book:not(.open):not(.is-empty):focus-visible { transform: translateY(-4px); }
+      .book:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 3; }
+      .book.open { width: 178px; z-index: 3; }
+      .book.is-empty { opacity: 0.45; cursor: default; }
+      .book-cover { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 6px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4); transform-origin: left center; transition: transform .35s ease; backface-visibility: hidden; }
+      .book-kd .book-cover, .book-single .book-cover { background: var(--good); }
+      .book-rk .book-cover { background: #d97b29; }
+      .book:not(.open):not(.is-empty):hover .book-cover, .book:not(.open):not(.is-empty):focus-visible .book-cover { transform: rotateY(-26deg); }
+      .book.open .book-cover { transform: rotateY(-158deg); pointer-events: none; }
+      .book-cover-label, .book-cover-count { max-width: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .book-cover-label { font-size: 13px; font-weight: 700; }
+      .book-cover-count { font-size: 11px; font-weight: 500; }
+      .book-pages { position: absolute; inset: 0; z-index: 1; display: none; border-radius: 6px; overflow: hidden; background: var(--paper); border: 1px solid var(--paper-line); }
+      .book.open .book-pages { display: flex; }
+      .book-page { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 4px; font-size: 11px; line-height: 1.35; color: var(--ink); text-align: center; overflow: hidden; }
+      .book-page-l { border-right: 1px solid var(--paper-line); }
+      .book-page-r { font-size: 10px; }
+      .book-page-line { display: block; }
+      .book-page-line.big { font-size: 13px; font-weight: 700; }
+      .book-info { margin-top: 8px; min-height: 18px; font-size: 13px; color: var(--ink-soft); }
       .cb-k b { color: var(--good); }
       .cb-h b { color: var(--half); }
       .cb-u b { color: var(--accent); }
@@ -899,6 +910,7 @@
             <div class="cb-nums" id="totalBarNums"></div>
           </div>
         </div>
+        <div id="bookShelf" aria-label="Kệ sách"></div>
         <div class="progress-sub">
           <button type="button" class="review-btn" id="reviewBtn" hidden>Ôn lại các từ đến hạn — chọn phần bài để ôn</button>
         </div>
@@ -3344,6 +3356,7 @@
         var tbt = $("totalBarTotal"); if (tbt) tbt.textContent = ALL.length + " từ · đến hạn " + dueCountTotal();
         var tbn = $("totalBarNums"); if (tbn) setNums(tbn, k, h, u, none);
         renderCourseBars();
+        renderBookShelf();
         $("reviewBtn").hidden = dueCountTotal() === 0 || state.reviewOnly;
         renderReviewBar();
         var cp = $("clearProgressBtn");
@@ -3406,83 +3419,155 @@
         }
         return s;
       }
-      // Nhóm các bài của một khóa thành nhãn sách: bài "L<n> Katsudoo|Rikai"
-      // cùng số gộp thành một nhãn 2 nửa (trái KD, phải RK); bài tên khác
-      // (bài tự tạo: "L9", "Ôn tập", ...) mỗi bài một nhãn riêng 1 nửa
-      // chiếm trọn chiều rộng. Thứ tự: số bài tăng dần, bài tên lạ xếp cuối.
-      function bookGroupsFor(course) {
+      // Danh sách PHẲNG các bài của một khóa cho kệ sách v3: mỗi bài một
+      // quyển (không gộp KD+RK cùng số như v1). Parse tên bài bằng regex
+      // /^\s*L(\d+)\s+(Katsudoo|Rikai)\s*$/i; sắp theo số bài tăng dần,
+      // cùng số thì KD trước RK; bài tên lạ ("L9", "Ôn tập", … — bài tự
+      // tạo) xếp cuối, giữ thứ tự cũ. Mỗi mục: { lesson, kind, num, label }.
+      function bookListFor(course) {
         var lessons = course ? sortedLessons(course.lessons) : [];
-        var byNum = {}, order = [], singles = [];
+        var items = [];
         lessons.forEach(function (l) {
           var m = /^\s*L(\d+)\s+(Katsudoo|Rikai)\s*$/i.exec(String(l.name || ""));
           if (m) {
             var num = parseInt(m[1], 10);
-            var g = byNum[num];
-            if (!g) { g = { num: num, label: "L" + num, kd: null, rk: null }; byNum[num] = g; order.push(g); }
-            if (m[2].toLowerCase() === "rikai") g.rk = l; else g.kd = l;
+            var kind = m[2].toLowerCase() === "rikai" ? "rk" : "kd";
+            items.push({ lesson: l, kind: kind, num: num, label: "L" + num + "-" + (kind === "rk" ? "RK" : "KD") });
           } else {
-            singles.push({ num: null, label: String(l.name || ""), single: l });
+            items.push({ lesson: l, kind: "single", num: null, label: String(l.name || "") });
           }
         });
-        order.sort(function (a, b) { return a.num - b.num; });
-        return order.concat(singles);
+        items.sort(function (a, b) {
+          if (a.num == null && b.num == null) return 0;
+          if (a.num == null) return 1;
+          if (b.num == null) return -1;
+          if (a.num !== b.num) return a.num - b.num;
+          if (a.kind === b.kind) return 0;
+          return a.kind === "kd" ? -1 : 1;
+        });
+        return items;
       }
-      // Dòng chữ đầy đủ của một bài cho tooltip nhãn sách.
-      function bookTipText(lessonName, s) {
-        if (!s || s.total === 0) return "Bài " + lessonName + " · 0 từ";
-        return "Bài " + lessonName + " · " + s.total + " từ · ✓" + s.known + " ½" + s.half + " ✗" + s.unknown + " ○" + s.none + " · đến hạn " + s.due;
+      // Số lượng hiện trên bìa sách: ĐI QUA 1 HÀM DUY NHẤT (mô hình từ liên
+      // kết sau này chỉ sửa ở đây + bookInfoText: "N từ" -> "N từ mới · M
+      // liên kết"). Hiện tại = số từ của bài (từ chính trong bài).
+      function bookCoverCountText(s) {
+        if (!s || s.total === 0) return "0 từ";
+        return s.total + " từ";
       }
-      // Một nửa nhãn sách: <button> riêng (focus được, Enter/Space chọn).
-      // lesson = null (bài chưa có ở phía này) -> nửa mờ, không bấm được,
-      // tooltip "0 từ". Bấm lại nửa đang chọn -> KHÔNG làm gì (anh sửa
-      // 20:20). Bấm nửa khác -> chọn bài đó (dùng đúng đường chip cũ).
-      // Dùng onclick + className chuỗi (không addEventListener/classList)
-      // để các test cũ với mock DOM tối thiểu vẫn chạy được (theo mẫu
-      // grammar-collapse 04/12).
-      function bookHalf(code, lesson, kind, fullName) {
+      // Chuỗi thống kê ✓/½/✗/○ dùng chung cho trang phải của sách mở và
+      // dòng thông tin (1 nguồn đúng duy nhất; chuẩn bị cho split từ mới +
+      // từ liên kết ở spec §7).
+      function bookStatsText(s) {
+        return "✓" + s.known + " ½" + s.half + " ✗" + s.unknown + " ○" + s.none;
+      }
+      // Dòng thông tin cố định dưới kệ sách (thay bookTipText v1, BỎ tiền
+      // tố "Bài ").
+      function bookInfoText(lessonName, s) {
+        if (!s || s.total === 0) return lessonName + " · 0 từ";
+        return lessonName + " · " + s.total + " từ · " + bookStatsText(s) + " · đến hạn " + s.due;
+      }
+      // Dòng thông tin mặc định (không trỏ sách nào): thông tin bài đang
+      // chọn, hoặc câu gợi ý khi chưa chọn bài nào.
+      function defaultBookInfo() {
+        if (state.lesson && state.lesson !== "all" && !state.reviewOnly && state.course !== "all") {
+          return bookInfoText(state.lesson, lessonStatsFor(state.course, state.lesson));
+        }
+        return "Di chuột qua một quyển sách để xem thông tin · bấm để mở ra";
+      }
+      function setBookInfo(text) {
+        var el = $("bookInfo"); if (el) el.textContent = text;
+      }
+      // Một quyển sách: 1 <button> cho 1 bài (focus được, Enter/Space
+      // chọn). Quyển 0 từ -> mờ, không bấm được. Bấm lại quyển đang mở
+      // -> KHÔNG làm gì (anh sửa 20:20). Bấm quyển khác -> chọn bài đó
+      // (dùng đúng đường chip cũ). Trạng thái mở SUY RA từ state.lesson
+      // (không giữ state mở riêng): quyển có lesson.name === state.lesson
+      // && !state.reviewOnly thì render class "open".
+      // Dùng onclick/onmouseenter/onmouseleave/onfocus/onblur + className
+      // chuỗi (không addEventListener/classList) để các test cũ với mock
+      // DOM tối thiểu vẫn chạy được (theo mẫu grammar-collapse 04/12).
+      function bookItem(code, item) {
+        var lesson = item.lesson;
+        var s = lessonStatsFor(code, lesson.name);
+        var hasWords = s.total > 0;
+        var isOpen = !!(lesson && state.lesson === lesson.name && !state.reviewOnly);
         var b = document.createElement("button");
         b.type = "button";
-        var s = lesson ? lessonStatsFor(code, lesson.name) : null;
-        var hasWords = !!(s && s.total > 0);
-        var cls = "book-half" + (kind === "rk" ? " book-half-rk" : (kind === "kd" ? " book-half-kd" : " book-half-single"));
-        if (lesson && state.lesson === lesson.name && !state.reviewOnly) cls += " sel";
+        var cls = "book book-" + item.kind;
+        if (isOpen) cls += " open";
         if (!hasWords) cls += " is-empty";
         b.className = cls;
         if (!hasWords) b.setAttribute("aria-disabled", "true");
-        b.setAttribute("aria-pressed", (lesson && state.lesson === lesson.name && !state.reviewOnly) ? "true" : "false");
-        b.setAttribute("aria-label", "Học bài " + fullName + (hasWords ? (", " + s.total + " từ") : ", 0 từ"));
-        var tip = document.createElement("span"); tip.className = "book-tip"; tip.textContent = bookTipText(fullName, s);
-        b.appendChild(tip);
-        var cap = document.createElement("span"); cap.className = "book-cap"; cap.textContent = kind === "rk" ? "RK" : (kind === "kd" ? "KD" : "");
-        if (cap.textContent) b.appendChild(cap);
+        b.setAttribute("aria-pressed", isOpen ? "true" : "false");
+        b.setAttribute("aria-label", "Học bài " + lesson.name + (hasWords ? (", " + s.total + " từ") : ", 0 từ"));
+        var cover = document.createElement("span"); cover.className = "book-cover";
+        var lab = document.createElement("span"); lab.className = "book-cover-label"; lab.textContent = item.label;
+        cover.appendChild(lab);
+        var cnt = document.createElement("span"); cnt.className = "book-cover-count"; cnt.textContent = bookCoverCountText(s);
+        cover.appendChild(cnt);
+        b.appendChild(cover);
+        var pages = document.createElement("span"); pages.className = "book-pages";
+        var pl = document.createElement("span"); pl.className = "book-page book-page-l";
+        var l1 = document.createElement("span"); l1.className = "book-page-line big"; l1.textContent = item.num != null ? "L" + item.num : item.label;
+        pl.appendChild(l1);
+        var kindName = item.kind === "kd" ? "Katsudoo" : (item.kind === "rk" ? "Rikai" : "");
+        if (kindName) { var l2 = document.createElement("span"); l2.className = "book-page-line"; l2.textContent = kindName; pl.appendChild(l2); }
+        var l3 = document.createElement("span"); l3.className = "book-page-line"; l3.textContent = bookCoverCountText(s);
+        pl.appendChild(l3);
+        pages.appendChild(pl);
+        var pr = document.createElement("span"); pr.className = "book-page book-page-r";
+        var r1 = document.createElement("span"); r1.className = "book-page-line"; r1.textContent = bookStatsText(s);
+        pr.appendChild(r1);
+        var r2 = document.createElement("span"); r2.className = "book-page-line"; r2.textContent = "đến hạn " + s.due;
+        pr.appendChild(r2);
+        if (isOpen) { var r3 = document.createElement("span"); r3.className = "book-page-line"; r3.textContent = "✓ Đang học bài này"; pr.appendChild(r3); }
+        pages.appendChild(pr);
+        b.appendChild(pages);
+        b.onmouseenter = function () { setBookInfo(bookInfoText(lesson.name, s)); };
+        b.onmouseleave = function () { setBookInfo(defaultBookInfo()); };
+        b.onfocus = function () { setBookInfo(bookInfoText(lesson.name, s)); };
+        b.onblur = function () { setBookInfo(defaultBookInfo()); };
         b.onclick = function (e) {
           if (e && e.stopPropagation) e.stopPropagation();
-          if (!lesson || !hasWords) return;
-          if (state.lesson === lesson.name && !state.reviewOnly) return; // bấm lại nửa đang chọn: không làm gì
+          if (!hasWords) return;
+          if (state.lesson === lesson.name && !state.reviewOnly) return; // bấm lại quyển đang mở: không làm gì
           state.lesson = lesson.name; state.reviewOnly = false; state.reviewScope = null;
           buildDeck(); renderAll(); saveProgress();
         };
         return b;
       }
-      // Nhãn sách của khóa đang chọn: mỗi bài một nhãn, đặt dưới dòng số
-      // liệu trong thẻ khóa. Khóa 0 từ (không có bài) -> không nhãn nào.
-      function renderBookLabels(card, course) {
-        var groups = bookGroupsFor(course);
-        if (!groups.length) return;
-        var wrap = document.createElement("div"); wrap.className = "book-list";
-        groups.forEach(function (g) {
-          var book = document.createElement("div"); book.className = "book";
-          if (g.single) {
-            book.appendChild(bookHalf(course.code, g.single, null, g.single.name));
+      // Kệ sách của khóa đang chọn: vẽ vào #bookShelf (riêng dưới
+      // #barsGrid), chạy cùng nhịp với renderCourseBars trong
+      // renderProgress. Tổng ("all") -> dòng hướng dẫn, không sách.
+      // Khóa 0 từ / không có bài -> dòng "Khóa này chưa có từ vựng".
+      function renderBookShelf() {
+        var shelf = $("bookShelf"); if (!shelf) return;
+        while (shelf.firstChild) shelf.removeChild(shelf.firstChild);
+        var title = document.createElement("div"); title.className = "book-shelf-title";
+        if (state.course === "all") {
+          title.textContent = "Kệ sách";
+          shelf.appendChild(title);
+          var msgAll = document.createElement("div"); msgAll.className = "book-shelf-empty";
+          msgAll.textContent = "Chọn một khóa để xem kệ sách của khóa đó";
+          shelf.appendChild(msgAll);
+        } else {
+          title.textContent = "Kệ sách — " + state.course;
+          shelf.appendChild(title);
+          var course = courseOf(state.course);
+          var items = bookListFor(course);
+          if (!items.length) {
+            var msgEmpty = document.createElement("div"); msgEmpty.className = "book-shelf-empty";
+            msgEmpty.textContent = "Khóa này chưa có từ vựng";
+            shelf.appendChild(msgEmpty);
           } else {
-            book.appendChild(bookHalf(course.code, g.kd, "kd", "L" + g.num + " Katsudoo"));
-            book.appendChild(bookHalf(course.code, g.rk, "rk", "L" + g.num + " Rikai"));
+            var list = document.createElement("div"); list.className = "book-list";
+            items.forEach(function (it) { list.appendChild(bookItem(state.course, it)); });
+            shelf.appendChild(list);
           }
-          var num = document.createElement("span"); num.className = "book-num"; num.setAttribute("aria-hidden", "true"); num.textContent = g.label;
-          book.appendChild(num);
-          wrap.appendChild(book);
-        });
-        card.appendChild(wrap);
+        }
+        var info = document.createElement("div"); info.id = "bookInfo"; info.className = "book-info";
+        info.textContent = defaultBookInfo();
+        shelf.appendChild(info);
       }
       function renderCourseBars() {
         var grid = $("barsGrid"); if (!grid) return;
@@ -3520,11 +3605,9 @@
           if (s.total === 0) nums.textContent = "Chưa có từ vựng nào trong khóa này";
           else setNums(nums, s.known, s.half, s.unknown, s.none);
           card.appendChild(nums);
-          // Nhãn sách chỉ hiện trong thẻ khóa đang chọn; khóa 0 từ không có nhãn.
-          if (state.course === c.code) renderBookLabels(card, c);
           card.onclick = function () { selectCourse(c.code); };
           card.onkeydown = function (e) {
-            if (!e || e.target !== card) return; // phím trên nút con (nửa sách) thì nút con tự xử lý
+            if (!e || e.target !== card) return; // phím trên phần tử con thì phần tử con tự xử lý
             var k = e.key || e.keyCode;
             if (k === "Enter" || k === " " || k === 13 || k === 32) {
               if (e.preventDefault) e.preventDefault();
