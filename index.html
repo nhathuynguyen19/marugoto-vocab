@@ -383,6 +383,14 @@
       }
       .ghost[hidden] { display: none; }
       canvas#pad { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+      /* Trỏ chuột cây cọ — CHỈ chế độ viết theo thứ tự nét (spec-brush-cursor.md).
+         Cọ là ảnh SVG inline (data-URI, không tải ngoài), đầu cọ hướng
+         xuống-trái, hotspot = đúng đầu cọ (6, 27) để điểm trỏ trùng đầu cọ.
+         CSS cursor chỉ có tác dụng khi con trỏ còn trên canvas; lúc đang mắc
+         nét mà kéo ra ngoài canvas thì phần tử #brushFloat (bên dưới) giữ cọ. */
+      canvas#pad.brush-cursor { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M20.1 2.4 L23.9 5.6 L14.9 16.6 L11.1 13.4 Z' fill='%23b5763a' stroke='%235d3a17' stroke-width='0.8'/%3E%3Cpath d='M13.3 10.7 L17.2 13.8 L16.3 14.9 L12.4 11.8 Z' fill='%23c93a1d'/%3E%3Cpath d='M10.6 13.2 L15.4 16.8 L12.4 20.8 L7.6 17.2 Z' fill='%23d8d8d8' stroke='%23888888' stroke-width='0.5'/%3E%3Cpath d='M12.4 20.8 C10.5 23.5 8 25.5 6 27 C7.5 24.5 8 21 7.6 17.2 Z' fill='%231d1a13' stroke='%23e8e0cc' stroke-width='0.7'/%3E%3C/svg%3E") 6 27, crosshair; }
+      #brushFloat { position: fixed; left: 0; top: 0; width: 32px; height: 32px; pointer-events: none; z-index: 45; display: none; }
+      #brushFloat svg { display: block; width: 32px; height: 32px; }
       .sheet-tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 6px; min-height: 28px; }
       .reset-btn {
         appearance: none; border: 1px solid var(--line); background: transparent; color: var(--ink-soft);
@@ -4477,6 +4485,61 @@
         }
         return -1;
       }
+      // ---------- trỏ chuột cây cọ (chế độ viết theo thứ tự nét) ----------
+      // CHỈ thay đổi HÌNH DẠNG con trỏ — không đụng tới bất kỳ logic viết nào
+      // (bắt nét, tiến độ, hoàn thiện nét, vẽ mực, âm thanh, viết tự do).
+      // Quy tắc (spec-brush-cursor.md R1–R7):
+      // - guide + đã mắc nét (G.engaged) -> cọ, kể cả khi con trỏ ra ngoài ô / ngoài canvas;
+      // - guide + chưa mắc + con trỏ trong ô đang viết (G.rects[G.ci]) -> cọ;
+      // - còn lại (free, xong từ, không dữ liệu nét, đang chạy demo, chưa có G) -> crosshair.
+      // Trên canvas dùng CSS cursor (class brush-cursor); ra ngoài canvas thì
+      // CSS cursor không còn tác dụng nên dùng phần tử cọ nổi #brushFloat bám
+      // theo con trỏ (pointer-events: none, không chặn tương tác).
+      var brushFloatEl = null;
+      function brushFloat() { if (!brushFloatEl) brushFloatEl = $("brushFloat"); return brushFloatEl; }
+      function brushCursorState(cx, cy, r) {
+        if (writeMode !== "guide" || !G || G.finished || !G.totalStrokes) return "crosshair";
+        if (G.anim && G.anim.type === "demo") return "crosshair";
+        if (G.engaged) return "brush";
+        var rect = (G.rects && G.rects[G.ci]) ? G.rects[G.ci] : null;
+        if (!rect || typeof cx !== "number" || typeof cy !== "number") return "crosshair";
+        var cr = r || canvas.getBoundingClientRect();
+        var x = cx - cr.left, y = cy - cr.top;
+        return (x >= rect.x && x < rect.x + rect.s && y >= rect.y && y < rect.y + rect.s) ? "brush" : "crosshair";
+      }
+      function updateBrushCursor(cx, cy, r) {
+        // Ghi lại vị trí con trỏ mới nhất ở ĐÂY (cả hai chế độ) để
+        // updateBrushCursorFromLast() không phát lại tọa độ cũ sau khi
+        // đổi chế độ (free -> guide): trước đây chỉ được ghi ở chế độ
+        // theo nét nên sau khi đổi từ free sang thì bị cũ một nhịp chuột.
+        if (typeof cx === "number" && typeof cy === "number") lastPointerClient = { x: cx, y: cy };
+        // Một lần đọc rect cho cả hit-test lẫn kiểm tra trên canvas
+        // (trước đây đọc 2 lần mỗi lần gọi); nơi gọi có sẵn rect của
+        // sự kiện thì truyền vào để khỏi đọc lại.
+        var cr = null;
+        if (typeof cx === "number" && typeof cy === "number") cr = r || canvas.getBoundingClientRect();
+        var show = brushCursorState(cx, cy, cr) === "brush";
+        canvas.classList.toggle("brush-cursor", show);
+        // Phần tử cọ nổi chỉ cần khi đang mắc nét mà con trỏ đã ra ngoài canvas:
+        // trên canvas thì CSS cursor đã hiển thị cọ rồi.
+        var onCanvas = false;
+        if (cr) {
+          onCanvas = cx >= cr.left && cx < cr.right && cy >= cr.top && cy < cr.bottom;
+        }
+        var bf = brushFloat();
+        if (!bf) return;
+        if (show && G && G.engaged && !onCanvas) {
+          bf.style.display = "block";
+          // Đầu cọ trong ảnh 32px nằm ở (6, 27) — dịch để đầu cọ trùng đúng điểm trỏ.
+          bf.style.transform = "translate(" + (cx - 6) + "px," + (cy - 27) + "px)";
+        } else {
+          bf.style.display = "none";
+        }
+      }
+      function updateBrushCursorFromLast() {
+        if (lastPointerClient) updateBrushCursor(lastPointerClient.x, lastPointerClient.y);
+        else updateBrushCursor(null, null);
+      }
       canvas.addEventListener("pointerdown", function (e) {
         // Chạm xuống ô viết = bắt đầu viết: hâm sẵn dữ liệu âm thanh ngay
         // tại tương tác này (AudioContext được resume đúng lúc có chạm)
@@ -4509,6 +4572,11 @@
       });
       canvas.addEventListener("pointermove", function (e) {
         if (writeMode === "guide") {
+          // Một lần đọc rect cho cả hai lần cập nhật con trỏ trong sự kiện này.
+          var cr = canvas.getBoundingClientRect();
+          // Cập nhật con trỏ cây cọ TRƯỚC khi trả sớm (demo / xong từ / chưa có G
+          // cũng phải về crosshair) — trạng thái sau guideDrag cập nhật lại bên dưới.
+          updateBrushCursor(e.clientX, e.clientY, cr);
           // Chỉ cần di chuột (không bấm, không giữ) tới dấu chấm đầu nét là mắc
           // vào nét; kéo tiếp thì nét bám theo; hết nét tự hoàn thiện và nhả ra,
           // di tới dấu chấm nét sau là viết tiếp — một mạch hết cả từ.
@@ -4520,8 +4588,13 @@
           var wasEngaged = G.engaged, wasHover = !!G.hoverNear, wasProg = G.prog;
           guideDrag(e);
           if (G.engaged || G.hoverNear || wasEngaged || wasHover || G.prog !== wasProg) redraw();
+          // guideDrag có thể đã mắc nét / hoàn thiện nét / mắc luôn nét sau:
+          // tính lại con trỏ theo trạng thái MỚI (T5: xong nét là cọ nhả ngay).
+          updateBrushCursor(e.clientX, e.clientY, cr);
           return;
         }
+        // Chế độ viết tự do: không bao giờ có cọ.
+        updateBrushCursor(e.clientX, e.clientY);
         if (!freePen) return;
         e.preventDefault();
         handleFreeMove(e);
@@ -4566,6 +4639,8 @@
           if (!G || !G.engaged || G.finished) return;
           guideDrag(e);
           redraw();
+          // Đang mắc nét mà con trỏ đã ra ngoài canvas: giữ cây cọ nổi bám theo.
+          updateBrushCursor(e.clientX, e.clientY);
           return;
         }
         if (freePen) handleFreeMove(e);
@@ -4588,7 +4663,10 @@
       canvas.addEventListener("pointercancel", endDraw);
       window.addEventListener("pointerup", function (e) { if (e.target !== canvas) endDraw(); });
       window.addEventListener("pointercancel", function (e) { if (e.target !== canvas) endDraw(); });
-      canvas.addEventListener("pointerleave", function () {
+      canvas.addEventListener("pointerleave", function (e) {
+        // Cập nhật con trỏ ngay lúc rời canvas: đang mắc nét mà rời canvas thì
+        // cây cọ nổi phải hiện lên; chưa mắc thì về crosshair.
+        updateBrushCursor(e.clientX, e.clientY);
         // Đang viết dở thì KHÔNG dừng tiếng / không bỏ trạng thái khi
         // con trỏ rời canvas — pointer capture giữ việc viết tiếp.
         if ((writeMode === "guide" && G && G.engaged) || (writeMode === "free" && freePen)) return;
@@ -4641,6 +4719,8 @@
         preloadAudioData();
         preloadSpeechFor(item);
         updateGuideStatus();
+        // Từ mới = G mới (chưa mắc nét): cọ nổi cũ (nếu còn) phải ẩn ngay.
+        if (typeof updateBrushCursorFromLast === "function") updateBrushCursorFromLast();
       }
       function advanceCell() {
         while (G.ci < G.cells.length) {
@@ -5473,6 +5553,8 @@
         if (current() && !state.finished) renderCard();
         else { ghostEl.hidden = m === "guide" || !ghostOn; redraw(); updateGuideStatus(); }
         if (!skipSave) saveProgress();
+        // Đổi chế độ: free thì cọ phải biến mất ngay, guide thì tính lại theo vị trí trỏ.
+        if (typeof updateBrushCursorFromLast === "function") updateBrushCursorFromLast();
       }
 
       // ---------- nút Skip: bỏ qua MỘT CHỮ trong từ đang viết ----------
@@ -5520,6 +5602,8 @@
         updateGuideStatus();
         ensureAnim();
         redraw();
+        // Skip làm nhả nét đang mắc: cọ nổi (nếu đang hiện) phải ẩn ngay.
+        if (typeof updateBrushCursorFromLast === "function") updateBrushCursorFromLast();
       }
 
       $("skipBtn").addEventListener("click", skipChar);
@@ -9077,6 +9161,10 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-9</div>
+    <div id="appVersion">build 20261205-10</div>
+    <!-- Cây cọ nổi bám theo con trỏ — CHỈ hiện khi đang mắc nét (chế độ theo thứ tự nét)
+         mà con trỏ đã kéo ra ngoài canvas (spec-brush-cursor.md R3). pointer-events: none
+         nên không chặn bất kỳ tương tác nào; JS đặt display + transform, mặc định ẩn. -->
+    <div id="brushFloat" aria-hidden="true" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M20.1 2.4 L23.9 5.6 L14.9 16.6 L11.1 13.4 Z" fill="#b5763a" stroke="#5d3a17" stroke-width="0.8"/><path d="M13.3 10.7 L17.2 13.8 L16.3 14.9 L12.4 11.8 Z" fill="#c93a1d"/><path d="M10.6 13.2 L15.4 16.8 L12.4 20.8 L7.6 17.2 Z" fill="#d8d8d8" stroke="#888888" stroke-width="0.5"/><path d="M12.4 20.8 C10.5 23.5 8 25.5 6 27 C7.5 24.5 8 21 7.6 17.2 Z" fill="#1d1a13" stroke="#e8e0cc" stroke-width="0.7"/></svg></div>
   </body>
 </html>
