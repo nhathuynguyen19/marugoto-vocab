@@ -17,8 +17,35 @@
          của trang (Google Sign-In, Drive API) dùng Origin / token nên
          không bị ảnh hưởng. -->
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" href="data:," />
-    <title>Học từ vựng Marugoto — A1 + A2 (dữ liệu rời)</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <title>Học từ vựng Marugoto A1, A2</title>
+    <meta name="description" content="Học 2.426 từ vựng Marugoto A1, A2 kèm ngữ pháp, ôn tập lặp lại ngắt quãng — cho sinh viên, người chuẩn bị đi Nhật, làm công ty Nhật và học viên BRSE FPT." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Học từ vựng Marugoto A1, A2" />
+    <meta property="og:description" content="Học 2.426 từ vựng Marugoto A1, A2 kèm ngữ pháp, ôn tập lặp lại ngắt quãng — cho sinh viên, người chuẩn bị đi Nhật, làm công ty Nhật và học viên BRSE FPT." />
+    <meta property="og:url" content="https://nhathuynguyen19.github.io/marugoto-vocab/" />
+    <meta property="og:image" content="https://nhathuynguyen19.github.io/marugoto-vocab/favicon.png" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="Học từ vựng Marugoto" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Học từ vựng Marugoto A1, A2" />
+    <meta name="twitter:description" content="Học 2.426 từ vựng Marugoto A1, A2 kèm ngữ pháp, ôn tập lặp lại ngắt quãng — cho sinh viên, người chuẩn bị đi Nhật, làm công ty Nhật và học viên BRSE FPT." />
+    <meta name="twitter:image" content="https://nhathuynguyen19.github.io/marugoto-vocab/favicon.png" />
+    <link rel="canonical" href="https://nhathuynguyen19.github.io/marugoto-vocab/" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Học từ vựng Marugoto A1 + A2",
+      "description": "Học 2.426 từ vựng Marugoto A1, A2 kèm ngữ pháp, ôn tập lặp lại ngắt quãng — cho sinh viên, người chuẩn bị đi Nhật, làm công ty Nhật và học viên BRSE FPT.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": ["vi", "ja"],
+      "offers": {"@type": "Offer", "price": 0},
+      "url": "https://nhathuynguyen19.github.io/marugoto-vocab/"
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet" />
@@ -597,36 +624,17 @@
       .custom-item .mean { color: var(--ink-soft); font-size: 13px; }
       .custom-item .spacer { flex: 1; }
       .src-line { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
-      /* ---------- xoá bài trong tab Tự tạo từ + tab Kho dữ liệu ---------- */
-      .add-box .t-label, .kho-box .t-label { font-size: 13px; font-weight: 600; margin: 0 0 3px; color: var(--ink); }
-      .add-box .t-note, .kho-box .t-note { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 7px; }
-      .add-box .t-note strong, .kho-box .t-note strong { color: var(--ink); }
+      /* ---------- xoá bài trong tab Tự tạo từ ---------- */
+      .add-box .t-label { font-size: 13px; font-weight: 600; margin: 0 0 3px; color: var(--ink); }
+      .add-box .t-note { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 7px; }
+      .add-box .t-note strong { color: var(--ink); }
       .danger-zone { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 10px; }
       .bulk-row.err-row .br-state { color: var(--accent); font-weight: 600; }
-      .kho-course { margin-top: 16px; }
-      .kho-course-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: 100%; padding: 8px 4px; font: inherit; text-align: left; background: none; border: 0; border-bottom: 1.5px solid var(--line); color: var(--ink); cursor: pointer; }
-      .kho-course-toggle:hover { background: var(--accent-soft); }
-      .kho-chevron { flex: none; width: 18px; text-align: center; font-size: 15px; color: var(--accent); }
-      .kho-course-name { font-size: 15px; font-weight: 700; }
-      .kho-course-toggle .kf-meta { margin-left: auto; }
-      .kho-lessons { padding-left: 26px; }
-      .kho-file .spacer { flex: 1; }
-      .kho-file { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-top: 1px dashed var(--line); padding: 8px 0; font-size: 13.5px; }
-      /* Nhóm từ liên kết trong tab Kho (R23): gập/mở được, mỗi dòng chữ +
-         cách đọc (lấy từ từ chính) + link về bài gốc + nút Sửa mở từ chính. */
-      .kho-link-group { border-top: 1px dashed var(--line); padding: 6px 0 6px 12px; }
-      .kho-link-toggle { appearance: none; border: none; background: none; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 4px 0; text-align: left; }
-      .kho-link-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 5px 0 5px 16px; font-size: 13.5px; border-top: 1px dashed var(--line); }
-      .kho-link-row .jp { font-size: 15px; }
-      .kho-link-back { appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-      .kho-link-back:hover { border-color: var(--accent); }
-      .kho-file .kf-name { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
-      .kho-file .kf-meta { color: var(--ink-soft); font-size: 12.5px; }
       .course-card .cc-src { font-size: 12px; color: var(--ink-soft); }
       @media (max-width: 520px) { .add-form { grid-template-columns: 1fr; } }
 
-      /* ---------- giao diện 4 tab (mobile-first, DaisyUI + CSS dự phòng) ---------- */
-      /* ---------- navbar chính: Học / Tra cứu / Tự tạo từ / Kho dữ liệu / Hồ sơ nằm trên navbar dính ở đầu trang ---------- */
+      /* ---------- giao diện 3 tab (mobile-first, DaisyUI + CSS dự phòng) ---------- */
+      /* ---------- navbar chính: Học / Tra cứu / Tự tạo từ / Hồ sơ nằm trên navbar dính ở đầu trang ---------- */
       /* Navbar nằm NGOÀI .wrap (khung có padding ngang) và rộng đúng 100%:
          trước đây nó nằm trong .wrap và dùng margin âm (-16px hai bên) để
          tràn ra mép, nhưng daisyUI đặt .navbar{width:100%} nên margin âm chỉ
@@ -1002,7 +1010,6 @@
       <button type="button" class="sb-tab tab-btn tab-active" data-tab="hoc" aria-current="page" aria-label="Học"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span class="sb-label">Học</span></button>
       <button type="button" class="sb-tab tab-btn" data-tab="tracuu" aria-label="Tra cứu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span class="sb-label">Tra cứu</span></button>
       <button type="button" class="sb-tab tab-btn" data-tab="tutao" aria-label="Tự tạo từ"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="sb-label">Tự tạo từ</span></button>
-      <button type="button" class="sb-tab tab-btn" data-tab="kho" aria-label="Kho dữ liệu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"/></svg><span class="sb-label">Kho dữ liệu</span></button>
       <button type="button" class="sb-tab sb-profile" id="profileTabBtn" aria-label="Mở menu tài khoản" aria-haspopup="true" aria-expanded="false"><img id="profileTabPhoto" hidden alt="" referrerpolicy="no-referrer" /><span class="sb-ava" id="profileTabAvatar" hidden></span><svg id="profileTabIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg><span class="sb-label">Hồ sơ</span></button>
     </aside>
     <div class="main-col" id="mainCol">
@@ -1242,15 +1249,6 @@
       </section>
       </div>
 
-      <div class="panel" id="panel-kho" hidden>
-      <section class="data-box kho-box" aria-label="Kho dữ liệu có sẵn">
-        <h2>Kho dữ liệu có sẵn</h2>
-        <p>Kho chứa sẵn từ vựng đóng gói theo từng <strong>khóa</strong> (category), mỗi <strong>bài là một file .json riêng</strong> đúng format <code>marugoto-vocab-data</code> của trang. Từ trong Kho <strong>tự vào bộ học khi mở trang</strong> — không cần bấm nhập. Bấm vào tên khóa để mở ra xem các bài; mỗi bài chỉ có nút <strong>Tải file về</strong>.</p>
-        <p class="t-note" id="khoSummary">Đang đọc kho…</p>
-        <p class="transfer-status" id="khoStatus" aria-live="polite"></p>
-        <div id="khoList"></div>
-      </section>
-      </div>
 
 
       
@@ -1376,7 +1374,7 @@
       // (loadBundledData trong script chính, gọi sau initStorage).
       // Trước khi tải xong, KHO_DATA / GRAMMAR_DATA là null; mọi chỗ
       // dùng chúng đều đã có guard (khoCourses, khoAutoSync,
-      // renderGrammar, renderKho) nên trang vẫn hiển thị được dữ liệu
+      // renderGrammar) nên trang vẫn hiển thị được dữ liệu
       // đã lưu trên máy này trong lúc chờ.
       var KHO_DATA = null;
       var GRAMMAR_DATA = null;
@@ -2829,7 +2827,7 @@
         return "🔗 Từ bài " + originLesson + ((originCourse && containingCourse && originCourse !== containingCourse) ? " · " + originCourse : "");
       }
       // Các thẻ liên kết của 1 bài (đã giải quyết qua từ chính) — dùng
-      // chung cho Tra cứu (renderList) + Kho (renderKho).
+      // dùng cho Tra cứu (renderList).
       function khoRefItemsFor(courseCode, lessonName) {
         var ids = khoRefIdsByLesson[courseCode + "\u0001" + lessonName] || [];
         var out = [];
@@ -6524,7 +6522,7 @@
           setImportStatus("Dữ liệu chưa đúng format — cần JSON có <b>format: \"marugoto-vocab-data\"</b> và <b>courses: [...]</b> như file mẫu.", true);
           return false;
         }
-        // NHẬP GỘP KHÔNG GHI ĐÈ — cùng quy tắc với tab Kho dữ liệu: chỉ
+        // NHẬP GỘP KHÔNG GHI ĐÈ — cùng quy tắc với Kho dữ liệu: chỉ
         // thêm từ CHƯA có trong trang. Từ trùng mã từ, hoặc trùng cả
         // chữ + cách đọc + nghĩa, thì bỏ qua; từ đã có và tiến độ của
         // chúng tuyệt đối không bị đụng tới. Tiến độ đi kèm trong file
@@ -6840,7 +6838,7 @@
         saveProgress();
         setAddWordStatus("<b>Đã xoá từ</b> <span class=\"jp\">" + esc(item.w) + "</span>.", false);
       }
-      // ---------- kho dữ liệu có sẵn (tab Kho dữ liệu) ----------
+      // ---------- kho dữ liệu có sẵn (lớp dữ liệu) ----------
       // Kho đóng gói sẵn trong trang (KHO_DATA): các khóa là category,
       // mỗi bài là một file .json riêng đúng format marugoto-vocab-data.
       // Nhập từ kho CHỈ THÊM MỚI: từ nào đã có trong trang (trùng mã từ,
@@ -6848,33 +6846,6 @@
       // của lúc nhập file) thì bỏ qua, tuyệt đối không ghi đè, và tiến
       // độ của các từ đã có không bị đụng tới.
       function khoCourses() { return (typeof KHO_DATA !== "undefined" && KHO_DATA && Array.isArray(KHO_DATA.courses)) ? KHO_DATA.courses : []; }
-      function setKhoStatus(html, isErr) {
-        var el = $("khoStatus"); if (!el) return;
-        el.className = "transfer-status" + (isErr ? " err" : "");
-        el.innerHTML = html;
-      }
-      function khoFileName(course, lesson) { return "marugoto-" + course.code + "-" + String(lesson.name).replace(/\s+/g, "-") + ".json"; }
-      function khoLessonFileText(course, lesson) {
-        // File tải về hiện đúng giá trị đang thấy trên trang: từ nào có
-        // local override sửa tại chỗ thì ghi giá trị đã sửa (dữ liệu gốc
-        // trên server không đổi — override chỉ sống trên máy này).
-        var outWords = (lesson.words || []).map(function (w) {
-          var ov = wordOverrides()[w.id];
-          if (!ov) return w;
-          var nw = {}; Object.keys(w).forEach(function (k) { nw[k] = w[k]; });
-          nw.word = ov.word; nw.reading = ov.reading; nw.meaning = ov.meaning;
-          return nw;
-        });
-        var obj = {
-          format: "marugoto-vocab-data", version: 1, idVersion: 2,
-          exportedAt: (typeof KHO_DATA !== "undefined" && KHO_DATA.exportedAt) || null,
-          note: "File bài " + lesson.name + " (" + course.code + ") trong kho dữ liệu có sẵn của trang Học từ vựng Marugoto.",
-          courses: [{ code: course.code, courseId: course.courseId || "", name: course.name, lessons: [{ name: lesson.name, words: outWords }] }],
-          progress: { marks: {}, srs: {}, positions: {}, current: null, checkpoints: {}, updatedAt: 0 },
-          customSeq: 0
-        };
-        return JSON.stringify(obj, null, 2);
-      }
       // Khóa khớp từ: chữ + cách đọc + nghĩa (cùng khóa khớp của lúc
       // nhập file — xem doImportJsonText). Ký tự phân tách là \u0001
       // (String.fromCharCode(1)) để không lẫn với ký tự trong từ.
@@ -7357,108 +7328,6 @@
         var fix1c = khoPruneContentOrphan1cFix();
         return added + pruned + updated + orphans + fix1c;
       }
-      // Trạng thái mở/thu từng khóa trong tab Kho — mặc định thu lại.
-      // renderKho chạy lại sau mỗi lần renderAll nên trạng thái giữ ở
-      // đây, không giữ trong DOM.
-      var khoOpenState = {};
-      // Trạng thái gập/mở của nhóm từ liên kết trong Kho (R23): "khóa/bài" -> true (đang mở).
-      var khoLinkOpenState = {};
-      // Mở từ chính trong Tra cứu (nút "Sửa" ở dòng liên kết trong Kho):
-      // chuyển tab rồi chọn từ chính — form sửa nằm ở chi tiết từ chính.
-      function openCanonicalInLookup(id) {
-        if (typeof switchTab === "function") switchTab("tracuu", true);
-        listSelId = id; listSelOcc = null; detailOccHighlight = null;
-        renderList();
-      }
-      function renderKho() {
-        var box = $("khoList"); if (!box) return;
-        box.innerHTML = "";
-        var totalFiles = 0, totalWords = 0;
-        sortedCourses(khoCourses()).forEach(function (c) {
-          var lessons = sortedLessons(c.lessons);
-          var cw = 0;
-          lessons.forEach(function (l) {
-            // Tổng Kho chỉ đếm TỪ CHÍNH (ref không cộng vào — R21/R23).
-            var canon = 0;
-            (l.words || []).forEach(function (w) { if (!(w && typeof w.ref === "string" && w.ref)) canon++; });
-            cw += canon; totalFiles++; totalWords += canon;
-          });
-          var open = !!khoOpenState[c.code];
-          var wrap = document.createElement("div"); wrap.className = "kho-course";
-          var head = document.createElement("button");
-          head.type = "button";
-          head.className = "kho-course-toggle";
-          head.setAttribute("aria-expanded", open ? "true" : "false");
-          var ch = document.createElement("span"); ch.className = "kho-chevron"; ch.textContent = open ? "▾" : "▸"; head.appendChild(ch);
-          var nm = document.createElement("span"); nm.className = "kho-course-name"; nm.textContent = c.code + " — " + c.name; head.appendChild(nm);
-          var meta = document.createElement("span"); meta.className = "kf-meta"; meta.textContent = lessons.length + " bài · " + cw + " từ"; head.appendChild(meta);
-          head.addEventListener("click", function () {
-            khoOpenState[c.code] = !khoOpenState[c.code];
-            renderKho();
-          });
-          wrap.appendChild(head);
-          if (open) {
-            var list = document.createElement("div"); list.className = "kho-lessons";
-            if (!lessons.length) {
-              var p = document.createElement("p"); p.className = "empty-note"; p.textContent = "Khóa này chưa có bài."; list.appendChild(p);
-            }
-            lessons.forEach(function (l) {
-              var row = document.createElement("div"); row.className = "kho-file";
-              var fn = document.createElement("span"); fn.className = "kf-name"; fn.textContent = khoFileName(c, l); row.appendChild(fn);
-              // Số từ của bài: "N từ mới + M liên kết" khi có ref (R23).
-              var lkCount = khoRefCountFor(c.code, l.name);
-              var canonCount = (l.words || []).length - lkCount;
-              var mt = document.createElement("span"); mt.className = "kf-meta"; mt.textContent = lkCount > 0 ? (canonCount + " từ mới + " + lkCount + " liên kết") : ((l.words || []).length + " từ"); row.appendChild(mt);
-              var sp2 = document.createElement("span"); sp2.className = "spacer"; row.appendChild(sp2);
-              var bDl = document.createElement("button"); bDl.type = "button"; bDl.className = "tool-btn"; bDl.textContent = "Tải file về";
-              bDl.title = "Tải file JSON của bài này về máy";
-              bDl.addEventListener("click", function () {
-                downloadBlob(khoLessonFileText(c, l), khoFileName(c, l), "application/json;charset=utf-8");
-                setKhoStatus("<b>Đã tải file " + esc(khoFileName(c, l)) + "</b> — " + l.words.length + " từ của bài " + esc(l.name) + " (" + esc(c.code) + ").", false);
-              });
-              row.appendChild(bDl);
-              list.appendChild(row);
-              // Nhóm từ liên kết của bài (R23): gập/mở được; mỗi dòng chữ
-              // + cách đọc (từ chính) + link về bài gốc + nút Sửa mở từ
-              // chính trong Tra cứu. Từ liên kết KHÔNG sửa/xóa tại đây.
-              var refs = khoRefItemsFor(c.code, l.name);
-              if (refs.length) {
-                var lkKey = c.code + "/" + l.name;
-                var lkOpen = !!khoLinkOpenState[lkKey];
-                var grp = document.createElement("div"); grp.className = "kho-link-group";
-                var tg = document.createElement("button"); tg.type = "button"; tg.className = "kho-link-toggle";
-                tg.setAttribute("aria-expanded", lkOpen ? "true" : "false");
-                tg.textContent = (lkOpen ? "▾ " : "▸ ") + "🔗 Từ liên kết từ bài trước (" + refs.length + ")";
-                tg.addEventListener("click", function () { khoLinkOpenState[lkKey] = !khoLinkOpenState[lkKey]; renderKho(); });
-                grp.appendChild(tg);
-                if (lkOpen) {
-                  refs.forEach(function (ri) {
-                    var rr = document.createElement("div"); rr.className = "kho-link-row";
-                    var wEl = document.createElement("span"); wEl.className = "jp"; wEl.textContent = ri.w; rr.appendChild(wEl);
-                    if (ri.r && ri.r !== ri.w) { var rEl = document.createElement("span"); rEl.className = "kf-meta"; rEl.textContent = "（" + ri.r + "）"; rr.appendChild(rEl); }
-                    var back = document.createElement("button"); back.type = "button"; back.className = "kho-link-back";
-                    back.textContent = "← " + ri.originLesson;
-                    back.title = "Nhảy tới bài gốc " + ri.originCourse + " · " + ri.originLesson + " trong tab Học";
-                    back.addEventListener("click", function () { jumpToLesson(ri.originCourse, ri.originLesson); });
-                    rr.appendChild(back);
-                    var ed = document.createElement("button"); ed.type = "button"; ed.className = "tool-btn"; ed.textContent = "Sửa";
-                    ed.title = "Mở từ chính trong Tra cứu để sửa tại chỗ";
-                    ed.addEventListener("click", function () { openCanonicalInLookup(ri.id); });
-                    rr.appendChild(ed);
-                    grp.appendChild(rr);
-                  });
-                }
-                list.appendChild(grp);
-              }
-            });
-            wrap.appendChild(list);
-          }
-          box.appendChild(wrap);
-        });
-        var sum = $("khoSummary");
-        if (sum) sum.textContent = "Kho hiện có " + totalFiles + " file bài, " + totalWords + " từ. Từ trong Kho tự vào bộ học khi mở trang, không cần bấm nhập.";
-      }
-
       // ---------- ngữ pháp theo bài (tab Học) ----------
       // GRAMMAR_DATA: dữ liệu ngữ pháp riêng (format marugoto-grammar-data),
       // theo khóa/bài, mỗi điểm có công thức, cách dùng, câu mẫu lấy đúng
@@ -7604,17 +7473,17 @@
         var dk = $("deeplKey"); if (dk) dk.value = "";
       }
       // ---------- hash route cho từng tab + lưu trạng thái tab trong phiên (yêu cầu sáng (e), 04/12) ----------
-      // Hash route: hoc -> #/learn, tracuu -> #/lookup, tutao -> #/create, kho -> #/kho.
+      // Hash route: hoc -> #/learn, tracuu -> #/lookup, tutao -> #/create.
       // #/settings: trang Cài đặt (không phải tab — xem openSettings/closeSettings).
-      // #/profile (tab Hồ sơ cũ đã bỏ) và #/data (tab Dữ liệu cũ đã xoá) -> #/learn. Hash rỗng/lạ -> hoc.
+      // #/kho (tab Kho đã gỡ), #/profile (tab Hồ sơ cũ đã bỏ) và #/data (tab Dữ liệu cũ đã xoá) -> #/learn. Hash rỗng/lạ -> hoc.
       // Trạng thái tab CHỈ lưu trong phiên (in-memory, object tabState); tắt/tải lại trang thì mất.
       // Không ghi tabState vào localStorage/IndexedDB (phần cache/lưu qua tải lại là câu hỏi chưa rõ — xem spec §5).
       // Trạng thái Cài đặt + sidebar (không phải tab): settingsOpen/settingsReturnTab/settingsReturnScroll,
       // sidebarMini/sidebarHover — xem khối menu hồ sơ / sidebar ở cuối file.
       var settingsOpen = false, settingsReturnTab = "hoc", settingsReturnScroll = 0;
       var sidebarMini = false, sidebarHover = false;
-      var TAB_HASHES = { hoc: "#/learn", tracuu: "#/lookup", tutao: "#/create", kho: "#/kho" };
-      var HASH_TABS = { "#/learn": "hoc", "#/lookup": "tracuu", "#/create": "tutao", "#/kho": "kho", "#/profile": "hoc", "#/data": "hoc" };
+      var TAB_HASHES = { hoc: "#/learn", tracuu: "#/lookup", tutao: "#/create" };
+      var HASH_TABS = { "#/learn": "hoc", "#/lookup": "tracuu", "#/create": "tutao", "#/profile": "hoc", "#/data": "hoc" };
       var tabState = {};      // key: tên tab, value: trạng thái đã lưu của tab đó (chỉ trong phiên)
       var currentTab = "hoc"; // tab đang hiện (mặc định theo HTML: nút Học active)
       function saveTabState(tab) {
@@ -7628,12 +7497,6 @@
         } else if (tab === "tutao") {
           var bc = $("bulkCourse"); if (bc) st.bulkCourse = bc.value || "";
           var bl = $("bulkLesson"); if (bl) st.bulkLesson = bl.value || "";
-        } else if (tab === "kho") {
-          if (typeof khoOpenState !== "undefined" && khoOpenState) {
-            var copy = {};
-            for (var k in khoOpenState) if (Object.prototype.hasOwnProperty.call(khoOpenState, k)) copy[k] = !!khoOpenState[k];
-            st.khoOpen = copy;
-          }
         }
         // hoc: course/lesson/mode/deck/idx đã nằm trong `state` toàn cục — không lưu trùng, chỉ xác minh không reset.
       }
@@ -7649,11 +7512,6 @@
           var bc = $("bulkCourse"); if (bc && typeof st.bulkCourse === "string" && st.bulkCourse) bc.value = st.bulkCourse;
           if (typeof renderBulkForm === "function") renderBulkForm();
           var bl = $("bulkLesson"); if (bl && typeof st.bulkLesson === "string" && st.bulkLesson) bl.value = st.bulkLesson;
-        } else if (tab === "kho") {
-          if (st.khoOpen && typeof khoOpenState !== "undefined" && khoOpenState) {
-            for (var k in st.khoOpen) if (Object.prototype.hasOwnProperty.call(st.khoOpen, k)) khoOpenState[k] = !!st.khoOpen[k];
-            if (typeof renderKho === "function") renderKho();
-          }
         }
         if (typeof st.scrollY === "number") {
           try { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, st.scrollY); } catch (e) {}
@@ -7664,10 +7522,10 @@
       function applyHashToTab() {
         var h = "";
         try { h = (typeof window !== "undefined" && window.location && window.location.hash) ? window.location.hash : ""; } catch (e) { h = ""; }
-        // #/data (tab Dữ liệu cũ đã xoá) và #/profile (tab Hồ sơ cũ đã bỏ)
+        // #/kho (tab Kho đã gỡ), #/data (tab Dữ liệu cũ đã xoá) và #/profile (tab Hồ sơ cũ đã bỏ)
         // đều chuyển hướng sang #/learn: viết lại URL bằng replaceState
         // (không thêm mục lịch sử), rồi chạy tiếp logic cũ.
-        if (h === "#/data" || h === "#/profile") {
+        if (h === "#/kho" || h === "#/data" || h === "#/profile") {
           try { if (typeof window !== "undefined" && window.history && window.history.replaceState) window.history.replaceState(null, "", "#/learn"); } catch (e) {}
           h = "#/learn";
         }
@@ -7695,7 +7553,7 @@
         saveTabState(prevTab);
         // (Rời Cài đặt thì xoá key đang gõ dở — xem closeSettings;
         // switchTab không đụng tới Cài đặt vì nó không phải tab.)
-        ["hoc", "tracuu", "tutao", "kho"].forEach(function (n) {
+        ["hoc", "tracuu", "tutao"].forEach(function (n) {
           var p = $("panel-" + n); if (p) p.hidden = n !== name;
         });
         var btns = document.querySelectorAll(".tab-btn");
@@ -8899,7 +8757,7 @@
         if (dismissBtn) dismissBtn.addEventListener("click", function () { dataLoadDismiss(); });
       }
       // ---------- init ----------
-      function renderAll() { renderProgress(); renderCheckpoint(); renderCard(); renderList(); renderAddForm(); renderCustomList(); if (typeof renderBulkForm === "function") renderBulkForm(); if (typeof renderKho === "function") renderKho(); updateEmptyState(); if (typeof renderGrammar === "function") renderGrammar(); if (typeof applyBulkFilter === "function") applyBulkFilter(); renderMigrationReport(); }
+      function renderAll() { renderProgress(); renderCheckpoint(); renderCard(); renderList(); renderAddForm(); renderCustomList(); if (typeof renderBulkForm === "function") renderBulkForm(); updateEmptyState(); if (typeof renderGrammar === "function") renderGrammar(); if (typeof applyBulkFilter === "function") applyBulkFilter(); renderMigrationReport(); }
       loadProgress();
       // Tự đồng bộ Kho vào bộ học ngay khi mở trang (chỉ thêm, không
       // xóa, không ghi đè — xem khoAutoSync). Chạy trước buildDeck() /
@@ -9901,7 +9759,7 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-14</div>
+    <div id="appVersion">build 20261205-15</div>
     <!-- Cây cọ nổi bám theo con trỏ — CHỈ hiện khi đang mắc nét (chế độ theo thứ tự nét)
          mà con trỏ đã kéo ra ngoài canvas (spec-brush-cursor.md R3). pointer-events: none
          nên không chặn bất kỳ tương tác nào; JS đặt display + transform, mặc định ẩn. -->
