@@ -148,7 +148,7 @@
 
       /* ---------- controls ---------- */
       .controls { margin-top: 10px; }
-      .controls .label { font-size: 12px; font-weight: 600; color: var(--ink-soft); margin: 0 0 6px; }
+      .card .controls { margin-bottom: 8px; }
       .chips { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
       .chip {
         appearance: none; flex: 0 0 auto;
@@ -223,7 +223,7 @@
       .book-shelf-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
       .book-shelf-empty { font-size: 13px; color: var(--ink-soft); }
       .book-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-      .book { position: relative; width: 64px; height: 86px; flex: 0 0 auto; appearance: none; border: 0; padding: 0; font: inherit; cursor: pointer; background: transparent; perspective: 400px; box-shadow: 0 2px 5px rgba(0,0,0,.28); transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, width .4s cubic-bezier(.22,1,.36,1); }
+      .book { position: relative; width: 64px; height: 86px; flex: 0 0 auto; appearance: none; border: 0; padding: 0; font: inherit; cursor: pointer; background: transparent; border-radius: 6px; perspective: 400px; box-shadow: 0 2px 5px rgba(0,0,0,.28); transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, width .4s cubic-bezier(.22,1,.36,1); }
       .book::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: 6px; background-color: var(--paper); background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.07) 2px 3px); border: 1px solid var(--paper-line); pointer-events: none; }
       .book:not(.open):not(.is-empty):hover, .book:not(.open):not(.is-empty):focus-visible { transform: translateY(-6px); box-shadow: 0 10px 16px rgba(0,0,0,.32); }
       .book:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 3; }
@@ -537,18 +537,7 @@
       .wd-btn { appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 13px; min-height: 34px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
       .wd-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
       .wd-btn.danger { border-color: var(--accent); color: var(--accent); }
-      /* ---------- Tra cứu 2 chế độ + sửa tại chỗ + "Xuất hiện ở" (05/12) ---------- */
-      .lookup-mode-row { display: flex; align-items: center; gap: 8px; margin: 10px 0 8px; }
-      .lookup-mode-label { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
-      .lookup-mode-btn { appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 13px; min-height: 32px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-      .lookup-mode-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-      .lookup-cols.detail { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-      #lookupDetail { position: sticky; top: 76px; }
-      .lookup-empty { color: var(--ink-soft); font-size: 13.5px; border: 1.5px dashed var(--line); border-radius: 12px; padding: 14px; margin: 0; }
-      @media (max-width: 640px) {
-        .lookup-cols.detail { grid-template-columns: minmax(0, 1fr); }
-        #lookupDetail { position: static; }
-      }
+      /* ---------- Tra cứu + sửa tại chỗ + "Xuất hiện ở" (05/12) ---------- */
       .edited-badge { display: inline-block; font-size: 10px; font-weight: 700; line-height: 1; background: var(--half-soft); color: var(--half-ink); border: 1px solid var(--half-line); border-radius: 999px; padding: 2px 6px; margin-left: 6px; vertical-align: middle; font-family: "Be Vietnam Pro", sans-serif; }
       .wd-kicker { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin: 0 0 6px; }
       .wd-edited-banner { margin-top: 8px; border: 1.5px solid var(--half-line); background: var(--half-soft); color: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.5; }
@@ -839,6 +828,8 @@
       .sidebar .sb-tab .sb-label, .sidebar .sb-profile .sb-label { display: block; font-size: 11px; }
       .sidebar .sb-ava { width: 22px; height: 22px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: 0 0 auto; }
       .sidebar .sb-ava[hidden] { display: none; }
+      .sidebar .sb-profile img { width: 22px; height: 22px; border-radius: 999px; object-fit: cover; flex: 0 0 auto; }
+      .sidebar .sb-profile img[hidden] { display: none; }
       #sidebar.locked .sb-tab[data-tab] { opacity: .45; pointer-events: none; }
       .wrap { padding-bottom: 76px; }
       .brand { appearance: none; display: inline-flex; align-items: center; gap: 9px; border: 0; background: transparent; padding: 2px 4px 2px 0; cursor: pointer; font: inherit; text-align: left; flex: 0 0 auto; }
@@ -1013,7 +1004,7 @@
       <button type="button" class="sb-tab tab-btn" data-tab="tracuu" aria-label="Tra cứu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span class="sb-label">Tra cứu</span></button>
       <button type="button" class="sb-tab tab-btn" data-tab="tutao" aria-label="Tự tạo từ"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="sb-label">Tự tạo từ</span></button>
       <button type="button" class="sb-tab tab-btn" data-tab="kho" aria-label="Kho dữ liệu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"/></svg><span class="sb-label">Kho dữ liệu</span></button>
-      <button type="button" class="sb-tab sb-profile" id="profileTabBtn" aria-label="Mở menu tài khoản" aria-haspopup="true" aria-expanded="false"><span class="sb-ava" id="profileTabAvatar" hidden></span><svg id="profileTabIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg><span class="sb-label">Hồ sơ</span></button>
+      <button type="button" class="sb-tab sb-profile" id="profileTabBtn" aria-label="Mở menu tài khoản" aria-haspopup="true" aria-expanded="false"><img id="profileTabPhoto" hidden alt="" referrerpolicy="no-referrer" /><span class="sb-ava" id="profileTabAvatar" hidden></span><svg id="profileTabIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg><span class="sb-label">Hồ sơ</span></button>
     </aside>
     <div class="main-col" id="mainCol">
     <nav class="navbar" id="topNavbar" aria-label="Điều hướng chính">
@@ -1049,9 +1040,6 @@
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.4 3.58v2.97h3.88c2.27-2.09 3.57-5.17 3.57-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-2.97c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.07A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.32A7.2 7.2 0 0 1 4.91 12c0-.81.14-1.59.38-2.32V6.61H1.28a12 12 0 0 0 0 10.78l4.01-3.07z"/><path fill="#EA4335" d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.28 6.61l4.01 3.07C6.23 6.84 8.88 4.73 12 4.73z"/></svg><span>Đăng nhập với Google</span>
             </button>
             <hr class="pm-dd-sep" id="ddSep1" />
-            <button type="button" class="pm-dd-item" id="ddProfileItem" hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg><span>Hồ sơ</span>
-            </button>
             <button type="button" class="pm-dd-item" id="ddSettingsItem">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg><span>Cài đặt</span>
             </button>
@@ -1068,15 +1056,6 @@
       <div class="link-err-banner" id="linkErrBanner" role="alert" hidden></div>
 
       <div class="panel" id="panel-hoc">
-      <section class="controls" aria-label="Cách ra đề">
-        <div class="mode-row">
-          <div class="seg" role="group" aria-label="Cách ra đề">
-            <button type="button" id="modeLook" aria-pressed="true">Nhìn chữ → viết lại</button>
-            <button type="button" id="modeRecall" aria-pressed="false">Nhìn nghĩa → nhớ viết</button>
-          </div>
-        </div>
-      </section>
-
       <section class="progress-box" aria-label="Tiến độ học">
         <h2 class="progress-title">Tiến độ học</h2>
         <div class="progress-line">
@@ -1115,6 +1094,14 @@
           <span class="counter" id="counter">—</span>
           <button type="button" class="help-btn" id="helpBtn" aria-expanded="false" aria-controls="helpPop" title="Hướng dẫn viết theo thứ tự nét" aria-label="Hướng dẫn viết theo thứ tự nét">?</button>
         </div>
+        <section class="controls" aria-label="Cách ra đề">
+          <div class="mode-row">
+            <div class="seg" role="group" aria-label="Cách ra đề">
+              <button type="button" id="modeLook" aria-pressed="true">Nhìn chữ → viết lại</button>
+              <button type="button" id="modeRecall" aria-pressed="false">Nhìn nghĩa → nhớ viết</button>
+            </div>
+          </div>
+        </section>
         <div class="help-pop" id="helpPop" hidden>
           <p><strong>Cách viết theo thứ tự nét:</strong> mỗi chữ một ô 田 chia bốn, các ô giữ nguyên một kích thước — còn chỗ thì xếp thêm ô cùng hàng, hết chỗ thì tự xuống hàng. Chỉ cần <strong>di chuột đúng vào tâm dấu chấm ở đầu nét — không cần bấm chuột</strong> — nét tự mắc vào và bám theo chuột; kéo tới cuối nét là tự hoàn thiện, rồi viết tiếp nét sau liền một mạch cả từ. Trên màn hình cảm ứng thì chạm đúng vào chấm và kéo.</p>
           <p>Kẹt ở một chữ thì bấm <strong>Skip chữ này</strong>: chỉ tô nốt chữ đang viết, không nhảy sang từ khác. Muốn sang từ khác thì bấm <strong>Từ tiếp theo →</strong> ở dưới thẻ.</p>
@@ -1195,16 +1182,8 @@
       <section class="list-section" aria-label="Danh sách toàn bộ từ vựng">
         <h2 id="listTitle">Tra cứu nhanh</h2>
         <p class="sub">Xem nhanh để ôn lại: bấm vào một từ để hiện cách đọc và nghĩa ngay tại chỗ — nút học, sửa, xoá chỉ nằm trong khung chi tiết của từ được chọn, không dàn trên từng từ nữa. Từ đã thuộc có dấu ✓, từ chưa thuộc có dấu ✗, từ thuộc 50-50 có dấu ½, từ tự tạo có dấu ✎.</p>
-        <div class="lookup-mode-row" role="group" aria-label="Chế độ tra cứu">
-          <span class="lookup-mode-label">Chế độ xem:</span>
-          <button type="button" class="lookup-mode-btn" id="lookupModeListBtn" aria-pressed="false">Danh sách</button>
-          <button type="button" class="lookup-mode-btn" id="lookupModeDetailBtn" aria-pressed="true">Chi tiết</button>
-        </div>
         <input type="search" class="search-box" id="searchBox" placeholder="Tìm từ… gõ chữ, cách đọc, romaji hoặc nghĩa tiếng Việt" autocomplete="off" />
-        <div class="lookup-cols" id="lookupCols">
-          <div id="wordList"></div>
-          <div id="lookupDetail" hidden></div>
-        </div>
+        <div id="wordList"></div>
       </section>
       </div>
 
@@ -2305,22 +2284,6 @@
       var LS_TR_DEEPL = "marugoto-key-deepl";
       var LS_AUTO_TR = "marugoto-auto-translate";
       var LS_SIDEBAR_MINI = "marugoto-sidebar-mini";
-      var LS_LOOKUP_MODE = "marugoto-lookup-mode";
-      // Chế độ tra cứu (05/12): "detail" (2 cột, mặc định) | "list" (1 cột kiểu cũ). Lưu bền như lựa chọn
-      // nhà cung cấp Dịch — lần sau mở trang thì mở đúng chế độ đã chọn (kể cả sau khi tải lại trang).
-      function lookupMode() { var m = lsGet(LS_LOOKUP_MODE); return m === "list" ? "list" : "detail"; }
-      function updateLookupModeButtons() {
-        var mode = lookupMode();
-        var lb = $("lookupModeListBtn"), db = $("lookupModeDetailBtn");
-        if (lb) { lb.className = "lookup-mode-btn" + (mode === "list" ? " active" : ""); lb.setAttribute("aria-pressed", mode === "list" ? "true" : "false"); }
-        if (db) { db.className = "lookup-mode-btn" + (mode === "detail" ? " active" : ""); db.setAttribute("aria-pressed", mode === "detail" ? "true" : "false"); }
-      }
-      function setLookupMode(m) {
-        if (m !== "list" && m !== "detail") m = "detail";
-        lsSet(LS_LOOKUP_MODE, m);
-        updateLookupModeButtons();
-        if (typeof renderList === "function") renderList();
-      }
       function lsGet(k) { try { return window.localStorage.getItem(k) || ""; } catch (e) { return ""; } }
       function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
       function translateProvider() { var p = lsGet(LS_TR_PROVIDER); return (p === "gemini" || p === "deepl" || p === "mymemory") ? p : "google"; }
@@ -4275,39 +4238,6 @@
           return byOcc[it.id + "\u0001" + it.course + "\u0001" + it.sec + "\u0001" + (it.ref ? "1" : "0")] || byId[it.id] || it;
         });
       }
-      // Panel chi tiết ở chế độ "Chi tiết" (2 cột): danh sách bên trái +
-      // panel chi tiết bên phải, cùng hiện. Chưa chọn từ nào thì hiện
-      // trạng thái trống (không tự mở từ đầu tiên).
-      function renderLookupDetail() {
-        var pane = $("lookupDetail"); if (!pane) return;
-        var cols = $("lookupCols");
-        var mode = lookupMode();
-        if (cols) cols.className = "lookup-cols" + (mode === "detail" ? " detail" : "");
-        pane.hidden = (mode !== "detail");
-        if (mode !== "detail") { pane.innerHTML = ""; return; }
-        pane.innerHTML = "";
-        // M1 (pane path, DETAIL mode): khi đang chọn 1 lần xuất hiện liên
-        // kết (listSelOcc = "khóa/bài"), lấy đúng item ref từ byOcc trước
-        // (khóa byOcc: id + course + lesson + "1") để buildWordDetail nhận
-        // được x.ref và nút "✕ Xoá" bị ẩn; không có thì rơi lại byId.
-        var item = null;
-        if (listSelId) {
-          if (listSelOcc) {
-            var pp = listSelOcc.split("/");
-            item = byOcc[listSelId + "\u0001" + pp[0] + "\u0001" + pp.slice(1).join("/") + "\u0001" + "1"];
-          }
-          if (!item) item = byId[listSelId];
-        }
-        if (!item) {
-          var p = document.createElement("p"); p.className = "lookup-empty";
-          p.textContent = "Chưa chọn từ nào — bấm một từ trong danh sách để xem chi tiết.";
-          pane.appendChild(p);
-          return;
-        }
-        var det = buildWordDetail(item);
-        pane.appendChild(det);
-        focusDetailEditFirst(det);
-      }
       // Focus ô đầu của form sửa (vừa bấm "Sửa") + chọn hết chữ trong ô —
       // chỉ chạy 1 lần lúc vừa mở form, không cướp focus ở lần vẽ lại sau.
       function focusDetailEditFirst(d) {
@@ -4623,7 +4553,7 @@
         b.setAttribute("aria-expanded", isSel ? "true" : "false");
         b.addEventListener("click", function () { selectListWord(isSel ? null : x.id, x.id, isSel ? null : occKey); });
         box.appendChild(b);
-        if (isSel && lookupMode() !== "detail") { var det = buildWordDetail(x); box.appendChild(det); focusDetailEditFirst(det); }
+        if (isSel) { var det = buildWordDetail(x); box.appendChild(det); focusDetailEditFirst(det); }
       }
       function renderList() {
         var q = $("searchBox").value.trim().toLowerCase();
@@ -4675,10 +4605,7 @@
             : "Không tìm thấy từ nào khớp. Thử gõ cách đọc (hiragana) hoặc một phần của nghĩa tiếng Việt.";
           listEl.appendChild(p);
         }
-        // Chế độ "Chi tiết": panel chi tiết nằm ở cột phải (renderLookupDetail);
-        // chế độ "Danh sách": chi tiết inline ngay dưới chip (xem trên).
-        renderLookupDetail();
-        updateLookupModeButtons();
+        // Chi tiết inline ngay dưới chip (xem trên).
       }
 
       function jumpTo(id) {
@@ -7958,7 +7885,7 @@
         var pBtn = $("profileBtn"), pInit = $("profileInitial"), pIcon = $("profileIcon");
         var pAva = $("profileAvatar"), pMenuAva = $("profileMenuAvatar"), sAva = $("settingsAvatar");
         var ddInit = $("ddInitial"), ddIcon = $("ddIcon");
-        var tabAva = $("profileTabAvatar"), tabIcon = $("profileTabIcon");
+        var tabAva = $("profileTabAvatar"), tabIcon = $("profileTabIcon"), tabPhoto = $("profileTabPhoto");
         if (pBtn) {
           pBtn.hidden = false;
           if (signed) {
@@ -7984,8 +7911,14 @@
             if (pIcon) pIcon.style.display = (!pic && !label) ? "" : "none";
             if (ddInit) { ddInit.textContent = label ? label.charAt(0).toUpperCase() : ""; ddInit.hidden = !!pic || !label; }
             if (ddIcon) ddIcon.hidden = !!pic || !!label;
-            if (tabAva) { tabAva.textContent = label ? label.charAt(0).toUpperCase() : ""; tabAva.hidden = !label; }
-            if (tabIcon) tabIcon.style.display = label ? "none" : "";
+            if (tabPhoto) {
+              if (pic && tabPhoto.getAttribute("src") !== pic) tabPhoto.src = pic;
+              tabPhoto.hidden = !pic;
+              // Ảnh lỗi (hết hạn / bị chặn) thì tự rơi xuống chữ cái đầu.
+              tabPhoto.onerror = function () { driveState.picture = ""; renderDriveUI(); };
+            }
+            if (tabAva) { tabAva.textContent = label ? label.charAt(0).toUpperCase() : ""; tabAva.hidden = !!pic || !label; }
+            if (tabIcon) tabIcon.style.display = (!pic && !label) ? "" : "none";
             pBtn.title = label ? ("Tài khoản: " + label + " — bấm để mở menu tài khoản") : "Tài khoản & đồng bộ";
           } else {
             if (pAva) { pAva.hidden = true; pAva.removeAttribute("src"); }
@@ -7996,12 +7929,13 @@
             if (ddInit) ddInit.hidden = true;
             if (ddIcon) ddIcon.hidden = false;
             if (tabAva) tabAva.hidden = true;
+            if (tabPhoto) { tabPhoto.hidden = true; tabPhoto.removeAttribute("src"); }
             if (tabIcon) tabIcon.style.display = "";
             pBtn.title = "Tài khoản — bấm để mở menu tài khoản (đăng nhập, chọn provider dịch, nhập key)";
           }
         }
         // L1: menu hồ sơ đang mở thì làm tươi luôn các dòng trong menu
-        // (tên/email, hết hạn, khối sync, mục Hồ sơ, đường kẻ) để trạng
+        // (tên/email, hết hạn, khối sync, đường kẻ) để trạng
         // thái đổi giữa chừng (vd. làm mới token thầm lặng thất bại)
         // hiện ngay mà không cần đóng/mở lại menu. renderProfileMenu
         // giữ dòng trạng thái đồng bộ đang chạy (ddSyncMsg) nên không
@@ -8628,10 +8562,6 @@
       // Kho rồi vẽ lại (xem loadBundledData).
       wireDataLoadButtons();
       loadBundledData();
-      // Nút chuyển 2 chế độ Tra cứu (05/12): "Danh sách" | "Chi tiết" (mặc định).
-      var lmlBtn = $("lookupModeListBtn"); if (lmlBtn) lmlBtn.onclick = function () { setLookupMode("list"); };
-      var lmdBtn = $("lookupModeDetailBtn"); if (lmdBtn) lmdBtn.onclick = function () { setLookupMode("detail"); };
-      updateLookupModeButtons();
       $("modeLook").setAttribute("aria-pressed", state.mode === "look" ? "true" : "false");
       $("modeRecall").setAttribute("aria-pressed", state.mode === "recall" ? "true" : "false");
       if (restoredWriteMode) setWriteMode(restoredWriteMode, true);
@@ -8792,7 +8722,7 @@
       // ---------- menu hồ sơ: dropdown desktop / drawer trái mobile + trang Cài đặt + sidebar ----------
       // Menu hồ sơ (R1–R4): nút profile tròn ở navbar mở menu; chưa đăng
       // nhập thì menu có Đăng nhập + Cài đặt; đã đăng nhập thì có avatar/
-      // tên/email + Đồng bộ ngay + Hồ sơ + Cài đặt + Đăng xuất; mọi mục
+      // tên/email + Đồng bộ ngay + Cài đặt + Đăng xuất; mọi mục
       // đều có icon. Nội dung menu đọc driveState lúc MỞ (không cache).
       // Mobile (<=640px): cùng một menu, dời sang <body> và trượt vào
       // từ trái như drawer, có scrim; Đồng bộ ngay không đóng menu.
@@ -8810,7 +8740,6 @@
         if (subEl) subEl.textContent = signed ? (driveState.email || "Đã đăng nhập Google") : (pending ? "Bấm Đăng nhập để tiếp tục" : "Đăng nhập để đồng bộ tiến độ học lên Google Drive.");
         var ex = $("ddExpired"); if (ex) ex.hidden = !pending;
         var sb = $("ddSyncBox"); if (sb) sb.hidden = !signed;
-        var pi = $("ddProfileItem"); if (pi) pi.hidden = !signed;
         var s2 = $("ddSep2"); if (s2) s2.hidden = !signed;
         // Trạng thái đồng bộ ngắn trong menu: dòng cố định khi đã đăng
         // nhập (trạng thái chi tiết nằm ở Cài đặt → Tài khoản).
@@ -8975,8 +8904,6 @@
         if (settingsOpen) closeSettings(true); // bấm tab khi đang ở Cài đặt thì thoát Cài đặt trước (theo mock)
         toggleProfileMenu();
       };
-      var ddProfileEl = $("ddProfileItem");
-      if (ddProfileEl) ddProfileEl.onclick = function () { openSettings("account", true); };
       var ddSettingsEl = $("ddSettingsItem");
       if (ddSettingsEl) ddSettingsEl.onclick = function () { openSettings(null, true); };
       var settingsBackBtnEl = $("settingsBackBtn");
@@ -9616,7 +9543,7 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-11</div>
+    <div id="appVersion">build 20261205-12</div>
     <!-- Cây cọ nổi bám theo con trỏ — CHỈ hiện khi đang mắc nét (chế độ theo thứ tự nét)
          mà con trỏ đã kéo ra ngoài canvas (spec-brush-cursor.md R3). pointer-events: none
          nên không chặn bất kỳ tương tác nào; JS đặt display + transform, mặc định ẩn. -->
