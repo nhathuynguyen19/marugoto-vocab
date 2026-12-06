@@ -6494,12 +6494,43 @@
         store.courses.forEach(function (c) { l += c.lessons.length; (c.lessons || []).forEach(function (x) { w += x.words.length; }); });
         return { courses: store.courses.length, lessons: l, words: w };
       }
+      // -16 (06/12): file xuất CHỈ chứa từ người dùng tự tạo
+      // (custom === true — cờ này cả hai đường thêm từ đều đặt: thêm
+      // đơn ở saveAddWord, thêm theo bài ở saveBulkRow; riêng `source`
+      // thì KHÔNG dùng làm dấu vì form thêm đơn cho chọn cả
+      // tu-vung-chinh / bai-tap / bai-hoc / kanji). Từ Kho
+      // (custom !== true) không có trong file — lấy lại từ dữ liệu
+      // server khi nhập. Progress map thì xuất TOÀN BỘ (kể cả tiến độ
+      // từ Kho): key chỉ là id UUID, không chứa chữ/nghĩa từ Kho nên
+      // không lộ từ Kho.
+      function customCoursesOnly() {
+        var out = [];
+        (store.courses || []).forEach(function (c) {
+          var nc = { code: c.code, courseId: (c.courseId || ""), name: (c.name || c.code), lessons: [] };
+          (c.lessons || []).forEach(function (l) {
+            var words = (l.words || []).filter(function (w) { return !!(w && w.custom); });
+            if (!words.length) return;
+            nc.lessons.push({ name: l.name, words: words });
+          });
+          if (nc.lessons.length) out.push(nc);
+        });
+        return out;
+      }
+      function countCustomWords() {
+        var n = 0;
+        (store.courses || []).forEach(function (c) {
+          (c.lessons || []).forEach(function (l) {
+            (l.words || []).forEach(function (w) { if (w && w.custom) n++; });
+          });
+        });
+        return n;
+      }
       function exportObject(withProgress) {
         syncProgressToStore();
         var prog = (withProgress === false)
           ? { marks: {}, srs: {}, positions: {}, current: null, checkpoints: {}, updatedAt: 0 }
           : store.progress;
-        return { format: "marugoto-vocab-data", version: 1, idVersion: (typeof store.idVersion === "number" ? store.idVersion : 2), exportedAt: new Date().toISOString(), note: (store.note || ""), courses: store.courses, progress: prog, customSeq: store.customSeq };
+        return { format: "marugoto-vocab-data", version: 1, idVersion: (typeof store.idVersion === "number" ? store.idVersion : 2), exportedAt: new Date().toISOString(), note: (store.note || ""), courses: customCoursesOnly(), progress: prog, customSeq: store.customSeq };
       }
       function exportJsonText(withProgress) { return JSON.stringify(exportObject(withProgress), null, 2); }
       function onDownloadDataNoProgressClick() {
@@ -6509,7 +6540,7 @@
         var text = exportJsonText(false);
         showExportText(text);
         downloadBlob(text, fn, "application/json;charset=utf-8");
-        setExportStatus("<b>Đã xuất dữ liệu — không kèm tiến độ</b>: " + countStats().words + " từ, không có mức đã thuộc / 50-50 / chưa thuộc, không có vị trí học. File <b>" + fn + "</b> đang được tải xuống; <b>nếu không thấy file</b>, bấm “Sao chép (không tiến độ)” hoặc sao chép nội dung trong ô phía dưới rồi dán vào một file .json.", false);
+        setExportStatus("<b>Đã xuất dữ liệu — không kèm tiến độ</b>: " + countCustomWords() + " từ tự tạo, không có mức đã thuộc / 50-50 / chưa thuộc, không có vị trí học. File <b>" + fn + "</b> đang được tải xuống; <b>nếu không thấy file</b>, bấm “Sao chép (không tiến độ)” hoặc sao chép nội dung trong ô phía dưới rồi dán vào một file .json.", false);
       }
       function doImportJsonText(text) {
         var obj = null;
@@ -6524,11 +6555,22 @@
         }
         // NHẬP GỘP KHÔNG GHI ĐÈ — cùng quy tắc với Kho dữ liệu: chỉ
         // thêm từ CHƯA có trong trang. Từ trùng mã từ, hoặc trùng cả
-        // chữ + cách đọc + nghĩa, thì bỏ qua; từ đã có và tiến độ của
-        // chúng tuyệt đối không bị đụng tới. Tiến độ đi kèm trong file
-        // chỉ áp cho đúng các từ vừa được thêm mới (từ chưa từng có
-        // trong trang nên không ghi đè lên tiến độ của ai cả).
+        // chữ + cách đọc + nghĩa, thì bỏ qua; từ đã có thì giữ nguyên
+        // từ và không ghi đè tiến độ đã có. Tiến độ đi kèm trong file
+        // áp cho từ vừa được thêm mới, VÀ gộp thêm cho từ đã có mà
+        // chưa có tiến độ (kể cả từ Kho — xem vòng gộp H1 bên dưới;
+        // tiến độ của từ chưa có trong trang thì chưa gộp được và được
+        // báo rõ trong câu trạng thái).
         syncProgressToStore();
+        // H1 (fix review -16): chụp lại marks/srs THÔ trước khi
+        // normalizeStore() — hàm đó gọi ensureStableIds(), và
+        // ensureStableIds XÓA marks/srs của id không có trong
+        // courses của file (orphanProgress). File xuất mới chỉ chứa
+        // từ tự tạo nên toàn bộ marks Kho bị xóa trước khi tới vòng
+        // gộp bên dưới. Chụp nông (Object.assign) vì normalizeStore
+        // sửa thẳng object tiến độ gốc (gán theo tham chiếu).
+        var rawMarks = Object.assign({}, ((obj.progress && obj.progress.marks) || {}));
+        var rawSrs = Object.assign({}, ((obj.progress && obj.progress.srs) || {}));
         var incoming = normalizeStore(obj);
         var inDedup = dedupDropped;
         if (!store.progress.marks) store.progress.marks = {};
@@ -6536,10 +6578,26 @@
         var keys = khoExistingKeys();
         var inMarks = (incoming.progress && incoming.progress.marks) || {};
         var inSrs = (incoming.progress && incoming.progress.srs) || {};
-        var added = 0, skipped = 0, addedWithProgress = 0;
+        // Gộp lại marks/srs thô mà normalize đã xóa: chỉ lấy id UUID
+        // ổn định (isStableId) — id vị trí v1 cũ đã được ensureStableIds
+        // đổi sang UUID mới trong bản normalize nên không lấy lại (tránh
+        // đếm trùng tiến độ đã chuyển). Bản normalize thắng khi trùng
+        // (giữ nguyên chuyển tiến độ của từ trùng trong file).
+        Object.keys(rawMarks).forEach(function (id) {
+          if (inMarks[id] === undefined && isStableId(id)) inMarks[id] = rawMarks[id];
+        });
+        Object.keys(rawSrs).forEach(function (id) {
+          if (inSrs[id] === undefined && isStableId(id)) inSrs[id] = rawSrs[id];
+        });
+        var added = 0, skipped = 0, skippedKho = 0, addedWithProgress = 0, addedIds = {};
         incoming.courses.forEach(function (c) {
           (c.lessons || []).forEach(function (l) {
             (l.words || []).forEach(function (w) {
+              // -16 (06/12): từ Kho trong file (custom !== true) thì BỎ
+              // QUA — từ Kho lấy từ dữ liệu server, không nhập từ file
+              // nữa (file xuất mới cũng không còn chứa từ Kho). Chỉ
+              // nhập từ người dùng tự tạo (custom === true).
+              if (!w.custom) { skippedKho++; return; }
               if (!khoWordMissing(w, keys)) { skipped++; return; }
               var tc = courseOf(c.code);
               if (!tc) { tc = { code: c.code, courseId: c.courseId || "", name: c.name || c.code, lessons: [] }; store.courses.push(tc); }
@@ -6548,6 +6606,7 @@
               if (!tl) { tl = { name: l.name, words: [] }; tc.lessons.push(tl); }
               tl.words.push({ id: w.id, legacyId: (typeof w.legacyId === "number" ? w.legacyId : null), word: w.word, reading: (typeof w.reading === "string" ? w.reading : ""), meaning: (typeof w.meaning === "string" ? w.meaning : ""), custom: !!w.custom, source: (VALID_SOURCES.indexOf(w.source) >= 0) ? w.source : "tu-vung-chinh" });
               keys.byIdSet[w.id] = true;
+              addedIds[w.id] = true;
               keys.dupSet[w.word + "\u0001" + (w.reading || "") + "\u0001" + (w.meaning || "")] = true;
               added++;
               var mk = inMarks[w.id];
@@ -6563,6 +6622,36 @@
         });
         if (typeof incoming.customSeq === "number" && incoming.customSeq > (store.customSeq || 0)) store.customSeq = incoming.customSeq;
         rebuildAll();
+        // H1 (fix review -16): gộp tiến độ trong file cho các từ ĐÃ
+        // CÓ trong trang (kể cả từ Kho — từ Kho bị skip ở vòng lặp
+        // trên vì lấy từ dữ liệu server, nhưng TIẾN ĐỘ của chúng
+        // trong file vẫn phải được gộp, nếu không máy mới nhập file
+        // xong toàn bộ từ Kho hiện chưa đánh dấu). Chỉ gộp khi từ
+        // chưa có tiến độ (không ghi đè — cùng luật vòng lặp trên).
+        // Đặt SAU rebuildAll() (byId mới tươi) và TRƯỚC
+        // applyProgressToState() để tiến độ gộp chảy vào state rồi
+        // mới tới saveProgress() (saveProgress gọi
+        // syncProgressToStore, chỉ giữ marks của id có trong byId).
+        // Tiến độ của id CHƯA có trong trang (từ Kho chưa về qua
+        // khoAutoSync — nhập khi mất mạng / ngay sau tải trang) thì
+        // KHÔNG gộp được: syncProgressToStore sẽ xóa marks của id lạ
+        // ngay trong lần lưu này, nên giữ lại cũng vô ích; câu trạng
+        // thái bên dưới báo rõ số lượng này để nhập lại sau khi dữ
+        // liệu Kho đã về.
+        var mergedKho = 0, mergedCustom = 0, keptMarks = 0, droppedMarks = 0;
+        Object.keys(inMarks).forEach(function (id) {
+          if (addedIds[id]) return;
+          var lv = inMarks[id];
+          if (lv !== "known" && lv !== "half" && lv !== "unknown") return;
+          var it = byId[id];
+          if (!it) { droppedMarks++; return; }
+          var cur = store.progress.marks[id];
+          if (cur === "known" || cur === "half" || cur === "unknown") { keptMarks++; return; }
+          store.progress.marks[id] = lv;
+          var se = inSrs[id];
+          if (se && typeof se === "object" && !store.progress.srs[id]) store.progress.srs[id] = se;
+          if (it.custom) mergedCustom++; else mergedKho++;
+        });
         applyProgressToState();
         state.reviewOnly = false;
         buildDeck();
@@ -6576,12 +6665,22 @@
         var srcCounts = {};
         ALL.forEach(function (x) { srcCounts[x.source] = (srcCounts[x.source] || 0) + 1; });
         var srcTxt = Object.keys(srcCounts).map(function (k) { return sourceLabel(k) + " " + srcCounts[k]; }).join(" · ") || "—";
+        // Cau tien do phai noi dung su that (fix review -16): khong
+        // dung lai cau cu "Tien do cua cac tu da co giu nguyen
+        // khong doi" khi co tien do duoc gop them hoac bi bo.
+        var progParts = [];
+        if (mergedKho > 0 || mergedCustom > 0) progParts.push("đã gộp lại " + (mergedKho + mergedCustom) + " tiến độ từ file cho các từ đã có trong trang" + (mergedKho > 0 ? " (trong đó " + mergedKho + " từ Kho)" : ""));
+        if (addedWithProgress > 0) progParts.push(addedWithProgress + " từ mới thêm mang theo tiến độ từ file");
+        if (keptMarks > 0) progParts.push(keptMarks + " tiến độ trong file đã có sẵn trong trang nên giữ nguyên, không ghi đè");
+        if (droppedMarks > 0) progParts.push(droppedMarks + " tiến độ trong file chưa gộp được vì chưa thấy từ tương ứng trong trang (thường là từ Kho chưa tải về — mở lại trang có mạng rồi nhập lại file để gộp nốt)");
+        var progJoined = progParts.join("; ");
+        var progTxt = progParts.length ? (progJoined.charAt(0).toUpperCase() + progJoined.slice(1)) : "Tiến độ trong trang giữ nguyên";
         var lead = (added > 0)
-          ? "<b>Đã nhập gộp dữ liệu: thêm mới " + added + " từ</b>" + (skipped ? ", bỏ qua " + skipped + " từ đã có sẵn (không ghi đè)" : "")
-          : "<b>Dữ liệu trong file đã có đủ trong trang</b> — " + skipped + " từ đều đã có sẵn, không thêm gì mới và không ghi đè gì";
+          ? "<b>Đã nhập gộp dữ liệu: thêm mới " + added + " từ</b>" + (skipped ? ", bỏ qua " + skipped + " từ đã có sẵn (không ghi đè)" : "") + (skippedKho ? ", bỏ qua " + skippedKho + " từ Kho trong file (lấy từ dữ liệu server, không nhập từ file)" : "")
+          : "<b>Dữ liệu trong file đã có đủ trong trang</b> — " + skipped + " từ đều đã có sẵn, không thêm từ mới nào, không ghi đè từ nào" + (skippedKho ? " (bỏ qua " + skippedKho + " từ Kho trong file)" : "");
         setImportStatus(lead + ". Trang hiện có " + st.words + " từ, " + st.lessons + " bài, " + st.courses + " khóa (" + esc(per) + "). Nguồn: " + esc(srcTxt) + "." +
           (inDedup > 0 ? " Đã loại " + inDedup + " từ lặp giống hệt ngay trong file (giữ lần xuất hiện đầu tiên)." : "") +
-          " Tiến độ của các từ đã có giữ nguyên không đổi" + (addedWithProgress ? "; " + addedWithProgress + " từ mới thêm mang theo tiến độ từ file" : "") + ". Tổng tiến độ hiện tại: " +
+          " " + progTxt + ". Tổng tiến độ hiện tại: " +
           countObj(state.known) + " từ đã thuộc, " + countObj(state.half) + " từ thuộc 50-50, " + countObj(state.unknown) + " từ chưa thuộc." +
           (state.course && current() ? " Đang ở " + esc(state.course) + " / " + esc(state.lesson) + ", từ <span class=\"jp\">" + esc(current().w) + "</span>." : ""), false);
         return true;
@@ -6629,12 +6728,12 @@
       function onCopyDataClick() {
         var text = exportJsonText();
         showExportText(text);
-        copyTextToClipboard(text, "<b>Đã sao chép dữ liệu</b> — " + countStats().words + " từ, kèm tiến độ và vị trí học. Dán nội dung đã chép vào một file .json, hoặc dán thẳng vào ô “Dán JSON để nhập” ở Cài đặt → Dữ liệu của trang đích để nhập lại ngay.");
+        copyTextToClipboard(text, "<b>Đã sao chép dữ liệu</b> — " + countCustomWords() + " từ tự tạo, kèm tiến độ và vị trí học. Dán nội dung đã chép vào một file .json, hoặc dán thẳng vào ô “Dán JSON để nhập” ở Cài đặt → Dữ liệu của trang đích để nhập lại ngay.");
       }
       function onCopyDataNoProgressClick() {
         var text = exportJsonText(false);
         showExportText(text);
-        copyTextToClipboard(text, "<b>Đã sao chép dữ liệu — không kèm tiến độ</b> — " + countStats().words + " từ, chỉ có từ vựng thuần. Dán nội dung đã chép vào một file .json để dùng / nhập lại.");
+        copyTextToClipboard(text, "<b>Đã sao chép dữ liệu — không kèm tiến độ</b> — " + countCustomWords() + " từ tự tạo, chỉ có từ vựng thuần. Dán nội dung đã chép vào một file .json để dùng / nhập lại.");
       }
       function downloadBlob(text, filename, mime) {
         // Cố tải file xuống bằng blob URL; nếu môi trường nhúng chặn
@@ -6657,7 +6756,7 @@
         var text = exportJsonText();
         showExportText(text);
         downloadBlob(text, fn, "application/json;charset=utf-8");
-        setExportStatus("<b>Đã xuất dữ liệu</b> — " + countStats().words + " từ, kèm tiến độ và vị trí học. File <b>" + fn + "</b> đang được tải xuống; <b>nếu không thấy file</b>, bấm “Sao chép dữ liệu (kèm tiến độ)” hoặc sao chép nội dung trong ô phía dưới rồi dán vào một file .json.", false);
+        setExportStatus("<b>Đã xuất dữ liệu</b> — " + countCustomWords() + " từ tự tạo, kèm tiến độ và vị trí học. File <b>" + fn + "</b> đang được tải xuống; <b>nếu không thấy file</b>, bấm “Sao chép dữ liệu (kèm tiến độ)” hoặc sao chép nội dung trong ô phía dưới rồi dán vào một file .json.", false);
       }
       // ---------- kiểm tra chữ Nhật cho từ tự thêm ----------
       // Ô chữ và ô cách đọc trước đây gõ gì cũng lưu: gõ nghĩa tiếng
@@ -7810,11 +7909,12 @@
         }
         armSilentRefreshTimer();
       }
-      // Thử lại lỗi thoáng qua (đổi refresh token / GIS thầm lặng): tối
-      // đa 3 lần thử lại, cách nhau 5s / 15s / 30s (tức tối đa 4 lần gọi
-      // tất cả). kind = "refresh" hoặc "gis". Hết lượt thì hiện câu hết
-      // hạn có lý do; còn token thì chỉ ghi log (token vẫn dùng được
-      // tới khi hết hạn, lần 401 sau sẽ đặt sessionPending).
+      // Thử lại lỗi thoáng qua khi đổi refresh token bằng POST: tối đa
+      // 3 lần thử lại, cách nhau 5s / 15s / 30s (tức tối đa 4 lần gọi
+      // tất cả). kind = "refresh" (đường GIS thầm lặng đã bỏ ở -16).
+      // Hết lượt thì hiện câu hết hạn có lý do; còn token thì chỉ ghi
+      // log (token vẫn dùng được tới khi hết hạn, lần 401 sau sẽ đặt
+      // sessionPending).
       function scheduleAuthRetry(kind, reason) {
         if (driveState.authRetryCount >= 3) {
           driveState.authRetryCount = 0;
@@ -7841,13 +7941,14 @@
         }, delay);
       }
       function issueAuthAttempt(kind) {
-        if (kind === "refresh") {
-          if (!driveState.refreshToken) return;
-          if (driveState.token && driveState.tokenExp - Date.now() > 5 * 60 * 1000) return; // đã có token mới rồi
-          issueRefreshAttempt();
-        } else {
-          issueGisSilentAttempt();
-        }
+        // -16 (06/12): chỉ còn đường refresh (POST, không mở tab).
+        // Đường GIS thầm lặng đã bỏ hẳn: requestAccessToken tự chạy
+        // vẫn mở tab accounts.google.com dù prompt="none" (xác minh
+        // live 06/12) — nên mọi lần thử lại "gis" đều là no-op.
+        if (kind !== "refresh") return;
+        if (!driveState.refreshToken) return;
+        if (driveState.token && driveState.tokenExp - Date.now() > 5 * 60 * 1000) return; // đã có token mới rồi
+        issueRefreshAttempt();
       }
       function issueRefreshAttempt() {
         var rt = driveState.refreshToken;
@@ -7868,15 +7969,6 @@
           }
           scheduleAuthRetry("refresh", code);
         });
-      }
-      function issueGisSilentAttempt() {
-        if (driveState.token && driveState.tokenExp - Date.now() > 5 * 60 * 1000) return; // đã có token mới (đường refresh) — khỏi thử GIS
-        if (!driveState.token && !driveState.sessionPending) return;
-        var tc = ensureTokenClient();
-        if (!tc) { scheduleAuthRetry("gis", "gis_chua_tai"); return; }
-        driveState.silentRefreshPending = true;
-        try { tc.requestAccessToken({ prompt: "none" }); }
-        catch (e) { driveState.silentRefreshPending = false; scheduleAuthRetry("gis", "requestAccessToken: " + String((e && e.message) || e)); }
       }
       // Xử lý khi Google redirect về sau đăng nhập PKCE (?code= / ?error=).
       // Chạy ngay lúc boot (trước quyết định đồng bộ của load handler);
@@ -8097,9 +8189,10 @@
               if (driveState.authRetryTimer) { clearTimeout(driveState.authRetryTimer); driveState.authRetryTimer = null; }
               armSilentRefreshTimer();
             } else if (driveState.silentRefreshPending) {
-              // Làm mới thầm lặng thất bại (PKCE/R2 06/12): lỗi dứt khoát
-              // thì dọn phiên ngay; lỗi thoáng qua thì thử lại tối đa
-              // 3 lần — không còn nuốt lỗi im như trước (§1.3).
+              // Làm mới thầm lặng thất bại (PKCE/R2 06/12, sửa -16):
+              // lỗi dứt khoát thì dọn phiên ngay; lỗi thoáng qua thì
+              // chỉ hiện câu hết hạn, KHÔNG thử lại GIS tự động nữa
+              // (thử lại sẽ mở tab Google).
               // (Bẫy §3.4 spec: không có nhánh này thì nhánh cuối bên
               // dưới sẽ hiện câu "Đăng nhập chưa hoàn tất…" dù chưa có
               // gì hỏng, vì sessionPending đang false.)
@@ -8111,7 +8204,13 @@
                 renderDriveUI();
                 setDriveStatus("Phiên đăng nhập Google đã hết hiệu lực — bấm <b>Đăng nhập</b> để đăng nhập lại.", true);
               } else {
-                scheduleAuthRetry("gis", String((resp && resp.error) || "silent_refresh_failed"));
+                // -16: không thử lại GIS tự động nữa (mở tab) — chỉ
+                // hiện câu hết hạn; đường refresh POST (nếu đang chạy)
+                // tự xử lý riêng. Nhánh này chỉ tới được khi cửa sổ
+                // đăng nhập tay đóng/lỗi trong lúc một lần đổi refresh
+                // đang chạy (đường GIS thầm lặng đã bỏ).
+                renderDriveUI();
+                setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm <b>Đăng nhập</b> để khôi phục.", true);
               }
               return;
             } else if (driveState.sessionPending) {
@@ -8136,8 +8235,10 @@
           },
           error_callback: function (err) {
             if (driveState.silentRefreshPending) {
-              // Làm mới thầm lặng thất bại (PKCE/R2 06/12): lỗi dứt khoát
-              // thì dọn phiên ngay; lỗi thoáng qua thì thử lại tối đa 3 lần.
+              // Làm mới thầm lặng thất bại (PKCE/R2 06/12, sửa -16):
+              // lỗi dứt khoát thì dọn phiên ngay; lỗi thoáng qua thì
+              // chỉ hiện câu hết hạn, KHÔNG thử lại GIS tự động nữa
+              // (thử lại sẽ mở tab Google).
               driveState.silentRefreshPending = false;
               if (isDefinitiveAuthError(err)) {
                 driveState.sessionPending = false;
@@ -8146,7 +8247,13 @@
                 renderDriveUI();
                 setDriveStatus("Phiên đăng nhập Google đã hết hiệu lực — bấm <b>Đăng nhập</b> để đăng nhập lại.", true);
               } else {
-                scheduleAuthRetry("gis", String((err && (err.type || err.message)) || "gis_error"));
+                // -16: không thử lại GIS tự động nữa (mở tab) — chỉ
+                // hiện câu hết hạn; đường refresh POST (nếu đang chạy)
+                // tự xử lý riêng. Nhánh này chỉ tới được khi cửa sổ
+                // đăng nhập tay đóng/lỗi trong lúc một lần đổi refresh
+                // đang chạy (đường GIS thầm lặng đã bỏ).
+                renderDriveUI();
+                setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm <b>Đăng nhập</b> để khôi phục.", true);
               }
               return;
             }
@@ -8222,15 +8329,19 @@
         catch (e) { setDriveStatus("Không mở được cửa sổ đăng nhập Google — kiểm tra mạng rồi thử lại.", true); }
       }
       // Làm mới token Google thầm lặng (yêu cầu sáng (f) 04/12, sửa §6
-      // 05/12): hai đường. (A) Token còn + sắp hết (còn dưới 5 phút
-      // nhưng vẫn còn hạn) + chưa thử cho token này → gọi, kích hoạt từ
-      // visibilitychange / focus / hẹn giờ một lần (armSilentRefreshTimer).
-      // (B) Token đã hết nhưng cookie phiên còn (sessionPending) → gọi
+      // 05/12, sửa -16 06/12): CHỈ đường đổi refresh token bằng POST —
+      // không mở tab, vô hình. (A) Token còn + sắp hết (còn dưới 5 phút
+      // nhưng vẫn còn hạn) + chưa thử cho token này + có refresh token
+      // → đổi bằng POST, kích hoạt từ visibilitychange / focus / hẹn giờ
+      // một lần (armSilentRefreshTimer). (B) Token đã hết nhưng cookie
+      // phiên còn (sessionPending) + có refresh token → đổi bằng POST
       // MỘT lần cho mỗi lần tải trang (cờ silentRestoreTried riêng).
-      // Chế độ thầm lặng ("none") — Google cấp token qua iframe ẩn nếu
-      // phiên còn hiệu lực; nếu cần tương tác thì thất bại thầm lặng,
-      // KHÔNG mở popup nào. KHÔNG gọi khi Drive 401, khi có mạng trở
-      // lại; chưa từng đăng nhập (không cookie) thì không gọi.
+      // KHÔNG có refresh token thì KHÔNG gọi gì tự động: đường GIS thầm
+      // lặng (requestAccessToken prompt="none") đã bỏ ở -16 vì Google
+      // vẫn mở tab xác thực dù prompt="none" (xác minh live 06/12) —
+      // chỉ hiện câu hết hạn, chờ bấm Đăng nhập tay (redirect PKCE).
+      // KHÔNG gọi khi Drive 401, khi có mạng trở lại; chưa từng đăng
+      // nhập (không cookie) thì không gọi.
       // Hẹn giờ làm mới thầm lặng một lần (§6 05/12): đặt lại sau mỗi
       // token mới — gọi trySilentTokenRefresh() khi token còn đúng
       // 5 phút (tối thiểu 0 → gọi ngay nếu còn <5 phút). One-shot,
@@ -8264,31 +8375,20 @@
           issueRefreshAttempt();
           return;
         }
-        // Fallback GIS (phiên cũ chưa có refresh token): chờ GIS tải xong
-        // (poll 500ms, tối đa ~5s) — KHÔNG tiêu cờ một-lần-trong-lần-tải
-        // khi GIS chưa sẵn sàng.
-        if (!window.google || !google.accounts || !google.accounts.oauth2) {
-          if (driveState.gisWaitCount >= 10) {
-            driveState.gisWaitCount = 0;
-            driveState.gisWaitTimer = null;
-            scheduleAuthRetry("gis", "gis_chua_tai");
-            return;
-          }
-          if (driveState.gisWaitTimer) return;
-          driveState.gisWaitCount++;
-          driveState.gisWaitTimer = setTimeout(function () {
-            driveState.gisWaitTimer = null;
-            trySilentTokenRefresh();
-          }, 500);
-          return;
-        }
-        driveState.gisWaitCount = 0;
+        // -16 (06/12): KHÔNG còn đường GIS thầm lặng. requestAccessToken
+        // tự chạy vẫn mở tab accounts.google.com dù prompt="none"
+        // (xác minh live 06/12) — phiên cũ không có refresh token thì
+        // chỉ hiện câu hết hạn (decideSessionAfterLoad đã hiện), chờ
+        // người học bấm Đăng nhập tay (redirect PKCE, lấy refresh
+        // token; sau đó đường này không bao giờ cần nữa). Đánh dấu đã
+        // thử để lần focus/visibilitychange sau thoát sớm, không gọi
+        // lại gì cả.
         if (driveState.token) {
           driveState.silentRefreshTriedExp = driveState.tokenExp;
         } else {
           driveState.silentRestoreTried = true;
         }
-        issueGisSilentAttempt();
+        return;
       }
       function driveSignOut() {
         if (driveState.token && window.google && google.accounts && google.accounts.oauth2) {
@@ -9759,7 +9859,7 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-15</div>
+    <div id="appVersion">build 20261205-16</div>
     <!-- Cây cọ nổi bám theo con trỏ — CHỈ hiện khi đang mắc nét (chế độ theo thứ tự nét)
          mà con trỏ đã kéo ra ngoài canvas (spec-brush-cursor.md R3). pointer-events: none
          nên không chặn bất kỳ tương tác nào; JS đặt display + transform, mặc định ẩn. -->
