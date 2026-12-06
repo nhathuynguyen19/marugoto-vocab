@@ -795,6 +795,13 @@
       /* Ghi chú lỗi đỏ dưới hàng + gạch chân sóng trên chữ đã gõ. */
       .nb-err { grid-column: 1 / -1; font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 15px; color: #c93a2e; transform: rotate(-0.4deg); padding: 2px 2px 4px; }
       .nb-err[hidden] { display: none; }
+      /* Dòng link của hàng link (spec-bulk-duplicate-link.md §4): cùng vị
+         trí .nb-err nhưng là thông tin (không phải lỗi) — bấm để nhảy
+         tới từ gốc. Hàng link viền đứt nét như .wchip.is-link (dùng
+         outline để không xô lệch dòng kẻ sổ tay 56px). */
+      .nb-link { grid-column: 1 / -1; font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 15px; color: var(--accent); cursor: pointer; padding: 2px 2px 4px; }
+      .nb-link[hidden] { display: none; }
+      .nb-sheet .bulk-row.is-link { outline: 1.5px dashed var(--accent); outline-offset: 3px; border-radius: 8px; }
       .nb-sheet .bulk-row.err-row input { text-decoration: underline wavy #e05244 1.5px; text-underline-offset: 5px; }
       .nb-empty { font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 18px; color: #7c8aa5; text-align: center; padding: 24px 0 12px; margin: 0; min-height: 56px; display: flex; align-items: flex-end; justify-content: center; }
       .nb-empty[hidden] { display: none; }
@@ -1071,6 +1078,43 @@
       .data-load-actions { display: flex; flex-direction: column; gap: 8px; }
       .data-load-btn { font-size: 15px; padding: 10px 16px; border-radius: 8px; border: 1px solid #1a73e8; background: #1a73e8; color: #fff; cursor: pointer; }
       .data-load-btn.secondary { background: #fff; color: #1a73e8; }
+      /* ---------- tab Bảng chữ cái (spec-kana-chart.md, mock đã duyệt) ---------- */
+      .sidebar .sb-tab .sb-kana-ico { width: 20px; height: 20px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
+      .kana-wrap { max-width: 640px; margin: 0 auto; }
+      .kana-wrap h1 { font-size: 26px; margin: 4px 0 2px; }
+      .kana-sub { color: var(--ink-soft); font-size: 13.5px; margin: 0 0 16px; }
+      .kana-seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+      .kana-seg button { border: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; padding: 9px 18px; cursor: pointer; }
+      .kana-seg button.on { background: var(--accent); color: var(--accent-ink); }
+      .kana-detail { border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); padding: 16px; margin-bottom: 18px; }
+      .kana-detail[hidden] { display: none; }
+      .kana-detail-top { display: flex; gap: 16px; align-items: flex-start; }
+      .kana-detail-char { font-size: 64px; font-weight: 800; line-height: 1; }
+      .kana-detail-romaji { font-size: 26px; font-weight: 800; color: var(--accent); }
+      .kana-detail-sub { color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+      .kana-detail-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+      .kana-strokes { display: flex; gap: 14px; margin-top: 14px; flex-wrap: wrap; align-items: flex-start; }
+      .kana-stroke-box { text-align: center; }
+      .kana-stroke-box svg { width: 150px; height: 150px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+      .kana-stroke-box .kana-stroke-static { width: 150px; height: 150px; display: flex; align-items: center; justify-content: center; font-size: 76px; font-weight: 800; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+      .kana-stroke-cap { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; }
+      .kana-stroke-num { font-size: 11px; font-weight: 800; fill: #fff; }
+      .kana-stroke-badge { fill: var(--accent); }
+      .kana-sec { font-size: 16px; margin: 22px 0 8px; }
+      .kana-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+      .kana-grid-yoon { grid-template-columns: repeat(3, 1fr); }
+      .kana-cell { border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); padding: 10px 4px 8px; text-align: center; cursor: pointer; font: inherit; color: var(--ink); }
+      .kana-cell:hover { border-color: var(--accent); }
+      .kana-cell.sel { border-color: var(--accent); background: var(--accent-soft); }
+      .kana-cell .kana-k { display: block; font-size: 26px; font-weight: 800; line-height: 1.15; }
+      .kana-cell .kana-r { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+      .kana-cell.empty { visibility: hidden; }
+      @media (max-width: 520px) {
+        .kana-detail-char { font-size: 52px; }
+        .kana-stroke-box svg, .kana-stroke-box .kana-stroke-static { width: 120px; height: 120px; }
+        .kana-stroke-box .kana-stroke-static { font-size: 60px; }
+        .kana-cell .kana-k { font-size: 22px; }
+      }
     </style>
   </head>
   <body>
@@ -1089,6 +1133,7 @@
       <button type="button" class="sb-tab tab-btn tab-active" data-tab="hoc" aria-current="page" aria-label="Học"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span class="sb-label">Học</span></button>
       <button type="button" class="sb-tab tab-btn" data-tab="tracuu" aria-label="Tra cứu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span class="sb-label">Tra cứu</span></button>
       <button type="button" class="sb-tab tab-btn" data-tab="tutao" aria-label="Bổ sung từ vựng"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="sb-label">Bổ sung từ vựng</span></button>
+      <button type="button" class="sb-tab tab-btn" data-tab="kana" aria-label="Bảng chữ cái"><span class="sb-kana-ico" aria-hidden="true">あ</span><span class="sb-label">Bảng chữ cái</span></button>
       <button type="button" class="sb-tab sb-profile" id="profileTabBtn" aria-label="Mở menu tài khoản" aria-haspopup="true" aria-expanded="false"><img id="profileTabPhoto" hidden alt="" referrerpolicy="no-referrer" /><span class="sb-ava" id="profileTabAvatar" hidden></span><svg id="profileTabIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg><span class="sb-label">Hồ sơ</span></button>
     </aside>
     <div class="main-col" id="mainCol">
@@ -1314,6 +1359,31 @@
         </div>
       </section>
 
+      </div>
+      <div class="panel" id="panel-kana" hidden>
+        <section class="kana-wrap" aria-label="Bảng chữ cái">
+          <h1>Bảng chữ cái</h1>
+          <p class="kana-sub">ひらがな · カタカナ — bấm vào chữ để nghe phát âm và xem thứ tự nét.</p>
+          <div class="kana-seg" role="tablist" aria-label="Chọn bảng">
+            <button type="button" id="kanaSegHira" class="on" role="tab" aria-selected="true">ひらがな · Hiragana</button>
+            <button type="button" id="kanaSegKata" role="tab" aria-selected="false">カタカナ · Katakana</button>
+          </div>
+          <section class="kana-detail" id="kanaDetail" hidden aria-live="polite">
+            <div class="kana-detail-top">
+              <div class="kana-detail-char" id="kanaDetailChar">あ</div>
+              <div>
+                <div class="kana-detail-romaji" id="kanaDetailRomaji">a</div>
+                <div class="kana-detail-sub" id="kanaDetailSub">Hiragana · 3 nét</div>
+                <div class="kana-detail-btns">
+                  <button type="button" class="tool-btn" id="kanaListenBtn">Nghe</button>
+                  <button type="button" class="tool-btn" id="kanaReplayBtn">Xem lại nét</button>
+                </div>
+              </div>
+            </div>
+            <div class="kana-strokes" id="kanaStrokes"></div>
+          </section>
+          <div id="kanaTables"></div>
+        </section>
       </div>
 
 
@@ -2304,6 +2374,10 @@
         mozcHide(inputEl);
         mozcAutofillReading(inputEl, inputEl._mozcReadingEl, cand);
         try { inputEl.focus(); } catch (e) {}
+        // Chọn gợi ý xong thì kiểm trùng live luôn (§3.1) — đường này
+        // gán .value trực tiếp nên không bắn change.
+        var brow = inputEl.closest ? inputEl.closest(".bulk-row") : null;
+        if (brow) checkBulkRowDupLive(brow);
       }
       function attachMozcLite(wordEl, readingEl) {
         if (!wordEl || wordEl.dataset.mozcLite) return;
@@ -2336,6 +2410,10 @@
           // Gõ kanji trực tiếp (không qua dropdown): khớp đúng từ điển
           // thì tự điền cách đọc — chỉ khi ô cách đọc đang trống.
           mozcAutofillReading(wordEl, wordEl._mozcReadingEl, null);
+          // Tự điền cách đọc xong cũng kiểm trùng live (§3.1) — đường
+          // này không bắn change (change đã chạy trước blur).
+          var brow2 = wordEl.closest ? wordEl.closest(".bulk-row") : null;
+          if (brow2) checkBulkRowDupLive(brow2);
         });
       }
       // ---------- Dịch nghĩa Nhật → Việt (provider chọn trong menu profile) ----------
@@ -2683,6 +2761,10 @@
       }
       function updateTranslateBtn(btn, wordEl, readingEl) {
         if (!btn) return;
+        // (L3) Hàng link đã lưu (§4): nút Dịch luôn ẩn — wireRowTranslate
+        // gọi upd() sau khi hàng đã đánh dấu link nên không được hiện lại.
+        var brow = btn.closest ? btn.closest(".bulk-row") : null;
+        if (brow && brow.dataset.linkRef) { btn.hidden = true; return; }
         var has = (((wordEl && wordEl.value) || "").trim() || ((readingEl && readingEl.value) || "").trim());
         btn.hidden = !has;
       }
@@ -2721,9 +2803,43 @@
         // luôn theo thứ tự chuẩn, không theo thứ tự dữ liệu.
         sortStoreInPlace(store);
         ALL = []; byId = {}; byLegacy = {}; romajiCache = {}; byOcc = {};
+        // (link, spec-bulk-duplicate-link.md §5) Map từ chính trong
+        // store (id -> {word, course, lesson}) để giải quyết entry ref
+        // trong store ngay trong lượt đầu; từ chính trong Kho thì tra
+        // qua khoCanonById (buildKhoLinkMaps chạy trước vòng lặp).
+        var storeCanonById = {};
         store.courses.forEach(function (c) {
           (c.lessons || []).forEach(function (l) {
             (l.words || []).forEach(function (w) {
+              if (!w || typeof w.ref === "string" || typeof w.id !== "string" || !w.id) return;
+              if (!storeCanonById[w.id]) storeCanonById[w.id] = { word: w, course: c.code, lesson: l.name };
+            });
+          });
+        });
+        // Mô hình từ liên kết (R19–R20): dựng map từ KHO_DATA rồi chèn
+        // thẻ liên kết vào ALL đúng vị trí bài của chúng.
+        buildKhoLinkMaps();
+        store.courses.forEach(function (c) {
+          (c.lessons || []).forEach(function (l) {
+            (l.words || []).forEach(function (w) {
+              if (w && typeof w.ref === "string" && w.ref) {
+                // Entry ref trong store: giải quyết qua từ chính (Kho
+                // trước, rồi từ tự tạo trong store); ref lạ (không còn
+                // từ chính) thì bỏ qua, không tạo item hỏng — như ref
+                // Kho lạ trong expandKhoRefs (ghi lỗi để banner hiện).
+                var canon = khoCanonById[w.ref] || storeCanonById[w.ref];
+                if (!canon) { khoRefErrors.push({ kind: "word", refId: w.ref, course: c.code, lesson: l.name }); return; }
+                var refIt = makeRefItem(canon, c.code, l.name);
+                ALL.push(refIt);
+                // (M1, reviewer 06/12) Thẻ link KHÔNG ghi byId/byLegacy:
+                // byId giữ lần đầu tiên — nếu link nằm ở bài xếp trước từ
+                // gốc (từ tự tạo), byId sẽ thành thẻ link thay vì từ gốc
+                // (jumpTo/Tra cứu đọc nhầm bài). Từ gốc (luôn có entry
+                // trong store, cùng vòng lặp) tự chiếm 2 map đó; đúng y
+                // hệt ref Kho (expandKhoRefs không ghi byId cho thẻ link).
+                romajiCache[refIt.id] = normalizeRomajiForMatch(kanaToRomaji(cleanReadingText(alignedReadingRaw(refIt))) + " " + kanaToRomaji(refIt.w));
+                return;
+              }
               var it = effectiveWordView(w, c.code, l.name);
               ALL.push(it);
               // byId giữ LẦN ĐẦU TIÊN (từ chính) — lần xuất hiện đầu tiên
@@ -2736,9 +2852,6 @@
             });
           });
         });
-        // Mô hình từ liên kết (R19–R20): dựng map từ KHO_DATA rồi chèn
-        // thẻ liên kết vào ALL đúng vị trí bài của chúng.
-        buildKhoLinkMaps();
         expandKhoRefs();
         renderLinkErrors();
       }
@@ -2849,7 +2962,13 @@
           var kw = khoLessons[g.key];
           if (!kw) { merged = merged.concat(g.items); return; }
           var byIdInGroup = {};
-          g.items.forEach(function (it) { if (!byIdInGroup[it.id]) byIdInGroup[it.id] = it; });
+          g.items.forEach(function (it) {
+            // (M2) Ưu tiên từ chính: ref trong store đứng trước từ gốc
+            // trong cùng bài thì không được chiếm slot của từ chính (nếu
+            // không từ chính bị nuốt + thẻ link bị đẩy đôi ở vòng cuối).
+            var prev = byIdInGroup[it.id];
+            if (!prev || (prev.ref && !it.ref)) byIdInGroup[it.id] = it;
+          });
           var used = {};
           var out = [];
           kw.forEach(function (w) {
@@ -2860,12 +2979,20 @@
               out.push(makeRefItem(canon, g.course, g.lesson));
             } else if (typeof w.id === "string" && w.id) {
               var it2 = byIdInGroup[w.id];
-              if (it2) { out.push(it2); used[w.id] = true; }
+              // (M2) Thẻ link không chiếm slot từ chính: nếu it2 là link
+              // (chỉ xảy ra khi bài chỉ còn link mà mất từ gốc trong
+              // store) thì bỏ qua ở đây, vòng cuối đẩy nó đúng 1 lần.
+              if (it2 && !it2.ref) { out.push(it2); used[w.id] = true; }
               // Từ chính trong Kho nhưng chưa có trong store (chưa đồng
               // bộ): bỏ qua — không tự tạo từ từ Kho, store là nguồn của ALL.
             }
           });
-          g.items.forEach(function (it) { if (!used[it.id]) out.push(it); });
+          g.items.forEach(function (it) {
+            // Hàng link trong store (ref) giữ lại cả khi đã dùng id của
+            // nó cho từ chính cùng bài (trùng trong cùng bài): thẻ link
+            // và từ chính là 2 thẻ khác nhau, cùng id, cùng tiến độ.
+            if (!used[it.id] || it.ref) out.push(it);
+          });
           merged = merged.concat(out);
         });
         ALL = merged;
@@ -2958,6 +3085,10 @@
             if (!l || typeof l.name !== "string") return;
             var nl = { name: l.name, words: [] };
             (l.words || []).forEach(function (w) {
+              // Entry ref trong store (từ trùng lưu thành link,
+              // spec-bulk-duplicate-link.md §5): giữ nguyên dạng
+              // {"ref": id}, không qua lọc chữ/id hay dedup nội dung.
+              if (w && typeof w.ref === "string" && w.ref) { nl.words.push({ ref: w.ref }); return; }
               if (!w || typeof w.word !== "string" || !w.word) return;
               if (typeof w.id !== "string" || !w.id) return;
               var src = (VALID_SOURCES.indexOf(w.source) >= 0) ? w.source : "tu-vung-chinh";
@@ -6921,6 +7052,9 @@
           (c.lessons || []).forEach(function (l) {
             var kept = [];
             (l.words || []).forEach(function (w) {
+              // Entry ref trong store (link): giữ nguyên, không dọn theo
+              // hàng lỗi (spec-bulk-duplicate-link.md §5).
+              if (w && typeof w.ref === "string" && w.ref) { kept.push(w); return; }
               if (!w || typeof w.word !== "string" || !w.word) return;
               if (w.custom) { kept.push(w); return; }
               var key = (typeof w.id === "string" ? w.id : "") + String.fromCharCode(1) + normDash(w.word) + String.fromCharCode(1) + (w.reading || "");
@@ -6980,6 +7114,9 @@
           (c.lessons || []).forEach(function (l) {
             var kept = [];
             (l.words || []).forEach(function (w) {
+              // Entry ref trong store (link): giữ nguyên, không dọn theo
+              // hàng lỗi (spec-bulk-duplicate-link.md §5).
+              if (w && typeof w.ref === "string" && w.ref) { kept.push(w); return; }
               if (!w || typeof w.word !== "string" || !w.word) return;
               if (w.custom) { kept.push(w); return; }
               if (c.code !== o.course || l.name !== o.lesson || w.word !== o.word) { kept.push(w); return; }
@@ -7130,6 +7267,10 @@
           (c.lessons || []).forEach(function (l) {
             var keptWords = [];
             (l.words || []).forEach(function (w) {
+              // Entry ref trong store (link): giữ nguyên, không dọn theo
+              // tombstone (spec-bulk-duplicate-link.md §5 — ref trỏ tới
+              // từ bị tombstone thì thành ref lạ như ref Kho).
+              if (w && typeof w.ref === "string" && w.ref) { keptWords.push(w); return; }
               if (!w || typeof w.word !== "string" || !w.word) return;
               if (w.custom) { keptWords.push(w); return; }
               // Từ Kho hợp lệ thì không bao giờ dọn.
@@ -7437,8 +7578,8 @@
       // sidebarMini/sidebarHover — xem khối menu hồ sơ / sidebar ở cuối file.
       var settingsOpen = false, settingsReturnTab = "hoc", settingsReturnScroll = 0;
       var sidebarMini = false, sidebarHover = false;
-      var TAB_HASHES = { hoc: "#/learn", tracuu: "#/lookup", tutao: "#/create" };
-      var HASH_TABS = { "#/learn": "hoc", "#/lookup": "tracuu", "#/create": "tutao", "#/profile": "hoc", "#/data": "hoc" };
+      var TAB_HASHES = { hoc: "#/learn", tracuu: "#/lookup", tutao: "#/create", kana: "#/kana" };
+      var HASH_TABS = { "#/learn": "hoc", "#/lookup": "tracuu", "#/create": "tutao", "#/kana": "kana", "#/profile": "hoc", "#/data": "hoc" };
       var tabState = {};      // key: tên tab, value: trạng thái đã lưu của tab đó (chỉ trong phiên)
       var currentTab = "hoc"; // tab đang hiện (mặc định theo HTML: nút Học active)
       function saveTabState(tab) {
@@ -7511,7 +7652,7 @@
         saveTabState(prevTab);
         // (Rời Cài đặt thì xoá key đang gõ dở — xem closeSettings;
         // switchTab không đụng tới Cài đặt vì nó không phải tab.)
-        ["hoc", "tracuu", "tutao"].forEach(function (n) {
+        ["hoc", "tracuu", "tutao", "kana"].forEach(function (n) {
           var p = $("panel-" + n); if (p) p.hidden = n !== name;
         });
         var btns = document.querySelectorAll(".tab-btn");
@@ -7554,6 +7695,229 @@
         }
         if (name === "hoc") setTimeout(function () { if (typeof sizeCanvas === "function") sizeCanvas(); }, 40);
       }
+
+      // ---------- tab Bảng chữ cái (spec-kana-chart.md, mock đã duyệt 06/12) ----------
+      // Bảng hiragana + katakana kèm romaji; bấm ô chữ -> nghe phát âm +
+      // panel chi tiết có thứ tự nét (dữ liệu KVG_DATA đã tải sẵn, không
+      // nhúng lại vào trang).
+      var kanaScript = "hira";
+      var kanaSelected = null;
+      // Hàng chữ hiragana theo thứ tự học; null = ô trống (không có chữ).
+      var KANA_ROWS = {
+        basic: [
+          ["あ", "い", "う", "え", "お"],
+          ["か", "き", "く", "け", "こ"],
+          ["さ", "し", "す", "せ", "そ"],
+          ["た", "ち", "つ", "て", "と"],
+          ["な", "に", "ぬ", "ね", "の"],
+          ["は", "ひ", "ふ", "へ", "ほ"],
+          ["ま", "み", "む", "め", "も"],
+          ["や", null, "ゆ", null, "よ"],
+          ["ら", "り", "る", "れ", "ろ"],
+          ["わ", null, null, null, "を"],
+          ["ん", null, null, null, null]
+        ],
+        daku: [
+          ["が", "ぎ", "ぐ", "げ", "ご"],
+          ["ざ", "じ", "ず", "ぜ", "ぞ"],
+          ["だ", "ぢ", "づ", "で", "ど"],
+          ["ば", "び", "ぶ", "べ", "ぼ"],
+          ["ぱ", "ぴ", "ぷ", "ぺ", "ぽ"]
+        ],
+        yoon: [
+          ["きゃ", "きゅ", "きょ"],
+          ["しゃ", "しゅ", "しょ"],
+          ["ちゃ", "ちゅ", "ちょ"],
+          ["にゃ", "にゅ", "にょ"],
+          ["ひゃ", "ひゅ", "ひょ"],
+          ["みゃ", "みゅ", "みょ"],
+          ["りゃ", "りゅ", "りょ"],
+          ["ぎゃ", "ぎゅ", "ぎょ"],
+          ["じゃ", "じゅ", "じょ"],
+          ["びゃ", "びゅ", "びょ"],
+          ["ぴゃ", "ぴゅ", "ぴょ"]
+        ],
+        small: [["ゃ", "ゅ", "ょ", "っ", "ー"]]
+      };
+      // Romaji của chữ nhỏ: kanaToRomaji không ra (ゃゅょ là thành phần
+      // yōon, っ/ー là dấu) nên ghi rõ nhãn hiển thị như mock đã duyệt.
+      var KANA_SMALL_ROMAJI = { "ゃ": "ya", "ゅ": "yu", "ょ": "yo", "っ": "gấp đôi phụ âm", "ー": "kéo dài", "ャ": "ya", "ュ": "yu", "ョ": "yo", "ッ": "gấp đôi phụ âm" };
+      function kanaRomaji(kana) {
+        if (KANA_SMALL_ROMAJI[kana]) return KANA_SMALL_ROMAJI[kana];
+        return kanaToRomaji(kana);
+      }
+      function kanaRowsFor(script) {
+        // Katakana suy từ hiragana bằng hiraToKata (cùng romaji).
+        var out = {};
+        Object.keys(KANA_ROWS).forEach(function (sec) {
+          out[sec] = KANA_ROWS[sec].map(function (row) {
+            return row.map(function (ch) { return (ch && script === "kata") ? hiraToKata(ch) : ch; });
+          });
+        });
+        return out;
+      }
+      function kanaStrokeStart(d) {
+        var m = /^M([\d.]+),([\d.]+)/.exec(d || "");
+        return m ? [parseFloat(m[1]), parseFloat(m[2])] : [10, 10];
+      }
+      function kanaStrokeSVG(ch, startNum) {
+        // Vẽ nét bằng đúng path SVG trong KVG_DATA (hệ 109x109, như mock
+        // đã duyệt): nét hiện lần lượt kèm số thứ tự ở điểm bắt đầu.
+        // (kvgPath trả Path2D chỉ dùng cho canvas nên không dùng ở đây;
+        // dữ liệu + hệ tọa độ thì y hệt.)
+        var box = document.createElement("div");
+        box.className = "kana-stroke-box";
+        var entry = (typeof KVG_DATA !== "undefined" && KVG_DATA) ? KVG_DATA[ch] : null;
+        if (!entry || !entry.p || !entry.p.length) {
+          var st = document.createElement("div");
+          st.className = "kana-stroke-static"; st.textContent = ch;
+          box.appendChild(st);
+          var cap0 = document.createElement("div");
+          cap0.className = "kana-stroke-cap"; cap0.textContent = ch + " — viết như mẫu";
+          box.appendChild(cap0);
+          return box;
+        }
+        var svgNS = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 109 109");
+        svg.setAttribute("aria-hidden", "true");
+        entry.p.forEach(function (d, i) {
+          var path = document.createElementNS(svgNS, "path");
+          path.setAttribute("d", d);
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", "currentColor");
+          path.setAttribute("stroke-width", "4.5");
+          path.setAttribute("stroke-linecap", "round");
+          path.setAttribute("stroke-linejoin", "round");
+          path.setAttribute("pathLength", "1");
+          path.style.strokeDasharray = "1";
+          path.style.strokeDashoffset = "1";
+          path.style.transition = "stroke-dashoffset 0.55s ease " + (i * 0.6) + "s";
+          svg.appendChild(path);
+          var s = kanaStrokeStart(d);
+          var badge = document.createElementNS(svgNS, "circle");
+          badge.setAttribute("cx", s[0]); badge.setAttribute("cy", s[1]); badge.setAttribute("r", "8");
+          badge.setAttribute("class", "kana-stroke-badge");
+          badge.style.opacity = "0";
+          badge.style.transition = "opacity 0.3s ease " + (i * 0.6) + "s";
+          svg.appendChild(badge);
+          var num = document.createElementNS(svgNS, "text");
+          num.setAttribute("x", s[0]); num.setAttribute("y", s[1] + 4);
+          num.setAttribute("text-anchor", "middle");
+          num.setAttribute("class", "kana-stroke-num");
+          num.textContent = String(startNum + i + 1);
+          num.style.opacity = "0";
+          num.style.transition = "opacity 0.3s ease " + (i * 0.6) + "s";
+          svg.appendChild(num);
+        });
+        box.appendChild(svg);
+        var cap = document.createElement("div");
+        cap.className = "kana-stroke-cap";
+        cap.textContent = entry.p.length + " nét";
+        box.appendChild(cap);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            svg.querySelectorAll("path").forEach(function (p) { p.style.strokeDashoffset = "0"; });
+            svg.querySelectorAll("circle, text").forEach(function (el) { el.style.opacity = "1"; });
+          });
+        });
+        return box;
+      }
+      function renderKanaDetail(kana, romaji) {
+        var detail = $("kanaDetail"); if (!detail) return;
+        detail.hidden = false;
+        $("kanaDetailChar").textContent = kana;
+        $("kanaDetailRomaji").textContent = romaji;
+        var chars = Array.from(kana);
+        var total = 0, hasStrokes = false;
+        chars.forEach(function (c) {
+          var e = (typeof KVG_DATA !== "undefined" && KVG_DATA) ? KVG_DATA[c] : null;
+          if (e && e.p) { total += e.p.length; hasStrokes = true; }
+        });
+        $("kanaDetailSub").textContent = (kanaScript === "hira" ? "Hiragana" : "Katakana") + (hasStrokes ? " · " + total + " nét" : "");
+        var wrap = $("kanaStrokes");
+        wrap.innerHTML = "";
+        if (hasStrokes) {
+          var n = 0;
+          chars.forEach(function (c) {
+            var e = (typeof KVG_DATA !== "undefined" && KVG_DATA) ? KVG_DATA[c] : null;
+            if (e && e.p) { wrap.appendChild(kanaStrokeSVG(c, n)); n += e.p.length; }
+          });
+        }
+        kanaSelected = { kana: kana, romaji: romaji };
+      }
+      function selectKana(kana, romaji, btn) {
+        document.querySelectorAll(".kana-cell.sel").forEach(function (el) { el.classList.remove("sel"); });
+        if (btn) btn.classList.add("sel");
+        // Phát âm bằng đúng đường nút Nghe (cache + Google TTS, lùi về
+        // giọng trình duyệt khi lỗi); không đưa nút ô vào speakItemAloud
+        // vì nó ghi đè textContent của nút (sẽ phá mất span chữ/romaji).
+        speakItemAloud({ w: kana, r: kana }, null);
+        renderKanaDetail(kana, romaji);
+      }
+      function renderKanaTables() {
+        var host = $("kanaTables"); if (!host) return;
+        host.innerHTML = "";
+        var data = kanaRowsFor(kanaScript);
+        var sections = [
+          ["Cơ bản · 46 chữ", "basic", "kana-grid"],
+          ["Dakuten · Handakuten · 25 chữ", "daku", "kana-grid"],
+          ["Yōon · 33 chữ", "yoon", "kana-grid kana-grid-yoon"],
+          ["Chữ nhỏ", "small", "kana-grid"]
+        ];
+        sections.forEach(function (sec) {
+          var h = document.createElement("h2");
+          h.className = "kana-sec";
+          h.textContent = sec[0];
+          host.appendChild(h);
+          var grid = document.createElement("div");
+          grid.className = sec[2];
+          data[sec[1]].forEach(function (row) {
+            row.forEach(function (ch) {
+              if (!ch) {
+                var e = document.createElement("div");
+                e.className = "kana-cell empty";
+                grid.appendChild(e);
+                return;
+              }
+              var romaji = kanaRomaji(ch);
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "kana-cell";
+              b.setAttribute("aria-label", ch + " — " + romaji);
+              var kSpan = document.createElement("span"); kSpan.className = "kana-k"; kSpan.textContent = ch;
+              var rSpan = document.createElement("span"); rSpan.className = "kana-r"; rSpan.textContent = romaji;
+              b.appendChild(kSpan); b.appendChild(rSpan);
+              b.addEventListener("click", function () { selectKana(ch, romaji, b); });
+              grid.appendChild(b);
+            });
+          });
+          host.appendChild(grid);
+        });
+      }
+      function setKanaScript(s) {
+        kanaScript = s;
+        var h = $("kanaSegHira"), k = $("kanaSegKata");
+        if (h) { h.classList.toggle("on", s === "hira"); h.setAttribute("aria-selected", s === "hira" ? "true" : "false"); }
+        if (k) { k.classList.toggle("on", s === "kata"); k.setAttribute("aria-selected", s === "kata" ? "true" : "false"); }
+        var d = $("kanaDetail"); if (d) d.hidden = true;
+        kanaSelected = null;
+        renderKanaTables();
+      }
+      (function initKanaTab() {
+        var h = $("kanaSegHira"), k = $("kanaSegKata");
+        if (h) h.addEventListener("click", function () { setKanaScript("hira"); });
+        if (k) k.addEventListener("click", function () { setKanaScript("kata"); });
+        var listenBtn = $("kanaListenBtn");
+        if (listenBtn) listenBtn.addEventListener("click", function () {
+          if (kanaSelected) speakItemAloud({ w: kanaSelected.kana, r: kanaSelected.kana }, listenBtn);
+        });
+        var replayBtn = $("kanaReplayBtn");
+        if (replayBtn) replayBtn.addEventListener("click", function () {
+          if (kanaSelected) renderKanaDetail(kanaSelected.kana, kanaSelected.romaji);
+        });
+        renderKanaTables();
+      })();
 
       // ---------- đồng bộ Google Drive (app data) ----------
       // Đăng nhập bằng Google Identity Services (GIS) với OAuth Client
@@ -9390,7 +9754,7 @@
           var row = rows[i];
           var no = row.querySelector(".nb-no");
           var lbl = row.querySelector(".nb-new-label");
-          if (!row.dataset.wordId) {
+          if (!row.dataset.wordId && !row.dataset.linkRef) {
             row.classList.add("nb-new");
             if (no) no.textContent = "＋";
             if (lbl) lbl.hidden = false;
@@ -9480,8 +9844,17 @@
         bulkJustCreatedLesson = snap.lesson || null;
         bulkKey = null;
         rebuildAll();
-        buildDeck();
-        renderAll();
+        if (state.reviewOnly) {
+          // F8 (06/12): đang ôn thì KHÔNG buildDeck() (rào L3) — giữ nguyên
+          // thứ tự deck + idx + reviewTotal, chỉ làm mới giá trị từng từ
+          // trong deck theo byId rồi vẽ lại.
+          state.deck = state.deck.map(function (it) { return byId[it.id] || it; });
+          if (state.idx >= state.deck.length) state.idx = Math.max(0, state.deck.length - 1);
+          renderAll();
+        } else {
+          buildDeck();
+          renderAll();
+        }
         // F7 (06/12): người dùng có thể đã chuyển sang tab khác trong lúc
         // thông báo Hoàn tác hiện — chuyển về tab Bổ sung từ vựng để thấy
         // rõ bài vừa về (spec §8, F3-6). Không đẩy hash (push không set).
@@ -9513,8 +9886,8 @@
         var sel0 = ls ? ls.value : "";
         if (t0.course !== bulkSnap.course || sel0 !== bulkSnap.sel) { setBulkStatus("Không có thay đổi nào để hủy ở bài này.", false); return; }
         var cur = bulkSnapState();
-        var sameWords = JSON.stringify(cur.words.map(function (w) { return [w.id, w.word, w.reading, w.meaning]; })) ===
-          JSON.stringify(bulkSnap.words.map(function (w) { return [w.id, w.word, w.reading, w.meaning]; }));
+        var sameWords = JSON.stringify(cur.words.map(function (w) { return [w.id, w.word, w.reading, w.meaning, w.ref]; })) ===
+          JSON.stringify(bulkSnap.words.map(function (w) { return [w.id, w.word, w.reading, w.meaning, w.ref]; }));
         if (cur.existed === bulkSnap.existed && sameWords) { setBulkStatus("Không có thay đổi nào để hủy.", false); return; }
         bulkSuppressSnap = true;
         restoreBulkSnapshot(bulkSnap, t0.lesson);
@@ -9573,10 +9946,114 @@
         }
         rowEl.classList.toggle("dup", !!isDup);
       }
+      // ---------- Từ trùng lưu thành link (spec-bulk-duplicate-link.md) ----------
+      // Bài gốc của 1 thẻ từ (link thì lấy bài của từ chính, không phải
+      // bài đang chứa thẻ link đó).
+      function bulkLinkOrigin(item) {
+        if (!item) return null;
+        if (item.ref) return { course: item.originCourse, lesson: item.originLesson };
+        return { course: item.course, lesson: item.sec };
+      }
+      function bulkLinkLineText(item) {
+        var o = bulkLinkOrigin(item);
+        if (!item || !o) return "";
+        return "🔗 Link tới “" + item.w + "” — " + lessonShort(o.course, o.lesson);
+      }
+      // Hiện/gỡ dấu link của 1 hàng. dup = kết quả findBulkDuplicate
+      // ({item, by}) hoặc null để gỡ. Chỉ đụng dòng link + class is-link
+      // + dataset.linkId; không đụng .br-state/.nb-err.
+      function setBulkRowLink(rowEl, dup) {
+        var link = rowEl.querySelector(".nb-link");
+        if (!link) return;
+        if (!dup || !dup.item) {
+          link.textContent = ""; link.hidden = true;
+          rowEl.classList.remove("is-link");
+          delete rowEl.dataset.linkId;
+          return;
+        }
+        link.textContent = bulkLinkLineText(dup.item);
+        link.hidden = false;
+        rowEl.classList.add("is-link");
+        rowEl.dataset.linkId = dup.item.id;
+      }
+      // Hàng đã lưu thành link (§4): 3 ô chỉ đọc, hiện giá trị hiệu dụng
+      // của từ gốc; dòng link + class is-link; nút xoá chỉ gỡ link.
+      function markBulkRowAsSavedLink(rowEl, canonId) {
+        var canon = (typeof byId !== "undefined" && byId) ? byId[canonId] : null;
+        if (!canon && typeof khoCanonById !== "undefined" && khoCanonById && khoCanonById[canonId]) {
+          var kc = khoCanonById[canonId];
+          canon = effectiveWordView(kc.word, kc.course, kc.lesson);
+        }
+        if (canon) {
+          rowEl.querySelector(".br-word").value = canon.w;
+          rowEl.querySelector(".br-reading").value = canon.r;
+          rowEl.querySelector(".br-meaning").value = canon.m;
+          setBulkRowLink(rowEl, { item: canon });
+        }
+        var inputs = rowEl.querySelectorAll(".br-word, .br-reading, .br-meaning");
+        for (var ii = 0; ii < inputs.length; ii++) inputs[ii].disabled = true;
+        // (L3) Ẩn hẳn các nút tác vụ của hàng link: chỉ disable thì nút
+        // Dịch vẫn hiện (updateTranslateBtn hiện lại nó — xem guard ở đó).
+        var btns = rowEl.querySelectorAll(".kana-mode-btn, .kana-flip-btn, .translate-btn");
+        for (var bi = 0; bi < btns.length; bi++) { btns[bi].disabled = true; btns[bi].hidden = true; }
+        var del = rowEl.querySelector(".br-del");
+        if (del) del.title = "Xoá link này (chỉ gỡ link, không xoá từ gốc — bấm 2 lần để xác nhận)";
+        delete rowEl.dataset.wordId;
+        rowEl.dataset.linkRef = canonId;
+        rowEl.dataset.linkId = canonId;
+        rowEl.classList.add("is-link");
+        setBulkRowState(rowEl, "✓ đã lưu", false);
+      }
+      // Từ này có đang là gốc của link khác không (§3, ngoại lệ): ref
+      // khác trong Kho (khoOccById) hoặc trong store trỏ tới id này.
+      function bulkWordIsLinkOrigin(id) {
+        if (!id) return false;
+        if (typeof khoOccById !== "undefined" && khoOccById && khoOccById[id] && khoOccById[id].length) return true;
+        var found = false;
+        store.courses.forEach(function (cc) {
+          (cc.lessons || []).forEach(function (ll) {
+            (ll.words || []).forEach(function (x) {
+              if (x && typeof x.ref === "string" && x.ref === id) found = true;
+            });
+          });
+        });
+        return found;
+      }
+      // Phát hiện trùng ngay khi gõ xong (§3.1): móc vào change của ô
+      // chữ/cách đọc + đường chọn gợi ý kanji. Chỉ ĐÁNH DẤU (dòng link +
+      // is-link + điền nghĩa từ gốc), CHƯA lưu — lưu vẫn qua saveBulkRow
+      // (change nổi bọt lên hàng chạy ngay sau). Không kiểm từng ký tự
+      // (input) để dấu không nhấp nháy khi gõ dở.
+      function checkBulkRowDupLive(rowEl) {
+        if (!rowEl || rowEl.dataset.linkRef) return; // hàng link đã lưu: ô disabled, không kiểm
+        var wInp = rowEl.querySelector(".br-word"), rInp = rowEl.querySelector(".br-reading");
+        if (!wInp || !rInp) return;
+        finalizeRomajiInput(wInp);
+        finalizeRomajiInput(rInp);
+        var w = wInp.value.trim(), r = rInp.value.trim();
+        if (!w && !r) { setBulkRowLink(rowEl, null); return; }
+        var existingId = rowEl.dataset.wordId || null;
+        var dup = findBulkDuplicate(w, r, existingId);
+        if (!dup) { setBulkRowLink(rowEl, null); return; }
+        setBulkRowLink(rowEl, dup);
+        // Nghĩa chuyển từ từ gốc qua: gán trực tiếp giá trị (không bắn
+        // input — không kích hoạt dịch tự động, không đụng nút Dịch);
+        // 1 chiều — sửa tiếp thì ô nghĩa giữ nguyên chữ đã điền.
+        var mInp = rowEl.querySelector(".br-meaning");
+        if (mInp) mInp.value = dup.item.m || "";
+      }
       function saveBulkRow(rowEl) {
         finalizeRomajiInput(rowEl.querySelector(".br-word"));
         finalizeRomajiInput(rowEl.querySelector(".br-reading"));
         delete rowEl.dataset.dupFail;
+        // Hàng link đã lưu: chỉ đọc, không có gì để lưu lại — cho qua
+        // (không kiểm trùng lại, nếu không sẽ lưu thêm 1 ref nữa).
+        if (rowEl.dataset.linkRef) { rowEl.classList.remove("err-row"); setBulkRowState(rowEl, "✓ đã lưu", false); return true; }
+        // (L2) Gỡ dấu link live trước khi lưu: mọi đường trả về sau này
+        // (lỗi hay "không sửa gì") đều không để lại dòng link cũ; đường
+        // lưu thành link tự đánh dấu lại qua markBulkRowAsSavedLink, lần
+        // kiểm sau tự đánh dấu lại nếu vẫn trùng.
+        setBulkRowLink(rowEl, null);
         var w = rowEl.querySelector(".br-word").value.trim();
         var r = rowEl.querySelector(".br-reading").value.trim();
         var m = rowEl.querySelector(".br-meaning").value.trim();
@@ -9626,17 +10103,47 @@
           }
         }
         var dup = findBulkDuplicate(wtext, r, existingId);
+        var canonId = dup ? dup.item.id : null;
         if (dup) {
-          // Từ trùng: báo rõ VÀ KHÔNG LƯU (không đẩy vào store, không
-          // saveProgress) — hàng ở trạng thái lỗi cho tới khi sửa chữ /
-          // cách đọc khác đi hoặc xoá hàng.
-          rowEl.classList.add("err-row");
-          rowEl.dataset.dupFail = "1";
-          setBulkRowState(rowEl, "✗ Trùng " + dup.by + " với “" + dup.item.w + "” (" + dup.item.course + " · " + dup.item.sec + ") — chưa lưu", true);
-          setBulkStatus("<b>Trùng từ vựng:</b> “" + esc(wtext) + "” trùng " + dup.by + " với từ đã có ở " + esc(dup.item.course) + " · " + esc(dup.item.sec) + " — từ trùng không được lưu. Sửa chữ / cách đọc khác đi, hoặc xoá hàng này.", true);
-          return false;
+          // Từ trùng: lưu thành LINK từ từ gốc (spec §3) thay vì chặn
+          // — không tạo bản sao, không lỗi đỏ; nghĩa đã gõ bị bỏ, hàng
+          // hiện nghĩa của từ gốc (markBulkRowAsSavedLink).
+          // NGOẠI LỆ (§3) — kiểm TRƯỚC khối tạo bài (L6): từ cũ đang là
+          // gốc của link khác thì KHÔNG đổi — giữ lỗi chặn cũ (đổi sẽ làm
+          // các link kia thành ref lạ). Trước đây kiểm này nằm sau điểm
+          // tạo bài nên đường lỗi vẫn có tác dụng phụ tạo bài.
+          if (existingId && bulkWordIsLinkOrigin(existingId)) {
+            rowEl.classList.add("err-row");
+            rowEl.dataset.dupFail = "1";
+            setBulkRowState(rowEl, "✗ Trùng " + dup.by + " với “" + dup.item.w + "” (" + dup.item.course + " · " + dup.item.sec + ") — chưa lưu", true);
+            setBulkStatus("<b>Trùng từ vựng:</b> “" + esc(wtext) + "” trùng " + dup.by + " với từ đã có ở " + esc(dup.item.course) + " · " + esc(dup.item.sec) + " — từ này đang là gốc của link khác nên không đổi được thành link. Sửa chữ / cách đọc khác đi, hoặc xoá hàng này.", true);
+            return false;
+          }
+          // (L1) Bài đích đã có thẻ link tới từ chính thì không tạo thêm
+          // link nữa — quét ALL theo bài chứa (gồm cả ref Kho đã hiện
+          // trong bài). Hàng đã lưu mà sửa thành trùng thì gỡ entry cũ
+          // (từ cũ không còn), link có sẵn giữ nguyên.
+          var linkExists = false;
+          for (var ai = 0; ai < ALL.length; ai++) {
+            var ait = ALL[ai];
+            if (ait.ref && ait.id === canonId && ait.course === t.course && ait.sec === t.lesson) { linkExists = true; break; }
+          }
+          if (linkExists) {
+            if (existingId) {
+              store.courses.forEach(function (cc) { cc.lessons.forEach(function (ll) { ll.words = ll.words.filter(function (x) { return x.id !== existingId; }); }); });
+              delete state.known[existingId]; delete state.half[existingId]; delete state.unknown[existingId];
+              if (store.overrides) delete store.overrides[existingId];
+              state.cardStaleId = existingId;
+            }
+            rebuildAll();
+            markBulkRowAsSavedLink(rowEl, canonId);
+            renderAll();
+            saveProgress();
+            return true;
+          }
         }
-        delete rowEl.dataset.dupFail;
+        // Bài đang chọn (tìm hoặc tạo mới) — cần cho cả 2 đường lưu dưới
+        // đây (link lẫn từ thường).
         var c = courseOf(t.course);
         var l = null;
         c.lessons.forEach(function (x) { if (x.name === t.lesson) l = x; });
@@ -9650,6 +10157,26 @@
           bulkJustCreatedLesson = t.lesson;
           var nlEl = $("bulkLessonNew"); if (nlEl) nlEl.value = "";
         }
+        if (dup) {
+          if (existingId) {
+            // Hàng đã lưu mà sửa thành trùng: thay entry cũ bằng ref
+            // (giữ vị trí trong mảng words), dọn tiến độ + override
+            // của id cũ (như deleteBulkRow — từ cũ không còn tồn tại).
+            var replaced = false;
+            store.courses.forEach(function (cc) { cc.lessons.forEach(function (ll) { ll.words.forEach(function (x, xi) { if (!replaced && x.id === existingId) { ll.words[xi] = { ref: canonId }; replaced = true; } }); }); });
+            delete state.known[existingId]; delete state.half[existingId]; delete state.unknown[existingId];
+            if (store.overrides) delete store.overrides[existingId];
+            state.cardStaleId = existingId;
+          } else {
+            l.words.push({ ref: canonId });
+          }
+          rebuildAll();
+          markBulkRowAsSavedLink(rowEl, canonId);
+          renderAll();
+          saveProgress();
+          return true;
+        }
+        delete rowEl.dataset.dupFail;
         var target = null;
         if (existingId) {
           store.courses.forEach(function (cc) { cc.lessons.forEach(function (ll) { ll.words.forEach(function (x) { if (x.id === existingId) target = x; }); }); });
@@ -9725,28 +10252,42 @@
           '<span class="kana-wrap nb-cell-reading"><input type="text" class="br-reading" placeholder="よみ" autocomplete="off" /><button type="button" class="kana-mode-btn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span>' +
           '<span class="meaning-wrap nb-cell-meaning"><input type="text" class="br-meaning" placeholder="nghĩa…" autocomplete="off" /><button type="button" class="translate-btn" hidden title="Dịch nghĩa từ tiếng Nhật sang tiếng Việt">Dịch</button><span class="tr-status" hidden></span></span>' +
           '<span class="nb-acts"><span class="br-state" aria-live="polite"></span><button type="button" class="wact danger br-del" title="Xoá hàng này và từ đã lưu của hàng (bấm 2 lần để xác nhận)">✕</button></span>' +
-          '<span class="nb-err" hidden></span>';
+          '<span class="nb-err" hidden></span>' +
+          '<span class="nb-link" hidden></span>';
         var kWraps = row.querySelectorAll(".kana-wrap");
         if (kWraps[0]) { attachRomajiIme(kWraps[0].querySelector(".br-word")); attachMozcLite(kWraps[0].querySelector(".br-word"), kWraps[1] ? kWraps[1].querySelector(".br-reading") : null); }
         if (kWraps[1]) { attachRomajiIme(kWraps[1].querySelector(".br-reading")); wireKanaButtons(kWraps[1].querySelector(".br-reading"), kWraps[1].querySelector(".kana-mode-btn"), kWraps[1].querySelector(".kana-flip-btn")); }
         if (wordObj) {
-          row.dataset.wordId = wordObj.id;
-          // Hàng nhập hiện giá trị HIỆU DỤNG (đã sửa ở Tra cứu nếu có
-          // override) để cùng 1 từ không hiện 2 giá trị khác nhau ở 2
-          // tab (M1, 05/12); byId giữ view hiệu dụng sau rebuildAll().
-          // Giữ đúng giá trị hiệu dụng kể cả khi cách đọc trùng mặt chữ
-          // (như hành vi cũ: wordObj.reading) để saveBulkRow vẫn nhận
-          // diện hàng chưa sửa qua phép so sánh hiệu dụng của nó.
-          var vw = (typeof byId !== "undefined" && byId && byId[wordObj.id]) ? byId[wordObj.id] : null;
-          var vwW = vw ? vw.w : wordObj.word;
-          var vwR = vw ? vw.r : (wordObj.reading || wordObj.word);
-          var vwM = vw ? vw.m : (wordObj.meaning || "");
-          row.querySelector(".br-word").value = vwW;
-          row.querySelector(".br-reading").value = vwR;
-          row.querySelector(".br-meaning").value = vwM;
-          setBulkRowState(row, "✓ đã lưu", false);
+          if (wordObj.ref) {
+            // Hàng link đã lưu: vẽ từ từ gốc, chỉ đọc (§4).
+            markBulkRowAsSavedLink(row, wordObj.ref);
+          } else {
+            row.dataset.wordId = wordObj.id;
+            // Hàng nhập hiện giá trị HIỆU DỤNG (đã sửa ở Tra cứu nếu có
+            // override) để cùng 1 từ không hiện 2 giá trị khác nhau ở 2
+            // tab (M1, 05/12); byId giữ view hiệu dụng sau rebuildAll().
+            // Giữ đúng giá trị hiệu dụng kể cả khi cách đọc trùng mặt chữ
+            // (như hành vi cũ: wordObj.reading) để saveBulkRow vẫn nhận
+            // diện hàng chưa sửa qua phép so sánh hiệu dụng của nó.
+            var vw = (typeof byId !== "undefined" && byId && byId[wordObj.id]) ? byId[wordObj.id] : null;
+            var vwW = vw ? vw.w : wordObj.word;
+            var vwR = vw ? vw.r : (wordObj.reading || wordObj.word);
+            var vwM = vw ? vw.m : (wordObj.meaning || "");
+            row.querySelector(".br-word").value = vwW;
+            row.querySelector(".br-reading").value = vwR;
+            row.querySelector(".br-meaning").value = vwM;
+            setBulkRowState(row, "✓ đã lưu", false);
+          }
         }
         wireRowTranslate(row);
+        // Phát hiện trùng live (§3.1): change của ô chữ/cách đọc —
+        // change của ô bắn trước rồi mới nổi bọt lên hàng (saveBulkRow).
+        var liveW = row.querySelector(".br-word"), liveR = row.querySelector(".br-reading");
+        if (liveW) liveW.addEventListener("change", function () { checkBulkRowDupLive(row); });
+        if (liveR) liveR.addEventListener("change", function () { checkBulkRowDupLive(row); });
+        // Bấm dòng link thì nhảy tới từ gốc (jumpTo — cùng #linkBadge).
+        var linkEl = row.querySelector(".nb-link");
+        if (linkEl) linkEl.addEventListener("click", function () { if (row.dataset.linkId) jumpTo(row.dataset.linkId); });
         row.addEventListener("keydown", function (e) {
           if (e.key === "Enter") {
             e.preventDefault();
@@ -9794,7 +10335,24 @@
           return;
         }
         var id = row.dataset.wordId || null;
-        if (id) {
+        if (row.dataset.linkRef) {
+          // Hàng link: chỉ gỡ entry ref (bản đầu tiên trỏ tới từ gốc
+          // trong bài đang chọn) — KHÔNG đụng từ gốc + tiến độ của nó
+          // (tiến độ thuộc về id từ chính, dùng chung).
+          var linkRef = row.dataset.linkRef;
+          var lt = bulkTarget();
+          var lc = lt.course ? courseOf(lt.course) : null;
+          var ll = null;
+          if (lc) lc.lessons.forEach(function (x) { if (x.name === lt.lesson) ll = x; });
+          if (ll) {
+            var removedRef = false;
+            ll.words = ll.words.filter(function (x) {
+              if (!removedRef && x && typeof x.ref === "string" && x.ref === linkRef) { removedRef = true; return false; }
+              return true;
+            });
+          }
+          rebuildAll();
+        } else if (id) {
           store.courses.forEach(function (cc) {
             cc.lessons.forEach(function (ll) { ll.words = ll.words.filter(function (x) { return x.id !== id; }); });
           });
@@ -10101,8 +10659,18 @@
         if (state.course === t.course && state.lesson === t.lesson) state.lesson = "all";
         bulkKey = null; // ép trình tạo theo bài dựng lại từ đầu
         rebuildAll();
-        buildDeck();
-        renderAll();
+        if (state.reviewOnly) {
+          // F8 (06/12): đang ôn thì KHÔNG buildDeck() (rào L3) — giữ nguyên
+          // thứ tự deck + idx + reviewTotal, chỉ làm mới giá trị từng từ
+          // trong deck theo byId rồi vẽ lại; từ của bài vừa xóa vẫn ở lại
+          // trong lượt ôn đang chạy (snapshot), thoát ôn mới dựng lại.
+          state.deck = state.deck.map(function (it) { return byId[it.id] || it; });
+          if (state.idx >= state.deck.length) state.idx = Math.max(0, state.deck.length - 1);
+          renderAll();
+        } else {
+          buildDeck();
+          renderAll();
+        }
         saveProgress();
         setBulkDeleteStatus("<b>Đã xoá bài " + esc(t.lesson) + "</b> của khóa " + esc(t.course) + " — " + n + " từ và tiến độ của chúng đã xoá hẳn khỏi trang.", false);
         showBulkDelUndoPop(t.lesson, n);
@@ -10164,11 +10732,12 @@
         }
         var t = bulkTarget();
         if (failRows) {
-          // Từ chối thoát khi còn hàng chưa lưu (kể cả hàng trùng):
-          // chỉ lưu các hàng không trùng, hàng trùng phải sửa hoặc xoá.
+          // Từ chối thoát khi còn hàng chưa lưu: trùng nay lưu được
+          // thành link, chỉ còn fail trùng ở ngoại lệ §3 (từ cũ đang là
+          // gốc của link khác) + lỗi ô chữ/cách đọc.
           var failMsg = "<b>Còn " + failRows + " hàng chưa lưu được</b>";
-          if (dupRows) failMsg += " — trong đó <b>" + dupRows + " hàng trùng</b> từ đã có (trùng chữ hoặc cách đọc), không được lưu";
-          failMsg += ". Xem dòng báo lỗi ngay trên từng hàng" + (dupRows ? " — hàng trùng thì sửa chữ / cách đọc khác đi hoặc xoá hàng" : " (thường là ô chữ / cách đọc chưa phải tiếng Nhật)") + ". Các hàng còn lại đã lưu xong.";
+          if (dupRows) failMsg += " — trong đó <b>" + dupRows + " hàng trùng</b> với từ đang là gốc của link khác nên không đổi được thành link";
+          failMsg += ". Xem dòng báo lỗi ngay trên từng hàng" + (dupRows ? " — hàng trùng đó sửa chữ / cách đọc khác đi hoặc xoá hàng" : " (thường là ô chữ / cách đọc chưa phải tiếng Nhật)") + ". Các hàng còn lại đã lưu xong.";
           setBulkStatus(failMsg, true);
           return;
         }
@@ -10196,7 +10765,7 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-17</div>
+    <div id="appVersion">build 20261205-18</div>
     <!-- Cây cọ nổi bám theo con trỏ — CHỈ hiện khi đang mắc nét (chế độ theo thứ tự nét)
          mà con trỏ đã kéo ra ngoài canvas (spec-brush-cursor.md R3). pointer-events: none
          nên không chặn bất kỳ tương tác nào; JS đặt display + transform, mặc định ẩn. -->
