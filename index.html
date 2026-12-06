@@ -1918,6 +1918,10 @@
       var khoRefIdsByLesson = {};
       var khoOccById = {};
       var khoRefErrors = [];
+      // storeCanonById: id -> { word, course, lesson } (từ chính trong
+      // store) — dựng trong rebuildAll(), dùng chung cho renderList()
+      // để giải quyết entry ref trong store (đợt -19).
+      var storeCanonById = {};
       var lastLinkErrorKey = "";
       function courseOf(code) {
         for (var i = 0; i < store.courses.length; i++) if (store.courses[i].code === code) return store.courses[i];
@@ -2807,11 +2811,16 @@
         // store (id -> {word, course, lesson}) để giải quyết entry ref
         // trong store ngay trong lượt đầu; từ chính trong Kho thì tra
         // qua khoCanonById (buildKhoLinkMaps chạy trước vòng lặp).
-        var storeCanonById = {};
+        // Module-level (khai báo cùng khoCanonById) để renderList()
+        // dùng chung đúng 1 đường giải quyết (đợt -19).
+        storeCanonById = {};
         store.courses.forEach(function (c) {
           (c.lessons || []).forEach(function (l) {
             (l.words || []).forEach(function (w) {
-              if (!w || typeof w.ref === "string" || typeof w.id !== "string" || !w.id) return;
+              // (L1, đợt -19) Từ chính hỏng (word không phải chuỗi/rỗng)
+              // không được chiếm map — ref trỏ tới nó rơi về đường ref lạ
+              // (ghi lỗi + banner), không tạo thẻ "undefined".
+              if (!w || typeof w.ref === "string" || typeof w.id !== "string" || !w.id || typeof w.word !== "string" || !w.word) return;
               if (!storeCanonById[w.id]) storeCanonById[w.id] = { word: w, course: c.code, lesson: l.name };
             });
           });
@@ -2822,6 +2831,9 @@
         store.courses.forEach(function (c) {
           (c.lessons || []).forEach(function (l) {
             (l.words || []).forEach(function (w) {
+              // (F1, reviewer -19) Entry null: bỏ qua ngay — nếu không
+              // effectiveWordView(w, ...) ném TypeError ở w.id, vỡ cả deck.
+              if (!w) return;
               if (w && typeof w.ref === "string" && w.ref) {
                 // Entry ref trong store: giải quyết qua từ chính (Kho
                 // trước, rồi từ tự tạo trong store); ref lạ (không còn
@@ -2830,6 +2842,9 @@
                 var canon = khoCanonById[w.ref] || storeCanonById[w.ref];
                 if (!canon) { khoRefErrors.push({ kind: "word", refId: w.ref, course: c.code, lesson: l.name }); return; }
                 var refIt = makeRefItem(canon, c.code, l.name);
+                // (L1, đợt -19) Từ chính hỏng: ghi lỗi như ref lạ, không
+                // đẩy thẻ "undefined" vào deck.
+                if (typeof refIt.w !== "string" || !refIt.w) { khoRefErrors.push({ kind: "word", refId: w.ref, course: c.code, lesson: l.name }); return; }
                 ALL.push(refIt);
                 // (M1, reviewer 06/12) Thẻ link KHÔNG ghi byId/byLegacy:
                 // byId giữ lần đầu tiên — nếu link nằm ở bài xếp trước từ
@@ -2841,6 +2856,9 @@
                 return;
               }
               var it = effectiveWordView(w, c.code, l.name);
+              // (L1, đợt -19) Từ chính hỏng: không vào deck (byId,
+              // romajiCache, byLegacy cũng không nhận nó).
+              if (typeof it.w !== "string" || !it.w) return;
               ALL.push(it);
               // byId giữ LẦN ĐẦU TIÊN (từ chính) — lần xuất hiện đầu tiên
               // theo thứ tự chuẩn luôn là từ chính (xem R1/R8).
@@ -2867,7 +2885,11 @@
             (kl.words || []).forEach(function (w) {
               if (!w) return;
               if (typeof w.ref === "string" && w.ref) return; // ref không phải từ chính
-              if (typeof w.id === "string" && w.id) khoCanonById[w.id] = { word: w, course: kc.code, lesson: kl.name };
+              // (F2, reviewer -19) Từ chính Kho hỏng (word không phải
+              // chuỗi/rỗng) không chiếm map — ref trỏ tới nó rơi về đường
+              // ref lạ đã có sẵn (ghi lỗi + banner), và khoOccById không
+              // liệt kê bài đã bị loại.
+              if (typeof w.id === "string" && w.id && typeof w.word === "string" && w.word) khoCanonById[w.id] = { word: w, course: kc.code, lesson: kl.name };
             });
           });
         });
@@ -4734,22 +4756,48 @@
         var anyVisible = false;
         sortedCourses(store.courses).forEach(function (c) {
           sortedLessons(c.lessons).forEach(function (l) {
-            var words = l.words.map(function (w) {
-              return effectiveWordView(w, c.code, l.name);
-            }).filter(function (x) {
+            // (link, đợt -19) Giải quyết entry ref trong store đúng như
+            // rebuildAll: từ chính trong Kho trước, rồi từ tự tạo trong
+            // store (storeCanonById); ref lạ thì bỏ qua — rebuildAll đã
+            // ghi lỗi + banner hiện, không đẩy lại ở đây để tránh trùng
+            // lặp mỗi lần gõ tìm. Entry không phải ref đi qua
+            // effectiveWordView như cũ; entry không vẽ được chữ (w không
+            // phải chuỗi) thì bỏ qua ở CẢ 2 nhánh (không-ref + ref, L1) để
+            // không bao giờ hiện chip "undefined". Phòng thủ ở filter: ép w/r/m về chuỗi rỗng
+            // trước khi so sánh để 1 entry hỏng không ném TypeError làm
+            // vỡ cả danh sách.
+            var allWords = [];
+            l.words.forEach(function (w) {
+              if (!w) return;
+              if (typeof w.ref === "string" && w.ref) {
+                var canon = khoCanonById[w.ref] || storeCanonById[w.ref];
+                if (!canon) return;
+                // (L1, đợt -19) Từ chính hỏng (word không phải chuỗi/rỗng)
+                // cũng bỏ qua — như nhánh không-ref, để không vẽ chip
+                // "undefined".
+                var refIt = makeRefItem(canon, c.code, l.name);
+                if (typeof refIt.w !== "string" || !refIt.w) return;
+                allWords.push(refIt);
+                return;
+              }
+              var it = effectiveWordView(w, c.code, l.name);
+              if (typeof it.w !== "string" || !it.w) return;
+              allWords.push(it);
+            });
+            var words = allWords.filter(function (x) {
               if (!q) return true;
-              return x.w.toLowerCase().indexOf(q) >= 0 ||
-                     x.r.toLowerCase().indexOf(q) >= 0 ||
-                     x.m.toLowerCase().indexOf(q) >= 0 ||
+              return (x.w || "").toLowerCase().indexOf(q) >= 0 ||
+                     (x.r || "").toLowerCase().indexOf(q) >= 0 ||
+                     (x.m || "").toLowerCase().indexOf(q) >= 0 ||
                      (qIsRomaji && romajiCache[x.id] && romajiCache[x.id].indexOf(qr) >= 0);
             });
             // Thẻ liên kết của bài (R22): mỗi lần xuất hiện là 1 dòng
             // kết quả (cùng bộ lọc truy vấn như từ chính).
             var refs = khoRefItemsFor(c.code, l.name).filter(function (x) {
               if (!q) return true;
-              return x.w.toLowerCase().indexOf(q) >= 0 ||
-                     x.r.toLowerCase().indexOf(q) >= 0 ||
-                     x.m.toLowerCase().indexOf(q) >= 0 ||
+              return (x.w || "").toLowerCase().indexOf(q) >= 0 ||
+                     (x.r || "").toLowerCase().indexOf(q) >= 0 ||
+                     (x.m || "").toLowerCase().indexOf(q) >= 0 ||
                      (qIsRomaji && romajiCache[x.id] && romajiCache[x.id].indexOf(qr) >= 0);
             });
             if (!words.length && !refs.length) return;
@@ -4757,10 +4805,10 @@
             var g = document.createElement("div"); g.className = "group";
             var h = document.createElement("h3");
             h.appendChild(document.createTextNode(c.code + " · " + l.name));
-            var cnt = document.createElement("span"); cnt.className = "cnt"; cnt.textContent = (l.words.length + khoRefCountFor(c.code, l.name)) + " từ";
+            var cnt = document.createElement("span"); cnt.className = "cnt"; cnt.textContent = (allWords.length + khoRefCountFor(c.code, l.name)) + " từ";
             h.appendChild(cnt); g.appendChild(h);
             var box = document.createElement("div"); box.className = "words";
-            words.forEach(function (x) { renderListChip(box, x, null); });
+            words.forEach(function (x) { renderListChip(box, x, x.ref ? (c.code + "/" + l.name) : null); });
             refs.forEach(function (x) { renderListChip(box, x, c.code + "/" + l.name); });
             g.appendChild(box);
             listEl.appendChild(g);
@@ -10765,7 +10813,7 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-18</div>
+    <div id="appVersion">build 20261205-19</div>
     <!-- Cây cọ nổi bám theo con trỏ — CHỈ hiện khi đang mắc nét (chế độ theo thứ tự nét)
          mà con trỏ đã kéo ra ngoài canvas (spec-brush-cursor.md R3). pointer-events: none
          nên không chặn bất kỳ tương tác nào; JS đặt display + transform, mặc định ẩn. -->
