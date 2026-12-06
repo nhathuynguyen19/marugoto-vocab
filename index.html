@@ -7745,7 +7745,7 @@
       // File tiến độ v2 (id ổn định UUID). File v1 giữ nguyên trên Drive
       // làm sao lưu sau khi migrate sang v2, không xóa, không ghi lại vào.
       var DRIVE_FILE_NAME_V2 = "marugoto-vocab-v2.json";
-      var driveState = { token: null, tokenExp: 0, email: "", name: "", picture: "", fileId: null, fileIdV1: null, driveIdVersion: 0, busy: false, pushTimer: null, tokenClient: null, sessionPending: false, restoredValid: false, driveScopeOk: true, silentRefreshPending: false, silentRefreshTriedExp: 0, silentRefreshTimer: null, silentRestoreTried: false };
+      var driveState = { token: null, tokenExp: 0, refreshToken: null, email: "", name: "", picture: "", fileId: null, fileIdV1: null, driveIdVersion: 0, busy: false, pushTimer: null, tokenClient: null, sessionPending: false, restoredValid: false, driveScopeOk: true, silentRefreshPending: false, silentRefreshTriedExp: 0, silentRefreshTimer: null, silentRestoreTried: false, authRetryCount: 0, authRetryTimer: null, authRetryKind: null, gisWaitTimer: null, gisWaitCount: 0 };
       // ---------- phiên đăng nhập 7 ngày (cookie, hạn trượt theo lần truy cập) ----------
       // Sau khi đăng nhập, phiên được lưu vào cookie của trình duyệt:
       // token + thời hạn token + email / tên / ảnh đại diện, hạn cookie
@@ -7772,7 +7772,7 @@
       function saveSessionCookie() {
         if (!driveState.token) return;
         try {
-          var payload = { token: driveState.token, tokenExp: driveState.tokenExp || 0, email: driveState.email || "", name: driveState.name || "", picture: driveState.picture || "" };
+          var payload = { token: driveState.token, tokenExp: driveState.tokenExp || 0, refreshToken: driveState.refreshToken || "", email: driveState.email || "", name: driveState.name || "", picture: driveState.picture || "" };
           document.cookie = SESSION_COOKIE_NAME + "=" + encodeURIComponent(JSON.stringify(payload)) + sessionCookieAttrs(new Date(Date.now() + SESSION_TTL_MS).toUTCString());
         } catch (e) { /* trình duyệt chặn cookie: phiên chỉ giữ trong lần mở trang này */ }
       }
@@ -7820,6 +7820,7 @@
         driveState.email = s.email || "";
         driveState.name = s.name || "";
         driveState.picture = s.picture || "";
+        driveState.refreshToken = (typeof s.refreshToken === "string" && s.refreshToken) ? s.refreshToken : null;
         if (s.tokenExp && s.tokenExp > Date.now() + 30000) {
           driveState.token = s.token;
           driveState.tokenExp = s.tokenExp;
@@ -7833,6 +7834,263 @@
           driveState.sessionPending = true;
         }
       })();
+      // ---------- đăng nhập bằng redirect PKCE (phương án A, 06/12) ----------
+      // GIS không cấp refresh token (không có access_type / PKCE trong
+      // CodeClientConfig — xem spec-session-root-cause.md §5) nên đăng
+      // nhập mới tự làm redirect PKCE thủ công, không qua GIS: dựng URL
+      // auth, Google redirect về ?code= thì đổi code lấy token (access
+      // + refresh) bằng POST trực tiếp tới token endpoint. Refresh token
+      // lưu cùng cookie phiên 7 ngày; hết access token thì đổi bằng
+      // refresh token, không cần phiên Google hay cookie bên thứ ba.
+      // Đổi token thật với Google chỉ kiểm live được (đăng nhập thật sau
+      // push) — cần đăng ký redirect URI trong Console trước, xem §5.
+      var OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token";
+      var OAUTH_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
+      var OAUTH_SCOPE = "openid email profile https://www.googleapis.com/auth/drive.appdata";
+      var PKCE_VERIFIER_KEY = "marugoto_oauth_verifier";
+      var PKCE_STATE_KEY = "marugoto_oauth_state";
+      var PKCE_REDIRECT_KEY = "marugoto_oauth_redirect";
+      var PKCE_FALLBACK_KEY = "marugoto_pkce_fallback";
+      var AUTH_RETRY_DELAYS = [5000, 15000, 30000];
+      var oauthExchangePromise = null; // promise đổi code (?code=) lúc boot; load handler chờ nó
+      function buildRedirectUri() {
+        var href = String((window.location && window.location.href) || "").split("#")[0].split("?")[0];
+        return href.slice(0, href.lastIndexOf("/") + 1);
+      }
+      function base64UrlEncodeBytes(bytes) {
+        var s = "";
+        for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+        return window.btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+      function randomPkceVerifier() {
+        var b = new Uint8Array(64);
+        window.crypto.getRandomValues(b);
+        return base64UrlEncodeBytes(b); // 86 ký tự, trong khoảng 43–128
+      }
+      function randomHexString(nBytes) {
+        var b = new Uint8Array(nBytes);
+        window.crypto.getRandomValues(b);
+        var s = "";
+        for (var i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2);
+        return s;
+      }
+      function pkceChallenge(verifier) {
+        return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)).then(function (hash) {
+          return base64UrlEncodeBytes(new Uint8Array(hash));
+        });
+      }
+      function cleanOAuthQueryFromUrl() {
+        try {
+          var clean = String(window.location.pathname || "") + (window.location.hash || "");
+          window.history.replaceState(null, "", clean);
+        } catch (e) {}
+      }
+      function clearPkceSession() {
+        try {
+          window.sessionStorage.removeItem(PKCE_VERIFIER_KEY);
+          window.sessionStorage.removeItem(PKCE_STATE_KEY);
+          window.sessionStorage.removeItem(PKCE_REDIRECT_KEY);
+        } catch (e) {}
+      }
+      // Đổi token ở endpoint Google: body URL-encoded, KHÔNG dùng secret.
+      // Trả về JSON; thiếu access_token thì throw lỗi có .oauthError.
+      function postTokenEndpoint(body) {
+        return fetch(OAUTH_TOKEN_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body
+        }).then(function (r) {
+          return r.json().then(function (j) { return { status: r.status, body: j || {} }; }).catch(function () { return { status: r.status, body: {} }; });
+        }).then(function (res) {
+          if (!res.body || !res.body.access_token) {
+            var code = String((res.body && res.body.error) || ("http_" + res.status));
+            var err = new Error(code);
+            err.oauthError = code; err.httpStatus = res.status;
+            throw err;
+          }
+          return res.body;
+        });
+      }
+      function exchangeAuthCode(code, verifier, redirectUri) {
+        return postTokenEndpoint(
+          "grant_type=authorization_code"
+          + "&client_id=" + encodeURIComponent(GOOGLE_CLIENT_ID)
+          + "&code=" + encodeURIComponent(code)
+          + "&code_verifier=" + encodeURIComponent(verifier)
+          + "&redirect_uri=" + encodeURIComponent(redirectUri));
+      }
+      function exchangeRefreshToken(refreshToken) {
+        return postTokenEndpoint(
+          "grant_type=refresh_token"
+          + "&client_id=" + encodeURIComponent(GOOGLE_CLIENT_ID)
+          + "&refresh_token=" + encodeURIComponent(refreshToken));
+      }
+      // Áp dụng token mới (dùng chung cho đổi code + đổi refresh token):
+      // lưu token + refresh token (giữ lại refresh token cũ nếu Google
+      // không trả refresh token mới), lưu cookie, hiện UI, lấy hồ sơ,
+      // đồng bộ nếu đủ quyền, đặt lại hẹn giờ làm mới.
+      function applyTokenResponse(j) {
+        driveState.silentRefreshPending = false;
+        driveState.token = j.access_token;
+        driveState.tokenExp = Date.now() + ((j.expires_in || 3500) * 1000);
+        if (typeof j.refresh_token === "string" && j.refresh_token) driveState.refreshToken = j.refresh_token;
+        driveState.sessionPending = false;
+        driveState.restoredValid = false;
+        driveState.silentRestoreTried = false;
+        driveState.authRetryCount = 0;
+        if (driveState.authRetryTimer) { clearTimeout(driveState.authRetryTimer); driveState.authRetryTimer = null; }
+        var grantedScope = (typeof j.scope === "string") ? j.scope : "";
+        driveState.driveScopeOk = !grantedScope || grantedScope.indexOf("drive.appdata") >= 0;
+        try { window.sessionStorage.removeItem(PKCE_FALLBACK_KEY); } catch (e) {}
+        saveSessionCookie();
+        renderDriveUI();
+        fetchDriveUserInfo();
+        if (driveState.driveScopeOk) {
+          pullMergePush();
+        } else {
+          setDriveStatus("Chưa được cấp quyền Google Drive.", true);
+        }
+        armSilentRefreshTimer();
+      }
+      // Thử lại lỗi thoáng qua (đổi refresh token / GIS thầm lặng): tối
+      // đa 3 lần thử lại, cách nhau 5s / 15s / 30s (tức tối đa 4 lần gọi
+      // tất cả). kind = "refresh" hoặc "gis". Hết lượt thì hiện câu hết
+      // hạn có lý do; còn token thì chỉ ghi log (token vẫn dùng được
+      // tới khi hết hạn, lần 401 sau sẽ đặt sessionPending).
+      function scheduleAuthRetry(kind, reason) {
+        if (driveState.authRetryCount >= 3) {
+          driveState.authRetryCount = 0;
+          driveState.authRetryTimer = null;
+          if (!driveState.token) {
+            driveState.sessionPending = true;
+            renderDriveUI();
+            setDriveStatus("Phiên đăng nhập Google đã hết hạn (" + reason + ") — bấm nút Hồ sơ rồi bấm <b>Đăng nhập</b> để khôi phục.", true);
+          } else {
+            console.warn("[marugoto] làm mới token thất bại sau 3 lần thử lại: " + reason);
+          }
+          return;
+        }
+        var delay = AUTH_RETRY_DELAYS[driveState.authRetryCount] || 30000;
+        driveState.authRetryCount++;
+        driveState.authRetryKind = kind;
+        console.warn("[marugoto] làm mới token thất bại (" + reason + ") — sẽ thử lại sau " + (delay / 1000) + "s (lần " + driveState.authRetryCount + "/3).");
+        if (!driveState.token) {
+          setDriveStatus("Đang thử khôi phục phiên đăng nhập (" + reason + ")…", false);
+        }
+        driveState.authRetryTimer = setTimeout(function () {
+          driveState.authRetryTimer = null;
+          issueAuthAttempt(kind);
+        }, delay);
+      }
+      function issueAuthAttempt(kind) {
+        if (kind === "refresh") {
+          if (!driveState.refreshToken) return;
+          if (driveState.token && driveState.tokenExp - Date.now() > 5 * 60 * 1000) return; // đã có token mới rồi
+          issueRefreshAttempt();
+        } else {
+          issueGisSilentAttempt();
+        }
+      }
+      function issueRefreshAttempt() {
+        var rt = driveState.refreshToken;
+        if (!rt) return;
+        driveState.silentRefreshPending = true;
+        exchangeRefreshToken(rt).then(function (j) {
+          applyTokenResponse(j);
+        }).catch(function (e) {
+          driveState.silentRefreshPending = false;
+          var code = String((e && e.oauthError) || (e && e.message) || "network_error");
+          if (isDefinitiveAuthError({ error: code })) {
+            driveState.sessionPending = false;
+            driveState.refreshToken = null;
+            clearSessionCookie();
+            renderDriveUI();
+            setDriveStatus("Phiên đăng nhập Google đã hết hiệu lực — bấm <b>Đăng nhập</b> để đăng nhập lại.", true);
+            return;
+          }
+          scheduleAuthRetry("refresh", code);
+        });
+      }
+      function issueGisSilentAttempt() {
+        if (driveState.token && driveState.tokenExp - Date.now() > 5 * 60 * 1000) return; // đã có token mới (đường refresh) — khỏi thử GIS
+        if (!driveState.token && !driveState.sessionPending) return;
+        var tc = ensureTokenClient();
+        if (!tc) { scheduleAuthRetry("gis", "gis_chua_tai"); return; }
+        driveState.silentRefreshPending = true;
+        try { tc.requestAccessToken({ prompt: "none" }); }
+        catch (e) { driveState.silentRefreshPending = false; scheduleAuthRetry("gis", "requestAccessToken: " + String((e && e.message) || e)); }
+      }
+      // Xử lý khi Google redirect về sau đăng nhập PKCE (?code= / ?error=).
+      // Chạy ngay lúc boot (trước quyết định đồng bộ của load handler);
+      // trả về promise đổi token (hoặc null nếu không phải lượt về OAuth).
+      // Mã code chỉ dùng được MỘT lần nên lỗi thoáng qua khi đổi code
+      // KHÔNG thử lại tự động — hiện câu ngắn để người học bấm Đăng nhập
+      // lại (lần đó sinh code mới).
+      function handleOAuthReturn() {
+        var q = {};
+        try {
+          var search = String(window.location.search || "").replace(/^\?/, "");
+          search.split("&").forEach(function (pair) {
+            var kv = pair.split("=");
+            if (kv[0]) q[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+          });
+        } catch (e) {}
+        if (q.error) {
+          cleanOAuthQueryFromUrl();
+          clearPkceSession();
+          console.warn("[marugoto] đăng nhập Google bị từ chối: " + q.error);
+          setDriveStatus("Đăng nhập Google chưa hoàn tất (" + q.error + ") — bấm <b>Đăng nhập</b> để thử lại.", true);
+          return null;
+        }
+        if (!q.code) return null;
+        cleanOAuthQueryFromUrl();
+        var savedState = null, verifier = null, redirectUri = null;
+        try {
+          savedState = window.sessionStorage.getItem(PKCE_STATE_KEY);
+          verifier = window.sessionStorage.getItem(PKCE_VERIFIER_KEY);
+          redirectUri = window.sessionStorage.getItem(PKCE_REDIRECT_KEY);
+        } catch (e) {}
+        if (!verifier || !redirectUri || !savedState || savedState !== q.state) {
+          clearPkceSession();
+          console.warn("[marugoto] mã đăng nhập Google không khớp phiên (state) — bỏ qua, không đổi token.");
+          setDriveStatus("Đăng nhập Google không khớp phiên — bấm <b>Đăng nhập</b> để thử lại.", true);
+          return null;
+        }
+        driveState.sessionPending = true;
+        renderDriveUI();
+        var p = exchangeAuthCode(q.code, verifier, redirectUri).then(function (j) {
+          clearPkceSession();
+          applyTokenResponse(j);
+          return j;
+        }).catch(function (e) {
+          clearPkceSession();
+          var code = String((e && e.oauthError) || (e && e.message) || "network_error");
+          if (code === "invalid_client" || code === "invalid_request") {
+            // Client OAuth chưa cho đổi code không secret bằng PKCE:
+            // ghi cờ để lần bấm Đăng nhập sau dùng popup GIS cũ, giữ
+            // nguyên phiên cũ (nếu còn) để người học không mất hẳn
+            // đường đăng nhập.
+            try { window.sessionStorage.setItem(PKCE_FALLBACK_KEY, "1"); } catch (e2) {}
+            console.warn("[marugoto] đổi mã đăng nhập thất bại (" + code + ") — dùng lại cửa sổ đăng nhập Google cũ.");
+            setDriveStatus("Đăng nhập bằng cách mới chưa được cấu hình (" + code + ") — bấm <b>Đăng nhập</b> để dùng cửa sổ đăng nhập cũ.", true);
+            return null;
+          }
+          if (isDefinitiveAuthError({ error: code })) {
+            // LƯU Ý: invalid_grant ở ĐÂY chỉ có nghĩa mã code hết hạn
+            // hoặc đã dùng rồi — KHÔNG phải phiên cũ bị thu hồi — nên
+            // KHÔNG dọn phiên cũ (phiên cũ còn hạn thì vẫn dùng được,
+            // hết hạn thì load handler sẽ thử đường refresh/GIS).
+            setDriveStatus("Mã đăng nhập đã hết hạn (" + code + ") — bấm <b>Đăng nhập</b> để thử lại.", true);
+            return null;
+          }
+          setDriveStatus("Đổi mã đăng nhập thất bại (" + code + ") — bấm <b>Đăng nhập</b> để thử lại.", true);
+          return null;
+        });
+        oauthExchangePromise = p;
+        return p;
+      }
+      // Google redirect về sau đăng nhập PKCE: đổi code ngay lúc boot.
+      oauthExchangePromise = handleOAuthReturn();
       function setDriveStatus(html, isErr) {
         var el = $("driveStatus"); if (!el) return;
         el.className = "transfer-status" + (isErr ? " err" : "");
@@ -7977,14 +8235,26 @@
               // §6: token mới → đặt lại hẹn giờ làm mới; cho phép thử
               // khôi phục thầm lặng ở lần tải sau nếu phiên lại hết.
               driveState.silentRestoreTried = false;
+              driveState.authRetryCount = 0;
+              if (driveState.authRetryTimer) { clearTimeout(driveState.authRetryTimer); driveState.authRetryTimer = null; }
               armSilentRefreshTimer();
             } else if (driveState.silentRefreshPending) {
-              // Làm mới thầm lặng thất bại (yêu cầu sáng (f)): tắt cờ,
-              // return ngay — KHÔNG chạm UI/status, KHÔNG tự thử lại.
+              // Làm mới thầm lặng thất bại (PKCE/R2 06/12): lỗi dứt khoát
+              // thì dọn phiên ngay; lỗi thoáng qua thì thử lại tối đa
+              // 3 lần — không còn nuốt lỗi im như trước (§1.3).
               // (Bẫy §3.4 spec: không có nhánh này thì nhánh cuối bên
               // dưới sẽ hiện câu "Đăng nhập chưa hoàn tất…" dù chưa có
               // gì hỏng, vì sessionPending đang false.)
               driveState.silentRefreshPending = false;
+              if (isDefinitiveAuthError(resp)) {
+                driveState.sessionPending = false;
+                driveState.refreshToken = null;
+                clearSessionCookie();
+                renderDriveUI();
+                setDriveStatus("Phiên đăng nhập Google đã hết hiệu lực — bấm <b>Đăng nhập</b> để đăng nhập lại.", true);
+              } else {
+                scheduleAuthRetry("gis", String((resp && resp.error) || "silent_refresh_failed"));
+              }
               return;
             } else if (driveState.sessionPending) {
               if (isDefinitiveAuthError(resp)) {
@@ -8008,9 +8278,18 @@
           },
           error_callback: function (err) {
             if (driveState.silentRefreshPending) {
-              // Làm mới thầm lặng thất bại (yêu cầu sáng (f)): tắt cờ,
-              // return ngay — KHÔNG chạm UI/status, KHÔNG tự thử lại.
+              // Làm mới thầm lặng thất bại (PKCE/R2 06/12): lỗi dứt khoát
+              // thì dọn phiên ngay; lỗi thoáng qua thì thử lại tối đa 3 lần.
               driveState.silentRefreshPending = false;
+              if (isDefinitiveAuthError(err)) {
+                driveState.sessionPending = false;
+                driveState.refreshToken = null;
+                clearSessionCookie();
+                renderDriveUI();
+                setDriveStatus("Phiên đăng nhập Google đã hết hiệu lực — bấm <b>Đăng nhập</b> để đăng nhập lại.", true);
+              } else {
+                scheduleAuthRetry("gis", String((err && (err.type || err.message)) || "gis_error"));
+              }
               return;
             }
             if (driveState.sessionPending) {
@@ -8034,12 +8313,48 @@
         return driveState.tokenClient;
       }
       // Đăng nhập Google — CHỈ chạy khi người học bấm nút Đăng nhập
-      // (ở menu hồ sơ hoặc trong Cài đặt) (One Tap fix 04/12: đăng nhập
-      // vẫn chỉ bắt đầu khi bấm nút — làm mới thầm lặng (§6) chỉ chạy
-      // với phiên đã có; requestAccessToken tự chạy sẽ mở cửa sổ đăng
-      // nhập dù người học chưa bấm gì, vì GIS không có chế độ thật sự
-      // thầm lặng khi chưa có phiên / chưa cấp quyền trước đó).
+      // (ở menu hồ sơ hoặc trong Cài đặt). Từ 06/12 (phương án A): đăng
+      // nhập bằng redirect PKCE thủ công để lấy refresh token (GIS
+      // không cấp refresh token) — chuyển trang sang Google rồi quay về
+      // trang này; tiến độ an toàn vì IndexedDB tự lưu liên tục.
+      // Không làm được PKCE (trình duyệt cũ, sessionStorage bị chặn)
+      // hoặc lần đổi code trước thất bại vì client chưa cấu hình
+      // (invalid_client) thì dùng lại popup GIS cũ (gisPopupSignIn).
+      // Làm mới thầm lặng (§6) chỉ chạy với phiên đã có; không tự mở
+      // cửa sổ đăng nhập khi người học chưa bấm gì.
       function driveSignIn() {
+        var useGisPopup = false;
+        try { useGisPopup = window.sessionStorage.getItem(PKCE_FALLBACK_KEY) === "1"; } catch (e) {}
+        if (useGisPopup || !window.crypto || !window.crypto.getRandomValues || !window.crypto.subtle) {
+          gisPopupSignIn();
+          return;
+        }
+        var verifier = randomPkceVerifier();
+        pkceChallenge(verifier).then(function (challenge) {
+          var state = randomHexString(16);
+          var redirectUri = buildRedirectUri();
+          try {
+            window.sessionStorage.setItem(PKCE_VERIFIER_KEY, verifier);
+            window.sessionStorage.setItem(PKCE_STATE_KEY, state);
+            window.sessionStorage.setItem(PKCE_REDIRECT_KEY, redirectUri);
+          } catch (e) { gisPopupSignIn(); return; }
+          var url = OAUTH_AUTH_URL
+            + "?response_type=code"
+            + "&client_id=" + encodeURIComponent(GOOGLE_CLIENT_ID)
+            + "&redirect_uri=" + encodeURIComponent(redirectUri)
+            + "&scope=" + encodeURIComponent(OAUTH_SCOPE)
+            + "&access_type=offline"
+            + "&prompt=consent"
+            + "&code_challenge=" + encodeURIComponent(challenge)
+            + "&code_challenge_method=S256"
+            + "&state=" + encodeURIComponent(state);
+          window.location.href = url;
+        }).catch(function () { gisPopupSignIn(); });
+      }
+      // Đăng nhập bằng popup GIS cũ (đường dự phòng khi PKCE không dùng
+      // được). Giữ nguyên hành vi cũ: prompt "consent", token về qua
+      // callback của ensureTokenClient.
+      function gisPopupSignIn() {
         var tc = ensureTokenClient();
         if (!tc) {
           setDriveStatus("Thư viện đăng nhập Google chưa tải xong (cần có mạng) — chờ vài giây rồi bấm lại.", true);
@@ -8068,6 +8383,8 @@
         driveState.silentRefreshTimer = setTimeout(trySilentTokenRefresh, Math.max(0, driveState.tokenExp - Date.now() - 5 * 60 * 1000 + 1000));
       }
       function trySilentTokenRefresh() {
+        // Đang có lần thử chạy hoặc đang chờ thử lại → không chồng thêm.
+        if (driveState.silentRefreshPending || driveState.authRetryTimer) return;
         if (driveState.token) {
           var remaining = driveState.tokenExp - Date.now();
           if (!(remaining > 0 && remaining < 5 * 60 * 1000)) return;
@@ -8077,25 +8394,60 @@
         } else {
           return;
         }
-        var tc = ensureTokenClient();
-        if (!tc) return;
+        // Đường chính (PKCE 06/12): còn refresh token thì đổi trực tiếp
+        // bằng POST, không cần GIS, không cần phiên Google hay cookie
+        // bên thứ ba.
+        if (driveState.refreshToken) {
+          if (driveState.token) {
+            driveState.silentRefreshTriedExp = driveState.tokenExp;
+          } else {
+            driveState.silentRestoreTried = true;
+          }
+          issueRefreshAttempt();
+          return;
+        }
+        // Fallback GIS (phiên cũ chưa có refresh token): chờ GIS tải xong
+        // (poll 500ms, tối đa ~5s) — KHÔNG tiêu cờ một-lần-trong-lần-tải
+        // khi GIS chưa sẵn sàng.
+        if (!window.google || !google.accounts || !google.accounts.oauth2) {
+          if (driveState.gisWaitCount >= 10) {
+            driveState.gisWaitCount = 0;
+            driveState.gisWaitTimer = null;
+            scheduleAuthRetry("gis", "gis_chua_tai");
+            return;
+          }
+          if (driveState.gisWaitTimer) return;
+          driveState.gisWaitCount++;
+          driveState.gisWaitTimer = setTimeout(function () {
+            driveState.gisWaitTimer = null;
+            trySilentTokenRefresh();
+          }, 500);
+          return;
+        }
+        driveState.gisWaitCount = 0;
         if (driveState.token) {
           driveState.silentRefreshTriedExp = driveState.tokenExp;
         } else {
           driveState.silentRestoreTried = true;
         }
-        driveState.silentRefreshPending = true;
-        try { tc.requestAccessToken({ prompt: "none" }); }
-        catch (e) { driveState.silentRefreshPending = false; }
+        issueGisSilentAttempt();
       }
       function driveSignOut() {
         if (driveState.token && window.google && google.accounts && google.accounts.oauth2) {
           try { google.accounts.oauth2.revoke(driveState.token, function () {}); } catch (e) {}
         }
-        driveState.token = null; driveState.email = ""; driveState.name = ""; driveState.picture = ""; driveState.fileId = null; driveState.tokenExp = 0;
+        if (driveState.refreshToken && window.google && google.accounts && google.accounts.oauth2) {
+          try { google.accounts.oauth2.revoke(driveState.refreshToken, function () {}); } catch (e) {}
+        }
+        driveState.token = null; driveState.refreshToken = null; driveState.email = ""; driveState.name = ""; driveState.picture = ""; driveState.fileId = null; driveState.tokenExp = 0;
         if (driveState.silentRefreshTimer) { clearTimeout(driveState.silentRefreshTimer); driveState.silentRefreshTimer = null; }
+        if (driveState.authRetryTimer) { clearTimeout(driveState.authRetryTimer); driveState.authRetryTimer = null; }
+        if (driveState.gisWaitTimer) { clearTimeout(driveState.gisWaitTimer); driveState.gisWaitTimer = null; }
         driveState.sessionPending = false; driveState.restoredValid = false;
         driveState.silentRefreshPending = false; driveState.silentRefreshTriedExp = 0; driveState.silentRestoreTried = false;
+        driveState.authRetryCount = 0; driveState.authRetryKind = null; driveState.gisWaitCount = 0;
+        try { window.sessionStorage.removeItem(PKCE_FALLBACK_KEY); } catch (e) {}
+        clearPkceSession();
         // Xoá sạch cookie phiên: không để sót token, thông tin hiển
         // thị hay thời hạn phiên nào trong trình duyệt.
         clearSessionCookie();
@@ -8913,20 +9265,33 @@
       // Mở trang: ưu tiên phiên cookie 7 ngày — token khôi phục còn
       // hạn thì tự đồng bộ Drive ngay + đặt hẹn giờ làm mới thầm lặng
       // (§6). Cookie còn nhưng token hết hạn (sessionPending) thì thử
-      // làm mới thầm lặng MỘT lần (prompt "none", không popup — §6);
-      // thất bại thì giữ nguyên câu hết hạn, người học bấm Đăng nhập
-      // để khôi phục bằng tay. Chưa có cookie thì không làm gì: đăng
-      // nhập chỉ bắt đầu khi bấm nút Đăng nhập.
+      // làm mới (ưu tiên đổi bằng refresh token, fallback GIS thầm lặng
+      // prompt "none", không popup — §6); thất bại thì giữ nguyên câu
+      // hết hạn, người học bấm Đăng nhập để khôi phục bằng tay. Chưa
+      // có cookie thì không làm gì: đăng nhập chỉ bắt đầu khi bấm nút
+      // Đăng nhập. Đang đổi mã PKCE (?code=) thì chờ đổi xong rồi mới
+      // quyết định, kẻo đồng bộ bằng token cũ trong lúc token mới về.
       window.addEventListener("load", function () {
-        setTimeout(function () {
-          if (driveState.restoredValid && driveState.token) { armSilentRefreshTimer(); pullMergePush(); return; }
-          if (driveState.sessionPending) {
-            renderDriveUI();
-            setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm nút Hồ sơ rồi bấm <b>Đăng nhập</b> để khôi phục.", true);
-            trySilentTokenRefresh();
-          }
-        }, 1200);
+        setTimeout(function () { bootSessionDecision(); }, 1200);
       });
+      function bootSessionDecision() {
+        if (oauthExchangePromise) {
+          var done = false;
+          var finish = function () { if (!done) { done = true; decideSessionAfterLoad(); } };
+          oauthExchangePromise.then(finish, finish);
+          setTimeout(finish, 15000);
+        } else {
+          decideSessionAfterLoad();
+        }
+      }
+      function decideSessionAfterLoad() {
+        if (driveState.restoredValid && driveState.token) { armSilentRefreshTimer(); pullMergePush(); return; }
+        if (driveState.sessionPending) {
+          renderDriveUI();
+          setDriveStatus("Phiên đăng nhập Google đã hết hạn — bấm nút Hồ sơ rồi bấm <b>Đăng nhập</b> để khôi phục.", true);
+          trySilentTokenRefresh();
+        }
+      }
       // Có mạng trở lại sau lúc mất mạng: chỉ cập nhật giao diện và
       // nhắc đăng nhập lại — KHÔNG tự xin token (One Tap fix).
       window.addEventListener("online", function () {
@@ -9536,7 +9901,7 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-13</div>
+    <div id="appVersion">build 20261205-14</div>
     <!-- Cây cọ nổi bám theo con trỏ — CHỈ hiện khi đang mắc nét (chế độ theo thứ tự nét)
          mà con trỏ đã kéo ra ngoài canvas (spec-brush-cursor.md R3). pointer-events: none
          nên không chặn bất kỳ tương tác nào; JS đặt display + transform, mặc định ẩn. -->

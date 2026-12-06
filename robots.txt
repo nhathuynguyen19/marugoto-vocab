@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nhathuynguyen19.github.io/marugoto-vocab/sitemap.xml
