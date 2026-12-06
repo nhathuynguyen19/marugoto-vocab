@@ -781,7 +781,7 @@
       /* Badge điểm ngữ pháp liên kết (R24): cùng mẫu badge từ vựng. */
       .grammar-link-badge { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; margin-left: 8px; vertical-align: middle; font-family: "Be Vietnam Pro", sans-serif; }
       /* ---------- ôn lại: thanh đang ôn + dòng khóa chuyển khóa/bài ---------- */
-      .bars-grid.locked, #bookShelf.locked { opacity: .45; pointer-events: none; }
+      .review-dim { opacity: .45; pointer-events: none; }
       .review-lock-line { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
       .review-lock-line[hidden] { display: none; }
       .review-bar {
@@ -830,7 +830,6 @@
       .sidebar .sb-ava[hidden] { display: none; }
       .sidebar .sb-profile img { width: 22px; height: 22px; border-radius: 999px; object-fit: cover; flex: 0 0 auto; }
       .sidebar .sb-profile img[hidden] { display: none; }
-      #sidebar.locked .sb-tab[data-tab] { opacity: .45; pointer-events: none; }
       .wrap { padding-bottom: 76px; }
       .brand { appearance: none; display: inline-flex; align-items: center; gap: 9px; border: 0; background: transparent; padding: 2px 4px 2px 0; cursor: pointer; font: inherit; text-align: left; flex: 0 0 auto; }
       .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: #f26a2e; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
@@ -3810,10 +3809,7 @@
         var rb = $("reviewBtn");
         rb.hidden = dueCountTotal() === 0;
         rb.textContent = state.reviewOnly ? ("Đang ôn " + reviewBtnScopeLabel() + " — bấm để tắt Ôn") : "Ôn lại các từ đến hạn";
-        var bg = $("barsGrid"); if (bg) bg.className = "bars-grid" + (state.reviewOnly ? " locked" : "");
-        var sh = $("bookShelf"); if (sh) sh.className = state.reviewOnly ? "locked" : "";
         var ll = $("reviewLockLine"); if (ll) ll.hidden = !state.reviewOnly;
-        sidebarLocked = !!state.reviewOnly; if (typeof applySidebarClass === "function") applySidebarClass(); // khóa tab sidebar khi đang ôn (P9)
         renderReviewBar();
         var cp = $("clearProgressBtn");
         if (cp && !cp.dataset.confirming) cp.hidden = (k + u + h) === 0;
@@ -3969,6 +3965,7 @@
         var cls = "book book-" + item.kind;
         if (isOpen) cls += " open";
         if (!hasWords) cls += " is-empty";
+        if (state.reviewOnly && state.lesson !== "all" && state.lesson !== lesson.name) cls += " review-dim";
         b.className = cls;
         if (!hasWords) b.setAttribute("aria-disabled", "true");
         b.setAttribute("aria-pressed", isOpen ? "true" : "false");
@@ -4060,7 +4057,7 @@
         sortedCourses(store.courses).forEach(function (c) {
           var s = courseStatsFor(c.code);
           var card = document.createElement("div");
-          card.className = "course-bar" + (s.total === 0 ? " is-empty" : "") + (state.course === c.code ? " sel" : "");
+          card.className = "course-bar" + (s.total === 0 ? " is-empty" : "") + (state.course === c.code ? " sel" : "") + ((state.reviewOnly && state.course !== "all" && state.course !== c.code) ? " review-dim" : "");
           card.setAttribute("data-course", c.code);
           // Thẻ tiến độ thành nút chọn khóa (nhãn sách, 04/12): toàn bộ
           // thẻ bấm được; Enter/Space khi focus vào thẻ cũng chọn khóa.
@@ -4103,7 +4100,7 @@
         // Thẻ Tổng (HTML tĩnh trong #barsGrid): bấm để học hết tất cả các khóa.
         var total = $("totalBarCard");
         if (total) {
-          total.className = "course-bar course-bar-total" + (state.course === "all" ? " sel" : "");
+          total.className = "course-bar course-bar-total" + (state.course === "all" ? " sel" : "") + ((state.reviewOnly && state.course !== "all") ? " review-dim" : "");
           total.setAttribute("aria-pressed", state.course === "all" ? "true" : "false");
           total.onclick = function () { selectCourse("all"); };
           total.onkeydown = function (e) {
@@ -7613,9 +7610,9 @@
       // Trạng thái tab CHỈ lưu trong phiên (in-memory, object tabState); tắt/tải lại trang thì mất.
       // Không ghi tabState vào localStorage/IndexedDB (phần cache/lưu qua tải lại là câu hỏi chưa rõ — xem spec §5).
       // Trạng thái Cài đặt + sidebar (không phải tab): settingsOpen/settingsReturnTab/settingsReturnScroll,
-      // sidebarMini/sidebarHover/sidebarLocked — xem khối menu hồ sơ / sidebar ở cuối file.
+      // sidebarMini/sidebarHover — xem khối menu hồ sơ / sidebar ở cuối file.
       var settingsOpen = false, settingsReturnTab = "hoc", settingsReturnScroll = 0;
-      var sidebarMini = false, sidebarHover = false, sidebarLocked = false;
+      var sidebarMini = false, sidebarHover = false;
       var TAB_HASHES = { hoc: "#/learn", tracuu: "#/lookup", tutao: "#/create", kho: "#/kho" };
       var HASH_TABS = { "#/learn": "hoc", "#/lookup": "tracuu", "#/create": "tutao", "#/kho": "kho", "#/profile": "hoc", "#/data": "hoc" };
       var tabState = {};      // key: tên tab, value: trạng thái đã lưu của tab đó (chỉ trong phiên)
@@ -8607,7 +8604,7 @@
       renderVol();
       var tabBtns = document.querySelectorAll(".tab-btn");
       for (var ti = 0; ti < tabBtns.length; ti++) {
-        if (tabBtns[ti].closest && tabBtns[ti].closest("#sidebar")) continue; // nút tab trong sidebar có onclick riêng (khóa khi đang ôn, P9)
+        if (tabBtns[ti].closest && tabBtns[ti].closest("#sidebar")) continue; // nút tab trong sidebar có onclick riêng
         tabBtns[ti].addEventListener("click", function () { switchTab(this.getAttribute("data-tab"), true); });
       }
       // ---------- nút đồng bộ Drive + sao lưu ----------
@@ -8849,7 +8846,6 @@
         var cls = "sidebar";
         if (sidebarMini) cls += " mini";
         if (sidebarHover) cls += " hover-expand";
-        if (sidebarLocked) cls += " locked";
         sb.className = cls;
         var mc = $("mainCol"); if (mc) mc.className = "main-col" + (sidebarMini ? " sb-mini" : "");
         var btn = $("sidebarCollapseBtn");
@@ -8871,7 +8867,6 @@
       var sbTabs = document.querySelectorAll("#sidebar .sb-tab[data-tab]");
       for (var sbi = 0; sbi < sbTabs.length; sbi++) {
         sbTabs[sbi].onclick = function () {
-          if (typeof state !== "undefined" && state.reviewOnly) return; // đang ôn: khóa chuyển tab (P9)
           var name = this.getAttribute("data-tab");
           if (settingsOpen) closeSettingsView();
           switchTab(name, true);
@@ -8883,12 +8878,10 @@
       // ---------- logo + search ở navbar (R12) ----------
       var brandBtnEl = $("brandBtn");
       if (brandBtnEl) brandBtnEl.onclick = function () {
-        if (typeof state !== "undefined" && state.reviewOnly) return;
         switchTab("hoc", true);
       };
       var navSearchEl = $("navSearchBox");
       if (navSearchEl) navSearchEl.oninput = function () {
-        if (typeof state !== "undefined" && state.reviewOnly) return; // đang ôn: khóa search navbar (M1) — không đổi tab, không lọc
         var v = navSearchEl.value;
         if (v && currentTab !== "tracuu") switchTab("tracuu", true);
         navSearchEl.value = v; // re-assert: restoreTabState trong switchTab có thể đã đè navSearchBox bằng query cũ đã lưu (M1-LOW)
@@ -9543,7 +9536,7 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-12</div>
+    <div id="appVersion">build 20261205-13</div>
     <!-- Cây cọ nổi bám theo con trỏ — CHỈ hiện khi đang mắc nét (chế độ theo thứ tự nét)
          mà con trỏ đã kéo ra ngoài canvas (spec-brush-cursor.md R3). pointer-events: none
          nên không chặn bất kỳ tương tác nào; JS đặt display + transform, mặc định ẩn. -->
