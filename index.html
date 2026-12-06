@@ -48,7 +48,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Klee+One:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Klee+One:wght@400;600&family=Itim&display=swap" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.24/dist/full.min.css" rel="stylesheet" type="text/css" />
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
@@ -174,8 +174,6 @@
 
 
       /* ---------- controls ---------- */
-      .controls { margin-top: 10px; }
-      .card .controls { margin-bottom: 8px; }
       .chips { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
       .chip {
         appearance: none; flex: 0 0 auto;
@@ -193,7 +191,6 @@
       .chip .n { color: var(--ink-soft); font-size: 11.5px; margin-left: 4px; }
       .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
       .chip[aria-pressed="true"] .n { color: inherit; opacity: 0.7; }
-      .mode-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
       .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
       .seg button {
         appearance: none; border: 0; background: transparent; color: var(--ink-soft);
@@ -363,13 +360,7 @@
       .card-state-icon.st-unknown { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
       .prompt { text-align: center; padding: 4px 4px 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
       .prompt .word { font-size: clamp(36px, 9vw, 58px); font-weight: 800; line-height: 1.1; letter-spacing: 0.02em; overflow-wrap: anywhere; }
-      .prompt .meaning-prompt { font-size: clamp(22px, 6vw, 32px); font-weight: 600; line-height: 1.25; }
       .prompt .hint { color: var(--ink-soft); font-size: 12.5px; margin-top: 2px; line-height: 1.35; }
-      /* Nút nghe nằm ngay dưới từ, thanh Xem đáp án / chuyển từ dính ở đáy thẻ — thấy cùng lúc với ô viết */
-      .action-bar {
-        display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: stretch;
-        margin-top: 8px;
-      }
       .speak-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; margin-top: 6px; }
       .speak-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -389,12 +380,6 @@
       .speak-status .jp { font-size: 13.5px; font-weight: 800; }
       .speak-status.err { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
       .speak-status.done { border-color: var(--line); background: var(--surface-2); }
-      .card-actions {
-        position: sticky; bottom: 0; z-index: 6;
-        background: var(--surface); padding: 8px 0 2px; margin-top: 8px;
-        border-top: 1.5px dashed var(--line);
-      }
-
       /* ---------- writing sheet (ô ly) ---------- */
       /* Không có khung to bao ngoài: chỉ từng ô 田 riêng cho mỗi chữ.
          Chiều cao do JS đặt đúng theo số hàng: ô giữ
@@ -435,13 +420,6 @@
         font: inherit; font-size: 12px; font-weight: 500; line-height: 1.2; cursor: pointer; white-space: nowrap;
       }
       .reset-btn:hover, .reset-btn:active { border-color: var(--accent); color: var(--accent); }
-      .skip-btn {
-        appearance: none; border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent);
-        border-radius: 999px; padding: 3px 12px; min-height: 28px;
-        font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.2; cursor: pointer; white-space: nowrap;
-      }
-      .skip-btn:hover, .skip-btn:active { background: var(--accent); color: var(--accent-ink); }
-      .skip-btn:disabled { opacity: 0.45; cursor: default; }
       .stroke-info { font-size: 12px; color: var(--ink-soft); margin-right: auto; padding: 0 2px; }
       .stroke-info:empty { display: none; }
       .write-mode-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 6px; }
@@ -452,15 +430,13 @@
       .vol-slider::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); cursor: pointer; }
       .vol-slider::-moz-range-track { height: 4px; border-radius: 999px; background: var(--line); }
       .vol-val { font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; min-width: 36px; }
-      .guide-status { font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-      .guide-status b { color: var(--ink); }
       .guide-msg { min-height: 1.3em; margin: 6px 2px 0; font-size: 13.5px; font-weight: 500; line-height: 1.4; }
       .guide-msg.ok { color: var(--good); }
       .guide-msg.no { color: var(--accent); }
       .tool-btn[hidden] { display: none; }
 
 
-      /* ---------- answer (nằm trong thanh .card-actions dính đáy thẻ) ---------- */
+      /* ---------- answer ---------- */
       .answer {
         margin-top: 8px; padding-top: 8px;
         text-align: center;
@@ -595,9 +571,6 @@
       @media (max-width: 520px) {
         .grade-row, .nav-row { gap: 6px; }
         .prompt .word { letter-spacing: 0; }
-        /* Trên điện thoại, thanh đáp án không dính đáy nữa: để nó nằm yên sau
-           phần viết, tránh che mất hàng nút chọn kiểu viết khi cuộn trang. */
-        .card-actions { position: static; }
       }
       @media (prefers-reduced-motion: reduce) {
         .bar .fill-known, .bar .fill-half, .bar .fill-unknown { transition: none; }
@@ -615,26 +588,17 @@
       .data-box p, .add-box p { font-size: 13px; color: var(--ink-soft); margin: 0 0 8px; line-height: 1.5; }
       .data-box p strong, .add-box p strong { color: var(--ink); }
       .data-box code, .add-box code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
-      .add-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-      .add-form .full { grid-column: 1 / -1; }
-      .add-form label { font-size: 12px; font-weight: 600; color: var(--ink-soft); display: block; margin-bottom: 3px; }
-      .add-form input, .add-form select { width: 100%; font: inherit; font-size: 15px; padding: 9px 10px; min-height: 42px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
-      .custom-item { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border-top: 1px dashed var(--line); padding: 7px 0; font-size: 14px; }
-      .custom-item .jp { font-weight: 700; font-size: 17px; }
-      .custom-item .mean { color: var(--ink-soft); font-size: 13px; }
-      .custom-item .spacer { flex: 1; }
       .src-line { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
-      /* ---------- xoá bài trong tab Tự tạo từ ---------- */
+      /* ---------- xoá bài trong tab Bổ sung từ vựng ---------- */
       .add-box .t-label { font-size: 13px; font-weight: 600; margin: 0 0 3px; color: var(--ink); }
       .add-box .t-note { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 7px; }
       .add-box .t-note strong { color: var(--ink); }
       .danger-zone { border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 10px; }
       .bulk-row.err-row .br-state { color: var(--accent); font-weight: 600; }
       .course-card .cc-src { font-size: 12px; color: var(--ink-soft); }
-      @media (max-width: 520px) { .add-form { grid-template-columns: 1fr; } }
 
       /* ---------- giao diện 3 tab (mobile-first, DaisyUI + CSS dự phòng) ---------- */
-      /* ---------- navbar chính: Học / Tra cứu / Tự tạo từ / Hồ sơ nằm trên navbar dính ở đầu trang ---------- */
+      /* ---------- navbar chính: Học / Tra cứu / Bổ sung từ vựng / Hồ sơ nằm trên navbar dính ở đầu trang ---------- */
       /* Navbar nằm NGOÀI .wrap (khung có padding ngang) và rộng đúng 100%:
          trước đây nó nằm trong .wrap và dùng margin âm (-16px hai bên) để
          tràn ra mép, nhưng daisyUI đặt .navbar{width:100%} nên margin âm chỉ
@@ -709,7 +673,7 @@
       .side-panel .answer .a-reading { font-size: 21px; }
       .side-panel .answer .a-meaning { font-size: 16.5px; }
       .wm-spacer { flex: 1 1 auto; }
-      .write-mode-row .skip-btn, .write-mode-row .reset-btn { flex: 0 0 auto; }
+      .write-mode-row .reset-btn { flex: 0 0 auto; }
       .wact { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); border-radius: 8px; padding: 4px 8px; min-height: 30px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; align-self: center; }
       .wact.danger { color: var(--accent); border-color: var(--accent); }
       .danger-btn { border-color: var(--accent) !important; color: var(--accent) !important; }
@@ -729,18 +693,9 @@
       .bulk-row .br-state { font-size: 12px; color: var(--good); font-weight: 600; white-space: nowrap; min-width: 110px; }
       .bulk-row.dup .br-state { color: var(--accent); white-space: normal; max-width: 220px; }
       .bulk-row.dup input { border-color: var(--accent); }
-      /* Nhãn * nghiêng nhỏ cố định phía trên các ô thêm từ (không nằm
-         trong placeholder nữa, không bị đẩy xuống khi thêm hàng). */
-      .bulk-labels { display: grid; grid-template-columns: 1fr 1fr 1fr auto auto; gap: 6px; margin-top: 6px; align-items: center; }
-      .bulk-labels span { font-size: 12px; color: var(--ink-soft); padding-left: 10px; overflow-wrap: anywhere; }
       .bulk-search { flex: 1 1 140px; min-width: 120px; max-width: 300px; }
       .auto-tr-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
       .auto-tr-toggle input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
-      @media (max-width: 560px) {
-        .bulk-labels { grid-template-columns: 1fr 1fr; }
-        .bulk-labels span:nth-child(3) { grid-column: 1 / -1; }
-        .bulk-labels span:empty { display: none; }
-      }
       .kana-wrap { display: flex; gap: 4px; align-items: stretch; min-width: 0; position: relative; }
       .kana-wrap input { flex: 1 1 auto; min-width: 0; width: auto; }
       .kana-mode-btn, .kana-flip-btn { flex: none; font: inherit; font-size: 13px; padding: 0 7px; min-height: 42px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; }
@@ -767,6 +722,130 @@
         .bulk-row .meaning-wrap { grid-column: 1 / -1; }
         .bulk-row.dup .br-state { max-width: none; }
         .bars-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- sổ tay: tab Bổ sung từ vựng (mock sổ tay, 06/12) ----------
+         Bàn (desk) + tờ giấy sổ tay. Giấy/kẻ/lề giữ màu sáng cả ở dark mode;
+         chỉ bàn + picker + nút ngoài giấy theo dark mode. Phạm vi: chỉ
+         section.nb-book (khung bulk editor) — mục "Từ đã tạo" đã
+         xoá hẳn 06/12, hộp "Sửa từ" đã xoá hẳn 06/12. */
+      section.nb-book { max-width: 920px; margin: 0 auto; background: #e8e2d4; color: #3a352a; border: 0; border-radius: 14px; padding: 18px 16px 90px; box-shadow: none; }
+      .nb-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      .nb-title-wrap h1 { font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 21px; margin: 0; line-height: 1.3; }
+      .nb-sub { font-size: 13px; color: #6f675a; margin: 2px 0 0; }
+      .nb-pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1 1 320px; max-width: 460px; }
+      .nb-pickers label { display: block; font-size: 12.5px; font-weight: 600; color: #6f675a; margin-bottom: 2px; }
+      .nb-pickers select, .nb-pickers input { width: 100%; min-height: 40px; border: 1.5px solid #d8d0bf; border-radius: 10px; background: #fbf8f1; color: #3a352a; font: inherit; font-size: 14px; font-weight: 600; padding: 6px 10px; }
+      .nb-pickers select:focus, .nb-pickers input:focus { outline: 2px solid #e85d1f; outline-offset: 1px; }
+      .nb-pickers .full { grid-column: 1 / -1; }
+      /* Dropdown tự viết cho 2 ô chọn (spec-dropdown-bai): select native
+         vẫn nằm trong DOM nhưng ẩn hẳn — chỉ làm kho chứa value + phát
+         sự kiện change cho mọi luật hiện tại; nút bấm + danh sách mới là
+         thứ người dùng thấy và bấm. Danh sách mở ngay dưới nút, không bao
+         giờ che nút (thiếu chỗ dưới thì mở lên trên, vẫn không đè nút). */
+      .nb-dd { position: relative; min-width: 0; }
+      .nb-pickers select.nb-dd-native { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+      .nb-dd-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 40px; border: 1.5px solid #d8d0bf; border-radius: 10px; background: #fbf8f1; color: #3a352a; font: inherit; font-size: 14px; font-weight: 600; padding: 6px 10px; cursor: pointer; text-align: left; }
+      .nb-dd-btn:focus { outline: 2px solid #e85d1f; outline-offset: 1px; }
+      .nb-dd-val { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .nb-dd-chev { flex: none; color: #6f675a; font-size: 12px; }
+      .nb-dd-btn[aria-expanded="true"] .nb-dd-chev { transform: rotate(180deg); }
+      .nb-dd-list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 70; max-height: 240px; overflow-y: auto; background: #fffef8; border: 1.5px solid #e3dcc6; border-radius: 10px; box-shadow: 0 8px 24px rgba(60,48,20,.25); padding: 4px; }
+      .nb-dd-list[hidden] { display: none; }
+      .nb-dd-list.up { top: auto; bottom: calc(100% + 4px); }
+      .nb-dd-item { padding: 8px 10px; border-radius: 6px; font-size: 14px; font-weight: 600; color: #3a352a; cursor: pointer; line-height: 1.4; }
+      .nb-dd-item.hl { background: rgba(255,214,90,.45); }
+      .nb-dd-item[aria-selected="true"] { color: #e85d1f; }
+      .nb-dd-item.new { color: #e85d1f; }
+      /* Tờ giấy: nền giấy sáng; kẻ ngang xanh 56px/chu kỳ, đường kẻ đầu
+         tiên ở y=118px (lớp giấy đặc 0–118px che các kẻ phía trên). */
+      .nb-sheet { position: relative; background-color: #fffdf4; color: #2b3a55; border: 1px solid #e3dcc6; border-radius: 6px 14px 14px 6px; box-shadow: 0 18px 40px rgba(60,48,20,.22), 0 3px 10px rgba(60,48,20,.16); padding: 26px 22px 30px 74px;
+        background-image: linear-gradient(to bottom, #fffdf4 0, #fffdf4 118px, rgba(255,253,244,0) 118px), repeating-linear-gradient(to bottom, transparent 0, transparent 55px, #b9d2e8 55px, #b9d2e8 56px);
+        background-position: 0 0, 0 63px; background-repeat: no-repeat, repeat; }
+      /* Gáy xoắn ốc (::before) + lề đỏ (::after). */
+      .nb-sheet::before { content: ""; position: absolute; left: 14px; top: 20px; bottom: 20px; width: 18px; background-image: radial-gradient(circle at 50% 50%, #b9a98c 3.5px, transparent 4px); background-size: 18px 44px; background-repeat: repeat-y; }
+      .nb-sheet::after { content: ""; position: absolute; left: 56px; top: 0; bottom: 0; width: 2px; background: #f0a49a; }
+      .nb-sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 56px; padding-bottom: 6px; }
+      .nb-lesson-name { font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 27px; margin: 0; }
+      .nb-lesson-name .nb-jp { font-family: "Klee One", sans-serif; font-weight: 600; }
+      .nb-sheet-meta { font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 16px; color: #7c8aa5; margin: 0; white-space: nowrap; }
+      .nb-col-heads { display: grid; grid-template-columns: 1.15fr 1fr 1.3fr 92px; gap: 0 18px; min-height: 56px; align-items: end; }
+      .nb-col-heads span { font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 15px; color: #c93a2e; padding-bottom: 4px; }
+      /* Hàng trên giấy: 4 cột, chữ ngồi cuối hàng (sát kẻ), ô nhập
+         không viền, focus vàng. */
+      .nb-sheet .bulk-row { position: relative; display: grid; grid-template-columns: 1.15fr 1fr 1.3fr 92px; gap: 0 18px; min-height: 56px; align-items: end; margin-top: 0; padding-bottom: 4px; }
+      .nb-sheet .bulk-row input { border: 0; background: transparent; border-radius: 0; padding: 2px 2px 3px; min-height: 40px; }
+      .nb-sheet .bulk-row input:focus { outline: none; background: rgba(255,214,90,.45); }
+      .nb-sheet .bulk-row .br-word { font-family: "Klee One", sans-serif; font-weight: 600; font-size: 25px; color: #2b3a55; }
+      .nb-sheet .bulk-row .br-reading { font-family: "Klee One", sans-serif; font-weight: 600; font-size: 21px; color: #40557a; }
+      .nb-sheet .bulk-row .br-meaning { font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 21px; color: #2b3a55; }
+      .nb-sheet .bulk-row input::placeholder { color: #b6c0d4; }
+      .nb-sheet .kana-mode-btn, .nb-sheet .kana-flip-btn { min-width: 36px; min-height: 40px; border: 0; background: transparent; color: #7c8aa5; font-size: 13px; padding: 0 4px; }
+      .nb-sheet .translate-btn { min-height: 40px; border: 0; background: transparent; color: #e85d1f; font-size: 12.5px; font-weight: 700; padding: 0 6px; }
+      /* Số thứ tự (lề trái) + nhãn hàng mới; cột tác vụ (dấu đã lưu + ✕). */
+      .nb-no { position: absolute; left: -52px; top: 12px; font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 15px; color: #7c8aa5; }
+      .bulk-row.nb-new .nb-no { color: #e85d1f; font-size: 20px; }
+      .nb-new-label { position: absolute; left: -52px; top: 34px; font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 13px; color: #e85d1f; transform: rotate(-1.5deg); white-space: nowrap; pointer-events: none; }
+      .nb-new-label[hidden] { display: none; }
+      .nb-acts { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-height: 40px; padding-bottom: 2px; }
+      .nb-sheet .bulk-row .br-state { font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 14.5px; color: #2e7d4f; font-weight: 400; white-space: nowrap; transform: rotate(-3deg); min-width: 0; }
+      .nb-sheet .br-del { width: 36px; height: 40px; min-height: 40px; font-size: 15px; color: #c3cbdb; border: 0; background: transparent; box-shadow: none; }
+      .nb-sheet .bulk-row:hover .br-del { color: #c93a2e; }
+      .nb-sheet .br-del.confirm { background: #c93a2e; color: #fff; border-radius: 8px; }
+      /* Ghi chú lỗi đỏ dưới hàng + gạch chân sóng trên chữ đã gõ. */
+      .nb-err { grid-column: 1 / -1; font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 15px; color: #c93a2e; transform: rotate(-0.4deg); padding: 2px 2px 4px; }
+      .nb-err[hidden] { display: none; }
+      .nb-sheet .bulk-row.err-row input { text-decoration: underline wavy #e05244 1.5px; text-underline-offset: 5px; }
+      .nb-empty { font-family: "Itim", "Be Vietnam Pro", system-ui, sans-serif; font-size: 18px; color: #7c8aa5; text-align: center; padding: 24px 0 12px; margin: 0; min-height: 56px; display: flex; align-items: flex-end; justify-content: center; }
+      .nb-empty[hidden] { display: none; }
+      /* Chân trang sổ: Hủy bên trái, Lưu & thoát (cam, pill) bên phải. */
+      .nb-foot { justify-content: space-between; }
+      .nb-foot .tool-btn { min-height: 46px; }
+      .nb-book #bulkSaveBtn { background: #e85d1f; border-color: #e85d1f; color: #fff; border-radius: 999px; padding: 0 22px; font-weight: 700; }
+      .nb-book .danger-zone { border: 1.5px dashed #e0a49a; background: rgba(201,58,46,.04); border-radius: 10px; padding: 10px 12px; margin-top: 16px; }
+      .nb-book .danger-btn.confirm { background: #c93a2e; color: #fff !important; }
+      /* Toast + popup Undo: cố định đáy màn hình, ngoài tab (body-level). */
+      .nb-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #2b3a55; color: #fff; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.3); z-index: 80; white-space: nowrap; }
+      .nb-toast[hidden] { display: none; }
+      .nb-undo-pop { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #2b3a55; color: #fff; font-size: 14px; padding: 10px 14px 10px 18px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.3); z-index: 80; display: flex; align-items: center; gap: 12px; }
+      .nb-undo-pop[hidden] { display: none; }
+      .nb-undo-pop button { background: #e85d1f; color: #fff; border: 0; border-radius: 8px; font: inherit; font-weight: 700; padding: 6px 12px; cursor: pointer; }
+      @media (prefers-color-scheme: dark) {
+        /* Dark mode: bàn tối, giấy giữ sáng (mock §1.17). */
+        section.nb-book { background: #161513; color: #e8e2d4; }
+        .nb-sub { color: #a89f8d; }
+        .nb-pickers label { color: #a89f8d; }
+        .nb-pickers select, .nb-pickers input { background: #26221d; border-color: #3d382f; color: #e8e2d4; }
+        .nb-dd-btn { background: #26221d; border-color: #3d382f; color: #e8e2d4; }
+        .nb-dd-chev { color: #a89f8d; }
+        .nb-dd-list { background: #26221d; border-color: #3d382f; }
+        .nb-dd-item { color: #e8e2d4; }
+        .nb-dd-item.hl { background: rgba(255,214,90,.18); }
+        .nb-book .danger-zone { border-color: #5a3a36; background: rgba(201,58,46,.08); }
+      }
+      @media (max-width: 680px) {
+        section.nb-book { padding: 14px 10px 60px; }
+        .nb-head { flex-direction: column; align-items: stretch; }
+        .nb-pickers { max-width: none; }
+        /* Mobile: kẻ đầu tiên ở y=150px (lớp giấy đặc 0–150px, tile bắt đầu 95px). */
+        .nb-sheet { padding: 20px 14px 24px 58px;
+          background-image: linear-gradient(to bottom, #fffdf4 0, #fffdf4 150px, rgba(255,253,244,0) 150px), repeating-linear-gradient(to bottom, transparent 0, transparent 55px, #b9d2e8 55px, #b9d2e8 56px);
+          background-position: 0 0, 0 95px; }
+        .nb-sheet::before { left: 8px; }
+        .nb-sheet::after { left: 42px; }
+        .nb-col-heads { display: none; }
+        .nb-sheet .bulk-row { grid-template-columns: 1fr 92px; grid-template-areas: "word acts" "reading acts" "meaning acts"; min-height: 168px; gap: 0 12px; }
+        .nb-sheet .bulk-row .nb-cell-word { grid-area: word; }
+        .nb-sheet .bulk-row .nb-cell-reading { grid-area: reading; }
+        .nb-sheet .bulk-row .nb-cell-meaning { grid-area: meaning; }
+        .nb-sheet .bulk-row .nb-acts { grid-area: acts; align-self: center; }
+        .nb-sheet .bulk-row .nb-err { grid-column: 1 / -1; }
+        .nb-no { left: -40px; top: 26px; }
+        .nb-new-label { display: none; }
+        .nb-sheet .bulk-row .br-word { font-size: 22px; }
+        .nb-sheet .bulk-row .br-reading { font-size: 17px; }
+        .nb-sheet .bulk-row .br-meaning { font-size: 20px; }
+        .nb-sheet .kana-mode-btn, .nb-sheet .kana-flip-btn { min-width: 34px; }
       }
 
       /* ---------- ngữ pháp theo bài (tab Học) ---------- */
@@ -1009,7 +1088,7 @@
       <button type="button" class="sb-collapse" id="sidebarCollapseBtn" aria-label="Thu gọn sidebar" title="Thu gọn sidebar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"/></svg></button>
       <button type="button" class="sb-tab tab-btn tab-active" data-tab="hoc" aria-current="page" aria-label="Học"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span class="sb-label">Học</span></button>
       <button type="button" class="sb-tab tab-btn" data-tab="tracuu" aria-label="Tra cứu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span class="sb-label">Tra cứu</span></button>
-      <button type="button" class="sb-tab tab-btn" data-tab="tutao" aria-label="Tự tạo từ"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="sb-label">Tự tạo từ</span></button>
+      <button type="button" class="sb-tab tab-btn" data-tab="tutao" aria-label="Bổ sung từ vựng"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="sb-label">Bổ sung từ vựng</span></button>
       <button type="button" class="sb-tab sb-profile" id="profileTabBtn" aria-label="Mở menu tài khoản" aria-haspopup="true" aria-expanded="false"><img id="profileTabPhoto" hidden alt="" referrerpolicy="no-referrer" /><span class="sb-ava" id="profileTabAvatar" hidden></span><svg id="profileTabIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg><span class="sb-label">Hồ sơ</span></button>
     </aside>
     <div class="main-col" id="mainCol">
@@ -1100,39 +1179,20 @@
           <span class="counter" id="counter">—</span>
           <button type="button" class="help-btn" id="helpBtn" aria-expanded="false" aria-controls="helpPop" title="Hướng dẫn viết theo thứ tự nét" aria-label="Hướng dẫn viết theo thứ tự nét">?</button>
         </div>
-        <section class="controls" aria-label="Cách ra đề">
-          <div class="mode-row">
-            <div class="seg" role="group" aria-label="Cách ra đề">
-              <button type="button" id="modeLook" aria-pressed="true">Nhìn chữ → viết lại</button>
-              <button type="button" id="modeRecall" aria-pressed="false">Nhìn nghĩa → nhớ viết</button>
-            </div>
-          </div>
-        </section>
         <div class="help-pop" id="helpPop" hidden>
           <p><strong>Cách viết theo thứ tự nét:</strong> mỗi chữ một ô 田 chia bốn, các ô giữ nguyên một kích thước — còn chỗ thì xếp thêm ô cùng hàng, hết chỗ thì tự xuống hàng. Chỉ cần <strong>di chuột đúng vào tâm dấu chấm ở đầu nét — không cần bấm chuột</strong> — nét tự mắc vào và bám theo chuột; kéo tới cuối nét là tự hoàn thiện, rồi viết tiếp nét sau liền một mạch cả từ. Trên màn hình cảm ứng thì chạm đúng vào chấm và kéo.</p>
-          <p>Kẹt ở một chữ thì bấm <strong>Skip chữ này</strong>: chỉ tô nốt chữ đang viết, không nhảy sang từ khác. Muốn sang từ khác thì bấm <strong>Từ tiếp theo →</strong> ở dưới thẻ.</p>
+          <p>Bấm vào ô chữ nào thì viết chữ đó — không bắt buộc viết theo thứ tự 1, 2, 3, cũng không bắt buộc viết hết mọi chữ trong từ. Muốn sang từ khác thì bấm <strong>Từ tiếp theo →</strong> ở dưới thẻ.</p>
         </div>
 
         <div id="studyArea">
-          <div class="prompt-wrap">
-            <div class="prompt" id="prompt"></div>
-            <button type="button" class="speak-bubble" id="speakBtn" aria-pressed="false" aria-label="Nghe cách đọc tiếng Nhật của từ này" title="Nghe cách đọc">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a9 9 0 0 1 0 12"/></svg>
-              <span class="speak-bubble-text jp" id="speakBubbleText" aria-live="polite"></span>
-            </button>
-          </div>
-
-          <div class="study-main">
           <div class="sheet-wrap">
             <div class="write-mode-row">
               <div class="seg" role="group" aria-label="Kiểu viết">
                 <button type="button" id="wmGuide" aria-pressed="true">Theo thứ tự nét</button>
                 <button type="button" id="wmFree" aria-pressed="false">Viết tự do</button>
               </div>
-              <span class="guide-status" id="guideStatus"></span>
               <span class="stroke-info" id="strokeInfo"></span>
               <span class="wm-spacer"></span>
-              <button type="button" class="skip-btn" id="skipBtn" title="Tự tô nốt chữ đang viết rồi sang chữ tiếp theo trong cùng từ — không chuyển sang từ vựng khác" aria-label="Bỏ qua chữ đang viết">Skip chữ này →</button>
               <button type="button" class="reset-btn" id="clearBtn" title="Viết lại từ đầu" aria-label="Viết lại từ đầu">↺ Reset</button>
               <button type="button" class="reset-btn" id="soundBtn" aria-pressed="true" title="Bật / tắt tiếng cọ khi kéo nét viết">Âm viết: Bật</button>
               <span class="vol-ctl" id="volCtl">
@@ -1146,9 +1206,16 @@
               <canvas id="pad"></canvas>
             </div>
             <p class="guide-msg" id="guideMsg" aria-live="polite"></p>
+          </div>
 
-
-            </div>
+          <div class="study-main">
+          <div class="prompt-wrap">
+            <div class="prompt" id="prompt"></div>
+            <button type="button" class="speak-bubble" id="speakBtn" aria-pressed="false" aria-label="Nghe cách đọc tiếng Nhật của từ này" title="Nghe cách đọc">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a9 9 0 0 1 0 12"/></svg>
+              <span class="speak-bubble-text jp" id="speakBubbleText" aria-live="polite"></span>
+            </button>
+          </div>
 
           <aside class="side-panel">
             <button type="button" class="reveal-btn" id="revealBtn">Xem đáp án — cách đọc &amp; nghĩa</button>
@@ -1196,28 +1263,50 @@
 
 
       <div class="panel" id="panel-tutao" hidden>
-      <section class="add-box" aria-label="Tạo từ mới theo bài">
-        <h2>Tạo từ mới theo bài</h2>
-        <p>Chọn <strong>khóa</strong> trước, rồi <strong>chọn lại bài cũ</strong> để xem và sửa tiếp toàn bộ từ của bài đó (cả từ đã nhập từ file lẫn từ tự tạo), hoặc chọn <strong>“＋ Tạo bài mới…”</strong> rồi gõ tên bài mới. Hàng nhập từ mới luôn nằm ở <strong>trên cùng</strong>, ngay dưới ô chọn khóa / bài. Mỗi hàng là một từ: chữ (kanji / kana), cách đọc, nghĩa — gõ xong bấm <strong>Enter</strong> là từ đó tự lưu và có ngay hàng trống mới ở trên cùng để gõ tiếp; có thể để trống 2 trong 3 ô. Quay lại sửa hàng nào thì từ đó tự cập nhật. Hàng nào <strong>trùng hoàn toàn</strong> chữ hoặc cách đọc với một từ đã có ở bất kỳ khóa nào sẽ được báo trùng và <strong>không được lưu</strong> — sửa chữ / cách đọc khác đi hoặc xoá hàng. Xong thì bấm <strong>Lưu &amp; thoát</strong> ở góc dưới phải — thoát cũng tự lưu nốt hàng đang gõ. <strong>Ô chữ phải là chữ tiếng Nhật</strong> (kanji / hiragana / katakana) và <strong>ô cách đọc phải là hiragana / katakana</strong> — hàng gõ tiếng Việt hay romaji vào hai ô này sẽ <strong>không được lưu</strong> và có báo lỗi ngay trên hàng, vì từ không có chữ / cách đọc tiếng Nhật thì máy không phát âm được. Muốn bỏ hẳn một bài thì dùng mục <strong>“Xoá bài đang chọn”</strong> ở cuối khung này.</p>
-        <div class="add-form">
-          <div><label for="bulkCourse">Khóa</label><select id="bulkCourse"></select></div>
-          <div><label for="bulkLesson">Bài</label><select id="bulkLesson"></select></div>
-          <div class="full" id="bulkLessonWrap"><label for="bulkLessonNew">Tên bài mới (chỉ khi chọn “Tạo bài mới…”)</label><input id="bulkLessonNew" type="text" placeholder="Ví dụ: L9 Katsudoo" autocomplete="off" /></div>
-        </div>
-        <div class="transfer-row bulk-add-row" style="margin:8px 0;">
-          <button type="button" class="tool-btn" id="bulkAddRowBtn">+ Thêm hàng</button>
-          <input type="search" id="bulkSearchBox" class="search-box bulk-search" placeholder="Lọc hàng đang nhập…" autocomplete="off" />
+      <section class="add-box nb-book" aria-label="Bổ sung từ vựng theo bài">
+        <header class="nb-head">
+          <div class="nb-title-wrap">
+            <h1>Bổ sung từ vựng</h1>
+            <p class="nb-sub">Viết thẳng vào sổ — mỗi dòng một từ, Enter là lưu.</p>
+          </div>
+          <div class="nb-pickers">
+            <div class="nb-dd" id="bulkCourseDd">
+              <label for="bulkCourseBtn" id="bulkCourseLbl">Khóa</label>
+              <select id="bulkCourse" class="nb-dd-native" tabindex="-1" aria-hidden="true"></select>
+              <button type="button" class="nb-dd-btn" id="bulkCourseBtn" aria-haspopup="listbox" aria-expanded="false"><span class="nb-dd-val"></span><span class="nb-dd-chev" aria-hidden="true">▾</span></button>
+              <div class="nb-dd-list" id="bulkCourseList" role="listbox" aria-labelledby="bulkCourseLbl" hidden></div>
+            </div>
+            <div class="nb-dd" id="bulkLessonDd">
+              <label for="bulkLessonBtn" id="bulkLessonLbl">Bài</label>
+              <select id="bulkLesson" class="nb-dd-native" tabindex="-1" aria-hidden="true"></select>
+              <button type="button" class="nb-dd-btn" id="bulkLessonBtn" aria-haspopup="listbox" aria-expanded="false"><span class="nb-dd-val"></span><span class="nb-dd-chev" aria-hidden="true">▾</span></button>
+              <div class="nb-dd-list" id="bulkLessonList" role="listbox" aria-labelledby="bulkLessonLbl" hidden></div>
+            </div>
+            <div class="full" id="bulkLessonWrap"><label for="bulkLessonNew">Tên bài mới (chỉ khi chọn “Tạo bài mới…”)</label><input id="bulkLessonNew" type="text" placeholder="Ví dụ: L9 Katsudoo" autocomplete="off" /></div>
+          </div>
+        </header>
+        <div class="transfer-row bulk-add-row nb-toolbar" style="margin:8px 0;">
+          <button type="button" class="tool-btn" id="bulkAddRowBtn">＋ Thêm dòng</button>
+          <input type="search" id="bulkSearchBox" class="search-box bulk-search" placeholder="Lọc dòng đang viết…" autocomplete="off" />
           <label class="auto-tr-toggle" title="Bật thì nhập xong chữ Nhật là tự dịch nghĩa (chỉ khi ô nghĩa đang trống)"><input type="checkbox" id="autoTranslateToggle" /> Dịch tự động</label>
         </div>
-        <div class="bulk-labels" aria-hidden="true"><span><i>* Chữ (kanji / kana) — gõ romaji, chọn kanji ở danh sách sổ xuống</i></span><span><i>* Cách đọc (hiragana) — gõ romaji tự chuyển kana</i></span><span><i>* Nghĩa tiếng Việt — bấm Dịch để dịch</i></span><span></span><span></span></div>
-        <div id="bulkRows"></div>
+        <div class="nb-sheet">
+          <div class="nb-sheet-head">
+            <h2 class="nb-lesson-name" id="nbLessonName"><span class="nb-jp">ことば</span> · —</h2>
+            <p class="nb-sheet-meta" id="nbSheetMeta"></p>
+          </div>
+          <div class="nb-col-heads" aria-hidden="true"><span>Chữ</span><span>Cách đọc</span><span>Nghĩa</span><span></span></div>
+          <div id="bulkRows"></div>
+          <p class="nb-empty" id="nbEmpty" hidden>Trang này chưa có từ nào — viết dòng đầu tiên đi anh.</p>
+        </div>
         <p class="transfer-status" id="bulkStatus" aria-live="polite"></p>
-        <div class="transfer-row" style="margin-top:8px; justify-content:flex-end;">
+        <div class="transfer-row nb-foot" style="margin-top:8px;">
+          <button type="button" class="tool-btn" id="bulkCancelBtn">Hủy</button>
           <button type="button" class="tool-btn" id="bulkSaveBtn">Lưu &amp; thoát</button>
         </div>
         <div class="danger-zone">
           <p class="t-label">Xoá bài đang chọn</p>
-          <p class="t-note">Xoá hẳn <strong>bài đang chọn ở hai ô Khóa / Bài phía trên</strong> khỏi trang: bài đó biến mất khỏi khóa, <strong>toàn bộ từ trong bài</strong> và <strong>tiến độ của chúng</strong> (mức đã thuộc / 50-50 / chưa thuộc, lịch ôn SM-2, vị trí đang học) cũng xoá theo. Không khôi phục được nên phải <strong>bấm 2 lần để xác nhận</strong>.</p>
+          <p class="t-note">Xoá hẳn bài đang chọn khỏi sổ: toàn bộ từ trong bài và tiến độ của chúng cũng xoá theo, không khôi phục được bằng nút Hủy — sau khi xoá sẽ hiện thông báo nhỏ có nút Hoàn tác trong 5 giây để khôi phục lại ngay. Bấm 2 lần để xác nhận.</p>
           <div class="transfer-row">
             <button type="button" class="tool-btn danger-btn" id="bulkDeleteLessonBtn">Xoá bài đang chọn</button>
           </div>
@@ -1225,28 +1314,6 @@
         </div>
       </section>
 
-      <section class="add-box" aria-label="Sửa từ" id="singleBox" hidden>
-        <h2>Sửa từ</h2>
-        <p>Sửa chữ, cách đọc và nghĩa của từ đã chọn (đổi khóa / bài là chuyển từ sang đó). Bấm “Lưu thay đổi” để lưu, “Huỷ sửa” để thôi.</p>
-        <div class="add-form">
-          <div><label for="newWordCourse">Khóa</label><select id="newWordCourse"></select></div>
-          <div><label for="newWordLesson">Bài</label><select id="newWordLesson"></select></div>
-          <div><label for="newWordSource">Nguồn</label><select id="newWordSource"><option value="tu-tao" selected>Tự tạo</option><option value="tu-vung-chinh">Từ vựng chính</option><option value="bai-tap">Bài tập</option><option value="bai-hoc">Bài học</option><option value="kanji">Kanji</option></select></div>
-          <div><label for="newWordText">Từ (kanji / kana)</label><span class="kana-wrap"><input id="newWordText" type="text" placeholder="Nhập từ tiếng Nhật… (gõ romaji, chọn kanji ở danh sách sổ xuống)" autocomplete="off" /></span></div>
-          <div class="full" id="newLessonWrap"><label for="newWordLessonNew">Tên bài mới (chỉ khi chọn “Tạo bài mới…”)</label><input id="newWordLessonNew" type="text" placeholder="Ví dụ: L9 Katsudoo" autocomplete="off" /></div>
-          <div><label for="newWordReading">Cách đọc</label><span class="kana-wrap"><input id="newWordReading" type="text" placeholder="Nhập cách đọc (gõ romaji tự chuyển kana)…" autocomplete="off" /><button type="button" class="kana-mode-btn" id="newReadingModeBtn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" id="newReadingFlipBtn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span></div>
-          <div class="full"><label for="newWordMeaning">Nghĩa tiếng Việt</label><span class="meaning-wrap"><input id="newWordMeaning" type="text" placeholder="Nhập nghĩa tiếng Việt… (hoặc bấm Dịch)" autocomplete="off" /><button type="button" class="translate-btn" id="newWordTranslateBtn" hidden title="Dịch nghĩa từ tiếng Nhật sang tiếng Việt">Dịch</button><span class="tr-status" id="newWordTrStatus" hidden></span></span></div>
-        </div>
-        <div class="transfer-row" style="margin-top:8px;">
-          <button type="button" class="tool-btn" id="addWordBtn">Thêm từ này</button>
-          <button type="button" class="tool-btn" id="cancelEditBtn" hidden>Huỷ sửa</button>
-        </div>
-        <p class="transfer-status" id="addWordStatus" aria-live="polite"></p>
-      </section>
-
-      <section class="add-box" aria-label="Từ đã tạo">
-        <div id="customList"></div>
-      </section>
       </div>
 
 
@@ -2633,20 +2700,6 @@
         if (readingEl) { readingEl.addEventListener("input", autoUpd); readingEl.addEventListener("change", upd); readingEl.addEventListener("blur", upd); }
         upd();
       }
-      function refreshSingleTranslateBtn() {
-        updateTranslateBtn($("newWordTranslateBtn"), $("newWordText"), $("newWordReading"));
-      }
-      function wireSingleTranslate() {
-        var btn = $("newWordTranslateBtn");
-        var statusEl = $("newWordTrStatus");
-        if (btn) btn.addEventListener("click", function () { doTranslate($("newWordText"), $("newWordReading"), $("newWordMeaning"), btn, statusEl); });
-        function upd() { refreshSingleTranslateBtn(); }
-        function autoUpd() { upd(); maybeAutoTranslate($("newWordText"), $("newWordReading"), $("newWordMeaning"), btn, statusEl, "single"); }
-        var t = $("newWordText"), r = $("newWordReading");
-        if (t) { t.addEventListener("input", autoUpd); t.addEventListener("change", upd); t.addEventListener("blur", upd); }
-        if (r) { r.addEventListener("input", autoUpd); r.addEventListener("change", upd); r.addEventListener("blur", upd); }
-        upd();
-      }
       // Local override sửa từ tại chỗ (Tra cứu, 05/12): map { wordId: { word, reading, meaning, editedAt } }
       // trong store — đi theo đường lưu/đồng bộ tiến độ hiện có.
       function wordOverrides() { return (typeof store !== "undefined" && store && store.overrides && typeof store.overrides === "object") ? store.overrides : {}; }
@@ -2976,7 +3029,6 @@
             }
           });
         }
-        if (p.mode) s.progress.mode = p.mode;
         if (p.writeMode) s.progress.writeMode = p.writeMode;
         if (typeof p.soundOn === "boolean") s.progress.soundOn = p.soundOn;
         if (typeof p.soundVol === "number" && isFinite(p.soundVol)) s.progress.soundVol = Math.max(0, Math.min(6, p.soundVol));
@@ -3012,7 +3064,6 @@
         store.progress.positions = state.positions;
         store.progress.current = cur ? { course: cur.course, lesson: state.reviewOnly ? cur.sec : state.lesson, idx: state.idx, wordId: cur.id } : (store.progress.current || null);
         store.progress.checkpoints = state.checkpoint ? { saved: state.checkpoint } : {};
-        store.progress.mode = state.mode;
         store.progress.writeMode = (typeof writeMode !== "undefined" && writeMode) ? writeMode : "guide";
         store.progress.soundOn = (typeof soundOn !== "undefined") ? soundOn : true;
         store.progress.soundVol = (typeof soundVol !== "undefined" && typeof soundVol === "number") ? soundVol : 1.5;
@@ -3096,7 +3147,6 @@
           var cit = cwid ? byId[cwid] : null;
           if (cit) state.checkpoint = { id: cit.id, course: cit.course, lesson: (typeof cp.lesson === "string" && (cp.lesson === "all" || lessonExists(cit.course, cp.lesson))) ? cp.lesson : cit.sec, idx: (typeof cp.idx === "number" && cp.idx >= 0) ? Math.floor(cp.idx) : 0, deckLen: (typeof cp.deckLen === "number" && cp.deckLen > 0) ? Math.floor(cp.deckLen) : 0, savedAt: (typeof cp.savedAt === "number") ? cp.savedAt : 0 };
         }
-        if (p.mode === "look" || p.mode === "recall") state.mode = p.mode;
         if (p.writeMode === "guide" || p.writeMode === "free") restoredWriteMode = p.writeMode;
         if (typeof p.soundOn === "boolean") soundOn = p.soundOn;
         if (typeof p.soundVol === "number" && isFinite(p.soundVol)) soundVol = Math.max(0, Math.min(6, p.soundVol));
@@ -3111,9 +3161,9 @@
       var state = {
         course: "A2-3",       // khóa đang chọn: A1-1..A2-4
         lesson: "all",        // 'all' hoặc tên bài trong khóa đang chọn
-        mode: "look",         // 'look' | 'recall'
         reviewOnly: false,
         reviewScope: null,    // phần đang ôn: { course: mã khóa | null (mọi khóa), lesson: tên bài | 'all' (cả khóa) }
+        reviewTotal: 0,       // số từ của lượt ôn lúc vào ôn, chụp ở startReview (R4b)
         deck: [],
         idx: 0,
         revealed: false,
@@ -3124,7 +3174,7 @@
         finished: false,
         positions: {},        // vị trí đang học RIÊNG cho từng bộ lọc: key = "khóa/bài" / "khóa/all" / 'review' -> { id, idx }
         checkpoint: null,     // mốc quay lại: { id, course, lesson, idx, deckLen, savedAt }
-        cardStaleId: null    // id từ vừa đổi giá trị hiệu dụng (override Tra cứu / sửa ở Tự tạo từ) mà thẻ học chưa vẽ lại — switchTab("hoc") vẽ lại đúng từ đó rồi xoá cờ; lưu nhiều từ thì cờ chỉ giữ từ cuối (T6, 05/12)
+        cardStaleId: null    // id từ vừa đổi giá trị hiệu dụng (override Tra cứu / sửa ở Bổ sung từ vựng) mà thẻ học chưa vẽ lại — switchTab("hoc") vẽ lại đúng từ đó rồi xoá cờ; lưu nhiều từ thì cờ chỉ giữ từ cuối (T6, 05/12)
       };
       // ---------- lưu trữ: IndexedDB là kho CHÍNH (bền vững) ----------
       // Trước đây dữ liệu nằm trong localStorage — trình duyệt có thể tự
@@ -3365,7 +3415,7 @@
           revealBtn = $("revealBtn"), gradeRow = $("gradeRow"), counterEl = $("counter"),
           secTagEl = $("secTag"), ghostEl = $("ghost"), strokeInfoEl = $("strokeInfo"),
           studyArea = $("studyArea"), doneMsg = $("doneMsg");
-      var guideStatusEl = $("guideStatus"), guideMsgEl = $("guideMsg");
+      var guideMsgEl = $("guideMsg");
 
       // ---------- deck building ----------
       function buildDeck() {
@@ -3528,14 +3578,11 @@
         gradeRow.hidden = true;
         revealBtn.hidden = false; revealBtn.style.visibility = "";
 
-        if (state.mode === "look") {
-          promptEl.innerHTML = '<div class="word jp">' + esc(item.w) + '</div>' +
-            (hasAltReading(item) ? '<div class="hint">Mặt chữ này còn có cách đọc khác — lượt này đọc theo nghĩa: ' + esc(item.m) + '</div>' : '') +
-            (writeMode === "guide" ? '' : '<div class="hint">Viết lại trọn từ này vào các ô bên dưới — mỗi chữ một ô</div>');
-        } else {
-          promptEl.innerHTML = '<div class="meaning-prompt">' + esc(item.m) + '</div>' +
-            '<div class="hint">Nhớ lại và viết từ tiếng Nhật vào các ô bên dưới — mỗi chữ một ô</div>';
-        }
+        // Chỉ còn một cách ra đề "Nhìn chữ → viết lại" (06/12): prompt luôn
+        // hiện chữ lớn; nhánh hiện nghĩa đã bỏ hẳn.
+        promptEl.innerHTML = '<div class="word jp">' + esc(item.w) + '</div>' +
+          (hasAltReading(item) ? '<div class="hint">Mặt chữ này còn có cách đọc khác — lượt này đọc theo nghĩa: ' + esc(item.m) + '</div>' : '') +
+          (writeMode === "guide" ? '' : '<div class="hint">Viết lại trọn từ này vào các ô bên trên — mỗi chữ một ô</div>');
         ghostEl.textContent = item.w;
         ghostEl.hidden = writeMode === "guide" || !ghostOn;
         resetWriting(item);
@@ -3543,14 +3590,6 @@
         fitPromptWord(item);
         $("prevBtn").disabled = state.idx === 0;
         $("nextBtn").disabled = state.idx >= state.deck.length - 1;
-        var skipBtnEl = $("skipBtn");
-        if (skipBtnEl) {
-          // Skip chỉ bỏ qua MỘT CHỮ trong từ đang viết — không liên quan tới
-          // vị trí của từ trong lượt, nên trạng thái nút là cố định.
-          skipBtnEl.disabled = false;
-          skipBtnEl.title = "Tự tô nốt chữ đang viết rồi sang chữ tiếp theo trong cùng từ — không chuyển sang từ vựng khác";
-          skipBtnEl.setAttribute("aria-label", "Bỏ qua chữ đang viết");
-        }
       }
 
       function fitGhost() {
@@ -3576,9 +3615,6 @@
         // chỉ làm nó trong suốt, giữ nguyên chiều cao đã dành sẵn.
         revealBtn.style.visibility = "hidden";
         var html = "";
-        if (state.mode === "recall") {
-          html += '<div class="a-word jp">' + esc(item.w) + '</div>';
-        }
         html += '<div class="a-reading jp">' + esc(item.r) + '</div>';
         html += '<div class="a-meaning">' + esc(item.m) + '</div>';
         answerEl.innerHTML = html;
@@ -3746,6 +3782,12 @@
       }
       function grade(level) {
         var item = current(); if (!item) return;
+        // Q2 (§2.2, anh chốt 06/12): chấm điểm thì XÓA LUÔN tiến độ viết
+        // dở đã lưu của từ này — quay lại từ đó thì viết lại từ đầu.
+        // Xoá ở đây, TRƯỚC khi chuyển từ: tiến độ chỉ ghi dần khi xong
+        // nét (completeDragStroke), không ghi lại khi rời từ, nên không
+        // bị ghi đè trở lại.
+        if (item.id != null) delete writeProg[item.id];
         delete state.known[item.id]; delete state.half[item.id]; delete state.unknown[item.id];
         if (level === "known") state.known[item.id] = true;
         else if (level === "half") state.half[item.id] = true;
@@ -4398,7 +4440,7 @@
         var ed = document.createElement("button");
         ed.type = "button"; ed.className = "wd-btn"; ed.textContent = "Sửa";
         ed.title = "Sửa chữ, cách đọc và nghĩa của từ này ngay tại đây";
-        // Sửa TẠI CHỖ trong panel chi tiết (05/12) — không redirect qua tab Tự tạo từ nữa.
+        // Sửa TẠI CHỖ trong panel chi tiết (05/12) — không redirect qua tab Bổ sung từ vựng nữa.
         ed.onclick = function () { detailEditId = x.id; detailResetId = null; detailEditDraft = null; detailEditJustOpened = true; renderList(); };
         acts.appendChild(ed);
         // R23: thẻ liên kết KHÔNG có nút Xoá — x.id ở đây là id của TỪ
@@ -4624,6 +4666,12 @@
       var writeMode = "guide"; // 'guide' (theo thứ tự nét) | 'free' (viết tự do)
       var ghostOn = false;
       var G = null;            // guided session for the current word
+      // Tiến độ viết dở từng chữ, CHỈ TRONG PHIÊN (§2.2, Q1 đã chốt 06/12):
+      // map trong bộ nhớ, key = id từ -> { done: [số nét đã viết mỗi ô] }.
+      // Tải lại trang là mất, KHÔNG ghi store/IndexedDB/Drive, không đụng
+      // tiến độ SM-2. Ghi dần mỗi khi xong một nét (completeDragStroke),
+      // xoá khi Reset hoặc chấm điểm từ đó (Q2).
+      var writeProg = {};
       var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       var INK = "#23201a", ACCENT = "#c93a1d", TRACE = "rgba(190,58,23,0.55)",
           GRIDSTRONG = "rgba(110,110,110,0.5)", PAPERLINE = "rgba(0,0,0,0.14)",
@@ -4779,7 +4827,7 @@
       // Quy tắc (spec-brush-cursor.md R1–R7):
       // - guide + đã mắc nét (G.engaged) -> cọ, kể cả khi con trỏ ra ngoài ô / ngoài canvas;
       // - guide + chưa mắc + con trỏ trong ô đang viết (G.rects[G.ci]) -> cọ;
-      // - còn lại (free, xong từ, không dữ liệu nét, đang chạy demo, chưa có G) -> crosshair.
+      // - còn lại (free, xong từ, không dữ liệu nét, chưa có G) -> crosshair.
       // Trên canvas dùng CSS cursor (class brush-cursor); ra ngoài canvas thì
       // CSS cursor không còn tác dụng nên dùng phần tử cọ nổi #brushFloat bám
       // theo con trỏ (pointer-events: none, không chặn tương tác).
@@ -4787,7 +4835,6 @@
       function brushFloat() { if (!brushFloatEl) brushFloatEl = $("brushFloat"); return brushFloatEl; }
       function brushCursorState(cx, cy, r) {
         if (writeMode !== "guide" || !G || G.finished || !G.totalStrokes) return "crosshair";
-        if (G.anim && G.anim.type === "demo") return "crosshair";
         if (G.engaged) return "brush";
         var rect = (G.rects && G.rects[G.ci]) ? G.rects[G.ci] : null;
         if (!rect || typeof cx !== "number" || typeof cy !== "number") return "crosshair";
@@ -4828,6 +4875,9 @@
         if (lastPointerClient) updateBrushCursor(lastPointerClient.x, lastPointerClient.y);
         else updateBrushCursor(null, null);
       }
+      // Bấm-chọn ô (§2.2): điểm chạm lúc pointerdown, để pointerup phân
+      // biệt "bấm chọn ô" với "kéo viết". Chỉ có nghĩa ở chế độ theo nét.
+      var tapStart = null;
       canvas.addEventListener("pointerdown", function (e) {
         // Chạm xuống ô viết = bắt đầu viết: hâm sẵn dữ liệu âm thanh ngay
         // tại tương tác này (AudioContext được resume đúng lúc có chạm)
@@ -4842,8 +4892,11 @@
           // Kiểu viết mới: KHÔNG cần bấm chuột — chỉ di chuột tới dấu chấm là nét
           // tự mắc vào (xem pointermove). pointerdown ở đây chỉ để màn hình cảm
           // ứng (không có di chuột lướt) chạm vào dấu chấm cũng bắt được nét.
-          if (!G || G.finished || (G.anim && G.anim.type === "demo")) return;
+          if (!G || G.finished) return;
           layoutCells();
+          // Ghi lại điểm chạm + ô chạm để pointerup bấm-chọn ô (§2.2):
+          // bấm mà không kéo đáng kể trên cùng một ô = chọn ô đó.
+          tapStart = { x: e.clientX, y: e.clientY, ci: cellIndexAtClient(e.clientX, e.clientY) };
           guideDrag(e);
           redraw();
           return;
@@ -4862,13 +4915,13 @@
         if (writeMode === "guide") {
           // Một lần đọc rect cho cả hai lần cập nhật con trỏ trong sự kiện này.
           var cr = canvas.getBoundingClientRect();
-          // Cập nhật con trỏ cây cọ TRƯỚC khi trả sớm (demo / xong từ / chưa có G
+          // Cập nhật con trỏ cây cọ TRƯỚC khi trả sớm (xong từ / chưa có G
           // cũng phải về crosshair) — trạng thái sau guideDrag cập nhật lại bên dưới.
           updateBrushCursor(e.clientX, e.clientY, cr);
           // Chỉ cần di chuột (không bấm, không giữ) tới dấu chấm đầu nét là mắc
           // vào nét; kéo tiếp thì nét bám theo; hết nét tự hoàn thiện và nhả ra,
           // di tới dấu chấm nét sau là viết tiếp — một mạch hết cả từ.
-          if (!G || G.finished || (G.anim && G.anim.type === "demo")) return;
+          if (!G || G.finished) return;
           // Con trỏ vừa tiến vào ô viết (còn đang trên đường tới dấu chấm,
           // chưa mắc nét): dựng sẵn bộ đệm tiếng cọ + resume AudioContext
           // ngay từ lúc này, để tới khi kéo nét thật thì tiếng đã sẵn sàng.
@@ -4949,6 +5002,20 @@
       }
       canvas.addEventListener("pointerup", endDraw);
       canvas.addEventListener("pointercancel", endDraw);
+      // Bấm-chọn ô (§2.2, chỉ chế độ theo thứ tự nét — Q4: Viết tự do
+      // không làm): pointerdown + pointerup gần như không di chuyển trên
+      // cùng một ô = bấm chọn ô đó làm ô đang viết. Kéo viết thật (di
+      // chuyển nhiều, hoặc đã mắc nét) thì không chọn.
+      canvas.addEventListener("pointerup", function (e) {
+        if (writeMode !== "guide" || !tapStart) return;
+        var ts = tapStart; tapStart = null;
+        if (!G || G.finished || G.engaged) return;
+        if (Math.hypot(e.clientX - ts.x, e.clientY - ts.y) > 10) return;
+        var ciUp = cellIndexAtClient(e.clientX, e.clientY);
+        if (ciUp < 0 || ciUp !== ts.ci) return;
+        selectGuideCell(ciUp);
+      });
+      canvas.addEventListener("pointercancel", function () { tapStart = null; });
       window.addEventListener("pointerup", function (e) { if (e.target !== canvas) endDraw(); });
       window.addEventListener("pointercancel", function (e) { if (e.target !== canvas) endDraw(); });
       canvas.addEventListener("pointerleave", function (e) {
@@ -4984,14 +5051,33 @@
           var d = (typeof KVG_DATA !== "undefined" && KVG_DATA && KVG_DATA[ch]) ? KVG_DATA[ch] : null;
           if (d) cells.push({ ch: ch, data: d, total: d.p.length, done: 0 });
         });
+        // Khôi phục tiến độ viết dở của từ này trong phiên (§2.2, Q1/Q5):
+        // map writeProg giữ số nét đã viết của mỗi ô; tải lại trang là mất.
+        var restored = 0;
+        var savedProg = (item && item.id != null) ? writeProg[item.id] : null;
+        if (savedProg && savedProg.done) {
+          cells.forEach(function (c, i) {
+            var d = savedProg.done[i];
+            if (typeof d === "number" && d > 0) { c.done = Math.min(d, c.total); restored += c.done; }
+          });
+        }
         var total = 0;
         cells.forEach(function (c) { total += c.total; });
-        G = { cells: cells, ci: 0, totalStrokes: total, doneStrokes: 0, fails: 0,
+        G = { cells: cells, ci: 0, totalStrokes: total, doneStrokes: restored, fails: 0,
               attempt: null, anim: null, failFade: null, finished: false, rects: [],
               holding: false, engaged: false, hoverNear: false, prog: 0, needReenter: false,
               devSum: 0, devN: 0, stray: 0 };
         var _sb = document.getElementById("speakBtn"); if (_sb) { _sb.classList.remove("open"); _sb.setAttribute("aria-pressed", "false"); var _sbt = document.getElementById("speakBubbleText"); if (_sbt) _sbt.textContent = ""; }
-        advanceCell();
+        if (restored > 0) {
+          // Q5: quay lại từ viết dở — khôi phục đúng số nét từng ô nhưng
+          // KHÔNG tự chọn ô hiện tại sẵn: G.ci = -1 (không highlight ô nào,
+          // không mắc nét) cho tới khi người học tự bấm chọn ô muốn viết.
+          // Chỉ khi mọi ô đều xong mới coi là viết xong cả từ.
+          G.ci = -1;
+          G.finished = G.cells.every(function (c) { return !c.data || c.done >= c.total; });
+        } else {
+          advanceCell();
+        }
         if (total === 0) {
           G.finished = true;
           if (writeMode === "guide") setGuideMsg("Từ này không có dữ liệu thứ tự nét — chuyển sang “Viết tự do” để tự viết nhé.", "");
@@ -5006,33 +5092,79 @@
         // khi người học bắt đầu viết, để kéo nét đầu không bị trễ tiếng.
         preloadAudioData();
         preloadSpeechFor(item);
-        updateGuideStatus();
+        clearStrokeInfo();
         // Từ mới = G mới (chưa mắc nét): cọ nổi cũ (nếu còn) phải ẩn ngay.
         if (typeof updateBrushCursorFromLast === "function") updateBrushCursorFromLast();
       }
       function advanceCell() {
-        while (G.ci < G.cells.length) {
-          var c = G.cells[G.ci];
-          if (c.data && c.done < c.total) return;
-          G.ci++;
+        // Ô hiện tại = ô chưa xong tiếp theo, quét VÒNG từ ô hiện tại
+        // (kể cả chính ô đó — nét sau của cùng ô vẫn ở đó) tới cuối rồi
+        // vòng lại từ đầu (§2.2, 06/12): viết xong ô cuối trong khi ô
+        // giữa còn dở thì vòng về ô giữa, không báo finished sai. Chỉ khi
+        // mọi ô đều xong mới G.finished = true. Không có ô hiện tại
+        // (G.ci = -1, sau khi quay lại từ viết dở — Q5) thì quét từ ô 0.
+        if (!G || !G.cells.length) { if (G) G.finished = true; return; }
+        var start = (typeof G.ci === "number" && G.ci >= 0) ? G.ci : 0;
+        for (var k = 0; k < G.cells.length; k++) {
+          var idx = (start + k) % G.cells.length;
+          var c = G.cells[idx];
+          if (c.data && c.done < c.total) { G.ci = idx; return; }
         }
         G.finished = true;
       }
       function curCell() { return G ? G.cells[G.ci] : null; }
+      // Ô nào chứa điểm (toạ độ client) trên canvas — dùng G.rects từ
+      // layoutCells(). -1 nếu ngoài mọi ô (khe giữa các ô / ngoài khung).
+      function cellIndexAtClient(cx, cy) {
+        if (!G || !G.rects || !G.rects.length) return -1;
+        var r = canvas.getBoundingClientRect();
+        var x = cx - r.left, y = cy - r.top;
+        for (var i = 0; i < G.rects.length; i++) {
+          var rc = G.rects[i];
+          if (rc && x >= rc.x && x < rc.x + rc.s && y >= rc.y && y < rc.y + rc.s) return i;
+        }
+        return -1;
+      }
+      // Bấm-chọn ô (§2.2, chỉ chế độ theo thứ tự nét — Q4): bấm vào ô nào
+      // thì ô đó thành ô đang viết. Ô đã viết xong thì KHÔNG chọn được
+      // (Q3 — ô hiện tại giữ nguyên, không thêm thông báo gì).
+      function selectGuideCell(i) {
+        if (!G || G.finished || writeMode !== "guide") return false;
+        var cell = G.cells[i];
+        if (!cell || !cell.data) return false;
+        if (cell.done >= cell.total) return false;
+        if (G.ci === i) return true;
+        G.ci = i;
+        // Đổi ô thì nét đang mắc/kéo dở (nếu có) thuộc về ô cũ — nhả hết.
+        G.engaged = false; G.hoverNear = false; G.prog = 0;
+        G.devSum = 0; G.devN = 0; G.stray = 0; G.needReenter = false;
+        setGuideMsg("", "");
+        clearStrokeInfo();
+        redraw();
+        if (typeof updateBrushCursorFromLast === "function") updateBrushCursorFromLast();
+        return true;
+      }
+      // Ghi dần tiến độ viết dở của từ hiện tại vào map trong phiên
+      // (§2.2 Q1): gọi mỗi khi xong một nét. Chỉ lưu mảng done từng ô.
+      function saveWriteProg() {
+        var item = current(); if (!item || item.id == null || !G || !G.cells) return;
+        var any = false;
+        var done = G.cells.map(function (c) { if (c.done > 0) any = true; return c.done; });
+        if (!any) { delete writeProg[item.id]; return; }
+        writeProg[item.id] = { done: done };
+      }
       function setGuideMsg(t, cls) {
         guideMsgEl.textContent = t;
         guideMsgEl.className = "guide-msg" + (cls ? " " + cls : "");
       }
-      function updateGuideStatus() {
-        if (writeMode !== "guide" || !G) { guideStatusEl.textContent = ""; return; }
+      // Hàng nút viết không còn hiện chữ đếm/hoàn thành nào nữa (§2.1,
+      // 06/12): cả dòng đếm lẫn câu "Đã viết xong cả từ" đều đã bỏ, nên
+      // span #guideStatus và hàm updateGuideStatus cũ đã xoá hẳn. Chỉ còn
+      // việc xoá "N nét" của chế độ Viết tự do mỗi khi vẽ lại thẻ / đổi
+      // chế độ / reset — không thì số nét cũ của từ trước còn hiện sai ở
+      // chế độ theo thứ tự nét.
+      function clearStrokeInfo() {
         strokeInfoEl.textContent = "";
-        if (G.totalStrokes === 0) { guideStatusEl.textContent = ""; return; }
-        if (G.finished) {
-          guideStatusEl.innerHTML = "Đã viết xong cả từ · <b>" + G.totalStrokes + " nét</b> đúng thứ tự";
-        } else {
-          guideStatusEl.innerHTML = "Ký tự <b>" + (G.ci + 1) + " / " + G.cells.length + "</b> · Nét <b>" +
-            (G.doneStrokes + 1) + " / " + G.totalStrokes + "</b>";
-        }
       }
       // Xếp ô: kích thước ô CỐ ĐỊNH cho mọi từ, không phụ thuộc từ dài hay
       // ngắn. Còn chỗ thì cứ xếp thêm ô cùng hàng (không giới hạn số ô mỗi
@@ -5198,10 +5330,9 @@
         ctx.clearRect(0, 0, W, H);
         ctx.lineCap = "round"; ctx.lineJoin = "round";
         var now = performance.now();
-        // Cả hai chế độ (nhìn chữ → viết lại / nhìn nghĩa → nhớ viết) đều hiện
-        // nét như nhau: trước đây ở chế độ "nhớ viết" traceAll bị tắt theo
-        // state.mode nên các nét trong ô viết biến mất — nay luôn bật để nét
-        // hiện bình thường giống hệt chế độ nhìn chữ.
+        // Nét mẫu trong ô viết luôn hiện (traceAll bật): trước đây ở chế độ
+        // "nhớ viết" đã bỏ (06/12) traceAll từng bị tắt nên các nét trong ô
+        // viết biến mất — nay luôn bật để nét hiện bình thường.
         var traceAll = true;
         var i, j, cell, rect;
 
@@ -5244,7 +5375,7 @@
               ctx.strokeStyle = INK;
               strokePathIn(cell.data.p[j], rect);
             } else if (isCur && j === cell.done) {
-              var showGuide = traceAll || G.fails >= 1 || (G.anim && G.anim.type === "demo");
+              var showGuide = traceAll || G.fails >= 1;
               if (showGuide) {
                 ctx.save();
                 ctx.globalAlpha = (traceAll || G.fails >= 2) ? 0.8 : 0.6;
@@ -5288,15 +5419,6 @@
               ctx.restore();
             }
           }
-        }
-        // nét mẫu chạy (nút Xem nét mẫu)
-        if (G.anim && G.anim.type === "demo") {
-          var dc = curCell(), dr = G.rects[G.ci];
-          if (!G.finished && dc && dc.data) {
-            var dp = REDUCED ? 1 : (now - G.anim.t0) / 950;
-            if (dp >= 1) G.anim = null;
-            else drawPartialMedian(flatToPts(dc.data.m[dc.done]), dr, dp, INK);
-          } else G.anim = null;
         }
         // nét vẽ sai đang mờ dần
         if (G.failFade) {
@@ -5774,6 +5896,7 @@
         // con trỏ đã nằm trên chấm của nó.
         G.needReenter = false;
         advanceCell();
+        saveWriteProg(); // ghi dần tiến độ từng ô vào map trong phiên (§2.2 Q1)
         if (G.finished) {
           setGuideMsg("Viết xong cả từ rồi. Bấm nút nghe để nghe cả từ, hoặc mở đáp án để đối chiếu cách đọc và nghĩa nhé.", "ok");
         } else {
@@ -5785,14 +5908,8 @@
             setGuideMsg("Xong nét " + G.doneStrokes + ". Nét đã tự nhả ra: di chuột tiếp tới dấu chấm của nét sau là lại mắc vào và viết tiếp, không cần bấm.", "ok");
           }
         }
-        updateGuideStatus();
+        clearStrokeInfo();
         ensureAnim();
-      }
-      function playDemo() {
-        if (writeMode !== "guide" || !G || G.finished) return;
-        G.anim = { type: "demo", t0: performance.now() };
-        setGuideMsg("Xem nét mẫu chạy trong ô, rồi tự vẽ lại nhé.", "");
-        ensureAnim(); redraw();
       }
       function skipStroke() {
         if (!G || G.finished) return;
@@ -5805,7 +5922,7 @@
         advanceCell();
         if (G.finished) { setGuideMsg("Đã tô giúp nét cuối. Từ này viết xong rồi.", ""); }
         else { setGuideMsg("Đã tô giúp nét đó. Từ nét sau tự vẽ nhé.", ""); }
-        updateGuideStatus(); redraw();
+        clearStrokeInfo(); redraw();
       }
       function guideUndo() {
         paperOff();
@@ -5814,13 +5931,16 @@
           if (c.data && c.done > 0) {
             c.done--; G.doneStrokes--; G.ci = i; G.finished = false;
             G.fails = 0; G.engaged = false; G.hoverNear = false; G.prog = 0; G.holding = false; G.needReenter = false;
-            setGuideMsg("", ""); updateGuideStatus(); redraw();
+            setGuideMsg("", ""); clearStrokeInfo(); redraw();
             return;
           }
         }
       }
       function resetGuide() {
         if (!G) return;
+        // Reset cũng xoá tiến độ đã lưu của từ này (§2.2 W10) — viết lại
+        // từ đầu cả trong phiên.
+        var _it = current(); if (_it && _it.id != null) delete writeProg[_it.id];
         paperOff();
         G.cells.forEach(function (c) { c.done = 0; });
         G.ci = 0; G.doneStrokes = 0; G.fails = 0; G.finished = false;
@@ -5828,73 +5948,23 @@
         G.holding = false; G.engaged = false; G.hoverNear = false; G.prog = 0; G.needReenter = false; G.devSum = 0; G.devN = 0; G.stray = 0;
         advanceCell();
         if (G.totalStrokes === 0) G.finished = true;
-        setGuideMsg("", ""); updateGuideStatus(); redraw();
+        setGuideMsg("", ""); clearStrokeInfo(); redraw();
       }
       function resetWriting(item) {
         if (writeMode === "guide") { buildGuide(item); redraw(); }
-        else { buildGuide(item); strokes = []; drawing = null; freePen = false; freeCell = -1; freeOutside = false; redraw(); updateGuideStatus(); }
+        else { buildGuide(item); strokes = []; drawing = null; freePen = false; freeCell = -1; freeOutside = false; redraw(); clearStrokeInfo(); }
       }
       function setWriteMode(m, skipSave) {
         writeMode = m;
         $("wmGuide").setAttribute("aria-pressed", m === "guide" ? "true" : "false");
         $("wmFree").setAttribute("aria-pressed", m === "free" ? "true" : "false");
         if (current() && !state.finished) renderCard();
-        else { ghostEl.hidden = m === "guide" || !ghostOn; redraw(); updateGuideStatus(); }
+        else { ghostEl.hidden = m === "guide" || !ghostOn; redraw(); clearStrokeInfo(); }
         if (!skipSave) saveProgress();
         // Đổi chế độ: free thì cọ phải biến mất ngay, guide thì tính lại theo vị trí trỏ.
         if (typeof updateBrushCursorFromLast === "function") updateBrushCursorFromLast();
       }
 
-      // ---------- nút Skip: bỏ qua MỘT CHỮ trong từ đang viết ----------
-      // Mỗi lần bấm Skip chỉ tự tô nốt CHỮ (ký tự / ô) đang viết dở rồi
-      // chuyển sang chữ tiếp theo TRONG CÙNG MỘT TỪ. Skip không bao giờ tự
-      // chuyển sang từ vựng khác, không hiện màn hình hết lượt: bấm Skip ở
-      // chữ cuối cùng thì chỉ tô nốt chữ đó và ở lại đúng từ đó. Muốn sang
-      // từ vựng tiếp theo phải bấm nút “Từ tiếp theo →” ở dưới thẻ.
-      // Các chữ đã viết trước đó trong cùng từ giữ nguyên — Skip không
-      // reset từ, không đụng tới vị trí đang học đã lưu.
-      function skipChar() {
-        var item = current();
-        if (!item || state.finished) return;
-        if (writeMode !== "guide") {
-          setGuideMsg("Ở chế độ “Viết tự do” không có nét mẫu để tô giúp từng chữ. Bấm “Từ tiếp theo →” ở dưới khi muốn sang từ mới nhé.", "");
-          return;
-        }
-        if (!G || G.totalStrokes === 0) {
-          setGuideMsg("Từ này không có dữ liệu thứ tự nét nên không tô giúp được — bấm “Từ tiếp theo →” ở dưới khi muốn sang từ mới nhé.", "");
-          return;
-        }
-        if (G.finished) {
-          setGuideMsg("Từ này đã viết xong cả rồi — Skip không chuyển sang từ khác đâu. Bấm “Từ tiếp theo →” ở dưới khi muốn sang từ mới nhé.", "");
-          return;
-        }
-        var cell = curCell();
-        if (!cell || !cell.data) return;
-        paperOff();
-        var ciBefore = G.ci;
-        var lastSi = cell.total - 1;
-        G.doneStrokes += (cell.total - cell.done);
-        cell.done = cell.total;
-        G.engaged = false; G.hoverNear = false; G.prog = 0;
-        G.devSum = 0; G.devN = 0; G.stray = 0; G.needReenter = false; G.fails = 0;
-        G.anim = { type: "flash", ci: ciBefore, si: lastSi, t0: performance.now() };
-        advanceCell();
-        if (G.finished) {
-          setGuideMsg("Đã tô nốt chữ cuối — viết xong cả từ rồi và vẫn ở đúng từ này. Bấm “Từ tiếp theo →” ở dưới khi muốn sang từ mới nhé.", "ok");
-        } else {
-          setGuideMsg("Đã tô nốt chữ " + (ciBefore + 1) + " — sang chữ " + (G.ci + 1) + " trong cùng từ; các chữ trước giữ nguyên.", "ok");
-          // Con trỏ đã nằm sẵn trên chấm của nét đầu chữ sau: mắc luôn,
-          // giống hệt lúc tự viết xong một nét.
-          tryAttachImmediate();
-        }
-        updateGuideStatus();
-        ensureAnim();
-        redraw();
-        // Skip làm nhả nét đang mắc: cọ nổi (nếu đang hiện) phải ẩn ngay.
-        if (typeof updateBrushCursorFromLast === "function") updateBrushCursorFromLast();
-      }
-
-      $("skipBtn").addEventListener("click", skipChar);
       $("wmGuide").addEventListener("click", function () { setWriteMode("guide"); });
       $("wmFree").addEventListener("click", function () { setWriteMode("free"); });
       revealBtn.addEventListener("click", reveal);
@@ -6001,7 +6071,7 @@
           // Từ không còn ký tự Nhật nào để đọc (thường là từ tự thêm
           // trước đây, khi ô chữ / cách đọc chưa được kiểm tra): báo rõ
           // ngay trên bong bóng nghe thay vì bấm mà im lặng.
-          setSpeakStatus("Từ này chưa có chữ / cách đọc tiếng Nhật nên chưa phát âm được — vào tab “Tự tạo từ”, sửa lại ô chữ bằng kanji / kana và ô cách đọc bằng hiragana rồi nghe lại.", "err");
+          setSpeakStatus("Từ này chưa có chữ / cách đọc tiếng Nhật nên chưa phát âm được — vào tab “Bổ sung từ vựng”, sửa lại ô chữ bằng kanji / kana và ô cách đọc bằng hiragana rồi nghe lại.", "err");
           speakBtn.setAttribute("aria-pressed", "false");
           return;
         }
@@ -6102,7 +6172,7 @@
       }
       // ---------- nghe thử một từ BẤT KỲ (nút Nghe ở Tra cứu / danh sách từ tự tạo) ----------
       // Trước đây nút nghe chỉ có trên thẻ học — từ tự thêm xem ở tab
-      // Tra cứu hay Tự tạo từ thì không có cách nào bấm nghe tại chỗ.
+      // Tra cứu hay Bổ sung từ vựng thì không có cách nào bấm nghe tại chỗ.
       // Hàm này phát bằng đúng đường của nút nghe trên thẻ (giọng trực
       // tuyến trước, lùi về giọng trình duyệt) nhưng qua một thẻ audio
       // riêng, và phản hồi ngay trên chính nút vừa bấm.
@@ -6174,14 +6244,6 @@
       $("nextBtn").addEventListener("click", function () {
         if (state.idx < state.deck.length - 1) { state.idx++; renderCard(); saveProgress(); }
       });
-      $("modeLook").addEventListener("click", function () { setMode("look"); });
-      $("modeRecall").addEventListener("click", function () { setMode("recall"); });
-      function setMode(m) {
-        state.mode = m;
-        $("modeLook").setAttribute("aria-pressed", m === "look" ? "true" : "false");
-        $("modeRecall").setAttribute("aria-pressed", m === "recall" ? "true" : "false");
-        renderCard(); saveProgress();
-      }
       // ---------- ôn lại theo phần bài ----------
       // Ôn lại (mới 05/12): bấm nút Ôn thì ôn thẳng khóa/bài ĐANG CHỌN,
       // không còn bộ chọn phần mở rộng. Pool ôn = mọi từ CHƯA THUỘC +
@@ -6281,6 +6343,9 @@
       $("doneReviewBtn").addEventListener("click", startReview);
       $("exitReviewBtn").addEventListener("click", exitReview);
       $("restartBtn").addEventListener("click", function () {
+        // Đang ôn mà deck đã rỗng thì 3 dòng cũ vô dụng (renderCard lại
+        // hiện thông báo hết lượt) — ôn lại lượt mới hẳn (L1, 06/12):
+        if (state.reviewOnly) { startReview(); return; }
         state.finished = false; state.idx = 0; renderCard(); saveProgress();
       });
       // Xoá tiến độ đã lưu trong localStorage của chính trình duyệt này:
@@ -6347,7 +6412,6 @@
         state.known = {}; state.half = {}; state.unknown = {}; state.srs = {};
         state.positions = {}; state.checkpoint = null;
         state.reviewOnly = false; state.finished = false; state.course = "A2-3"; state.lesson = "all"; state.idx = 0;
-        if (typeof cancelEditWord === "function") cancelEditWord();
         rebuildAll();
         buildDeck(); renderAll();
         saveProgress();
@@ -6364,7 +6428,6 @@
         if (nv && nv.value !== tracuuSearchEl.value) nv.value = tracuuSearchEl.value;
         renderList();
       });
-      var csb = $("customSearchBox"); if (csb) csb.addEventListener("input", renderCustomList);
       document.addEventListener("keydown", function (e) {
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
         if (e.key === "ArrowRight") $("nextBtn").click();
@@ -6388,96 +6451,6 @@
       // ---------- mục lục khóa / trạng thái trống / form tự tạo từ ----------
       function updateEmptyState() {
         var lt = $("listTitle"); if (lt) lt.textContent = canonicalTotal() > 0 ? ("Tra cứu nhanh cả " + canonicalTotal() + " từ") : "Tra cứu nhanh";
-      }
-      function renderAddForm() {
-        var cs = $("newWordCourse"); if (!cs) return;
-        var curC = cs.value || state.course;
-        cs.innerHTML = "";
-        sortedCourses(store.courses).forEach(function (c) {
-          var o = document.createElement("option"); o.value = c.code; o.textContent = c.code + " — " + c.name; cs.appendChild(o);
-        });
-        cs.value = curC;
-        if (!courseOf(cs.value)) cs.value = courseOf(state.course) ? state.course : "A2-3";
-        var ls = $("newWordLesson");
-        var curL = ls.value || "";
-        ls.innerHTML = "";
-        var c = courseOf(cs.value);
-        (c ? sortedLessons(c.lessons) : []).forEach(function (l) {
-          var o = document.createElement("option"); o.value = l.name; o.textContent = l.name + " (" + l.words.length + " từ)"; ls.appendChild(o);
-        });
-        var o2 = document.createElement("option"); o2.value = "__new__"; o2.textContent = "＋ Tạo bài mới…"; ls.appendChild(o2);
-        // Đổi khóa (mục 3, 04/12 — theo đúng mẫu renderBulkForm / spec
-        // picker-reset-course): chọn bài đầu tiên của khóa mới theo thứ
-        // tự chuẩn (L1 → L18, KD trước RK), thay vì giữ "＋ Tạo bài mới…"
-        // như lỗi cũ (curL === "__new__" thì giữ nguyên nên đổi khóa bao
-        // nhiêu lần vẫn kẹt ở "__new__"). Không đổi khóa thì giữ nguyên
-        // hành vi cũ: giữ bài đang chọn (kể cả "__new__" khi đang tạo bài
-        // mới), bài đã xóa thì về bài đầu tiên theo thứ tự chuẩn.
-        var courseChanged = (addLastCourse !== null && addLastCourse !== cs.value);
-        addLastCourse = cs.value;
-        var firstStd = bulkFirstLessonName(c);
-        if (courseChanged) {
-          ls.value = firstStd || "__new__";
-        } else {
-          ls.value = (curL === "__new__" || (curL && lessonExists(cs.value, curL))) ? curL : (firstStd || "__new__");
-        }
-        var nw = $("newWordLessonNew");
-        if (nw) nw.hidden = ls.value !== "__new__";
-      }
-      function renderCustomList() {
-        var box = $("customList"); if (!box) return;
-        box.innerHTML = "";
-        var customs = ALL.filter(function (x) { return x.custom; });
-        if (!customs.length) return;
-        // Lọc từ đã tạo theo ô tìm kiếm phía trên danh sách: khớp chữ,
-        // cách đọc, nghĩa, khóa/bài, hoặc romaji (dùng chung bộ nhớ đệm
-        // romajiCache với Tra cứu — không chuyển đổi lại ở đây).
-        var qEl = $("customSearchBox");
-        var q = qEl ? qEl.value.trim().toLowerCase() : "";
-        var qr = normalizeRomajiForMatch(q);
-        var qIsRomaji = qr && /[a-z]/.test(qr);
-        var shown = customs.filter(function (x) {
-          if (!q) return true;
-          return x.w.toLowerCase().indexOf(q) >= 0 ||
-                 x.r.toLowerCase().indexOf(q) >= 0 ||
-                 x.m.toLowerCase().indexOf(q) >= 0 ||
-                 (x.course + " / " + x.sec).toLowerCase().indexOf(q) >= 0 ||
-                 (qIsRomaji && romajiCache[x.id] && romajiCache[x.id].indexOf(qr) >= 0);
-        });
-        var h = document.createElement("p"); h.className = "t-label";
-        h.textContent = q ? ("Từ tự tạo (" + shown.length + " / " + customs.length + ")") : ("Từ tự tạo (" + customs.length + ")");
-        box.appendChild(h);
-        if (!shown.length) {
-          var em = document.createElement("p"); em.className = "t-note"; em.textContent = "Không có từ nào khớp."; box.appendChild(em);
-          return;
-        }
-        shown.forEach(function (x) {
-          var row = document.createElement("div"); row.className = "custom-item";
-          var w = document.createElement("span"); w.className = "jp"; w.textContent = x.w; row.appendChild(w);
-          var r = document.createElement("span"); r.className = "jp"; r.textContent = x.r; row.appendChild(r);
-          var m = document.createElement("span"); m.className = "mean"; m.textContent = x.m + " · " + x.course + " / " + x.sec + " · Nguồn: " + sourceLabel(x.source); row.appendChild(m);
-          var sp = document.createElement("span"); sp.className = "spacer"; row.appendChild(sp);
-          var spk2 = document.createElement("button"); spk2.type = "button"; spk2.className = "tool-btn"; spk2.textContent = "Nghe";
-          spk2.title = "Phát âm tiếng Nhật của từ này";
-          spk2.dataset.label = "Nghe";
-          spk2.addEventListener("click", function () { if (typeof speakItemAloud === "function") speakItemAloud(x, spk2); });
-          row.appendChild(spk2);
-          var go = document.createElement("button"); go.type = "button"; go.className = "tool-btn"; go.textContent = "Học từ này";
-          go.addEventListener("click", function () { jumpTo(x.id); });
-          row.appendChild(go);
-          var ed = document.createElement("button"); ed.type = "button"; ed.className = "tool-btn"; ed.textContent = "Sửa";
-          ed.addEventListener("click", function () { startEditWord(x.id); });
-          row.appendChild(ed);
-          var del = document.createElement("button"); del.type = "button"; del.className = "reset-btn"; del.textContent = "✕ Xoá";
-          del.addEventListener("click", function () { deleteWordById(x.id, del); });
-          row.appendChild(del);
-          box.appendChild(row);
-        });
-      }
-      function setAddWordStatus(html, isErr) {
-        var el = $("addWordStatus"); if (!el) return;
-        el.className = "transfer-status" + (isErr ? " err" : "");
-        el.innerHTML = html;
       }
       function setImportStatus(html, isErr) {
         var el = $("importStatus"); if (!el) return;
@@ -6778,121 +6751,6 @@
         if (!/[\u3040-\u309F\u30A0-\u30FA]/.test(s)) return false;
         return /^[\u3040-\u30FF\u301C\uFF5E~\uFF0F\/\uFF08\uFF09()\s]+$/.test(s);
       }
-      function validateJapaneseFields(word, reading) {
-        if (!isJapaneseWordText(word)) return "Ô chữ phải là chữ tiếng Nhật (kanji / hiragana / katakana) — đừng gõ tiếng Việt hay romaji vào ô này, từ sẽ không phát âm được.";
-        if (reading && !isKanaReadingText(reading)) return "Ô cách đọc phải là hiragana / katakana (có thể thêm ～ hoặc ／) — đừng gõ romaji hay tiếng Việt vào ô này.";
-        return "";
-      }
-      var editingWordId = null;
-      function startEditWord(id) {
-        var item = byId[id];
-        if (!item) return;
-        editingWordId = id;
-        if (typeof switchTab === "function") switchTab("tutao");
-        var sbx = $("singleBox"); if (sbx) sbx.hidden = false;
-        var cs = $("newWordCourse"); if (cs) cs.value = item.course;
-        renderAddForm();
-        var ls = $("newWordLesson"); if (ls) ls.value = item.sec;
-        var nw = $("newWordLessonNew"); if (nw) nw.hidden = true;
-        $("newWordText").value = item.w;
-        $("newWordReading").value = (item.r === item.w) ? "" : item.r;
-        $("newWordMeaning").value = item.m;
-        refreshSingleTranslateBtn();
-        var srcSel = $("newWordSource"); if (srcSel && VALID_SOURCES.indexOf(item.source) >= 0) srcSel.value = item.source;
-        var ab = $("addWordBtn"); if (ab) ab.textContent = "Lưu thay đổi";
-        var cb = $("cancelEditBtn"); if (cb) cb.hidden = false;
-        setAddWordStatus("Đang sửa từ <span class=\"jp\">" + esc(item.w) + "</span> — sửa chữ / cách đọc / nghĩa rồi bấm “Lưu thay đổi”.", false);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      function cancelEditWord() {
-        editingWordId = null;
-        var sbx2 = $("singleBox"); if (sbx2) sbx2.hidden = true;
-        var ab = $("addWordBtn"); if (ab) ab.textContent = "Thêm từ này";
-        var cb = $("cancelEditBtn"); if (cb) cb.hidden = true;
-        var t = $("newWordText"), r = $("newWordReading"), m = $("newWordMeaning");
-        if (t) t.value = ""; if (r) r.value = ""; if (m) m.value = "";
-        refreshSingleTranslateBtn();
-      }
-      function onAddWordClick() {
-        finalizeRomajiInput($("newWordText"));
-        finalizeRomajiInput($("newWordReading"));
-        var course = $("newWordCourse").value;
-        var lessonSel = $("newWordLesson").value;
-        var lessonNew = ($("newWordLessonNew").value || "").trim();
-        var word = ($("newWordText").value || "").trim();
-        var reading = ($("newWordReading").value || "").trim();
-        var meaning = ($("newWordMeaning").value || "").trim();
-        var srcSel = $("newWordSource").value;
-        var src = (VALID_SOURCES.indexOf(srcSel) >= 0) ? srcSel : "tu-tao";
-        if (!courseOf(course)) { setAddWordStatus("Chưa chọn khóa.", true); return; }
-        var lesson = lessonSel === "__new__" ? lessonNew : lessonSel;
-        if (!lesson) { setAddWordStatus("Chưa chọn bài — nếu tạo bài mới thì gõ tên bài, dạng <b>L? Katsudoo / Rikai</b> (ví dụ L9 Katsudoo).", true); return; }
-        if (lessonSel === "__new__" && !/^L\d+\s+(Katsudoo|Rikai)$/.test(lesson)) {
-          setAddWordStatus("Tên bài mới chưa đúng dạng — gõ theo dạng <b>L? Katsudoo / Rikai</b>, ví dụ L9 Katsudoo hoặc L10 Rikai.", true);
-          return;
-        }
-        if (!word) { setAddWordStatus("Chưa nhập từ (kanji / kana).", true); return; }
-        if (!meaning) { setAddWordStatus("Chưa nhập nghĩa tiếng Việt.", true); return; }
-        var jpErr = validateJapaneseFields(word, reading);
-        if (jpErr) { setAddWordStatus(jpErr, true); return; }
-        if (editingWordId) {
-          var oldItem = byId[editingWordId];
-          if (!oldItem) { cancelEditWord(); setAddWordStatus("Từ đang sửa không còn nữa — có thể đã bị xoá.", true); return; }
-          var target = null;
-          var oc = courseOf(oldItem.course);
-          if (oc) oc.lessons.forEach(function (x) { (x.words || []).forEach(function (w) { if (w.id === editingWordId) target = w; }); });
-          if (!target) { cancelEditWord(); setAddWordStatus("Không tìm thấy từ đang sửa trong dữ liệu.", true); return; }
-          var dupEdit = findBulkDuplicate(word, reading, editingWordId);
-          if (dupEdit) { setAddWordStatus("<b>Trùng từ vựng:</b> “" + esc(word) + "” trùng " + dupEdit.by + " với từ đã có ở " + esc(dupEdit.item.course) + " · " + esc(dupEdit.item.sec) + " — thay đổi không được lưu. Sửa chữ / cách đọc khác đi.", true); return; }
-          if (oldItem.course !== course || oldItem.sec !== lesson) {
-            // Chuyển từ sang khóa / bài mới đã chọn, giữ nguyên id và tiến độ của từ.
-            if (oc) oc.lessons.forEach(function (x) { x.words = x.words.filter(function (w) { return w.id !== editingWordId; }); });
-            var nc = courseOf(course);
-            var nl2 = null;
-            nc.lessons.forEach(function (x) { if (x.name === lesson) nl2 = x; });
-            if (!nl2) { nl2 = { name: lesson, words: [] }; nc.lessons.push(nl2); }
-            nl2.words.push(target);
-          }
-          target.word = word; target.reading = reading; target.meaning = meaning; target.source = src;
-          // Lưu ở Tự tạo từ là bản ghi chính thức: gỡ override Tra cứu
-          // của từ này (nếu có) để giá trị vừa lưu hiện ở mọi view thay
-          // vì bị override cũ đè lên. (M1, 05/12)
-          if (store.overrides) delete store.overrides[editingWordId];
-          // Như saveWordOverride: đánh dấu để lần về tab Học vẽ lại thẻ nếu đúng từ này đang hiện. (T6, 05/12)
-          state.cardStaleId = editingWordId;
-          var editedId = editingWordId;
-          cancelEditWord();
-          rebuildAll();
-          state.course = course; state.lesson = lesson; state.reviewOnly = false;
-          buildDeck();
-          for (var ei = 0; ei < state.deck.length; ei++) { if (state.deck[ei].id === editedId) { state.idx = ei; break; } }
-          state.finished = false;
-          renderAll();
-          saveProgress();
-          setAddWordStatus("<b>Đã lưu thay đổi</b> cho từ <span class=\"jp\">" + esc(word) + "</span> (" + esc(course) + " / " + esc(lesson) + ").", false);
-          return;
-        }
-        var dupNew = findBulkDuplicate(word, reading, null);
-        if (dupNew) { setAddWordStatus("<b>Trùng từ vựng:</b> “" + esc(word) + "” trùng " + dupNew.by + " với từ đã có ở " + esc(dupNew.item.course) + " · " + esc(dupNew.item.sec) + " — từ trùng không được lưu. Sửa chữ / cách đọc khác đi.", true); return; }
-        var c = courseOf(course);
-        var l = null;
-        c.lessons.forEach(function (x) { if (x.name === lesson) l = x; });
-        if (!l) { l = { name: lesson, words: [] }; c.lessons.push(l); }
-        // Id ổn định (UUID) — không dùng customSeq nữa (trường
-        // customSeq giữ lại trong store để tương thích file cũ).
-        var id = newStableId();
-        l.words.push({ id: id, legacyId: null, word: word, reading: reading, meaning: meaning, custom: true, source: src });
-        rebuildAll();
-        state.course = course; state.lesson = lesson; state.reviewOnly = false;
-        buildDeck();
-        for (var i = 0; i < state.deck.length; i++) { if (state.deck[i].id === id) { state.idx = i; break; } }
-        state.finished = false;
-        $("newWordText").value = ""; $("newWordReading").value = ""; $("newWordMeaning").value = ""; $("newWordLessonNew").value = "";
-        refreshSingleTranslateBtn();
-        renderAll();
-        saveProgress();
-        setAddWordStatus("<b>Đã thêm từ tự tạo</b> <span class=\"jp\">" + esc(word) + "</span> vào " + esc(course) + " / " + esc(lesson) + " (nguồn: " + esc(sourceLabel(src)) + ") — đang học từ này, viết tay và đánh dấu như từ có sẵn.", false);
-      }
       function deleteWordById(id, btn) {
         var item = byId[id];
         if (!item) return;
@@ -6915,7 +6773,6 @@
         if (typeof listSelId !== "undefined" && listSelId === id) listSelId = null;
         if (state.checkpoint && state.checkpoint.id === id) state.checkpoint = null;
         Object.keys(state.positions).forEach(function (k) { if (state.positions[k] && state.positions[k].id === id) state.positions[k].id = null; });
-        if (typeof editingWordId !== "undefined" && editingWordId === id && typeof cancelEditWord === "function") cancelEditWord();
         rebuildAll();
         state.reviewOnly = false;
         buildDeck();
@@ -6935,7 +6792,6 @@
         // lại trang; lần lưu sau sẽ báo lại nếu vẫn còn hàng trùng.
         clearBulkDupBanner();
         saveProgress();
-        setAddWordStatus("<b>Đã xoá từ</b> <span class=\"jp\">" + esc(item.w) + "</span>.", false);
       }
       // ---------- kho dữ liệu có sẵn (lớp dữ liệu) ----------
       // Kho đóng gói sẵn trong trang (KHO_DATA): các khóa là category,
@@ -7611,6 +7467,9 @@
           var bc = $("bulkCourse"); if (bc && typeof st.bulkCourse === "string" && st.bulkCourse) bc.value = st.bulkCourse;
           if (typeof renderBulkForm === "function") renderBulkForm();
           var bl = $("bulkLesson"); if (bl && typeof st.bulkLesson === "string" && st.bulkLesson) bl.value = st.bulkLesson;
+          // Khôi phục chỉ ghi value vào select ẩn (không gọi renderBulkForm
+          // lại) — đồng bộ nút bấm theo để khỏi lệch với select.
+          if (typeof syncBulkDropdowns === "function") syncBulkDropdowns();
         }
         if (typeof st.scrollY === "number") {
           try { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, st.scrollY); } catch (e) {}
@@ -7664,8 +7523,18 @@
         currentTab = name;
         // Khôi phục trạng thái tab mới (chữ tìm kiếm, vị trí cuộn, ...).
         restoreTabState(name);
+        // F2 (06/12): vào lại tab Bổ sung từ vựng thì chụp lại snapshot —
+        // Hủy chỉ rollback thay đổi kể từ lần vào tab này (spec §4).
+        // Chỉ chụp khi thật sự VÀO tab (prevTab khác tutao): bấm lại tab
+        // đang hiện không chụp lại. Chỉ chụp khi khung chọn đã có khóa
+        // hợp lệ (mở trang lần đầu qua hash #/create thì khung chọn chưa
+        // dựng xong — bỏ qua, lần renderBulkForm đầu tiên sẽ chụp).
+        if (name === "tutao" && prevTab !== "tutao") {
+          var _bt = bulkTarget();
+          if (_bt.course && courseOf(_bt.course)) takeBulkSnapshot();
+        }
         // Thẻ học có thể đang giữ DOM cũ: từ đang hiện vừa đổi giá trị
-        // hiệu dụng (override Tra cứu / sửa ở Tự tạo từ) thì deck đã có
+        // hiệu dụng (override Tra cứu / sửa ở Bổ sung từ vựng) thì deck đã có
         // object mới nhưng renderCard() chưa chạy lại. Chỉ vẽ lại khi
         // đúng từ đang hiện trên thẻ bị đổi — các lần chuyển tab thường
         // KHÔNG đụng tới thẻ (không reset nét viết / trạng thái lật).
@@ -8674,13 +8543,28 @@
         setDriveStatus("Đang đồng bộ với Drive…", false);
         return driveFindFile().then(function () { return driveDownload(); }).then(function (remoteObj) {
           if (remoteObj) {
+            // Lượt ôn là snapshot lúc vào ôn (L3, 06/12): chụp trạng thái
+            // ôn TRƯỚC merge vì bước 3 của merge (applyProgressToState)
+            // ghi đè được state.course/lesson từ tiến độ remote.
+            var wasReview = state.reviewOnly;
+            var savedCourse = state.course, savedLesson = state.lesson;
             var res = mergeRemoteStore(remoteObj);
             if (res && res.refusedV1) {
               // Local v2, Drive chỉ có v1: không merge, không hạ cấp.
               // Đẩy v2 thành file MỚI trên Drive (xem driveMigrateToV2).
               return driveMigrateToV2();
             }
-            buildDeck(); renderAll();
+            if (wasReview) {
+              // Đang ôn: KHÔNG buildDeck() (sẽ xáo lại deck, mất phép xoay
+              // T7) — giữ nguyên thứ tự deck + idx + reviewTotal; chỉ làm
+              // mới giá trị từng từ trong deck theo byId (mẫu T6) rồi vẽ lại.
+              state.course = savedCourse; state.lesson = savedLesson;
+              state.deck = state.deck.map(function (it) { return byId[it.id] || it; });
+              if (state.idx >= state.deck.length) state.idx = Math.max(0, state.deck.length - 1);
+              renderAll();
+            } else {
+              buildDeck(); renderAll();
+            }
           }
           return driveUpload();
         }).then(function () {
@@ -8857,7 +8741,7 @@
         if (dismissBtn) dismissBtn.addEventListener("click", function () { dataLoadDismiss(); });
       }
       // ---------- init ----------
-      function renderAll() { renderProgress(); renderCheckpoint(); renderCard(); renderList(); renderAddForm(); renderCustomList(); if (typeof renderBulkForm === "function") renderBulkForm(); updateEmptyState(); if (typeof renderGrammar === "function") renderGrammar(); if (typeof applyBulkFilter === "function") applyBulkFilter(); renderMigrationReport(); }
+      function renderAll() { renderProgress(); renderCheckpoint(); renderCard(); renderList(); if (typeof renderBulkForm === "function") renderBulkForm(); updateEmptyState(); if (typeof renderGrammar === "function") renderGrammar(); if (typeof applyBulkFilter === "function") applyBulkFilter(); renderMigrationReport(); }
       loadProgress();
       // Tự đồng bộ Kho vào bộ học ngay khi mở trang (chỉ thêm, không
       // xóa, không ghi đè — xem khoAutoSync). Chạy trước buildDeck() /
@@ -8869,13 +8753,11 @@
       // Kho rồi vẽ lại (xem loadBundledData).
       wireDataLoadButtons();
       loadBundledData();
-      $("modeLook").setAttribute("aria-pressed", state.mode === "look" ? "true" : "false");
-      $("modeRecall").setAttribute("aria-pressed", state.mode === "recall" ? "true" : "false");
       if (restoredWriteMode) setWriteMode(restoredWriteMode, true);
       // buildDeck tự khôi phục vị trí đang học dở của bộ lọc đã lưu (kể cả dữ
       // liệu cũ: loadProgress đã chuyển idx/currentId cũ thành vị trí của bộ
       // lọc đó) — mở lại trang là học tiếp đúng từ đang dở, không về từ đầu.
-      $("clearBtn").addEventListener("click", function () { var it = current(); if (it) resetWriting(it); });
+      $("clearBtn").addEventListener("click", function () { var it = current(); if (!it) return; if (it.id != null) delete writeProg[it.id]; resetWriting(it); });
       var soundBtnEl = $("soundBtn");
       function renderSoundBtn() {
         if (!soundBtnEl) return;
@@ -9352,12 +9234,6 @@
         var ta = $("exportText"); if (!ta || !ta.value) return;
         copyTextToClipboard(ta.value, "<b>Đã sao chép nội dung trong ô</b> — dán vào một file .json để lưu / nhập lại ở trang khác.");
       });
-      $("addWordBtn").addEventListener("click", onAddWordClick);
-      attachRomajiIme($("newWordText"));
-      attachRomajiIme($("newWordReading"));
-      wireKanaButtons($("newWordReading"), $("newReadingModeBtn"), $("newReadingFlipBtn"));
-      attachMozcLite($("newWordText"), $("newWordReading"));
-      wireSingleTranslate();
       // Thao tác khác thì hủy trạng thái chờ xác nhận của nút Dịch:
       // bấm ra ngoài nút Dịch (kể cả đổi bài/khóa, chuyển tab, đóng
       // khung, bấm lưu/xoá) hoặc sửa bất kỳ ô nào. Bấm vào chính nút
@@ -9369,10 +9245,6 @@
         disarmAllTranslateConfirms();
       });
       document.addEventListener("input", function () { disarmAllTranslateConfirms(); });
-      var cancelEditBtnEl = $("cancelEditBtn");
-      if (cancelEditBtnEl) cancelEditBtnEl.addEventListener("click", function () { cancelEditWord(); setAddWordStatus("Đã huỷ sửa — form đã trở về thêm từ mới.", false); });
-      $("newWordCourse").addEventListener("change", renderAddForm);
-      $("newWordLesson").addEventListener("change", function () { var nw = $("newWordLessonNew"); if (nw) nw.hidden = $("newWordLesson").value !== "__new__"; });
 
       // ---------- tạo từ theo bài: mỗi hàng là một từ ----------
       // Đổi khóa trước, chọn lại bài cũ (nạp TOÀN BỘ từ của bài đó —
@@ -9388,22 +9260,31 @@
       // (kanji/kana) hoặc trùng hoàn toàn cách đọc thì báo trùng ngay
       // trên hàng đó và ở dòng trạng thái, và KHÔNG LƯU từ trùng.
       var bulkKey = null;
-      // Khóa mà khung thêm từ (tab Tự tạo từ) đang hiển thị lần render
+      // Khóa mà khung thêm từ (tab Bổ sung từ vựng) đang hiển thị lần render
       // trước — để renderBulkForm biết người dùng vừa ĐỔI KHÓA (xem
       // spec picker-reset-course 04/12): đổi khóa thì chọn bài đầu tiên
       // của khóa mới theo thứ tự chuẩn, thay vì giữ "＋ Tạo bài mới…".
       var bulkLastCourse = null;
-      // Khóa mà khung thêm từ (tab Học) đang hiển thị lần render trước
-      // — để renderAddForm biết người dùng vừa ĐỔI KHÓA (mục 3, 04/12,
-      // theo đúng mẫu bulkLastCourse / renderBulkForm): đổi khóa thì chọn
-      // bài đầu tiên của khóa mới theo thứ tự chuẩn, thay vì giữ
-      // "＋ Tạo bài mới…".
-      var addLastCourse = null;
-      // Bài vừa tạo trong tab Tự tạo từ (saveBulkRow tạo bài mới khi lưu
+      // Bài vừa tạo trong tab Bổ sung từ vựng (saveBulkRow tạo bài mới khi lưu
       // từ) — để renderBulkForm chọn luôn bài đó sau khi lưu thay vì để
       // khung chọn kẹt ở "＋ Tạo bài mới…" (mục 4, 04/12). renderBulkForm
       // dùng xong thì đặt lại null.
       var bulkJustCreatedLesson = null;
+      // Sổ tay — ảnh chụp trạng thái để nút Hủy rollback (spec §4):
+      // bulkSnap = lúc vào tab / chọn bài (đích rollback của Hủy);
+      // bulkPreCancel = ngay trước khi Hủy (đích của Undo);
+      // bulkSuppressSnap = true thì lần renderBulkForm tới không chụp lại.
+      var bulkSnap = null;
+      var bulkPreCancel = null;
+      var bulkSuppressSnap = false;
+      var bulkUndoTimer = null;
+      // F3 (§8): ảnh xóa bài để nút Hoàn tác khôi phục trong 5 giây —
+      // bulkDelSnap = bulkSnapState() của bài vừa xóa + các tham chiếu đã
+      // xóa theo (positions / checkpoint / listSelId trỏ vào từ trong bài);
+      // bulkDelUndoTimer = hẹn giờ ẩn thông báo sau 5 giây (hết hạn thì
+      // xóa hẳn, không hoàn tác được nữa).
+      var bulkDelSnap = null;
+      var bulkDelUndoTimer = null;
       function setBulkStatus(html, isErr) {
         var el = $("bulkStatus"); if (!el) return;
         el.className = "transfer-status" + (isErr ? " err" : "");
@@ -9417,6 +9298,248 @@
       function clearBulkDupBanner() {
         var el = $("bulkStatus");
         if (el && el.innerHTML.indexOf("Trùng từ vựng") >= 0) { el.innerHTML = ""; el.className = "transfer-status"; }
+      }
+      // ---------- sổ tay: ảnh chụp trạng thái để nút Hủy rollback (spec §4) ----------
+      // Ảnh chụp gồm: từ của bài đang chọn (bản sao sâu), tiến độ của từng
+      // từ đó (mức đã thuộc / 50-50 / chưa thuộc + lịch ôn SM-2) và bản
+      // sửa local (override Tra cứu) của chúng. KHÔNG chụp vị trí đang
+      // học / checkpoint (trạng thái điều hướng, tự tạo lại khi học tiếp).
+      // "sel" là giá trị ô chọn Bài ("__new__" khi đang tạo bài mới) —
+      // dùng để nhận ra đúng bài, vì tên bài của "__new__" là ô gõ tay
+      // nên đổi theo lúc gõ.
+      function bulkSnapState() {
+        var t = bulkTarget();
+        var ls = $("bulkLesson");
+        var sel = ls ? ls.value : "";
+        var c = t.course ? courseOf(t.course) : null;
+        var l = null;
+        if (c) c.lessons.forEach(function (x) { if (x.name === t.lesson) l = x; });
+        var words = l ? JSON.parse(JSON.stringify(l.words || [])) : [];
+        var marks = {}, overrides = {};
+        words.forEach(function (w) {
+          var mk = {};
+          if (state.known && state.known[w.id]) mk.known = true;
+          if (state.half && state.half[w.id]) mk.half = true;
+          if (state.unknown && state.unknown[w.id]) mk.unknown = true;
+          if (state.srs && state.srs[w.id]) mk.srs = JSON.parse(JSON.stringify(state.srs[w.id]));
+          marks[w.id] = mk;
+          if (store.overrides && store.overrides[w.id]) overrides[w.id] = JSON.parse(JSON.stringify(store.overrides[w.id]));
+        });
+        return { course: t.course, sel: sel, lesson: t.lesson, existed: !!l, words: words, marks: marks, overrides: overrides };
+      }
+      function takeBulkSnapshot() { bulkSnap = bulkSnapState(); }
+      // Khôi phục store về ảnh chụp: bài chưa từng tồn tại lúc chụp thì
+      // gỡ hẳn (nếu đã tạo trong phiên); bài đã có thì trả lại đúng danh
+      // sách từ lúc chụp — TRỪ bài đã bị xoá trong phiên (F3, §8): Hủy
+      // không khôi phục bài đã xóa (đường hoàn tác duy nhất là nút Hoàn
+      // tác trong thông báo sau khi xóa, 5 giây); khi bài trong ảnh chụp
+      // không còn nữa thì bỏ qua phần khôi phục của bài đó (không khôi
+      // phục từ / tiến độ / override cho từ đã mất).
+      // lessonName = tên bài HIỆN TẠI (lúc Hủy) hoặc tên trong ảnh chụp
+      // (lúc Undo); tiến độ của từ mới thêm sau lúc chụp thì xoá.
+      function restoreBulkSnapshot(snap, lessonName) {
+        if (!snap) return false;
+        var c = courseOf(snap.course);
+        if (!c) return false;
+        var lname = lessonName || snap.lesson;
+        var l = null;
+        c.lessons.forEach(function (x) { if (x.name === lname) l = x; });
+        var curIds = {};
+        if (l) (l.words || []).forEach(function (w) { curIds[w.id] = true; });
+        if (!snap.existed) {
+          if (l) c.lessons = c.lessons.filter(function (x) { return x.name !== lname; });
+        } else if (l) {
+          l.words = JSON.parse(JSON.stringify(snap.words));
+        }
+        // (F3) bài đã bị xoá trong phiên (!l): không tạo lại, phần khôi
+        // phục từ / tiến độ / override bên dưới cũng bỏ qua (xem vòng
+        // lặp snap.words — chỉ chạy khi bài còn tồn tại).
+        var snapIds = {};
+        snap.words.forEach(function (w) { snapIds[w.id] = true; });
+        Object.keys(curIds).forEach(function (id) {
+          if (!snapIds[id]) {
+            if (state.known) delete state.known[id];
+            if (state.half) delete state.half[id];
+            if (state.unknown) delete state.unknown[id];
+            if (state.srs) delete state.srs[id];
+            if (store.overrides) delete store.overrides[id];
+          }
+        });
+        // (F3) chỉ khôi phục tiến độ / override khi bài còn tồn tại;
+        // bài đã bị xoá trong phiên thì bỏ qua — từ đã mất không về.
+        if (l) snap.words.forEach(function (w) {
+          var mk = snap.marks[w.id] || {};
+          if (state.known) { if (mk.known) state.known[w.id] = true; else delete state.known[w.id]; }
+          if (state.half) { if (mk.half) state.half[w.id] = true; else delete state.half[w.id]; }
+          if (state.unknown) { if (mk.unknown) state.unknown[w.id] = true; else delete state.unknown[w.id]; }
+          if (state.srs) { if (mk.srs) state.srs[w.id] = JSON.parse(JSON.stringify(mk.srs)); else delete state.srs[w.id]; }
+          if (snap.overrides[w.id]) { if (!store.overrides) store.overrides = {}; store.overrides[w.id] = JSON.parse(JSON.stringify(snap.overrides[w.id])); }
+          else if (store.overrides) delete store.overrides[w.id];
+        });
+        return true;
+      }
+      // Đánh lại số thứ tự các hàng đã lưu (1..N theo thứ tự hiện trên
+      // trang), hàng trống hiện "＋" + nhãn "dòng mới"; đồng thời cập nhật
+      // tiêu đề tờ giấy, số từ đã lưu và trạng thái trống (mock §1.5–1.6,
+      // §1.16). Gọi sau mọi chỗ thêm/xoá/dựng lại hàng không qua renderAll.
+      function renumberBulkRows() {
+        var box = $("bulkRows"); if (!box) return;
+        var rows = box.querySelectorAll(".bulk-row");
+        var n = 0;
+        for (var i = 0; i < rows.length; i++) {
+          var row = rows[i];
+          var no = row.querySelector(".nb-no");
+          var lbl = row.querySelector(".nb-new-label");
+          if (!row.dataset.wordId) {
+            row.classList.add("nb-new");
+            if (no) no.textContent = "＋";
+            if (lbl) lbl.hidden = false;
+          } else {
+            n++;
+            row.classList.remove("nb-new");
+            if (no) no.textContent = String(n);
+            if (lbl) lbl.hidden = true;
+          }
+        }
+        var t = bulkTarget();
+        var nameEl = $("nbLessonName");
+        if (nameEl) nameEl.innerHTML = '<span class="nb-jp">ことば</span> · ' + esc(t.lesson || "Bài mới");
+        var metaEl = $("nbSheetMeta");
+        if (metaEl) metaEl.textContent = t.course + " · " + n + " từ trên trang này";
+        var emptyEl = $("nbEmpty");
+        if (emptyEl) emptyEl.hidden = n !== 0;
+      }
+      function showBulkToast(msg) {
+        var el = $("bulkToast"); if (!el) return;
+        el.textContent = msg;
+        el.hidden = false;
+        if (el._t) clearTimeout(el._t);
+        el._t = setTimeout(function () { el.hidden = true; }, 3200);
+      }
+      function showBulkUndoPop() {
+        var pop = $("bulkUndoPop"); if (!pop) return;
+        var txt = $("bulkUndoText"); if (txt) txt.textContent = "Đã hủy các thay đổi trong bài này.";
+        pop.hidden = false;
+        if (bulkUndoTimer) clearTimeout(bulkUndoTimer);
+        bulkUndoTimer = setTimeout(function () { hideBulkUndoPop(); }, 5000);
+      }
+      function hideBulkUndoPop() {
+        var pop = $("bulkUndoPop"); if (pop) pop.hidden = true;
+        if (bulkUndoTimer) { clearTimeout(bulkUndoTimer); bulkUndoTimer = null; }
+        bulkPreCancel = null;
+      }
+      // F3 (§8): thông báo nhỏ sau khi xóa bài, có nút Hoàn tác 5 giây.
+      // Chỉ có 1 thông báo tại 1 thời điểm — xóa bài khác khi thông báo
+      // đang hiện thì thông báo mới thay thế, bài trước xóa hẳn.
+      function showBulkDelUndoPop(lesson, n) {
+        var pop = $("bulkDelUndoPop"); if (!pop) return;
+        var txt = $("bulkDelUndoText"); if (txt) txt.textContent = "Đã xoá bài " + lesson + " (" + n + " từ).";
+        pop.hidden = false;
+        if (bulkDelUndoTimer) clearTimeout(bulkDelUndoTimer);
+        bulkDelUndoTimer = setTimeout(function () { hideBulkDelUndoPop(); }, 5000);
+      }
+      function hideBulkDelUndoPop() {
+        var pop = $("bulkDelUndoPop"); if (pop) pop.hidden = true;
+        if (bulkDelUndoTimer) { clearTimeout(bulkDelUndoTimer); bulkDelUndoTimer = null; }
+        bulkDelSnap = null;
+      }
+      // Hoàn tác xóa bài: khôi phục bài đúng như trước khi xóa (từ giữ
+      // nguyên id + tiến độ + override + các tham chiếu đã xóa theo) và
+      // quay lại xem bài đó trong khung sổ tay. Sau khi khôi phục, Hủy
+      // snapshot chụp lại cho bài đó theo đường đổi bài thường (coi như
+      // việc xóa chưa từng xảy ra đối với Hủy).
+      function undoBulkDelete() {
+        var snap = bulkDelSnap;
+        if (!snap) return;
+        hideBulkDelUndoPop(); // ẩn popup + xoá hẹn giờ + bulkDelSnap = null (snap đã lưu vào biến cục bộ)
+        var c = courseOf(snap.course);
+        if (!c) return;
+        var l = null;
+        c.lessons.forEach(function (x) { if (x.name === snap.lesson) l = x; });
+        if (!l) { l = { name: snap.lesson, words: [] }; c.lessons.push(l); }
+        l.words = JSON.parse(JSON.stringify(snap.words));
+        snap.words.forEach(function (w) {
+          var mk = snap.marks[w.id] || {};
+          if (state.known) { if (mk.known) state.known[w.id] = true; else delete state.known[w.id]; }
+          if (state.half) { if (mk.half) state.half[w.id] = true; else delete state.half[w.id]; }
+          if (state.unknown) { if (mk.unknown) state.unknown[w.id] = true; else delete state.unknown[w.id]; }
+          if (state.srs) { if (mk.srs) state.srs[w.id] = JSON.parse(JSON.stringify(mk.srs)); else delete state.srs[w.id]; }
+          if (snap.overrides[w.id]) { if (!store.overrides) store.overrides = {}; store.overrides[w.id] = JSON.parse(JSON.stringify(snap.overrides[w.id])); }
+          else if (store.overrides) delete store.overrides[w.id];
+        });
+        // Khôi phục các tham chiếu đã xóa theo bài (chỉ những mục trỏ vào
+        // từ trong bài — đã chụp riêng trước khi xóa).
+        Object.keys(snap.positions || {}).forEach(function (k) {
+          if (!state.positions) state.positions = {};
+          state.positions[k] = JSON.parse(JSON.stringify(snap.positions[k]));
+        });
+        if (snap.checkpoint) state.checkpoint = JSON.parse(JSON.stringify(snap.checkpoint));
+        if (snap.listSelId && typeof listSelId !== "undefined") listSelId = snap.listSelId;
+        // Quay lại xem bài đó: chọn lại khóa/bài đã khôi phục, dựng lại hàng.
+        var cs = $("bulkCourse"); if (cs) cs.value = snap.course;
+        bulkJustCreatedLesson = snap.lesson || null;
+        bulkKey = null;
+        rebuildAll();
+        buildDeck();
+        renderAll();
+        // F7 (06/12): người dùng có thể đã chuyển sang tab khác trong lúc
+        // thông báo Hoàn tác hiện — chuyển về tab Bổ sung từ vựng để thấy
+        // rõ bài vừa về (spec §8, F3-6). Không đẩy hash (push không set).
+        // Chú ý: switchTab chạy restoreTabState, ghi lại bài đã lưu lúc
+        // rời tab (bài được chọn sau khi xóa) — chọn lại bài vừa khôi
+        // phục rồi dựng lại hàng, để khung sổ tay thật sự hiện bài đó
+        // và Hủy snapshot chụp đúng bài đó.
+        if (currentTab !== "tutao") {
+          switchTab("tutao");
+          var ls = $("bulkLesson"); if (ls) ls.value = snap.lesson;
+          bulkKey = null;
+          renderAll();
+        }
+        // Đường đổi bài thường (renderBulkForm) KHÔNG chụp lại khi bài vừa
+        // tạo (wasJustCreated) — mà bulkSnap lúc này vẫn là ảnh của bài
+        // được chọn sau khi xóa (sai bài). Chụp lại ngay cho bài vừa khôi
+        // phục để Hủy có đúng điểm khôi phục, coi như việc xóa chưa từng
+        // xảy ra đối với Hủy (§8).
+        takeBulkSnapshot();
+        saveProgress();
+        setBulkDeleteStatus("<b>Đã khôi phục bài " + esc(snap.lesson) + "</b> của khóa " + esc(snap.course) + " — " + snap.words.length + " từ và tiến độ của chúng đã về như trước khi xoá.", false);
+      }
+      // Hủy (spec §4): rollback toàn bộ thay đổi thêm/sửa/xoá kể từ lúc
+      // vào tab / chọn bài. Không có thay đổi thì chỉ báo, không hiện Undo.
+      function cancelBulkEdits() {
+        if (!bulkSnap) { setBulkStatus("Không có gì để hủy.", true); return; }
+        var t0 = bulkTarget();
+        var ls = $("bulkLesson");
+        var sel0 = ls ? ls.value : "";
+        if (t0.course !== bulkSnap.course || sel0 !== bulkSnap.sel) { setBulkStatus("Không có thay đổi nào để hủy ở bài này.", false); return; }
+        var cur = bulkSnapState();
+        var sameWords = JSON.stringify(cur.words.map(function (w) { return [w.id, w.word, w.reading, w.meaning]; })) ===
+          JSON.stringify(bulkSnap.words.map(function (w) { return [w.id, w.word, w.reading, w.meaning]; }));
+        if (cur.existed === bulkSnap.existed && sameWords) { setBulkStatus("Không có thay đổi nào để hủy.", false); return; }
+        bulkSuppressSnap = true;
+        restoreBulkSnapshot(bulkSnap, t0.lesson);
+        bulkKey = null; // ép renderBulkForm dựng lại hàng
+        rebuildAll();
+        renderAll();
+        saveProgress();
+        bulkPreCancel = cur;
+        showBulkUndoPop();
+      }
+      // Hoàn tác Hủy: trả lại đúng trạng thái trước khi Hủy (kể cả bài vừa
+      // bị Hủy gỡ — tạo lại bài đó và chọn luôn nó).
+      function undoBulkCancel() {
+        var snap = bulkPreCancel;
+        if (!snap) return;
+        hideBulkUndoPop(); // ẩn popup + xoá hẹn giờ (snap đã lưu vào biến cục bộ)
+        bulkSuppressSnap = true;
+        restoreBulkSnapshot(snap, snap.lesson);
+        var cs = $("bulkCourse"); if (cs) cs.value = snap.course;
+        bulkJustCreatedLesson = snap.lesson || null;
+        bulkKey = null;
+        rebuildAll();
+        renderAll();
+        saveProgress();
+        setBulkStatus("Đã hoàn tác — quay lại trạng thái trước khi hủy.", false);
       }
       function bulkTarget() {
         var cs = $("bulkCourse"), ls = $("bulkLesson");
@@ -9434,9 +9557,20 @@
         }
         return null;
       }
+      // Sổ tay (mock §1.11, §1.13): hàng lưu xong hiện dấu "✓ đã lưu" ở
+      // cột tác vụ; hàng lỗi thì GỠ hẳn dấu, hiện ghi chú đỏ dưới hàng
+      // (.nb-err) thay vì nhét chữ dài vào cột tác vụ như trước.
       function setBulkRowState(rowEl, txt, isDup) {
         var st = rowEl.querySelector(".br-state");
-        if (st) st.textContent = txt;
+        var err = rowEl.querySelector(".nb-err");
+        var isErr = !!isDup || (txt && txt.charAt(0) === "✗");
+        if (isErr) {
+          if (st) st.textContent = "";
+          if (err) { err.textContent = txt; err.hidden = false; }
+        } else {
+          if (st) st.textContent = txt;
+          if (err) { err.textContent = ""; err.hidden = true; }
+        }
         rowEl.classList.toggle("dup", !!isDup);
       }
       function saveBulkRow(rowEl) {
@@ -9487,7 +9621,7 @@
           if (keptRow.w === wtext && keptRow.r === (r || wtext) && keptRow.m === m) {
             rowEl.classList.remove("err-row");
             delete rowEl.dataset.dupFail;
-            setBulkRowState(rowEl, "✓ Đã lưu", false);
+            setBulkRowState(rowEl, "✓ đã lưu", false);
             return true;
           }
         }
@@ -9522,8 +9656,8 @@
         }
         if (target) {
           target.word = wtext; target.reading = r; target.meaning = m;
-          // Như onAddWordClick (M1): lưu ở Tự tạo từ là bản ghi chính
-          // thức — gỡ override Tra cứu của từ này để giá trị vừa lưu
+          // (M1, 05/12): lưu ở Bổ sung từ vựng là bản ghi chính thức
+          // — gỡ override Tra cứu của từ này để giá trị vừa lưu
           // hiện ở mọi view thay vì bị override cũ đè lên.
           if (store.overrides) delete store.overrides[existingId];
           // Như saveWordOverride: đánh dấu để lần về tab Học vẽ lại thẻ nếu đúng từ này đang hiện. (T6, 05/12)
@@ -9535,7 +9669,7 @@
           rowEl.dataset.wordId = nid;
         }
         rebuildAll();
-        setBulkRowState(rowEl, "✓ Đã lưu", false);
+        setBulkRowState(rowEl, "✓ đã lưu", false);
         renderAll();
         saveProgress();
         return true;
@@ -9580,11 +9714,18 @@
       function makeBulkRow(wordObj) {
         var row = document.createElement("div");
         row.className = "bulk-row";
-        row.innerHTML = '<span class="kana-wrap"><input type="text" class="br-word" placeholder="Chữ (kanji / kana)" autocomplete="off" /></span>' +
-          '<span class="kana-wrap"><input type="text" class="br-reading" placeholder="Cách đọc (hiragana)" autocomplete="off" /><button type="button" class="kana-mode-btn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span>' +
-          '<span class="meaning-wrap"><input type="text" class="br-meaning" placeholder="Nghĩa tiếng Việt" autocomplete="off" /><button type="button" class="translate-btn" hidden title="Dịch nghĩa từ tiếng Nhật sang tiếng Việt">Dịch</button><span class="tr-status" hidden></span></span>' +
-          '<span class="br-state" aria-live="polite"></span>' +
-          '<button type="button" class="wact danger br-del" title="Xoá hàng này và từ đã lưu của hàng (bấm 2 lần để xác nhận)">✕</button>';
+        // Sổ tay (mock §1.6–1.10): số thứ tự tuyệt đối ở lề trái, nhãn
+        // "dòng mới" cho hàng trống, 3 ô theo lưới giấy, cột tác vụ
+        // (dấu đã lưu + ✕), ghi chú lỗi đỏ dưới hàng. Placeholder theo
+        // mock: 字 / よみ / nghĩa… (nhãn cột "Chữ / Cách đọc / Nghĩa"
+        // ở đầu tờ giấy thay cho hàng nhãn cũ).
+        row.innerHTML = '<span class="nb-no" aria-hidden="true"></span>' +
+          '<span class="nb-new-label" hidden>dòng mới — gõ rồi Enter</span>' +
+          '<span class="kana-wrap nb-cell-word"><input type="text" class="br-word" placeholder="字" autocomplete="off" /></span>' +
+          '<span class="kana-wrap nb-cell-reading"><input type="text" class="br-reading" placeholder="よみ" autocomplete="off" /><button type="button" class="kana-mode-btn" title="Đang gõ romaji → hiragana — bấm để đổi sang katakana">ひら</button><button type="button" class="kana-flip-btn" title="Lật toàn bộ chữ trong ô: hiragana ↔ katakana">⇄</button></span>' +
+          '<span class="meaning-wrap nb-cell-meaning"><input type="text" class="br-meaning" placeholder="nghĩa…" autocomplete="off" /><button type="button" class="translate-btn" hidden title="Dịch nghĩa từ tiếng Nhật sang tiếng Việt">Dịch</button><span class="tr-status" hidden></span></span>' +
+          '<span class="nb-acts"><span class="br-state" aria-live="polite"></span><button type="button" class="wact danger br-del" title="Xoá hàng này và từ đã lưu của hàng (bấm 2 lần để xác nhận)">✕</button></span>' +
+          '<span class="nb-err" hidden></span>';
         var kWraps = row.querySelectorAll(".kana-wrap");
         if (kWraps[0]) { attachRomajiIme(kWraps[0].querySelector(".br-word")); attachMozcLite(kWraps[0].querySelector(".br-word"), kWraps[1] ? kWraps[1].querySelector(".br-reading") : null); }
         if (kWraps[1]) { attachRomajiIme(kWraps[1].querySelector(".br-reading")); wireKanaButtons(kWraps[1].querySelector(".br-reading"), kWraps[1].querySelector(".kana-mode-btn"), kWraps[1].querySelector(".kana-flip-btn")); }
@@ -9603,7 +9744,7 @@
           row.querySelector(".br-word").value = vwW;
           row.querySelector(".br-reading").value = vwR;
           row.querySelector(".br-meaning").value = vwM;
-          setBulkRowState(row, "✓ Đã lưu", false);
+          setBulkRowState(row, "✓ đã lưu", false);
         }
         wireRowTranslate(row);
         row.addEventListener("keydown", function (e) {
@@ -9622,6 +9763,7 @@
               } else {
                 focusNextBulkRow(row);
               }
+              renumberBulkRows();
             }
           }
         });
@@ -9646,7 +9788,9 @@
         if (!btn.dataset.confirming) {
           btn.dataset.confirming = "1";
           btn.textContent = "?";
-          setTimeout(function () { if (btn.dataset.confirming) { delete btn.dataset.confirming; btn.textContent = "✕"; } }, 3000);
+          // Sổ tay (mock §1.12): lần bấm đầu "?" nền đỏ chữ trắng, 3s tự huỷ.
+          btn.classList.add("confirm");
+          setTimeout(function () { if (btn.dataset.confirming) { delete btn.dataset.confirming; btn.textContent = "✕"; btn.classList.remove("confirm"); } }, 3000);
           return;
         }
         var id = row.dataset.wordId || null;
@@ -9688,6 +9832,150 @@
         });
         return best;
       }
+      // ---------- dropdown tự viết cho 2 ô chọn của bulk editor (spec-dropdown-bai) ----------
+      // Vì sao không dùng <select> native: vị trí popup do trình duyệt tự
+      // quyết — Chrome đặt mục đang chọn ngay dưới con trỏ nên popup che
+      // nút bấm, cú bấm mở lọt xuống thành chọn mục rồi đóng (anh báo
+      // 06/12). Dropdown tự viết mở ngay dưới nút, không bao giờ che nút;
+      // cú bấm mở chỉ toggle, chọn chỉ khi bấm riêng vào mục / Enter.
+      // Hai <select> native vẫn ở trong DOM (ẩn, class nb-dd-native) để
+      // mọi luật hiện tại (renderBulkForm, bulkTarget, tabState) chạy y như
+      // cũ: dropdown chỉ ghi value vào select rồi phát sự kiện change.
+      var bulkDdOpened = null; // dropdown đang mở (chỉ một lúc một cái)
+      function bulkDdEls(selectId) {
+        var map = { bulkCourse: ["bulkCourseBtn", "bulkCourseList"], bulkLesson: ["bulkLessonBtn", "bulkLessonList"] };
+        var ids = map[selectId]; if (!ids) return null;
+        return { select: $(selectId), btn: $(ids[0]), list: $(ids[1]) };
+      }
+      function bulkDdClose(dd) {
+        if (!dd || !dd.list) return;
+        dd.list.hidden = true;
+        if (dd.btn) { dd.btn.setAttribute("aria-expanded", "false"); dd.btn.removeAttribute("aria-activedescendant"); }
+        if (bulkDdOpened === dd) bulkDdOpened = null;
+      }
+      function bulkDdCloseAll() {
+        ["bulkCourse", "bulkLesson"].forEach(function (id) { var dd = bulkDdEls(id); if (dd) bulkDdClose(dd); });
+      }
+      function bulkDdBuildItems(dd) {
+        if (!dd || !dd.select || !dd.list) return;
+        var sel = dd.select;
+        dd.list.innerHTML = "";
+        for (var i = 0; i < sel.options.length; i++) {
+          var opt = sel.options[i];
+          var it = document.createElement("div");
+          it.className = "nb-dd-item" + (opt.value === "__new__" ? " new" : "");
+          it.id = dd.list.id + "-opt-" + i;
+          it.setAttribute("role", "option");
+          it.setAttribute("aria-selected", opt.value === sel.value ? "true" : "false");
+          it.textContent = opt.textContent;
+          it.dataset.value = opt.value;
+          if (opt.value === dd._hl) it.classList.add("hl");
+          it.addEventListener("click", function () { bulkDdSelect(dd, this.dataset.value); });
+          dd.list.appendChild(it);
+        }
+      }
+      // Đồng bộ nút bấm + mục danh sách theo select ẩn (gọi cuối
+      // renderBulkForm và sau restoreTabState): giữ nguyên trạng thái
+      // mở/đóng, highlight theo value (không theo index) để không mất chỗ
+      // đang chọn dở khi option dựng lại.
+      function bulkDdSyncOne(dd) {
+        if (!dd || !dd.select || !dd.btn || !dd.list) return;
+        var sel = dd.select;
+        var opt = sel.options[sel.selectedIndex];
+        var valEl = dd.btn.querySelector(".nb-dd-val");
+        if (valEl) valEl.textContent = opt ? opt.textContent : "";
+        var hasHl = false;
+        for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === dd._hl) { hasHl = true; break; } }
+        if (!hasHl) dd._hl = sel.value;
+        var wasOpen = !dd.list.hidden;
+        bulkDdBuildItems(dd);
+        if (!wasOpen) dd.list.hidden = true;
+      }
+      function syncBulkDropdowns() {
+        ["bulkCourse", "bulkLesson"].forEach(function (id) { bulkDdSyncOne(bulkDdEls(id)); });
+      }
+      function bulkDdHighlight(dd, value) {
+        if (!dd || !dd.list) return;
+        dd._hl = value;
+        var items = dd.list.querySelectorAll(".nb-dd-item");
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var on = it.dataset.value === value;
+          it.classList.toggle("hl", on);
+          if (on && dd.btn) dd.btn.setAttribute("aria-activedescendant", it.id);
+        }
+        if (value === null || value === undefined) { if (dd.btn) dd.btn.removeAttribute("aria-activedescendant"); }
+      }
+      function bulkDdMove(dd, dir) {
+        if (!dd || !dd.select) return;
+        var opts = dd.select.options;
+        if (!opts.length) return;
+        var cur = -1;
+        for (var i = 0; i < opts.length; i++) { if (opts[i].value === dd._hl) { cur = i; break; } }
+        if (cur < 0) { for (var j = 0; j < opts.length; j++) { if (opts[j].value === dd.select.value) { cur = j; break; } } }
+        var next = cur < 0 ? (dir > 0 ? 0 : opts.length - 1) : (cur + dir + opts.length) % opts.length;
+        bulkDdHighlight(dd, opts[next].value);
+        var items = dd.list.querySelectorAll(".nb-dd-item");
+        if (items[next] && items[next].scrollIntoView) items[next].scrollIntoView({ block: "nearest" });
+      }
+      function bulkDdOpen(dd) {
+        if (!dd || !dd.btn || !dd.list) return;
+        bulkDdCloseAll();
+        bulkDdSyncOne(dd);
+        dd.list.hidden = false;
+        dd.btn.setAttribute("aria-expanded", "true");
+        bulkDdOpened = dd;
+        // Không đủ chỗ bên dưới thì mở lên trên — vẫn không đè nút bấm.
+        dd.list.classList.remove("up");
+        try {
+          var r = dd.btn.getBoundingClientRect();
+          var h = dd.list.offsetHeight;
+          if (r.bottom + 4 + h > window.innerHeight && r.top - 4 - h >= 0) dd.list.classList.add("up");
+        } catch (e) {}
+        bulkDdHighlight(dd, dd.select.value);
+      }
+      function bulkDdSelect(dd, value) {
+        if (!dd || !dd.select) return;
+        // Chỉ chọn mục có thật trong danh sách (phòng highlight cũ sau
+        // khi option dựng lại mà không còn mục đó).
+        var ok = false;
+        for (var i = 0; i < dd.select.options.length; i++) { if (dd.select.options[i].value === value) { ok = true; break; } }
+        bulkDdClose(dd);
+        if (!ok) { if (dd.btn) dd.btn.focus(); return; }
+        if (dd.select.value !== value) {
+          dd.select.value = value;
+          dd.select.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        // renderBulkForm (chạy trong change) đã đồng bộ lại nhãn + mục;
+        // chọn "＋ Tạo bài mới…" thì focus luôn ô tên bài mới.
+        if (dd.select.id === "bulkLesson" && value === "__new__") {
+          var nl = $("bulkLessonNew"); if (nl) nl.focus();
+        } else if (dd.btn) dd.btn.focus();
+      }
+      function bulkDdToggle(dd) {
+        if (!dd || !dd.list) return;
+        if (dd.list.hidden) bulkDdOpen(dd); else bulkDdClose(dd);
+      }
+      function wireBulkDropdown(selectId) {
+        var dd = bulkDdEls(selectId);
+        if (!dd || !dd.btn) return;
+        dd.btn.addEventListener("click", function () { bulkDdToggle(dd); });
+        dd.btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            if (dd.list.hidden) bulkDdOpen(dd);
+            else bulkDdMove(dd, e.key === "ArrowDown" ? 1 : -1);
+          } else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (dd.list.hidden) bulkDdOpen(dd);
+            else if (dd._hl !== null && dd._hl !== undefined) bulkDdSelect(dd, dd._hl);
+          } else if (e.key === "Escape") {
+            if (!dd.list.hidden) { e.preventDefault(); bulkDdClose(dd); }
+          } else if (e.key === "Tab") {
+            bulkDdClose(dd);
+          }
+        });
+      }
       function renderBulkForm() {
         var cs = $("bulkCourse"); if (!cs) return;
         var curC = cs.value || state.course;
@@ -9723,6 +10011,9 @@
         // vừa tạo thay vì để khung chọn kẹt ở "＋ Tạo bài mới…" (mục 4,
         // 04/12). Chỉ áp dụng khi bài đó thật sự tồn tại ở khóa hiện tại;
         // dùng xong thì đặt lại null để lần render sau không ảnh hưởng.
+        // wasJustCreated: bài này do app tự chọn sau khi tạo (không phải
+        // người dùng chọn bài khác) nên snapshot cũ vẫn đúng cho bài này.
+        var wasJustCreated = !!bulkJustCreatedLesson;
         if (bulkJustCreatedLesson && lessonExists(cs.value, bulkJustCreatedLesson)) {
           ls.value = bulkJustCreatedLesson;
         }
@@ -9742,7 +10033,18 @@
             }
             box.insertBefore(makeBulkRow(null), box.firstChild);
           }
+          // Bài vừa tạo trong phiên (saveBulkRow / Undo): ảnh chụp lúc
+          // chọn "＋ Tạo bài mới…" vẫn đúng cho bài này, chỉ đổi mã chọn
+          // từ "__new__" sang tên bài mới để Hủy còn nhận ra bài.
+          if (wasJustCreated && bulkSnap) bulkSnap.sel = ls.value;
+          // Đổi bài (kể cả do Hủy/Undo dựng lại): popup Undo của bài cũ
+          // hết hiệu lực.
+          hideBulkUndoPop();
+          if (bulkSuppressSnap) { bulkSuppressSnap = false; }
+          else if (!wasJustCreated) { takeBulkSnapshot(); }
         }
+        renumberBulkRows();
+        syncBulkDropdowns();
       }
       // ---------- xoá cả bài đang chọn (kèm từ + tiến độ, bấm 2 lần) ----------
       function setBulkDeleteStatus(html, isErr) {
@@ -9765,14 +10067,27 @@
           btn.dataset.confirming = "1";
           btn.dataset.label = btn.textContent;
           btn.textContent = "Bấm lại để xoá thật bài " + t.lesson + " (" + n + " từ)?";
+          // Sổ tay (mock §1.15): lần bấm đầu nút đỏ nền đỏ chữ trắng, 5s tự huỷ.
+          btn.classList.add("confirm");
           setBulkDeleteStatus("Sắp xoá <b>" + esc(t.course) + " / " + esc(t.lesson) + "</b>: " + n + " từ và toàn bộ tiến độ của chúng sẽ mất hẳn, không khôi phục được. Bấm nút xoá thêm một lần nữa để xác nhận.", true);
-          setTimeout(function () { if (btn.dataset.confirming) { delete btn.dataset.confirming; btn.textContent = btn.dataset.label || "Xoá bài đang chọn"; } }, 5000);
+          setTimeout(function () { if (btn.dataset.confirming) { delete btn.dataset.confirming; btn.textContent = btn.dataset.label || "Xoá bài đang chọn"; btn.classList.remove("confirm"); } }, 5000);
           return;
         }
         delete btn.dataset.confirming;
+        btn.classList.remove("confirm");
         btn.textContent = btn.dataset.label || "Xoá bài đang chọn";
         var ids = {};
         (l ? l.words : []).forEach(function (w) { ids[w.id] = true; });
+        // F3 (§8): chụp riêng ảnh xóa bài TRƯỚC khi xóa — từ (giữ nguyên
+        // id) + tiến độ + override (qua bulkSnapState, vì bài đang chọn
+        // lúc này chính là bài sắp xóa) + các tham chiếu đã xóa theo.
+        bulkDelSnap = bulkSnapState();
+        bulkDelSnap.positions = {};
+        Object.keys(state.positions || {}).forEach(function (k) {
+          if (state.positions[k] && ids[state.positions[k].id]) bulkDelSnap.positions[k] = JSON.parse(JSON.stringify(state.positions[k]));
+        });
+        bulkDelSnap.checkpoint = (state.checkpoint && ids[state.checkpoint.id]) ? JSON.parse(JSON.stringify(state.checkpoint)) : null;
+        bulkDelSnap.listSelId = (typeof listSelId !== "undefined" && listSelId && ids[listSelId]) ? listSelId : null;
         // Xoá bài khỏi khóa, xoá mọi từ của bài và tiến độ của từng từ.
         c.lessons = c.lessons.filter(function (x) { return x.name !== t.lesson; });
         Object.keys(ids).forEach(function (id) {
@@ -9783,7 +10098,6 @@
         Object.keys(state.positions).forEach(function (k) { if (state.positions[k] && ids[state.positions[k].id]) state.positions[k].id = null; });
         if (state.checkpoint && ids[state.checkpoint.id]) state.checkpoint = null;
         if (typeof listSelId !== "undefined" && listSelId && ids[listSelId]) listSelId = null;
-        if (typeof editingWordId !== "undefined" && editingWordId && ids[editingWordId] && typeof cancelEditWord === "function") cancelEditWord();
         if (state.course === t.course && state.lesson === t.lesson) state.lesson = "all";
         bulkKey = null; // ép trình tạo theo bài dựng lại từ đầu
         rebuildAll();
@@ -9791,11 +10105,19 @@
         renderAll();
         saveProgress();
         setBulkDeleteStatus("<b>Đã xoá bài " + esc(t.lesson) + "</b> của khóa " + esc(t.course) + " — " + n + " từ và tiến độ của chúng đã xoá hẳn khỏi trang.", false);
+        showBulkDelUndoPop(t.lesson, n);
       }
       var bulkCourseEl = $("bulkCourse");
       if (bulkCourseEl) bulkCourseEl.addEventListener("change", renderBulkForm);
       var bulkLessonEl = $("bulkLesson");
       if (bulkLessonEl) bulkLessonEl.addEventListener("change", renderBulkForm);
+      // Dropdown tự viết (spec-dropdown-bai): nút bấm + danh sách thay cho
+      // popup của <select> native; select ẩn vẫn giữ value + phát change.
+      wireBulkDropdown("bulkCourse");
+      wireBulkDropdown("bulkLesson");
+      document.addEventListener("click", function (e) {
+        if (bulkDdOpened && !(e.target && e.target.closest && e.target.closest(".nb-dd"))) bulkDdCloseAll();
+      });
       var bulkLessonNewEl = $("bulkLessonNew");
       if (bulkLessonNewEl) bulkLessonNewEl.addEventListener("keydown", function (e) {
         if (e.key === "Enter") {
@@ -9818,6 +10140,7 @@
         var row = makeBulkRow(null);
         // Hàng mới thêm vào TRÊN CÙNG, ngay dưới ô chọn khóa / bài.
         box.insertBefore(row, box.firstChild);
+        renumberBulkRows();
         var inp = row.querySelector(".br-word"); if (inp) inp.focus();
       });
       var bulkSearchEl = $("bulkSearchBox");
@@ -9833,8 +10156,12 @@
       if (bulkSaveBtnEl) bulkSaveBtnEl.addEventListener("click", function () {
         // Thoát cũng tự lưu: lưu nốt mọi hàng còn chữ trước khi rời tab.
         var rows = document.querySelectorAll(".bulk-row");
-        var failRows = 0, dupRows = 0;
-        for (var bi = 0; bi < rows.length; bi++) { if (!saveBulkRow(rows[bi])) { failRows++; if (rows[bi].dataset.dupFail) dupRows++; } }
+        var failRows = 0, dupRows = 0, savedCount = 0;
+        for (var bi = 0; bi < rows.length; bi++) {
+          var rowHasContent = !!(rows[bi].querySelector(".br-word").value.trim() || rows[bi].querySelector(".br-reading").value.trim() || rows[bi].querySelector(".br-meaning").value.trim());
+          if (!saveBulkRow(rows[bi])) { failRows++; if (rows[bi].dataset.dupFail) dupRows++; }
+          else if (rowHasContent) savedCount++;
+        }
         var t = bulkTarget();
         if (failRows) {
           // Từ chối thoát khi còn hàng chưa lưu (kể cả hàng trùng):
@@ -9846,12 +10173,22 @@
           return;
         }
         setBulkStatus("<b>Đã lưu xong</b> — các từ đã lưu tự động theo từng hàng.", false);
+        // Sổ tay (mock §1.14): toast "Đã lưu N từ vào <khóa> · <bài> ✓" 3,2s;
+        // rời tab thì popup Undo (nếu đang hiện) cũng hết hiệu lực.
+        showBulkToast("Đã lưu " + savedCount + " từ vào " + t.course + " · " + t.lesson + " ✓");
+        hideBulkUndoPop();
         if (t.course && t.lesson && courseOf(t.course) && lessonExists(t.course, t.lesson)) {
           state.course = t.course; state.lesson = t.lesson; state.reviewOnly = false;
           buildDeck(); renderAll(); saveProgress();
         }
         if (typeof switchTab === "function") switchTab("hoc");
       });
+      var bulkCancelBtnEl = $("bulkCancelBtn");
+      if (bulkCancelBtnEl) bulkCancelBtnEl.addEventListener("click", cancelBulkEdits);
+      var bulkUndoBtnEl = $("bulkUndoBtn");
+      if (bulkUndoBtnEl) bulkUndoBtnEl.addEventListener("click", undoBulkCancel);
+      var bulkDelUndoBtnEl = $("bulkDelUndoBtn");
+      if (bulkDelUndoBtnEl) bulkDelUndoBtnEl.addEventListener("click", undoBulkDelete);
       buildDeck();
       renderAll();
       updateSaveStatus(pendingSavedAt);
@@ -9859,10 +10196,15 @@
       // Mở trang lần đầu: có hash thì vào đúng tab; không hash thì giữ Học như cũ (không ép #/learn vào URL).
       applyHashToTab();
     </script>
-    <div id="appVersion">build 20261205-16</div>
+    <div id="appVersion">build 20261205-17</div>
     <!-- Cây cọ nổi bám theo con trỏ — CHỈ hiện khi đang mắc nét (chế độ theo thứ tự nét)
          mà con trỏ đã kéo ra ngoài canvas (spec-brush-cursor.md R3). pointer-events: none
          nên không chặn bất kỳ tương tác nào; JS đặt display + transform, mặc định ẩn. -->
     <div id="brushFloat" aria-hidden="true" style="display:none"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M20.1 2.4 L23.9 5.6 L14.9 16.6 L11.1 13.4 Z" fill="#b5763a" stroke="#5d3a17" stroke-width="0.8"/><path d="M13.3 10.7 L17.2 13.8 L16.3 14.9 L12.4 11.8 Z" fill="#c93a1d"/><path d="M10.6 13.2 L15.4 16.8 L12.4 20.8 L7.6 17.2 Z" fill="#d8d8d8" stroke="#888888" stroke-width="0.5"/><path d="M12.4 20.8 C10.5 23.5 8 25.5 6 27 C7.5 24.5 8 21 7.6 17.2 Z" fill="#1d1a13" stroke="#e8e0cc" stroke-width="0.7"/></svg></div>
+    <!-- Toast "Đã lưu N từ…" (tab Bổ sung từ vựng) + popup Undo sau nút Hủy:
+         để ở body-level để không biến mất khi "Lưu & thoát" chuyển tab. -->
+    <div class="nb-toast" id="bulkToast" role="status" hidden></div>
+    <div class="nb-undo-pop" id="bulkUndoPop" role="status" hidden><span id="bulkUndoText">Đã hủy các thay đổi trong bài này.</span><button type="button" id="bulkUndoBtn">Hoàn tác</button></div>
+    <div class="nb-undo-pop" id="bulkDelUndoPop" role="status" hidden><span id="bulkDelUndoText">Đã xoá bài.</span><button type="button" id="bulkDelUndoBtn">Hoàn tác</button></div>
   </body>
 </html>
